@@ -1,0 +1,372 @@
+{
+  "total_concepts": 55,
+  "concept_types": {
+    "Ordinary": 13,
+    "Technical": 42
+  },
+  "criticality": {
+    "Supporting": 24,
+    "Critical": 31
+  },
+  "audio_verified_concepts": 24,
+  "audio_unverified_concepts": 31,
+  "stage_R_status": {
+    "Preserved": 51,
+    "Distorted": 3,
+    "Partial": 1
+  },
+  "stage_S_status": {
+    "Preserved": 39,
+    "Distorted": 16
+  },
+  "stage_E_status": {
+    "Omitted": 34,
+    "Partial": 6,
+    "Preserved": 5,
+    "Distorted": 10
+  },
+  "stage_U_translation_fidelity": {
+    "N/A_Omitted_in_E": 34,
+    "Faithful": 12,
+    "Distorted": 3,
+    "Terminology_Drift": 2,
+    "Mistranslated": 4
+  },
+  "stage_U_end_to_end": {
+    "Omitted": 36,
+    "Distorted": 16,
+    "Correct": 2,
+    "Partially_Correct": 1
+  },
+  "error_origin_normalized": {
+    "Summarisation_Only": 30,
+    "Multiple_Compounded": 17,
+    "Translation_Only": 4,
+    "None (No Error)": 1,
+    "ASR_Only (Propagated)": 2,
+    "Ref_Draft_Only (Recovered by Pipeline)": 1
+  },
+  "error_origin_counts": {
+    "Summarisation": 27,
+    "ASR (name distorted); Summarisation (omitted)": 1,
+    "Reference_Draft ('transition'); ASR ('IMT'); Summarisation (omitted)": 1,
+    "ASR (metric distorted); Summarisation (omitted)": 1,
+    "Translation (technical polysemy error); partial omission at Summarisation": 1,
+    "Reference_Draft & ASR (both misheard speaker's 'zero-shot'); Summarisation (omitted)": 1,
+    "Summarisation (polarity inversion); ASR also corrupted MQM->'email analysis'": 1,
+    "Summarisation (generic meta sentence) + Translation ('کاغذ' lexical sense error)": 1,
+    "ASR ('ADAT'); Summarisation (omitted)": 1,
+    "Multiple_Compounded (ASR 'lambda-space' -> Summarisation clause truncation/loop -> Translation 'لامبا کی جگہ')": 1,
+    "ASR ('BLEU'->'blue'); Summarisation (metric suite omitted)": 1,
+    "None": 1,
+    "ASR ('weight-key', 'proper')": 1,
+    "ASR ('offline models'->'all three models')": 1,
+    "Translation ('reproducibility'->'بازیافت')": 1,
+    "Ref_Draft_Only (pipeline succeeded)": 1,
+    "ASR ('used texts', '30,000-13,000'); Summarisation (omitted)": 1,
+    "Multiple_Compounded (ASR 'mass align' + Translation 'بڑے پیمانے پر سیدھ')": 1,
+    "Multiple_Compounded (ASR 'long/base in part' -> Summarisation loop -> Translation calques)": 1,
+    "Translation (dropped/altered 'robust to')": 1,
+    "ASR ('syntax, gem', 'Krauss pairs'); Summarisation (omitted)": 1,
+    "Multiple_Compounded (Summarisation omitted LLMs/context windows + Translation 'sequences'->'سیکنڈز')": 1,
+    "Multiple_Compounded (Summarisation omitted Wikipedia condition + Translation 'arbitrary'->'تعمیری')": 1,
+    "Translation ('sentence'->'سزا'); minor omission at Summarisation": 1,
+    "Summarisation (180-word chunk boundary cut)": 1,
+    "Multiple_Compounded (ASR 'GPLM' -> Summarisation hallucination)": 1,
+    "Multiple_Compounded (ASR self-repair punctuation -> Summarisation contrast flip)": 1,
+    "Summarisation (entity-comparison reversal)": 1,
+    "Summarisation (hallucinated term)": 1
+  },
+  "propagated_count": 15,
+  "faithful_U_but_distorted_or_omitted_e2e": [
+    "myfXyntFYL_C03",
+    "myfXyntFYL_C10",
+    "myfXyntFYL_C11",
+    "OiqEWDVtWk_C09",
+    "OiqEWDVtWk_C10",
+    "vrydRuOXbT_C11",
+    "rxrToXvRyM_C03",
+    "rxrToXvRyM_C05",
+    "rxrToXvRyM_C08",
+    "rxrToXvRyM_C09"
+  ],
+  "critical_vs_supporting": {
+    "Critical": {
+      "total": 31,
+      "S_preserved": 19,
+      "S_distorted": 12,
+      "E_preserved_or_partial": 8,
+      "E_omitted": 18,
+      "E_distorted": 5,
+      "U_correct": 1,
+      "U_partial": 0,
+      "U_distorted": 11,
+      "U_omitted": 19
+    },
+    "Supporting": {
+      "total": 24,
+      "S_preserved": 20,
+      "S_distorted": 4,
+      "E_preserved_or_partial": 3,
+      "E_omitted": 16,
+      "E_distorted": 5,
+      "U_correct": 1,
+      "U_partial": 1,
+      "U_distorted": 5,
+      "U_omitted": 17
+    }
+  },
+  "technical_vs_ordinary_S_distorted": {
+    "Technical": {
+      "total": 42,
+      "S_preserved": 26,
+      "S_distorted": 16,
+      "E_preserved_or_partial": 8,
+      "E_omitted": 26,
+      "E_distorted": 8
+    },
+    "Ordinary": {
+      "total": 13,
+      "S_preserved": 13,
+      "S_distorted": 0,
+      "E_preserved_or_partial": 3,
+      "E_omitted": 8,
+      "E_distorted": 2
+    }
+  },
+  "technical_vs_ordinary_U_correct": {
+    "Technical": {
+      "total": 42,
+      "U_correct": 1,
+      "U_partial": 0,
+      "U_distorted": 14,
+      "U_omitted": 27
+    },
+    "Ordinary": {
+      "total": 13,
+      "U_correct": 1,
+      "U_partial": 1,
+      "U_distorted": 2,
+      "U_omitted": 9
+    }
+  },
+  "per_talk": {
+    "myfXyntFYL": {
+      "concepts": 11,
+      "Technical": 9,
+      "Ordinary": 2,
+      "Critical": 6,
+      "Supporting": 5,
+      "audio_verified": 5,
+      "S_status": {
+        "Preserved": 6,
+        "Distorted": 5
+      },
+      "E_status": {
+        "Omitted": 7,
+        "Partial": 1,
+        "Preserved": 1,
+        "Distorted": 2
+      },
+      "U_e2e": {
+        "Omitted": 8,
+        "Distorted": 3
+      },
+      "propagated": 3
+    },
+    "OiqEWDVtWk": {
+      "concepts": 11,
+      "Technical": 8,
+      "Ordinary": 3,
+      "Critical": 7,
+      "Supporting": 4,
+      "audio_verified": 4,
+      "S_status": {
+        "Preserved": 6,
+        "Distorted": 5
+      },
+      "E_status": {
+        "Omitted": 6,
+        "Partial": 1,
+        "Preserved": 2,
+        "Distorted": 2
+      },
+      "U_e2e": {
+        "Omitted": 6,
+        "Distorted": 3,
+        "Correct": 1,
+        "Partially_Correct": 1
+      },
+      "propagated": 3
+    },
+    "JhbtCwcsWY": {
+      "concepts": 11,
+      "Technical": 8,
+      "Ordinary": 3,
+      "Critical": 7,
+      "Supporting": 4,
+      "audio_verified": 6,
+      "S_status": {
+        "Preserved": 8,
+        "Distorted": 3
+      },
+      "E_status": {
+        "Preserved": 1,
+        "Omitted": 8,
+        "Distorted": 2
+      },
+      "U_e2e": {
+        "Correct": 1,
+        "Omitted": 8,
+        "Distorted": 2
+      },
+      "propagated": 2
+    },
+    "vrydRuOXbT": {
+      "concepts": 11,
+      "Technical": 9,
+      "Ordinary": 2,
+      "Critical": 5,
+      "Supporting": 6,
+      "audio_verified": 4,
+      "S_status": {
+        "Preserved": 10,
+        "Distorted": 1
+      },
+      "E_status": {
+        "Preserved": 1,
+        "Omitted": 6,
+        "Partial": 3,
+        "Distorted": 1
+      },
+      "U_e2e": {
+        "Distorted": 4,
+        "Omitted": 7
+      },
+      "propagated": 3
+    },
+    "rxrToXvRyM": {
+      "concepts": 11,
+      "Technical": 8,
+      "Ordinary": 3,
+      "Critical": 6,
+      "Supporting": 5,
+      "audio_verified": 5,
+      "S_status": {
+        "Preserved": 9,
+        "Distorted": 2
+      },
+      "E_status": {
+        "Omitted": 7,
+        "Partial": 1,
+        "Distorted": 3
+      },
+      "U_e2e": {
+        "Omitted": 7,
+        "Distorted": 4
+      },
+      "propagated": 4
+    }
+  },
+  "audio_clip_audit": {
+    "total_clips_listened": 33,
+    "verdict_buckets": {
+      "Inaccurate": 9,
+      "Accurate": 23,
+      "Uncertain": 1
+    },
+    "verdicts": {
+      "Inaccurate": 7,
+      "Accurate (awkward speech verbatim)": 1,
+      "Inaccurate (spelling)": 1,
+      "Accurate (to ambiguous L2 speech)": 1,
+      "Inaccurate (fast speech elision)": 1,
+      "Accurate": 15,
+      "Uncertain / Disputed": 1,
+      "Accurate (cleaned false start)": 1,
+      "Accurate (speaker transition)": 1,
+      "Accurate (minor disfluency omitted)": 1,
+      "Accurate (to L2 English speech)": 1,
+      "Accurate (minor hesitation 'uh' stripped)": 1,
+      "Accurate (minor syntactic tweak)": 1
+    },
+    "changelog_entries": 71,
+    "mechanical_normalizations": 22,
+    "flagged_segments_kept": 60
+  },
+  "runtimes": [
+    {
+      "talk_id": "myfXyntFYL",
+      "condition": "asr_natural",
+      "translate_ur_sec": 25.34,
+      "total_sec": 25.34
+    },
+    {
+      "talk_id": "OiqEWDVtWk",
+      "condition": "asr_natural",
+      "asr_sec": 968.5,
+      "summarise_sec": 50.05,
+      "total_sec": 1107.47,
+      "translate_ur_sec": 88.92
+    },
+    {
+      "talk_id": "JhbtCwcsWY",
+      "condition": "asr_natural",
+      "asr_sec": 1259.54,
+      "summarise_sec": 18.71,
+      "total_sec": 1334.14,
+      "translate_ur_sec": 55.89
+    },
+    {
+      "talk_id": "vrydRuOXbT",
+      "condition": "asr_natural",
+      "asr_sec": 1714.78,
+      "summarise_sec": 11.47,
+      "total_sec": 1752.04,
+      "translate_ur_sec": 25.79
+    },
+    {
+      "talk_id": "rxrToXvRyM",
+      "condition": "asr_natural",
+      "asr_sec": 1957.85,
+      "summarise_sec": 12.15,
+      "total_sec": 1999.77,
+      "translate_ur_sec": 29.77
+    }
+  ],
+  "non_omitted_in_E_count": 21,
+  "non_omitted_in_E_U_fidelity": {
+    "Faithful": 12,
+    "Distorted": 3,
+    "Terminology_Drift": 2,
+    "Mistranslated": 4
+  },
+  "non_omitted_in_E_U_e2e": {
+    "Omitted": 2,
+    "Distorted": 16,
+    "Correct": 2,
+    "Partially_Correct": 1
+  },
+  "runtime_projections": {
+    "wav_durations_sec": {
+      "myfXyntFYL": 277.03,
+      "OiqEWDVtWk": 299.0,
+      "JhbtCwcsWY": 357.54,
+      "vrydRuOXbT": 358.27,
+      "rxrToXvRyM": 425.81
+    },
+    "total_audio_sec": 1717.65,
+    "total_audio_min": 28.63,
+    "logged_asr_talk_count": 4,
+    "logged_asr_rtfs": {
+      "OiqEWDVtWk": 3.24,
+      "JhbtCwcsWY": 3.52,
+      "vrydRuOXbT": 4.79,
+      "rxrToXvRyM": 4.6
+    },
+    "aggregate_asr_rtf_4talks": 4.096,
+    "projected_mit_ocw_26_64h_cpu_asr_hours": 109.12,
+    "mean_summarise_sec_4talks": 23.09,
+    "mean_translate_sec_5talks": 45.14
+  }
+}

@@ -1,0 +1,461 @@
+[
+  {
+    "seg_idx": 0,
+    "id": "JhbtCwcsWY_0000",
+    "offset": 1.06,
+    "duration": 0.8009999999999999,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "Hi!",
+    "normalized_text": "Hi!",
+    "flags": []
+  },
+  {
+    "seg_idx": 1,
+    "id": "JhbtCwcsWY_0001",
+    "offset": 1.862,
+    "duration": 8.443,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "Welcome to our presentation of DEPLAIN, a new corpus for German text identification on the document level, and on the sentence level.",
+    "normalized_text": "Welcome to our presentation of DEPLAIN, a new corpus for German text identification on the document level, and on the sentence level.",
+    "flags": [
+      "Suspected critical domain-term substitution ('text simplification' vs 'text identification') - verify audio",
+      "Technical corpus/method term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 2,
+    "id": "JhbtCwcsWY_0002",
+    "offset": 11.795,
+    "duration": 4.292,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "My name is Regina Stodden, and I will guide you through the first part of the presentation.",
+    "normalized_text": "My name is Regina Stodden, and I will guide you through the first part of the presentation.",
+    "flags": []
+  },
+  {
+    "seg_idx": 3,
+    "id": "JhbtCwcsWY_0003",
+    "offset": 18.605,
+    "duration": 1.7859999999999978,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "Let's first define text simplification.",
+    "normalized_text": "Let's first define text simplification.",
+    "flags": []
+  },
+  {
+    "seg_idx": 4,
+    "id": "JhbtCwcsWY_0004",
+    "offset": 21.941,
+    "duration": 10.079000000000004,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "Text simplification is a process of adapting a text to improve the text comprehension of it for a specific target group, as people with reading problems or non-native speakers.",
+    "normalized_text": "Text simplification is a process of adapting a text to improve the text comprehension of it for a specific target group, as people with reading problems or non-native speakers.",
+    "flags": []
+  },
+  {
+    "seg_idx": 5,
+    "id": "JhbtCwcsWY_0005",
+    "offset": 33.066,
+    "duration": 7.684999999999995,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "To train a text simplification model we require parallel pairs of text, for example of documents or sentences.",
+    "normalized_text": "To train a text simplification model we require parallel pairs of text, for example of documents or sentences.",
+    "flags": []
+  },
+  {
+    "seg_idx": 6,
+    "id": "JhbtCwcsWY_0006",
+    "offset": 41.459,
+    "duration": 7.562999999999995,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "And the example here, you can see a parallel aligned sentence pair of a complex German sentence and its translation into plain language.",
+    "normalized_text": "And the example here, you can see a parallel aligned sentence pair of a complex German sentence and its translation into plain language.",
+    "flags": []
+  },
+  {
+    "seg_idx": 7,
+    "id": "JhbtCwcsWY_0007",
+    "offset": 50.329,
+    "duration": 12.146,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "To simplify the sentence, different techniques are possible as you can see in the example, such as lexical substitution, clause deletion, reordering, or insertion of words.",
+    "normalized_text": "To simplify the sentence, different techniques are possible as you can see in the example, such as lexical substitution, clause deletion, reordering, or insertion of words.",
+    "flags": [
+      "Technical corpus/method term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 8,
+    "id": "JhbtCwcsWY_0008",
+    "offset": 65.289,
+    "duration": 6.7180000000000035,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "We now propose our new corpus, DEPLAIN because in the recent years, there were some problems with existing corpora.",
+    "normalized_text": "We now propose our new corpus, DEPLAIN because in the recent years, there were some problems with existing corpora.",
+    "flags": [
+      "Technical corpus/method term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 9,
+    "id": "JhbtCwcsWY_0009",
+    "offset": 72.533,
+    "duration": 5.537999999999997,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "So for example, these corpora here are too small to train a text simplification model on.",
+    "normalized_text": "So for example, these corpora here are too small to train a text simplification model on.",
+    "flags": []
+  },
+  {
+    "seg_idx": 10,
+    "id": "JhbtCwcsWY_0010",
+    "offset": 79.381,
+    "duration": 7.840000000000003,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "The other three models which are proposed in recent years are all automatically aligned, which means they can be error-prone in their alignments.",
+    "normalized_text": "The other three models which are proposed in recent years are all automatically aligned, which means they can be error-prone in their alignments.",
+    "flags": []
+  },
+  {
+    "seg_idx": 11,
+    "id": "JhbtCwcsWY_0011",
+    "offset": 88.851,
+    "duration": 8.063000000000002,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "Therefore, we propose our new corpus DEPLAIN, which is split into two subcorpora: DEPLAIN-apa and DEPLAIN-web.",
+    "normalized_text": "Therefore, we propose our new corpus DEPLAIN, which is split into two subcorpora: DEPLAIN-apa and DEPLAIN-web.",
+    "flags": [
+      "Technical corpus/method term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 12,
+    "id": "JhbtCwcsWY_0012",
+    "offset": 96.903,
+    "duration": 2.6289999999999907,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "DEPLAIN-apa is based on news texts.",
+    "normalized_text": "DEPLAIN-apa is based on news texts.",
+    "flags": [
+      "Technical corpus/method term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 13,
+    "id": "JhbtCwcsWY_0013",
+    "offset": 101.649,
+    "duration": 5.537999999999997,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "In DEPLAIN-apa, we aligned 483 documents all manually.",
+    "normalized_text": "In DEPLAIN-apa, we aligned 483 documents all manually.",
+    "flags": [
+      "Technical corpus/method term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 14,
+    "id": "JhbtCwcsWY_0014",
+    "offset": 108.078,
+    "duration": 5.594999999999999,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "It results in roughly 13,000 parallel sentence pairs.",
+    "normalized_text": "It results in roughly 13,000 parallel sentence pairs.",
+    "flags": []
+  },
+  {
+    "seg_idx": 15,
+    "id": "JhbtCwcsWY_0015",
+    "offset": 116.205,
+    "duration": 14.048999999999992,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "For DEPLAIN-web, this corpus includes different domains and we also align all of these 750 documents, on the one hand manually and on the other hand with automatic alignment methods.",
+    "normalized_text": "For DEPLAIN-web, this corpus includes different domains and we also align all of these 750 documents, on the one hand manually and on the other hand with automatic alignment methods.",
+    "flags": [
+      "Technical corpus/method term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 16,
+    "id": "JhbtCwcsWY_0016",
+    "offset": 131.805,
+    "duration": 3.9509999999999934,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "In total we result in 30,450 sentence pairs.",
+    "normalized_text": "In total we result in 30,450 sentence pairs.",
+    "flags": []
+  },
+  {
+    "seg_idx": 17,
+    "id": "JhbtCwcsWY_0017",
+    "offset": 137.832,
+    "duration": 5.454000000000008,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "We analyzed our sentence pairs a little bit more, so for example, on the type of simplification.",
+    "normalized_text": "We analyzed our sentence pairs a little bit more, so for example, on the type of simplification.",
+    "flags": []
+  },
+  {
+    "seg_idx": 18,
+    "id": "JhbtCwcsWY_0018",
+    "offset": 144.174,
+    "duration": 8.043000000000006,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "As you can see here, the Bible texts are much, stronger simplified than for example the news text, or the language learner texts.",
+    "normalized_text": "As you can see here, the Bible texts are much, stronger simplified than for example the news text, or the language learner texts.",
+    "flags": [
+      "Punctuation quirk (preserved as flagged)"
+    ]
+  },
+  {
+    "seg_idx": 19,
+    "id": "JhbtCwcsWY_0019",
+    "offset": 153.506,
+    "duration": 6.621000000000009,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "On all levels, regarding for example lexical simplification, structure simplification, also overall level of simplification.",
+    "normalized_text": "On all levels, regarding for example lexical simplification, structure simplification, also overall level of simplification.",
+    "flags": []
+  },
+  {
+    "seg_idx": 20,
+    "id": "JhbtCwcsWY_0020",
+    "offset": 162.742,
+    "duration": 7.062000000000012,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "Furthermore, you can see that our DEPLAIN corpus has a high variety of different simplification transformations.",
+    "normalized_text": "Furthermore, you can see that our DEPLAIN corpus has a high variety of different simplification transformations.",
+    "flags": [
+      "Technical corpus/method term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 21,
+    "id": "JhbtCwcsWY_0021",
+    "offset": 170.493,
+    "duration": 7.50800000000001,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "So for example, in the DEPLAIN-apa corpus we have much more reorderings and word additions than we have in the DEPLAIN-web corpus.",
+    "normalized_text": "So for example, in the DEPLAIN-apa corpus we have much more reorderings and word additions than we have in the DEPLAIN-web corpus.",
+    "flags": [
+      "Technical corpus/method term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 22,
+    "id": "JhbtCwcsWY_0022",
+    "offset": 178.951,
+    "duration": 3.0340000000000202,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "On the other hand, in the web corpus we have much more rephrasings.",
+    "normalized_text": "On the other hand, in the web corpus we have much more rephrasings.",
+    "flags": []
+  },
+  {
+    "seg_idx": 23,
+    "id": "JhbtCwcsWY_0023",
+    "offset": 184.325,
+    "duration": 2.9320000000000164,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "So let's now see what we can do with this corpus.",
+    "normalized_text": "So let's now see what we can do with this corpus.",
+    "flags": []
+  },
+  {
+    "seg_idx": 24,
+    "id": "JhbtCwcsWY_0024",
+    "offset": 188.308,
+    "duration": 5.242000000000019,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "Hello, I am Omar and now I will talk about the use cases for our data set DEPLAIN.",
+    "normalized_text": "Hello, I am Omar and now I will talk about the use cases for our data set DEPLAIN.",
+    "flags": [
+      "Unmarked speaker change inside speaker_id=15 - flag speaker boundary",
+      "Technical corpus/method term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 25,
+    "id": "JhbtCwcsWY_0025",
+    "offset": 194.217,
+    "duration": 5.460999999999984,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "So for the first use case, we can evaluate automatic alignment methods.",
+    "normalized_text": "So for the first use case, we can evaluate automatic alignment methods.",
+    "flags": []
+  },
+  {
+    "seg_idx": 26,
+    "id": "JhbtCwcsWY_0026",
+    "offset": 200.823,
+    "duration": 15.403999999999996,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "In the recent years, there has been a lot of alignment methods, but in the context of machine translations, where we have two parallel documents written in different languages and we want to extract alignments of sentences in both documents.",
+    "normalized_text": "In the recent years, there has been a lot of alignment methods, but in the context of machine translations, where we have two parallel documents written in different languages and we want to extract alignments of sentences in both documents.",
+    "flags": []
+  },
+  {
+    "seg_idx": 27,
+    "id": "JhbtCwcsWY_0027",
+    "offset": 216.608,
+    "duration": 14.84299999999999,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "But in our use case, we are trying to extract alignments between sentences of two parallel documents having the same language, having the same content, but they are on a different complexity level.",
+    "normalized_text": "But in our use case, we are trying to extract alignments between sentences of two parallel documents having the same language, having the same content, but they are on a different complexity level.",
+    "flags": []
+  },
+  {
+    "seg_idx": 28,
+    "id": "JhbtCwcsWY_0028",
+    "offset": 232.554,
+    "duration": 14.653999999999996,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "And now as we have our data set DEPLAIN, which have manually aligned sentences we can use these sentences as gold standard alignments to evaluate some of the proposed alignment methods.",
+    "normalized_text": "And now as we have our data set DEPLAIN, which have manually aligned sentences we can use these sentences as gold standard alignments to evaluate some of the proposed alignment methods.",
+    "flags": [
+      "Technical corpus/method term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 29,
+    "id": "JhbtCwcsWY_0029",
+    "offset": 248.876,
+    "duration": 8.957999999999998,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "And we did some adaptations to the proposed methods, and we have published all these adaptations and the codes to run our experiments in the paper.",
+    "normalized_text": "And we did some adaptations to the proposed methods, and we have published all these adaptations and the codes to run our experiments in the paper.",
+    "flags": []
+  },
+  {
+    "seg_idx": 30,
+    "id": "JhbtCwcsWY_0030",
+    "offset": 259.428,
+    "duration": 12.473000000000013,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "At the end, we concluded that the best automatic alignment method to use for German text simplification is the method of MASSalign.",
+    "normalized_text": "At the end, we concluded that the best automatic alignment method to use for German text simplification is the method of MASSalign.",
+    "flags": [
+      "Technical corpus/method term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 31,
+    "id": "JhbtCwcsWY_0031",
+    "offset": 272.887,
+    "duration": 6.257999999999981,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "And you can also find the code to run this method on your own documents in the paper.",
+    "normalized_text": "And you can also find the code to run this method on your own documents in the paper.",
+    "flags": []
+  },
+  {
+    "seg_idx": 32,
+    "id": "JhbtCwcsWY_0032",
+    "offset": 280.78,
+    "duration": 17.209000000000003,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "The second use case that we showed in our paper is a case of automatic text simplification by fine-tuning language models to produce simplified text from the complex input text.",
+    "normalized_text": "The second use case that we showed in our paper is a case of automatic text simplification by fine-tuning language models to produce simplified text from the complex input text.",
+    "flags": []
+  },
+  {
+    "seg_idx": 33,
+    "id": "JhbtCwcsWY_0033",
+    "offset": 297.975,
+    "duration": 2.4110000000000014,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "We have fine-tuned two different models.",
+    "normalized_text": "We have fine-tuned two different models.",
+    "flags": []
+  },
+  {
+    "seg_idx": 34,
+    "id": "JhbtCwcsWY_0034",
+    "offset": 301.416,
+    "duration": 13.38900000000001,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "We have fine-tuned the model of long-mBART to produce document-level simplifications, and we also fine-tuned the normal base mBART to produce sentence-level simplifications.",
+    "normalized_text": "We have fine-tuned the model of long-mBART to produce document-level simplifications, and we also fine-tuned the normal base mBART to produce sentence-level simplifications.",
+    "flags": [
+      "Technical corpus/method term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 35,
+    "id": "JhbtCwcsWY_0035",
+    "offset": 316.331,
+    "duration": 9.673999999999978,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "You can also find all the checkpoints and you can look into more details at the scores and the evaluation metrics of our experiments in the paper.",
+    "normalized_text": "You can also find all the checkpoints and you can look into more details at the scores and the evaluation metrics of our experiments in the paper.",
+    "flags": []
+  },
+  {
+    "seg_idx": 36,
+    "id": "JhbtCwcsWY_0036",
+    "offset": 328.941,
+    "duration": 20.121000000000038,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "We concluded that this basic fine-tuning could produce or could get scores better than the baseline scores, and we proposed those results as a base benchmark for the problem of automatic text simplification in the future.",
+    "normalized_text": "We concluded that this basic fine-tuning could produce or could get scores better than the baseline scores, and we proposed those results as a base benchmark for the problem of automatic text simplification in the future.",
+    "flags": []
+  },
+  {
+    "seg_idx": 37,
+    "id": "JhbtCwcsWY_0037",
+    "offset": 350.185,
+    "duration": 6.02800000000002,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "Thank you so much for your attention and we hope to meet all of you during the conference.",
+    "normalized_text": "Thank you so much for your attention and we hope to meet all of you during the conference.",
+    "flags": []
+  },
+  {
+    "seg_idx": 38,
+    "id": "JhbtCwcsWY_0038",
+    "offset": 356.893,
+    "duration": 0.40500000000002956,
+    "speaker_id": "15",
+    "wav": "JhbtCwcsWY.wav",
+    "raw_text": "Thank you.",
+    "normalized_text": "Thank you.",
+    "flags": []
+  }
+]

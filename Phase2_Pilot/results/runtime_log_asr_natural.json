@@ -1,0 +1,40 @@
+[
+  {
+    "talk_id": "myfXyntFYL",
+    "condition": "asr_natural",
+    "translate_ur_sec": 25.34,
+    "total_sec": 25.34
+  },
+  {
+    "talk_id": "OiqEWDVtWk",
+    "condition": "asr_natural",
+    "asr_sec": 968.5,
+    "summarise_sec": 50.05,
+    "total_sec": 1107.47,
+    "translate_ur_sec": 88.92
+  },
+  {
+    "talk_id": "JhbtCwcsWY",
+    "condition": "asr_natural",
+    "asr_sec": 1259.54,
+    "summarise_sec": 18.71,
+    "total_sec": 1334.14,
+    "translate_ur_sec": 55.89
+  },
+  {
+    "talk_id": "vrydRuOXbT",
+    "condition": "asr_natural",
+    "asr_sec": 1714.78,
+    "summarise_sec": 11.47,
+    "total_sec": 1752.04,
+    "translate_ur_sec": 25.79
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "condition": "asr_natural",
+    "asr_sec": 1957.85,
+    "summarise_sec": 12.15,
+    "total_sec": 1999.77,
+    "translate_ur_sec": 29.77
+  }
+]

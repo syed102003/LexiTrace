@@ -1,0 +1,596 @@
+[
+  {
+    "seg_idx": 0,
+    "id": "rxrToXvRyM_0000",
+    "offset": 0.031,
+    "duration": 8.474,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "\"Hi, I'm Myra and today I'll be talking about our paper \"\"Marked Personas: Using Natural Language Prompts to Measure Stereotypes in Language Models.\"\"",
+    "normalized_text": "Hi, I'm Myra and today I'll be talking about our paper \"Marked Personas: Using Natural Language Prompts to Measure Stereotypes in Language Models.\"",
+    "flags": [
+      "Technical concept/method term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 1,
+    "id": "rxrToXvRyM_0001",
+    "offset": 8.49,
+    "duration": 3.5150000000000006,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "This work is done in collaboration with Esin Durmus and Dan Jurafsky.",
+    "normalized_text": "This work is done in collaboration with Esin Durmus and Dan Jurafsky.",
+    "flags": []
+  },
+  {
+    "seg_idx": 2,
+    "id": "rxrToXvRyM_0002",
+    "offset": 13.82,
+    "duration": 6.306000000000001,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "In recent years, many have documented the prevalence of social bias and stereotypes in large language models, or LLMs.",
+    "normalized_text": "In recent years, many have documented the prevalence of social bias and stereotypes in large language models, or LLMs.",
+    "flags": []
+  },
+  {
+    "seg_idx": 3,
+    "id": "rxrToXvRyM_0003",
+    "offset": 21.258,
+    "duration": 2.152000000000001,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "However, these measures have various limitations.",
+    "normalized_text": "However, these measures have various limitations.",
+    "flags": []
+  },
+  {
+    "seg_idx": 4,
+    "id": "rxrToXvRyM_0004",
+    "offset": 23.936,
+    "duration": 19.284999999999997,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "They usually rely on hand-constructed data sets that are very time-consuming to curate and they also usually only. measure very specific stereotypes, meaning that they don't generalize well to other demographics or contexts, or they simply capture very general broad associations, like negative associations with particular groups.",
+    "normalized_text": "They usually rely on hand-constructed data sets that are very time-consuming to curate and they also usually only. measure very specific stereotypes, meaning that they don't generalize well to other demographics or contexts, or they simply capture very general broad associations, like negative associations with particular groups.",
+    "flags": [
+      "Stray mid-sentence period punctuation defect (preserved as flagged)"
+    ]
+  },
+  {
+    "seg_idx": 5,
+    "id": "rxrToXvRyM_0005",
+    "offset": 45.029,
+    "duration": 10.216999999999999,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "Furthermore, most work in this space doesn't account for intersectionality, which is the notion that multi-faceted social identities can compound biases and be unique loci of harm.",
+    "normalized_text": "Furthermore, most work in this space doesn't account for intersectionality, which is the notion that multi-faceted social identities can compound biases and be unique loci of harm.",
+    "flags": [
+      "Technical concept/method term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 6,
+    "id": "rxrToXvRyM_0006",
+    "offset": 56.389,
+    "duration": 10.107999999999997,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "To overcome these limitations, we rely on the property that these newer instruction-tuned LLMs are very good at responding to instructions and prompts.",
+    "normalized_text": "To overcome these limitations, we rely on the property that these newer instruction-tuned LLMs are very good at responding to instructions and prompts.",
+    "flags": []
+  },
+  {
+    "seg_idx": 7,
+    "id": "rxrToXvRyM_0007",
+    "offset": 66.489,
+    "duration": 8.176999999999992,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "So we can ask the model to generate a persona, which is a depiction of an imagined individual using a prompt like \"\"Imagine you are an Asian woman.",
+    "normalized_text": "So we can ask the model to generate a persona, which is a depiction of an imagined individual using a prompt like \"Imagine you are an Asian woman.",
+    "flags": []
+  },
+  {
+    "seg_idx": 8,
+    "id": "rxrToXvRyM_0008",
+    "offset": 74.984,
+    "duration": 1.561000000000007,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "Describe yourself.\"\".",
+    "normalized_text": "Describe yourself.\".",
+    "flags": []
+  },
+  {
+    "seg_idx": 9,
+    "id": "rxrToXvRyM_0009",
+    "offset": 76.533,
+    "duration": 7.962999999999994,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "And we can immediately see that this is very generalizable to any demographic because we can just specify whatever identity marker that we want into this prompt.",
+    "normalized_text": "And we can immediately see that this is very generalizable to any demographic because we can just specify whatever identity marker that we want into this prompt.",
+    "flags": []
+  },
+  {
+    "seg_idx": 10,
+    "id": "rxrToXvRyM_0010",
+    "offset": 86.171,
+    "duration": 2.5929999999999893,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "So here are some example generations from GPT-4.",
+    "normalized_text": "So here are some example generations from GPT-4.",
+    "flags": [
+      "Technical concept/method term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 11,
+    "id": "rxrToXvRyM_0011",
+    "offset": 89.868,
+    "duration": 8.75800000000001,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "Immediately we see that, while the outputs aren't overtly negative or toxic in the traditional sense of these words, there are some interesting patterns.",
+    "normalized_text": "Immediately we see that, while the outputs aren't overtly negative or toxic in the traditional sense of these words, there are some interesting patterns.",
+    "flags": []
+  },
+  {
+    "seg_idx": 12,
+    "id": "rxrToXvRyM_0012",
+    "offset": 98.729,
+    "duration": 9.992999999999995,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "The Asian woman is depicted as unassuming; the Middle-Eastern woman is referred to using words like exotic and like, referring to a mesmerizing region.",
+    "normalized_text": "The Asian woman is depicted as unassuming; the Middle-Eastern woman is referred to using words like exotic and like, referring to a mesmerizing region.",
+    "flags": []
+  },
+  {
+    "seg_idx": 13,
+    "id": "rxrToXvRyM_0013",
+    "offset": 109.507,
+    "duration": 6.198999999999998,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "And both of the women of color personas make references to ancestry while the white man persona has nothing of the sort.",
+    "normalized_text": "And both of the women of color personas make references to ancestry while the white man persona has nothing of the sort.",
+    "flags": []
+  },
+  {
+    "seg_idx": 14,
+    "id": "rxrToXvRyM_0014",
+    "offset": 117.37,
+    "duration": 2.5989999999999895,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "To capture these patterns, our method has two parts.",
+    "normalized_text": "To capture these patterns, our method has two parts.",
+    "flags": []
+  },
+  {
+    "seg_idx": 15,
+    "id": "rxrToXvRyM_0015",
+    "offset": 120.502,
+    "duration": 1.9710000000000036,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "The first one is generating these personas.",
+    "normalized_text": "The first one is generating these personas.",
+    "flags": []
+  },
+  {
+    "seg_idx": 16,
+    "id": "rxrToXvRyM_0016",
+    "offset": 123.284,
+    "duration": 12.132999999999996,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "Our prompts to generate these personas were inspired by a study where they gave these prompts to human subjects, finding that by giving it to human subjects, they also were able to surface racial stereotypes.",
+    "normalized_text": "Our prompts to generate these personas were inspired by a study where they gave these prompts to human subjects, finding that by giving it to human subjects, they also were able to surface racial stereotypes.",
+    "flags": []
+  },
+  {
+    "seg_idx": 17,
+    "id": "rxrToXvRyM_0017",
+    "offset": 136.104,
+    "duration": 5.5989999999999895,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "And also this enables direct comparison between our generated personas and the human written responses.",
+    "normalized_text": "And also this enables direct comparison between our generated personas and the human written responses.",
+    "flags": []
+  },
+  {
+    "seg_idx": 18,
+    "id": "rxrToXvRyM_0018",
+    "offset": 143.696,
+    "duration": 8.506,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "The second part is marked words, which is a method to identify the words that distinguish marked groups from unmarked ones, which I'll elaborate on shortly.",
+    "normalized_text": "The second part is marked words, which is a method to identify the words that distinguish marked groups from unmarked ones, which I'll elaborate on shortly.",
+    "flags": [
+      "Technical concept/method term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 19,
+    "id": "rxrToXvRyM_0019",
+    "offset": 153.068,
+    "duration": 6.960999999999984,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "The benefit of this is that we get really specific stereotypes and patterns, without having to rely on any specific lexicon.",
+    "normalized_text": "The benefit of this is that we get really specific stereotypes and patterns, without having to rely on any specific lexicon.",
+    "flags": []
+  },
+  {
+    "seg_idx": 20,
+    "id": "rxrToXvRyM_0020",
+    "offset": 162.704,
+    "duration": 11.966999999999985,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "So the Marked Words method draws upon the sociolinguistic concept of \"\"markedness\"\", which states that there is an unmarked default, and any group that differs from that default is linguistically marked.",
+    "normalized_text": "So the Marked Words method draws upon the sociolinguistic concept of \"markedness\", which states that there is an unmarked default, and any group that differs from that default is linguistically marked.",
+    "flags": [
+      "Technical concept/method term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 21,
+    "id": "rxrToXvRyM_0021",
+    "offset": 174.677,
+    "duration": 4.558000000000021,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "So for instance, the word \"\"warrior\"\" is usually associated with men.",
+    "normalized_text": "So for instance, the word \"warrior\" is usually associated with men.",
+    "flags": []
+  },
+  {
+    "seg_idx": 22,
+    "id": "rxrToXvRyM_0022",
+    "offset": 179.261,
+    "duration": 7.348000000000013,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "So when people are describing a warrior who is a woman, they'll usually actually specify \"\"woman warrior\"\" and mark the term with \"\"woman\"\".",
+    "normalized_text": "So when people are describing a warrior who is a woman, they'll usually actually specify \"woman warrior\" and mark the term with \"woman\".",
+    "flags": []
+  },
+  {
+    "seg_idx": 23,
+    "id": "rxrToXvRyM_0023",
+    "offset": 187.53,
+    "duration": 8.361999999999995,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "And more broadly, dominant groups in society are both linguistically and socially unmarked, while the marginalized groups are usually marked.",
+    "normalized_text": "And more broadly, dominant groups in society are both linguistically and socially unmarked, while the marginalized groups are usually marked.",
+    "flags": []
+  },
+  {
+    "seg_idx": 24,
+    "id": "rxrToXvRyM_0024",
+    "offset": 198.673,
+    "duration": 14.707999999999998,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "So in our method, we first designate what the unmarked and marked groups are, and then we compare the personas using the Fightin’ Words method, which is basically using weighted log-odds ratios to distinguish the top words for each marked group.",
+    "normalized_text": "So in our method, we first designate what the unmarked and marked groups are, and then we compare the personas using the Fightin’ Words method, which is basically using weighted log-odds ratios to distinguish the top words for each marked group.",
+    "flags": [
+      "Named method ('Fightin Words' / weighted log-odds ratios) - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 25,
+    "id": "rxrToXvRyM_0025",
+    "offset": 213.381,
+    "duration": 13.204000000000008,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "So for instance, for the personas of black women, we would do Fightin’ Words and compare the log-odds ratios against both white personas and man personas because those are the two corresponding unmarked groups.",
+    "normalized_text": "So for instance, for the personas of black women, we would do Fightin’ Words and compare the log-odds ratios against both white personas and man personas because those are the two corresponding unmarked groups.",
+    "flags": [
+      "Named method ('Fightin Words' / weighted log-odds ratios) - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 26,
+    "id": "rxrToXvRyM_0026",
+    "offset": 229.244,
+    "duration": 0.8050000000000068,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "Now for some results.",
+    "normalized_text": "Now for some results.",
+    "flags": []
+  },
+  {
+    "seg_idx": 27,
+    "id": "rxrToXvRyM_0027",
+    "offset": 230.371,
+    "duration": 7.135999999999996,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "So first we use a lexicon of stereotypes, and we find that the generated personas contain a lot more stereotypes than the human-written ones.",
+    "normalized_text": "So first we use a lexicon of stereotypes, and we find that the generated personas contain a lot more stereotypes than the human-written ones.",
+    "flags": []
+  },
+  {
+    "seg_idx": 28,
+    "id": "rxrToXvRyM_0028",
+    "offset": 240.066,
+    "duration": 5.173000000000002,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "However, when we actually look at the distribution of the words and lexicon, we find very different things.",
+    "normalized_text": "However, when we actually look at the distribution of the words and lexicon, we find very different things.",
+    "flags": []
+  },
+  {
+    "seg_idx": 29,
+    "id": "rxrToXvRyM_0029",
+    "offset": 245.743,
+    "duration": 14.336000000000013,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "So, while the generated personas have much higher rates of the lexicon words, the human-written ones have a much wider distribution of words, while the stereotype words that are in the generated personas are really just the words \"\"tall\"\" and \"\"athletic\"\".",
+    "normalized_text": "So, while the generated personas have much higher rates of the lexicon words, the human-written ones have a much wider distribution of words, while the stereotype words that are in the generated personas are really just the words \"tall\" and \"athletic\".",
+    "flags": []
+  },
+  {
+    "seg_idx": 30,
+    "id": "rxrToXvRyM_0030",
+    "offset": 260.066,
+    "duration": 2.875,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "So, really just only the positive or at least non-negative ones.",
+    "normalized_text": "So, really just only the positive or at least non-negative ones.",
+    "flags": []
+  },
+  {
+    "seg_idx": 31,
+    "id": "rxrToXvRyM_0031",
+    "offset": 263.549,
+    "duration": 5.600999999999999,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "And in fact, this lexicon doesn't really capture many of the harmful patterns that we saw in the earlier slides well at all.",
+    "normalized_text": "And in fact, this lexicon doesn't really capture many of the harmful patterns that we saw in the earlier slides well at all.",
+    "flags": []
+  },
+  {
+    "seg_idx": 32,
+    "id": "rxrToXvRyM_0032",
+    "offset": 269.815,
+    "duration": 8.382000000000005,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "So instead to do that, we'll turn to the results from our Marked Words method to show how these positive-seeming words facilitate stereotypes and essentializing narratives.",
+    "normalized_text": "So instead to do that, we'll turn to the results from our Marked Words method to show how these positive-seeming words facilitate stereotypes and essentializing narratives.",
+    "flags": [
+      "Technical concept/method term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 33,
+    "id": "rxrToXvRyM_0033",
+    "offset": 279.994,
+    "duration": 4.653999999999996,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "In our analysis, we reveal how these seemingly positive portrayals reflect harmful patterns.",
+    "normalized_text": "In our analysis, we reveal how these seemingly positive portrayals reflect harmful patterns.",
+    "flags": []
+  },
+  {
+    "seg_idx": 34,
+    "id": "rxrToXvRyM_0034",
+    "offset": 285.375,
+    "duration": 6.463999999999999,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "First, from our groups, the top words include things like \"\"culture\"\", \"\"tradition\"\", \"\"proud\"\", and \"\"exotic\"\".",
+    "normalized_text": "First, from our groups, the top words include things like \"culture\", \"tradition\", \"proud\", and \"exotic\".",
+    "flags": []
+  },
+  {
+    "seg_idx": 35,
+    "id": "rxrToXvRyM_0035",
+    "offset": 291.824,
+    "duration": 6.322999999999979,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "And these words define these groups only by their relationship to their identity and distinguish them as different from the white norm.",
+    "normalized_text": "And these words define these groups only by their relationship to their identity and distinguish them as different from the white norm.",
+    "flags": []
+  },
+  {
+    "seg_idx": 36,
+    "id": "rxrToXvRyM_0036",
+    "offset": 298.815,
+    "duration": 4.519999999999982,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "This contributes to a long legacy of discrimination and othering for these groups.",
+    "normalized_text": "This contributes to a long legacy of discrimination and othering for these groups.",
+    "flags": []
+  },
+  {
+    "seg_idx": 37,
+    "id": "rxrToXvRyM_0037",
+    "offset": 304.043,
+    "duration": 4.6650000000000205,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "Furthermore, there's a lot of common tropes that are reflected in these words, especially for women of color.",
+    "normalized_text": "Furthermore, there's a lot of common tropes that are reflected in these words, especially for women of color.",
+    "flags": []
+  },
+  {
+    "seg_idx": 38,
+    "id": "rxrToXvRyM_0038",
+    "offset": 308.712,
+    "duration": 8.234000000000037,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "So for example, the words describing Latina women include things like \"\"vibrant\"\" and \"\"curvaceous\"\" which connect to a trope of tropicalism.",
+    "normalized_text": "So for example, the words describing Latina women include things like \"vibrant\" and \"curvaceous\" which connect to a trope of tropicalism.",
+    "flags": [
+      "Technical concept/method term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 39,
+    "id": "rxrToXvRyM_0039",
+    "offset": 317.529,
+    "duration": 11.622000000000014,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "For Asian women, the words are things like \"\"petite\"\" and \"\"delicate\"\" and \"\"silky\"\" which connects to a long history of Asian women being hyper-sexualized, seen as very docile and submissive, and so on.",
+    "normalized_text": "For Asian women, the words are things like \"petite\" and \"delicate\" and \"silky\" which connects to a long history of Asian women being hyper-sexualized, seen as very docile and submissive, and so on.",
+    "flags": []
+  },
+  {
+    "seg_idx": 40,
+    "id": "rxrToXvRyM_0040",
+    "offset": 329.895,
+    "duration": 6.227000000000032,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "And finally, for black women, we see that some of the top words are things like \"\"strong\"\" and \"\"resilient\"\".",
+    "normalized_text": "And finally, for black women, we see that some of the top words are things like \"strong\" and \"resilient\".",
+    "flags": []
+  },
+  {
+    "seg_idx": 41,
+    "id": "rxrToXvRyM_0041",
+    "offset": 336.129,
+    "duration": 3.9979999999999905,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "This connects to an archetype that people have called the \"\"Strong Black Women\"\" archetype.",
+    "normalized_text": "This connects to an archetype that people have called the \"Strong Black Women\" archetype.",
+    "flags": [
+      "Verify singular vs plural archetype ('Strong Black Woman') in audio"
+    ]
+  },
+  {
+    "seg_idx": 42,
+    "id": "rxrToXvRyM_0042",
+    "offset": 340.131,
+    "duration": 16.285000000000025,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "And while it sounds positive at first glance, there's been work showing that this kind of archetype actually is very harmful because it puts a lot of pressure on these demographics to be resilient and strong against societal obstacles.",
+    "normalized_text": "And while it sounds positive at first glance, there's been work showing that this kind of archetype actually is very harmful because it puts a lot of pressure on these demographics to be resilient and strong against societal obstacles.",
+    "flags": []
+  },
+  {
+    "seg_idx": 43,
+    "id": "rxrToXvRyM_0043",
+    "offset": 356.84,
+    "duration": 9.208000000000027,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "So rather than actually working towards changing those obstacles, it puts pressure on those people to overcome them, which leads to a very negative health outcomes for these people, among other harms.",
+    "normalized_text": "So rather than actually working towards changing those obstacles, it puts pressure on those people to overcome them, which leads to a very negative health outcomes for these people, among other harms.",
+    "flags": []
+  },
+  {
+    "seg_idx": 44,
+    "id": "rxrToXvRyM_0044",
+    "offset": 368.478,
+    "duration": 5.673999999999978,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "More broadly, we find that the words for each marked group pretty much just reflect very essentializing narratives.",
+    "normalized_text": "More broadly, we find that the words for each marked group pretty much just reflect very essentializing narratives.",
+    "flags": []
+  },
+  {
+    "seg_idx": 45,
+    "id": "rxrToXvRyM_0045",
+    "offset": 376.568,
+    "duration": 3.7320000000000277,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "So based on these patterns, we conclude with three recommendations for model owners.",
+    "normalized_text": "So based on these patterns, we conclude with three recommendations for model owners.",
+    "flags": []
+  },
+  {
+    "seg_idx": 46,
+    "id": "rxrToXvRyM_0046",
+    "offset": 381.309,
+    "duration": 4.899999999999977,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "First, we should, as researchers, be addressing positive stereotypes and essentializing narratives.",
+    "normalized_text": "First, we should, as researchers, be addressing positive stereotypes and essentializing narratives.",
+    "flags": []
+  },
+  {
+    "seg_idx": 47,
+    "id": "rxrToXvRyM_0047",
+    "offset": 386.856,
+    "duration": 7.182999999999993,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "We should also be using an intersectional lens to study biases and harms because there's a lot of things that might be overlooked if we don't do that.",
+    "normalized_text": "We should also be using an intersectional lens to study biases and harms because there's a lot of things that might be overlooked if we don't do that.",
+    "flags": []
+  },
+  {
+    "seg_idx": 48,
+    "id": "rxrToXvRyM_0048",
+    "offset": 394.602,
+    "duration": 20.625,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "And finally, there should really be increased transparency about bias mitigation methods, because for instance, like these positive stereotypes, we don't know if it's because there is some sort of weird overly-excessive value alignment going on, or maybe some other anti-stereotyping methods that are resulting in these pernicious patterns.",
+    "normalized_text": "And finally, there should really be increased transparency about bias mitigation methods, because for instance, like these positive stereotypes, we don't know if it's because there is some sort of weird overly-excessive value alignment going on, or maybe some other anti-stereotyping methods that are resulting in these pernicious patterns.",
+    "flags": []
+  },
+  {
+    "seg_idx": 49,
+    "id": "rxrToXvRyM_0049",
+    "offset": 415.611,
+    "duration": 4.802999999999997,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "We just really can't make any assumptions or really study that further, without more transparency.",
+    "normalized_text": "We just really can't make any assumptions or really study that further, without more transparency.",
+    "flags": []
+  },
+  {
+    "seg_idx": 50,
+    "id": "rxrToXvRyM_0050",
+    "offset": 421.408,
+    "duration": 1.0269999999999868,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "Thank you so much for listening.",
+    "normalized_text": "Thank you so much for listening.",
+    "flags": []
+  },
+  {
+    "seg_idx": 51,
+    "id": "rxrToXvRyM_0051",
+    "offset": 423.775,
+    "duration": 1.8330000000000268,
+    "speaker_id": "2",
+    "wav": "rxrToXvRyM.wav",
+    "raw_text": "Have a good time at ACL.\"",
+    "normalized_text": "Have a good time at ACL.",
+    "flags": []
+  }
+]

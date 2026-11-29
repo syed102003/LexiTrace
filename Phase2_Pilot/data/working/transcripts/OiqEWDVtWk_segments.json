@@ -1,0 +1,357 @@
+[
+  {
+    "seg_idx": 0,
+    "id": "OiqEWDVtWk_0000",
+    "offset": 0.672,
+    "duration": 14.381,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "\"Hi, I'm Sara Papi from the University of Trento and Foundazione Bruno Kessler and I will briefly introduce the \"\"Attention as a Guide for Simultaneous Speech Translation\"\" paper, that is a joint work with Matteo Negri and Marco Turchi.",
+    "normalized_text": "Hi, I'm Sara Papi from the University of Trento and Foundazione Bruno Kessler and I will briefly introduce the \"Attention as a Guide for Simultaneous Speech Translation\" paper, that is a joint work with Matteo Negri and Marco Turchi.",
+    "flags": [
+      "Spelling error ('Fondazione Bruno Kessler') - verify"
+    ]
+  },
+  {
+    "seg_idx": 1,
+    "id": "OiqEWDVtWk_0001",
+    "offset": 17.225,
+    "duration": 1.7679999999999971,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "What is simultaneous speech translation?",
+    "normalized_text": "What is simultaneous speech translation?",
+    "flags": []
+  },
+  {
+    "seg_idx": 2,
+    "id": "OiqEWDVtWk_0002",
+    "offset": 19.541,
+    "duration": 10.104,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "Simultaneous speech translation, or SimulST, is the process of translating spoken language into a text in another language in real time, enabling cross-language communication.",
+    "normalized_text": "Simultaneous speech translation, or SimulST, is the process of translating spoken language into a text in another language in real time, enabling cross-language communication.",
+    "flags": [
+      "Technical method/symbol/metric term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 3,
+    "id": "OiqEWDVtWk_0003",
+    "offset": 31.643,
+    "duration": 2.7879999999999967,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "And what are the problems of the current SimulST models?",
+    "normalized_text": "And what are the problems of the current SimulST models?",
+    "flags": [
+      "Technical method/symbol/metric term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 4,
+    "id": "OiqEWDVtWk_0004",
+    "offset": 35.46,
+    "duration": 5.0589999999999975,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "Specific architectures are usually trained, introducing additional modules to be optimized.",
+    "normalized_text": "Specific architectures are usually trained, introducing additional modules to be optimized.",
+    "flags": []
+  },
+  {
+    "seg_idx": 5,
+    "id": "OiqEWDVtWk_0005",
+    "offset": 41.569,
+    "duration": 6.902999999999999,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "Long and complicated training procedures, for example, training involving different optimization objectives.",
+    "normalized_text": "Long and complicated training procedures, for example, training involving different optimization objectives.",
+    "flags": []
+  },
+  {
+    "seg_idx": 6,
+    "id": "OiqEWDVtWk_0006",
+    "offset": 49.764,
+    "duration": 4.135999999999996,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "And training and maintaining several models to reach different latency regimes.",
+    "normalized_text": "And training and maintaining several models to reach different latency regimes.",
+    "flags": []
+  },
+  {
+    "seg_idx": 7,
+    "id": "OiqEWDVtWk_0007",
+    "offset": 54.286,
+    "duration": 8.199999999999996,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "For example, training a model with an average of one second latency and another one with two seconds latency, and so on.",
+    "normalized_text": "For example, training a model with an average of one second latency and another one with two seconds latency, and so on.",
+    "flags": []
+  },
+  {
+    "seg_idx": 8,
+    "id": "OiqEWDVtWk_0008",
+    "offset": 64.641,
+    "duration": 1.586999999999989,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "So what is our solution?",
+    "normalized_text": "So what is our solution?",
+    "flags": []
+  },
+  {
+    "seg_idx": 9,
+    "id": "OiqEWDVtWk_0009",
+    "offset": 67.259,
+    "duration": 7.263000000000005,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "First, to use already existing offline ST models without re-training or adopting specific architecture for SimulST.",
+    "normalized_text": "First, to use already existing offline ST models without re-training or adopting specific architecture for SimulST.",
+    "flags": [
+      "Technical method/symbol/metric term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 10,
+    "id": "OiqEWDVtWk_0010",
+    "offset": 75.892,
+    "duration": 6.0589999999999975,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "Use only one model for every latency regime and handle latency through specific parameters.",
+    "normalized_text": "Use only one model for every latency regime and handle latency through specific parameters.",
+    "flags": []
+  },
+  {
+    "seg_idx": 11,
+    "id": "OiqEWDVtWk_0011",
+    "offset": 83.123,
+    "duration": 6.3629999999999995,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "And leverage the knowledge already acquired by the model through the attention mechanism between audio input and textual output.",
+    "normalized_text": "And leverage the knowledge already acquired by the model through the attention mechanism between audio input and textual output.",
+    "flags": []
+  },
+  {
+    "seg_idx": 12,
+    "id": "OiqEWDVtWk_0012",
+    "offset": 89.488,
+    "duration": 4.497,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "That is the cross-attention mechanism, and you can see an example on the right.",
+    "normalized_text": "That is the cross-attention mechanism, and you can see an example on the right.",
+    "flags": []
+  },
+  {
+    "seg_idx": 13,
+    "id": "OiqEWDVtWk_0013",
+    "offset": 96.439,
+    "duration": 12.567000000000007,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "Our solution is to propose EDAtt, or Encoder-Decoder Attention, and it is a strategy for which we decide whether to emit or not a partial translation, based on where attention points to.",
+    "normalized_text": "Our solution is to propose EDAtt, or Encoder-Decoder Attention, and it is a strategy for which we decide whether to emit or not a partial translation, based on where attention points to.",
+    "flags": [
+      "Technical method/symbol/metric term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 14,
+    "id": "OiqEWDVtWk_0014",
+    "offset": 110.08,
+    "duration": 11.584000000000003,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "A word is emitted if the attention is not concentrated, that is, its sum is below a certain threshold alpha towards the last lambda speech frames, meaning that the received information is enough stable.",
+    "normalized_text": "A word is emitted if the attention is not concentrated, that is, its sum is below a certain threshold alpha towards the last lambda speech frames, meaning that the received information is enough stable.",
+    "flags": [
+      "Technical method/symbol/metric term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 15,
+    "id": "OiqEWDVtWk_0015",
+    "offset": 122.425,
+    "duration": 30.188000000000002,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "For example, if we receive a speech chunk containing \"\"I'm going to talk about...\"\" and our model predicts the translation in German, and we will look at the cross-attention weights, we'll see that the first two words points to the earliest received speech frames, while the last word points to the last received speech frames, as lambda speech frames.",
+    "normalized_text": "For example, if we receive a speech chunk containing \"I'm going to talk about...\" and our model predicts the translation in German, and we will look at the cross-attention weights, we'll see that the first two words points to the earliest received speech frames, while the last word points to the last received speech frames, as lambda speech frames.",
+    "flags": [
+      "Unclear symbol verbalization ('last lambda speech frames'?) - verify audio",
+      "Technical method/symbol/metric term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 16,
+    "id": "OiqEWDVtWk_0016",
+    "offset": 153.476,
+    "duration": 15.973000000000013,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "This means that the first two words will be emitted while since the sum of the cross-attention is above a certain threshold alpha, we will not emit the last word and we wait for another speech chunk.",
+    "normalized_text": "This means that the first two words will be emitted while since the sum of the cross-attention is above a certain threshold alpha, we will not emit the last word and we wait for another speech chunk.",
+    "flags": [
+      "Technical method/symbol/metric term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 17,
+    "id": "OiqEWDVtWk_0017",
+    "offset": 170.532,
+    "duration": 16.83099999999999,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "If we go on and we receive another speech chunk, and our model predicts other three words and we will look at those cross-attention weights, we will see that no word points to the last lambda speech frames.",
+    "normalized_text": "If we go on and we receive another speech chunk, and our model predicts other three words and we will look at those cross-attention weights, we will see that no word points to the last lambda speech frames.",
+    "flags": [
+      "Technical method/symbol/metric term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 18,
+    "id": "OiqEWDVtWk_0018",
+    "offset": 187.353,
+    "duration": 2.6370000000000005,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "This means that these three words will be emitted.",
+    "normalized_text": "This means that these three words will be emitted.",
+    "flags": []
+  },
+  {
+    "seg_idx": 19,
+    "id": "OiqEWDVtWk_0019",
+    "offset": 191.548,
+    "duration": 32.024,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "If we look at the main results of EDAtt, we'll plot the simultaneous speech translation results on graphs in which we have BLEU on one side that measures the translation quality, and average lagging that is the latency measure, and we also consider the computational aware average lagging that accounts for the model's computational times to predict the output.",
+    "normalized_text": "If we look at the main results of EDAtt, we'll plot the simultaneous speech translation results on graphs in which we have BLEU on one side that measures the translation quality, and average lagging that is the latency measure, and we also consider the computational aware average lagging that accounts for the model's computational times to predict the output.",
+    "flags": [
+      "Technical method/symbol/metric term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 20,
+    "id": "OiqEWDVtWk_0020",
+    "offset": 224.679,
+    "duration": 5.538000000000011,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "So we want our curves to be as high as possible on this plot.",
+    "normalized_text": "So we want our curves to be as high as possible on this plot.",
+    "flags": []
+  },
+  {
+    "seg_idx": 21,
+    "id": "OiqEWDVtWk_0021",
+    "offset": 231.99,
+    "duration": 2.8109999999999786,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "But also we want that they are shifted on the left.",
+    "normalized_text": "But also we want that they are shifted on the left.",
+    "flags": []
+  },
+  {
+    "seg_idx": 22,
+    "id": "OiqEWDVtWk_0022",
+    "offset": 236.695,
+    "duration": 7.805000000000007,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "And we compare with popular strategies that are also applied to offline models that are the Wait-k strategy and the Local Agreement.",
+    "normalized_text": "And we compare with popular strategies that are also applied to offline models that are the Wait-k strategy and the Local Agreement.",
+    "flags": [
+      "Technical method/symbol/metric term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 23,
+    "id": "OiqEWDVtWk_0023",
+    "offset": 245.267,
+    "duration": 5.2590000000000146,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "And we compare also with the state-of-the-art architecture specifically tailored for simultaneous pre-translation.",
+    "normalized_text": "And we compare also with the state-of-the-art architecture specifically tailored for simultaneous pre-translation.",
+    "flags": [
+      "Suspected ('speech translation'?) - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 24,
+    "id": "OiqEWDVtWk_0024",
+    "offset": 251.756,
+    "duration": 5.636999999999972,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "These are all the results of the simultaneous speech translation strategy on German.",
+    "normalized_text": "These are all the results of the simultaneous speech translation strategy on German.",
+    "flags": []
+  },
+  {
+    "seg_idx": 25,
+    "id": "OiqEWDVtWk_0025",
+    "offset": 258.746,
+    "duration": 10.848000000000013,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "And we see that it outperforms all the strategies applied to offline models since the curves are shifted over the left.",
+    "normalized_text": "And we see that it outperforms all the strategies applied to offline models since the curves are shifted over the left.",
+    "flags": []
+  },
+  {
+    "seg_idx": 26,
+    "id": "OiqEWDVtWk_0026",
+    "offset": 270.859,
+    "duration": 8.079000000000008,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "And we also see that if we consider the actual elapsed time or the computational-aware time, that is the fastest strategy.",
+    "normalized_text": "And we also see that if we consider the actual elapsed time or the computational-aware time, that is the fastest strategy.",
+    "flags": []
+  },
+  {
+    "seg_idx": 27,
+    "id": "OiqEWDVtWk_0027",
+    "offset": 280.457,
+    "duration": 3.5330000000000155,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "If you want to discover more results, read our paper.",
+    "normalized_text": "If you want to discover more results, read our paper.",
+    "flags": []
+  },
+  {
+    "seg_idx": 28,
+    "id": "OiqEWDVtWk_0028",
+    "offset": 284.833,
+    "duration": 9.843999999999994,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "And we also released open source the code and models and simultaneous output to facilitate the reproducibility of our work.",
+    "normalized_text": "And we also released open source the code and models and simultaneous output to facilitate the reproducibility of our work.",
+    "flags": []
+  },
+  {
+    "seg_idx": 29,
+    "id": "OiqEWDVtWk_0029",
+    "offset": 295.027,
+    "duration": 1.2340000000000373,
+    "speaker_id": "1",
+    "wav": "OiqEWDVtWk.wav",
+    "raw_text": "Thanks for your attention.\"",
+    "normalized_text": "Thanks for your attention.",
+    "flags": []
+  }
+]

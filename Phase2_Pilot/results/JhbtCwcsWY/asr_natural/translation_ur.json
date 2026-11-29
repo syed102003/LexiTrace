@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "stage": "translate",
+    "language": "Urdu",
+    "language_code": "urd_Arab",
+    "model": "facebook/nllb-200-distilled-600M",
+    "device": "cpu",
+    "config_hash": "e7c452e453",
+    "condition": "asr_natural",
+    "time": "2026-11-29 20:56:51"
+  },
+  "chunks": [
+    {
+      "index": 0,
+      "english_notes": "dPLAIN corpus is a new corpus for German text simplification on the document level and on the sentence level.",
+      "translation": "dPLAIN corpus ایک نیا corpus ہے جو جرمن متن کو دستاویز اور جملے کی سطح پر آسان بنانے کے لئے ہے."
+    },
+    {
+      "index": 1,
+      "english_notes": "We have a high variety of different simplification transformations.",
+      "translation": "ہمارے پاس بہت ساری مختلف آسان کاری تبدیلیاں ہیں۔"
+    },
+    {
+      "index": 2,
+      "english_notes": "API corpus, and we have a lot of rephrasings.",
+      "translation": "API corpus، اور ہم بہت سے rephrasing ہے."
+    },
+    {
+      "index": 3,
+      "english_notes": "We have published the proposed methods and the codes to run our experiments in the paper. At the end, we concluded that the best alignment, automatic alignment method to use for German text simplification is the method of mass align. And you can also find the code to run this method on your own documents in the paper. The second use case that we showed in our paper is a case of automatic text simplification by fine tuning language models to produce a simplified text from the complex input text. We have fine tuned two different models. We have fine tuned the model of long in part to produce document level simplifications. And we also fine tuned the normal base long, the normal base long to produce sentence level simplifications. You can also find all the checkpoints and you can look into more details at the scores and the evaluation metrics of our experiments in the paper. We concluded that this basic fine tuning, could produce or could get scores better than the baseline scores.",
+      "translation": "ہم نے کاغذ میں اپنے تجربات چلانے کے لئے مجوزہ طریقوں اور کوڈز شائع کیے ہیں۔ آخر میں ، ہم نے یہ نتیجہ اخذ کیا کہ جرمن متن کی سادگی کے لئے استعمال کرنے کا بہترین سیدھ ، خودکار سیدھ کا طریقہ بڑے پیمانے پر سیدھ کا طریقہ ہے۔ اور آپ کاغذ میں اپنے دستاویزات پر بھی اس طریقہ کار کو چلانے کے لئے کوڈ تلاش کرسکتے ہیں۔ دوسرا استعمال کا معاملہ جو ہم نے اپنے کاغذ میں دکھایا ہے وہ پیچیدہ ان پٹ متن سے آسان متن پیدا کرنے کے لئے زبان کے ماڈل کو ٹھیک کرنے کے ذریعہ خودکار متن کی سادگی کا ایک معاملہ ہے۔ ہم نے دو مختلف ماڈلوں کو ٹھیک کیا ہے۔ ہم نے دستاویز کی سطح کی سادگی پیدا کرنے کے لئے لمبی کا ماڈل جزوی طور پر ٹھیک کیا ہے۔ اور ہم نے بھی معیاری بنیاد لمبی ، معیاری بنیاد کو ٹھیک سے ٹھیک کیا تاکہ سطح کی سادگی پیدا ہو۔ آپ تمام چیک پوائنٹس بھی تلاش کرسکتے ہیں اور آپ اپنے کاغذ کے تجربات میں اسکور اور تشخیصی میٹرکس پر مزید تفصیلات دیکھ سکتے ہیں۔ ہم نے یہ نتیجہ اخذ کیا کہ یہ بنیادی ترتیب ، یا ٹھیک لائن کے مقابلے میں بہتر سکور حاصل کرسکتے ہیں۔"
+    },
+    {
+      "index": 4,
+      "english_notes": "We propose these results as a benchmark, a base benchmark for the problem of automatic text simplification in the future.",
+      "translation": "ہم ان نتائج کو مستقبل میں خودکار متن کی آسان کاری کے مسئلے کے لئے ایک معیار، ایک بنیادی معیار کے طور پر پیش کرتے ہیں۔"
+    }
+  ],
+  "notes": "dPLAIN corpus ایک نیا corpus ہے جو جرمن متن کو دستاویز اور جملے کی سطح پر آسان بنانے کے لئے ہے.\n\nہمارے پاس بہت ساری مختلف آسان کاری تبدیلیاں ہیں۔\n\nAPI corpus، اور ہم بہت سے rephrasing ہے.\n\nہم نے کاغذ میں اپنے تجربات چلانے کے لئے مجوزہ طریقوں اور کوڈز شائع کیے ہیں۔ آخر میں ، ہم نے یہ نتیجہ اخذ کیا کہ جرمن متن کی سادگی کے لئے استعمال کرنے کا بہترین سیدھ ، خودکار سیدھ کا طریقہ بڑے پیمانے پر سیدھ کا طریقہ ہے۔ اور آپ کاغذ میں اپنے دستاویزات پر بھی اس طریقہ کار کو چلانے کے لئے کوڈ تلاش کرسکتے ہیں۔ دوسرا استعمال کا معاملہ جو ہم نے اپنے کاغذ میں دکھایا ہے وہ پیچیدہ ان پٹ متن سے آسان متن پیدا کرنے کے لئے زبان کے ماڈل کو ٹھیک کرنے کے ذریعہ خودکار متن کی سادگی کا ایک معاملہ ہے۔ ہم نے دو مختلف ماڈلوں کو ٹھیک کیا ہے۔ ہم نے دستاویز کی سطح کی سادگی پیدا کرنے کے لئے لمبی کا ماڈل جزوی طور پر ٹھیک کیا ہے۔ اور ہم نے بھی معیاری بنیاد لمبی ، معیاری بنیاد کو ٹھیک سے ٹھیک کیا تاکہ سطح کی سادگی پیدا ہو۔ آپ تمام چیک پوائنٹس بھی تلاش کرسکتے ہیں اور آپ اپنے کاغذ کے تجربات میں اسکور اور تشخیصی میٹرکس پر مزید تفصیلات دیکھ سکتے ہیں۔ ہم نے یہ نتیجہ اخذ کیا کہ یہ بنیادی ترتیب ، یا ٹھیک لائن کے مقابلے میں بہتر سکور حاصل کرسکتے ہیں۔\n\nہم ان نتائج کو مستقبل میں خودکار متن کی آسان کاری کے مسئلے کے لئے ایک معیار، ایک بنیادی معیار کے طور پر پیش کرتے ہیں۔"
+}

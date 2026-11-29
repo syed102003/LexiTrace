@@ -1,0 +1,4402 @@
+{
+  "meta": {
+    "stage": "asr",
+    "model": "large-v3",
+    "language": "en",
+    "condition": "asr_natural",
+    "time": "2026-11-29 19:30:41"
+  },
+  "text": "Hi, I'm Sara Papi from the University of Trento and Fondazione Bruno Kessler and I will briefly introduce the Attention as a Guide for Simultaneous Speech Translation paper that is a joint work with Matteo Negri and Marco Turchi. What is simultaneous speech translation? Simultaneous speech translation or simulST is the process of translating spoken language into a text in another language in real time, enabling cross-language communication. What are the problems of the current simulST models? Specific architectures are usually trained, introducing additional modules to be optimized. Long and complicated training procedures, for example training involving different optimization objectives. Training and maintaining several models to reach different latency regimes, for example training a model with a very high latency, or training a model with a very high latency, or training a model with a an average of one second latency and another one with two seconds latency and so on. So, what is our solution? First to use already existing offline ST models without retraining or adopting specific architecture for SimulST. Use only one model for every latency regime and handle latency through specific parameters. And leverage the knowledge already acquired by the model through the attention mechanism between audio input and textual output, that is the cross-attention mechanism. And you can see an example on the right. Our solution is to propose ADAT, or encoder-decoder attention. And it is a strategy for which we decide whether to emit or not a partial translation based on where attention points to. A word is emitted if the attention is not concentrated, that is, its sum is below a certain threshold alpha, towards the last lambda-space. And if the attention points to the speech frames, meaning that the received information is enough stable. For example, if we receive a speech chunk containing I'm going to talk about, and our model predicts the translation in German, and we will look at the cross-attention weights, we will see that the first two words points to the earliest received speech frames, while the last words points to the last received speech frames as lambda speech frames. This means that the first two words will be emitted, while since the sum of the cross-attention is above a certain threshold alpha, we will not emit the last word, and we wait for another speech chunk. If we go on and we receive another speech chunk, and our model predicts other three words, and we will look at the cross-attention weights, we will see that no word points to the last lambda speech frames. This means that these three words will be emitted. If we look at the main results of the data, we plot the simultaneous speech translation results on graphs in which we have blue on one side that measure the translation quality, and average lagging on the other side. We also consider the computational-aware average lagging that accounts for the model's computational time to predict the output. So we want our curves to be as high as possible on this plot, but also we want that they are shifted on the left. And we compare with proper strategies that are also applied to offline models that are the weight-key strategy and the local agreement. And we compare also with the state-of-the-art architecture specifically tailored for simultaneous speech translation. These are all the results of the simultaneous speech translation strategy on German. And we see that it outperforms all the strategies applied to all three models. Since the curves are shifted over the left. And we also see that if we consider the actual elapsed time or the computational-aware time, that is the fastest strategy. If you want to discover more results, read our paper. And we also released open source, the code and models and simultaneous output to facilitate the reproducibility of our work. Thanks for your attention.",
+  "segments": [
+    {
+      "id": 1,
+      "start": 0.37,
+      "end": 4.75,
+      "text": "Hi, I'm Sara Papi from the University of Trento and Fondazione Bruno Kessler",
+      "words": [
+        {
+          "w": " Hi,",
+          "start": 0.37,
+          "end": 0.73,
+          "p": 0.887
+        },
+        {
+          "w": " I'm",
+          "start": 0.93,
+          "end": 1.17,
+          "p": 0.946
+        },
+        {
+          "w": " Sara",
+          "start": 1.17,
+          "end": 1.39,
+          "p": 0.719
+        },
+        {
+          "w": " Papi",
+          "start": 1.39,
+          "end": 1.81,
+          "p": 0.724
+        },
+        {
+          "w": " from",
+          "start": 1.81,
+          "end": 2.01,
+          "p": 0.894
+        },
+        {
+          "w": " the",
+          "start": 2.01,
+          "end": 2.25,
+          "p": 0.913
+        },
+        {
+          "w": " University",
+          "start": 2.25,
+          "end": 2.49,
+          "p": 0.98
+        },
+        {
+          "w": " of",
+          "start": 2.49,
+          "end": 2.79,
+          "p": 0.998
+        },
+        {
+          "w": " Trento",
+          "start": 2.79,
+          "end": 3.27,
+          "p": 0.84
+        },
+        {
+          "w": " and",
+          "start": 3.27,
+          "end": 3.47,
+          "p": 0.968
+        },
+        {
+          "w": " Fondazione",
+          "start": 3.47,
+          "end": 3.95,
+          "p": 0.908
+        },
+        {
+          "w": " Bruno",
+          "start": 3.95,
+          "end": 4.25,
+          "p": 0.974
+        },
+        {
+          "w": " Kessler",
+          "start": 4.25,
+          "end": 4.75,
+          "p": 0.964
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 4.75,
+      "end": 10.63,
+      "text": "and I will briefly introduce the Attention as a Guide for Simultaneous Speech Translation paper",
+      "words": [
+        {
+          "w": " and",
+          "start": 4.75,
+          "end": 5.45,
+          "p": 0.536
+        },
+        {
+          "w": " I",
+          "start": 5.45,
+          "end": 5.81,
+          "p": 0.983
+        },
+        {
+          "w": " will",
+          "start": 5.81,
+          "end": 6.01,
+          "p": 0.957
+        },
+        {
+          "w": " briefly",
+          "start": 6.01,
+          "end": 6.37,
+          "p": 0.994
+        },
+        {
+          "w": " introduce",
+          "start": 6.37,
+          "end": 6.93,
+          "p": 0.994
+        },
+        {
+          "w": " the",
+          "start": 6.93,
+          "end": 7.27,
+          "p": 0.866
+        },
+        {
+          "w": " Attention",
+          "start": 7.27,
+          "end": 7.57,
+          "p": 0.381
+        },
+        {
+          "w": " as",
+          "start": 7.57,
+          "end": 7.85,
+          "p": 0.958
+        },
+        {
+          "w": " a",
+          "start": 7.85,
+          "end": 7.93,
+          "p": 0.969
+        },
+        {
+          "w": " Guide",
+          "start": 7.93,
+          "end": 8.19,
+          "p": 0.899
+        },
+        {
+          "w": " for",
+          "start": 8.19,
+          "end": 9.07,
+          "p": 0.976
+        },
+        {
+          "w": " Simultaneous",
+          "start": 9.07,
+          "end": 9.69,
+          "p": 0.947
+        },
+        {
+          "w": " Speech",
+          "start": 9.69,
+          "end": 9.87,
+          "p": 0.977
+        },
+        {
+          "w": " Translation",
+          "start": 9.87,
+          "end": 10.35,
+          "p": 0.98
+        },
+        {
+          "w": " paper",
+          "start": 10.35,
+          "end": 10.63,
+          "p": 0.933
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start": 11.22,
+      "end": 14.87,
+      "text": "that is a joint work with Matteo Negri and Marco Turchi.",
+      "words": [
+        {
+          "w": " that",
+          "start": 11.22,
+          "end": 11.55,
+          "p": 0.75
+        },
+        {
+          "w": " is",
+          "start": 11.55,
+          "end": 11.71,
+          "p": 0.993
+        },
+        {
+          "w": " a",
+          "start": 11.71,
+          "end": 11.81,
+          "p": 0.985
+        },
+        {
+          "w": " joint",
+          "start": 11.81,
+          "end": 12.05,
+          "p": 0.998
+        },
+        {
+          "w": " work",
+          "start": 12.05,
+          "end": 12.35,
+          "p": 0.985
+        },
+        {
+          "w": " with",
+          "start": 12.35,
+          "end": 12.81,
+          "p": 0.992
+        },
+        {
+          "w": " Matteo",
+          "start": 12.81,
+          "end": 13.27,
+          "p": 0.995
+        },
+        {
+          "w": " Negri",
+          "start": 13.27,
+          "end": 13.61,
+          "p": 0.997
+        },
+        {
+          "w": " and",
+          "start": 13.61,
+          "end": 13.85,
+          "p": 0.996
+        },
+        {
+          "w": " Marco",
+          "start": 13.85,
+          "end": 14.37,
+          "p": 0.946
+        },
+        {
+          "w": " Turchi.",
+          "start": 14.37,
+          "end": 14.87,
+          "p": 0.933
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "start": 16.86,
+      "end": 21.01,
+      "text": "What is simultaneous speech translation? Simultaneous speech translation or",
+      "words": [
+        {
+          "w": " What",
+          "start": 16.86,
+          "end": 17.19,
+          "p": 0.968
+        },
+        {
+          "w": " is",
+          "start": 17.19,
+          "end": 17.41,
+          "p": 0.997
+        },
+        {
+          "w": " simultaneous",
+          "start": 17.41,
+          "end": 17.81,
+          "p": 0.848
+        },
+        {
+          "w": " speech",
+          "start": 17.81,
+          "end": 18.15,
+          "p": 0.996
+        },
+        {
+          "w": " translation?",
+          "start": 18.15,
+          "end": 18.49,
+          "p": 0.995
+        },
+        {
+          "w": " Simultaneous",
+          "start": 19.17,
+          "end": 19.83,
+          "p": 0.993
+        },
+        {
+          "w": " speech",
+          "start": 19.83,
+          "end": 20.07,
+          "p": 0.879
+        },
+        {
+          "w": " translation",
+          "start": 20.07,
+          "end": 20.39,
+          "p": 0.991
+        },
+        {
+          "w": " or",
+          "start": 20.39,
+          "end": 21.01,
+          "p": 0.518
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "start": 21.01,
+      "end": 26.11,
+      "text": "simulST is the process of translating spoken language into a text in another language in",
+      "words": [
+        {
+          "w": " simulST",
+          "start": 21.01,
+          "end": 21.69,
+          "p": 0.623
+        },
+        {
+          "w": " is",
+          "start": 21.69,
+          "end": 22.07,
+          "p": 0.903
+        },
+        {
+          "w": " the",
+          "start": 22.07,
+          "end": 22.27,
+          "p": 0.987
+        },
+        {
+          "w": " process",
+          "start": 22.27,
+          "end": 22.57,
+          "p": 0.999
+        },
+        {
+          "w": " of",
+          "start": 22.57,
+          "end": 22.75,
+          "p": 0.999
+        },
+        {
+          "w": " translating",
+          "start": 22.75,
+          "end": 23.19,
+          "p": 0.998
+        },
+        {
+          "w": " spoken",
+          "start": 23.19,
+          "end": 23.55,
+          "p": 0.997
+        },
+        {
+          "w": " language",
+          "start": 23.55,
+          "end": 24.15,
+          "p": 0.977
+        },
+        {
+          "w": " into",
+          "start": 24.15,
+          "end": 24.53,
+          "p": 0.994
+        },
+        {
+          "w": " a",
+          "start": 24.53,
+          "end": 24.65,
+          "p": 0.771
+        },
+        {
+          "w": " text",
+          "start": 24.65,
+          "end": 24.95,
+          "p": 0.999
+        },
+        {
+          "w": " in",
+          "start": 24.95,
+          "end": 25.15,
+          "p": 0.993
+        },
+        {
+          "w": " another",
+          "start": 25.15,
+          "end": 25.33,
+          "p": 0.984
+        },
+        {
+          "w": " language",
+          "start": 25.33,
+          "end": 25.83,
+          "p": 0.999
+        },
+        {
+          "w": " in",
+          "start": 25.83,
+          "end": 26.11,
+          "p": 0.975
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "start": 26.11,
+      "end": 33.79,
+      "text": "real time, enabling cross-language communication. What are the problems of the current simulST",
+      "words": [
+        {
+          "w": " real",
+          "start": 26.11,
+          "end": 26.27,
+          "p": 0.493
+        },
+        {
+          "w": " time,",
+          "start": 26.27,
+          "end": 26.71,
+          "p": 0.406
+        },
+        {
+          "w": " enabling",
+          "start": 26.95,
+          "end": 27.69,
+          "p": 0.994
+        },
+        {
+          "w": " cross",
+          "start": 27.69,
+          "end": 28.17,
+          "p": 0.977
+        },
+        {
+          "w": "-language",
+          "start": 28.17,
+          "end": 28.67,
+          "p": 0.897
+        },
+        {
+          "w": " communication.",
+          "start": 28.67,
+          "end": 29.03,
+          "p": 0.996
+        },
+        {
+          "w": " What",
+          "start": 30.85,
+          "end": 31.69,
+          "p": 0.439
+        },
+        {
+          "w": " are",
+          "start": 31.69,
+          "end": 31.99,
+          "p": 0.996
+        },
+        {
+          "w": " the",
+          "start": 31.99,
+          "end": 32.17,
+          "p": 0.992
+        },
+        {
+          "w": " problems",
+          "start": 32.17,
+          "end": 32.57,
+          "p": 0.97
+        },
+        {
+          "w": " of",
+          "start": 32.57,
+          "end": 32.83,
+          "p": 0.982
+        },
+        {
+          "w": " the",
+          "start": 32.83,
+          "end": 32.95,
+          "p": 0.982
+        },
+        {
+          "w": " current",
+          "start": 32.95,
+          "end": 33.29,
+          "p": 0.982
+        },
+        {
+          "w": " simulST",
+          "start": 33.29,
+          "end": 33.79,
+          "p": 0.63
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "start": 33.79,
+      "end": 40.17,
+      "text": "models? Specific architectures are usually trained, introducing additional modules to be optimized.",
+      "words": [
+        {
+          "w": " models?",
+          "start": 33.79,
+          "end": 34.05,
+          "p": 0.963
+        },
+        {
+          "w": " Specific",
+          "start": 34.95,
+          "end": 35.79,
+          "p": 0.947
+        },
+        {
+          "w": " architectures",
+          "start": 35.79,
+          "end": 36.51,
+          "p": 0.994
+        },
+        {
+          "w": " are",
+          "start": 36.51,
+          "end": 36.69,
+          "p": 0.993
+        },
+        {
+          "w": " usually",
+          "start": 36.69,
+          "end": 36.95,
+          "p": 0.987
+        },
+        {
+          "w": " trained,",
+          "start": 36.95,
+          "end": 37.53,
+          "p": 0.996
+        },
+        {
+          "w": " introducing",
+          "start": 37.67,
+          "end": 38.01,
+          "p": 0.991
+        },
+        {
+          "w": " additional",
+          "start": 38.01,
+          "end": 38.63,
+          "p": 0.994
+        },
+        {
+          "w": " modules",
+          "start": 38.63,
+          "end": 39.27,
+          "p": 0.991
+        },
+        {
+          "w": " to",
+          "start": 39.27,
+          "end": 39.55,
+          "p": 0.992
+        },
+        {
+          "w": " be",
+          "start": 39.55,
+          "end": 39.69,
+          "p": 0.997
+        },
+        {
+          "w": " optimized.",
+          "start": 39.69,
+          "end": 40.17,
+          "p": 0.89
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "start": 41.19,
+      "end": 44.75,
+      "text": "Long and complicated training procedures, for example training",
+      "words": [
+        {
+          "w": " Long",
+          "start": 41.19,
+          "end": 41.61,
+          "p": 0.986
+        },
+        {
+          "w": " and",
+          "start": 41.61,
+          "end": 41.79,
+          "p": 0.973
+        },
+        {
+          "w": " complicated",
+          "start": 41.79,
+          "end": 42.23,
+          "p": 0.997
+        },
+        {
+          "w": " training",
+          "start": 42.23,
+          "end": 42.71,
+          "p": 0.994
+        },
+        {
+          "w": " procedures,",
+          "start": 42.71,
+          "end": 43.29,
+          "p": 0.995
+        },
+        {
+          "w": " for",
+          "start": 43.55,
+          "end": 43.87,
+          "p": 0.901
+        },
+        {
+          "w": " example",
+          "start": 43.87,
+          "end": 44.25,
+          "p": 0.997
+        },
+        {
+          "w": " training",
+          "start": 44.25,
+          "end": 44.75,
+          "p": 0.826
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "start": 45.77,
+      "end": 51.91,
+      "text": "involving different optimization objectives. Training and maintaining several models to",
+      "words": [
+        {
+          "w": " involving",
+          "start": 45.77,
+          "end": 46.19,
+          "p": 0.984
+        },
+        {
+          "w": " different",
+          "start": 46.19,
+          "end": 46.77,
+          "p": 0.994
+        },
+        {
+          "w": " optimization",
+          "start": 46.77,
+          "end": 47.31,
+          "p": 0.976
+        },
+        {
+          "w": " objectives.",
+          "start": 47.31,
+          "end": 47.99,
+          "p": 0.998
+        },
+        {
+          "w": " Training",
+          "start": 49.03,
+          "end": 49.87,
+          "p": 0.459
+        },
+        {
+          "w": " and",
+          "start": 49.87,
+          "end": 50.25,
+          "p": 0.997
+        },
+        {
+          "w": " maintaining",
+          "start": 50.25,
+          "end": 50.63,
+          "p": 0.995
+        },
+        {
+          "w": " several",
+          "start": 50.63,
+          "end": 51.07,
+          "p": 0.995
+        },
+        {
+          "w": " models",
+          "start": 51.07,
+          "end": 51.63,
+          "p": 0.861
+        },
+        {
+          "w": " to",
+          "start": 51.63,
+          "end": 51.91,
+          "p": 0.976
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "start": 51.91,
+      "end": 55.97,
+      "text": "reach different latency regimes, for example training a model with",
+      "words": [
+        {
+          "w": " reach",
+          "start": 51.91,
+          "end": 52.07,
+          "p": 0.997
+        },
+        {
+          "w": " different",
+          "start": 52.07,
+          "end": 52.53,
+          "p": 0.992
+        },
+        {
+          "w": " latency",
+          "start": 52.53,
+          "end": 53.11,
+          "p": 0.981
+        },
+        {
+          "w": " regimes,",
+          "start": 53.11,
+          "end": 53.47,
+          "p": 0.961
+        },
+        {
+          "w": " for",
+          "start": 53.89,
+          "end": 54.27,
+          "p": 0.991
+        },
+        {
+          "w": " example",
+          "start": 54.27,
+          "end": 54.63,
+          "p": 0.999
+        },
+        {
+          "w": " training",
+          "start": 54.63,
+          "end": 55.05,
+          "p": 0.838
+        },
+        {
+          "w": " a",
+          "start": 55.05,
+          "end": 55.27,
+          "p": 0.991
+        },
+        {
+          "w": " model",
+          "start": 55.27,
+          "end": 55.57,
+          "p": 0.995
+        },
+        {
+          "w": " with",
+          "start": 55.57,
+          "end": 55.97,
+          "p": 0.955
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "start": 55.97,
+      "end": 56.09,
+      "text": "a very high latency, or training a model with a very high latency, or training a model with a",
+      "words": [
+        {
+          "w": " a",
+          "start": 55.97,
+          "end": 56.09,
+          "p": 0.788
+        },
+        {
+          "w": " very",
+          "start": 56.09,
+          "end": 56.09,
+          "p": 0.009
+        },
+        {
+          "w": " high",
+          "start": 56.09,
+          "end": 56.09,
+          "p": 0.178
+        },
+        {
+          "w": " latency,",
+          "start": 56.09,
+          "end": 56.09,
+          "p": 0.672
+        },
+        {
+          "w": " or",
+          "start": 56.09,
+          "end": 56.09,
+          "p": 0.087
+        },
+        {
+          "w": " training",
+          "start": 56.09,
+          "end": 56.09,
+          "p": 0.035
+        },
+        {
+          "w": " a",
+          "start": 56.09,
+          "end": 56.09,
+          "p": 0.602
+        },
+        {
+          "w": " model",
+          "start": 56.09,
+          "end": 56.09,
+          "p": 0.92
+        },
+        {
+          "w": " with",
+          "start": 56.09,
+          "end": 56.09,
+          "p": 0.828
+        },
+        {
+          "w": " a",
+          "start": 56.09,
+          "end": 56.09,
+          "p": 0.666
+        },
+        {
+          "w": " very",
+          "start": 56.09,
+          "end": 56.09,
+          "p": 0.606
+        },
+        {
+          "w": " high",
+          "start": 56.09,
+          "end": 56.09,
+          "p": 0.367
+        },
+        {
+          "w": " latency,",
+          "start": 56.09,
+          "end": 56.09,
+          "p": 0.971
+        },
+        {
+          "w": " or",
+          "start": 56.09,
+          "end": 56.09,
+          "p": 0.323
+        },
+        {
+          "w": " training",
+          "start": 56.09,
+          "end": 56.09,
+          "p": 0.411
+        },
+        {
+          "w": " a",
+          "start": 56.09,
+          "end": 56.09,
+          "p": 0.807
+        },
+        {
+          "w": " model",
+          "start": 56.09,
+          "end": 56.09,
+          "p": 0.986
+        },
+        {
+          "w": " with",
+          "start": 56.09,
+          "end": 56.09,
+          "p": 0.951
+        },
+        {
+          "w": " a",
+          "start": 56.09,
+          "end": 56.09,
+          "p": 0.853
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "start": 56.09,
+      "end": 62.35,
+      "text": "an average of one second latency and another one with two seconds latency and so on.",
+      "words": [
+        {
+          "w": " an",
+          "start": 56.09,
+          "end": 56.19,
+          "p": 0.577
+        },
+        {
+          "w": " average",
+          "start": 56.19,
+          "end": 56.43,
+          "p": 0.993
+        },
+        {
+          "w": " of",
+          "start": 56.43,
+          "end": 56.85,
+          "p": 0.984
+        },
+        {
+          "w": " one",
+          "start": 56.85,
+          "end": 57.25,
+          "p": 0.405
+        },
+        {
+          "w": " second",
+          "start": 57.25,
+          "end": 57.65,
+          "p": 0.892
+        },
+        {
+          "w": " latency",
+          "start": 57.65,
+          "end": 58.11,
+          "p": 0.977
+        },
+        {
+          "w": " and",
+          "start": 58.11,
+          "end": 58.91,
+          "p": 0.636
+        },
+        {
+          "w": " another",
+          "start": 58.91,
+          "end": 59.25,
+          "p": 0.983
+        },
+        {
+          "w": " one",
+          "start": 59.25,
+          "end": 59.67,
+          "p": 0.909
+        },
+        {
+          "w": " with",
+          "start": 59.67,
+          "end": 60.05,
+          "p": 0.978
+        },
+        {
+          "w": " two",
+          "start": 60.05,
+          "end": 60.35,
+          "p": 0.767
+        },
+        {
+          "w": " seconds",
+          "start": 60.35,
+          "end": 60.75,
+          "p": 0.88
+        },
+        {
+          "w": " latency",
+          "start": 60.75,
+          "end": 61.23,
+          "p": 0.986
+        },
+        {
+          "w": " and",
+          "start": 61.23,
+          "end": 61.87,
+          "p": 0.708
+        },
+        {
+          "w": " so",
+          "start": 61.87,
+          "end": 62.09,
+          "p": 0.998
+        },
+        {
+          "w": " on.",
+          "start": 62.09,
+          "end": 62.35,
+          "p": 0.996
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "start": 64.23,
+      "end": 65.85,
+      "text": "So, what is our solution?",
+      "words": [
+        {
+          "w": " So,",
+          "start": 64.23,
+          "end": 64.61,
+          "p": 0.882
+        },
+        {
+          "w": " what",
+          "start": 64.71,
+          "end": 65.03,
+          "p": 0.994
+        },
+        {
+          "w": " is",
+          "start": 65.03,
+          "end": 65.23,
+          "p": 0.987
+        },
+        {
+          "w": " our",
+          "start": 65.23,
+          "end": 65.41,
+          "p": 0.991
+        },
+        {
+          "w": " solution?",
+          "start": 65.41,
+          "end": 65.85,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "start": 66.61,
+      "end": 73.09,
+      "text": "First to use already existing offline ST models without retraining or adopting specific architecture",
+      "words": [
+        {
+          "w": " First",
+          "start": 66.61,
+          "end": 67.37,
+          "p": 0.919
+        },
+        {
+          "w": " to",
+          "start": 67.37,
+          "end": 67.63,
+          "p": 0.427
+        },
+        {
+          "w": " use",
+          "start": 67.63,
+          "end": 68.17,
+          "p": 0.859
+        },
+        {
+          "w": " already",
+          "start": 68.17,
+          "end": 68.57,
+          "p": 0.964
+        },
+        {
+          "w": " existing",
+          "start": 68.57,
+          "end": 69.01,
+          "p": 0.939
+        },
+        {
+          "w": " offline",
+          "start": 69.01,
+          "end": 69.43,
+          "p": 0.927
+        },
+        {
+          "w": " ST",
+          "start": 69.43,
+          "end": 69.73,
+          "p": 0.4
+        },
+        {
+          "w": " models",
+          "start": 69.73,
+          "end": 69.97,
+          "p": 0.908
+        },
+        {
+          "w": " without",
+          "start": 69.97,
+          "end": 70.53,
+          "p": 0.977
+        },
+        {
+          "w": " retraining",
+          "start": 70.53,
+          "end": 71.37,
+          "p": 0.985
+        },
+        {
+          "w": " or",
+          "start": 71.37,
+          "end": 71.65,
+          "p": 0.991
+        },
+        {
+          "w": " adopting",
+          "start": 71.65,
+          "end": 71.99,
+          "p": 0.995
+        },
+        {
+          "w": " specific",
+          "start": 71.99,
+          "end": 72.35,
+          "p": 0.962
+        },
+        {
+          "w": " architecture",
+          "start": 72.35,
+          "end": 73.09,
+          "p": 0.965
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "start": 73.09,
+      "end": 74.19,
+      "text": "for SimulST.",
+      "words": [
+        {
+          "w": " for",
+          "start": 73.09,
+          "end": 73.61,
+          "p": 0.99
+        },
+        {
+          "w": " SimulST.",
+          "start": 73.61,
+          "end": 74.19,
+          "p": 0.492
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "start": 75.09,
+      "end": 81.23,
+      "text": "Use only one model for every latency regime and handle latency through specific parameters.",
+      "words": [
+        {
+          "w": " Use",
+          "start": 75.09,
+          "end": 75.85,
+          "p": 0.98
+        },
+        {
+          "w": " only",
+          "start": 75.85,
+          "end": 76.27,
+          "p": 0.997
+        },
+        {
+          "w": " one",
+          "start": 76.27,
+          "end": 76.49,
+          "p": 0.994
+        },
+        {
+          "w": " model",
+          "start": 76.49,
+          "end": 76.87,
+          "p": 0.983
+        },
+        {
+          "w": " for",
+          "start": 76.87,
+          "end": 77.21,
+          "p": 0.98
+        },
+        {
+          "w": " every",
+          "start": 77.21,
+          "end": 77.55,
+          "p": 0.99
+        },
+        {
+          "w": " latency",
+          "start": 77.55,
+          "end": 77.97,
+          "p": 0.977
+        },
+        {
+          "w": " regime",
+          "start": 77.97,
+          "end": 78.27,
+          "p": 0.991
+        },
+        {
+          "w": " and",
+          "start": 78.27,
+          "end": 78.69,
+          "p": 0.975
+        },
+        {
+          "w": " handle",
+          "start": 78.69,
+          "end": 79.01,
+          "p": 0.985
+        },
+        {
+          "w": " latency",
+          "start": 79.01,
+          "end": 79.39,
+          "p": 0.945
+        },
+        {
+          "w": " through",
+          "start": 79.39,
+          "end": 79.97,
+          "p": 0.992
+        },
+        {
+          "w": " specific",
+          "start": 79.97,
+          "end": 80.39,
+          "p": 0.989
+        },
+        {
+          "w": " parameters.",
+          "start": 80.39,
+          "end": 81.23,
+          "p": 0.956
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "start": 82.35,
+      "end": 86.47,
+      "text": "And leverage the knowledge already acquired by the model through the attention mechanism",
+      "words": [
+        {
+          "w": " And",
+          "start": 82.35,
+          "end": 83.11,
+          "p": 0.818
+        },
+        {
+          "w": " leverage",
+          "start": 83.11,
+          "end": 83.43,
+          "p": 0.978
+        },
+        {
+          "w": " the",
+          "start": 83.43,
+          "end": 83.69,
+          "p": 0.995
+        },
+        {
+          "w": " knowledge",
+          "start": 83.69,
+          "end": 84.03,
+          "p": 0.997
+        },
+        {
+          "w": " already",
+          "start": 84.03,
+          "end": 84.23,
+          "p": 0.991
+        },
+        {
+          "w": " acquired",
+          "start": 84.23,
+          "end": 84.73,
+          "p": 0.995
+        },
+        {
+          "w": " by",
+          "start": 84.73,
+          "end": 84.95,
+          "p": 0.97
+        },
+        {
+          "w": " the",
+          "start": 84.95,
+          "end": 85.03,
+          "p": 0.924
+        },
+        {
+          "w": " model",
+          "start": 85.03,
+          "end": 85.27,
+          "p": 0.983
+        },
+        {
+          "w": " through",
+          "start": 85.27,
+          "end": 85.51,
+          "p": 0.987
+        },
+        {
+          "w": " the",
+          "start": 85.51,
+          "end": 85.67,
+          "p": 0.958
+        },
+        {
+          "w": " attention",
+          "start": 85.67,
+          "end": 85.87,
+          "p": 0.621
+        },
+        {
+          "w": " mechanism",
+          "start": 85.87,
+          "end": 86.47,
+          "p": 0.987
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "start": 86.47,
+      "end": 90.87,
+      "text": "between audio input and textual output, that is the cross-attention mechanism.",
+      "words": [
+        {
+          "w": " between",
+          "start": 86.47,
+          "end": 87.07,
+          "p": 0.487
+        },
+        {
+          "w": " audio",
+          "start": 87.07,
+          "end": 87.59,
+          "p": 0.963
+        },
+        {
+          "w": " input",
+          "start": 87.59,
+          "end": 87.97,
+          "p": 0.992
+        },
+        {
+          "w": " and",
+          "start": 87.97,
+          "end": 88.43,
+          "p": 0.995
+        },
+        {
+          "w": " textual",
+          "start": 88.43,
+          "end": 88.81,
+          "p": 0.915
+        },
+        {
+          "w": " output,",
+          "start": 88.81,
+          "end": 89.17,
+          "p": 0.996
+        },
+        {
+          "w": " that",
+          "start": 89.35,
+          "end": 89.47,
+          "p": 0.848
+        },
+        {
+          "w": " is",
+          "start": 89.47,
+          "end": 89.63,
+          "p": 0.997
+        },
+        {
+          "w": " the",
+          "start": 89.63,
+          "end": 89.77,
+          "p": 0.496
+        },
+        {
+          "w": " cross",
+          "start": 89.77,
+          "end": 90.03,
+          "p": 0.858
+        },
+        {
+          "w": "-attention",
+          "start": 90.03,
+          "end": 90.39,
+          "p": 0.828
+        },
+        {
+          "w": " mechanism.",
+          "start": 90.39,
+          "end": 90.87,
+          "p": 0.993
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "start": 91.29,
+      "end": 93.79,
+      "text": "And you can see an example on the right.",
+      "words": [
+        {
+          "w": " And",
+          "start": 91.29,
+          "end": 91.69,
+          "p": 0.389
+        },
+        {
+          "w": " you",
+          "start": 91.69,
+          "end": 91.89,
+          "p": 0.985
+        },
+        {
+          "w": " can",
+          "start": 91.89,
+          "end": 92.09,
+          "p": 0.995
+        },
+        {
+          "w": " see",
+          "start": 92.09,
+          "end": 92.41,
+          "p": 0.999
+        },
+        {
+          "w": " an",
+          "start": 92.41,
+          "end": 92.59,
+          "p": 0.989
+        },
+        {
+          "w": " example",
+          "start": 92.59,
+          "end": 93.01,
+          "p": 0.999
+        },
+        {
+          "w": " on",
+          "start": 93.01,
+          "end": 93.31,
+          "p": 0.993
+        },
+        {
+          "w": " the",
+          "start": 93.31,
+          "end": 93.51,
+          "p": 0.997
+        },
+        {
+          "w": " right.",
+          "start": 93.51,
+          "end": 93.79,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "start": 95.74,
+      "end": 100.18,
+      "text": "Our solution is to propose ADAT, or encoder-decoder attention.",
+      "words": [
+        {
+          "w": " Our",
+          "start": 95.74,
+          "end": 96.38,
+          "p": 0.989
+        },
+        {
+          "w": " solution",
+          "start": 96.38,
+          "end": 96.96,
+          "p": 0.998
+        },
+        {
+          "w": " is",
+          "start": 96.96,
+          "end": 97.4,
+          "p": 0.995
+        },
+        {
+          "w": " to",
+          "start": 97.4,
+          "end": 97.6,
+          "p": 0.972
+        },
+        {
+          "w": " propose",
+          "start": 97.6,
+          "end": 97.86,
+          "p": 0.993
+        },
+        {
+          "w": " ADAT,",
+          "start": 97.86,
+          "end": 98.54,
+          "p": 0.727
+        },
+        {
+          "w": " or",
+          "start": 98.68,
+          "end": 98.92,
+          "p": 0.964
+        },
+        {
+          "w": " encoder",
+          "start": 98.92,
+          "end": 99.5,
+          "p": 0.934
+        },
+        {
+          "w": "-decoder",
+          "start": 99.5,
+          "end": 99.86,
+          "p": 0.929
+        },
+        {
+          "w": " attention.",
+          "start": 99.86,
+          "end": 100.18,
+          "p": 0.465
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "start": 100.74,
+      "end": 106.26,
+      "text": "And it is a strategy for which we decide whether to emit or not a partial translation",
+      "words": [
+        {
+          "w": " And",
+          "start": 100.74,
+          "end": 101.22,
+          "p": 0.777
+        },
+        {
+          "w": " it",
+          "start": 101.22,
+          "end": 101.58,
+          "p": 0.979
+        },
+        {
+          "w": " is",
+          "start": 101.58,
+          "end": 101.74,
+          "p": 0.987
+        },
+        {
+          "w": " a",
+          "start": 101.74,
+          "end": 101.86,
+          "p": 0.996
+        },
+        {
+          "w": " strategy",
+          "start": 101.86,
+          "end": 102.38,
+          "p": 0.998
+        },
+        {
+          "w": " for",
+          "start": 102.38,
+          "end": 103.1,
+          "p": 0.715
+        },
+        {
+          "w": " which",
+          "start": 103.1,
+          "end": 103.32,
+          "p": 0.996
+        },
+        {
+          "w": " we",
+          "start": 103.32,
+          "end": 103.42,
+          "p": 0.985
+        },
+        {
+          "w": " decide",
+          "start": 103.42,
+          "end": 103.82,
+          "p": 0.994
+        },
+        {
+          "w": " whether",
+          "start": 103.82,
+          "end": 104.12,
+          "p": 0.987
+        },
+        {
+          "w": " to",
+          "start": 104.12,
+          "end": 104.44,
+          "p": 0.993
+        },
+        {
+          "w": " emit",
+          "start": 104.44,
+          "end": 104.68,
+          "p": 0.993
+        },
+        {
+          "w": " or",
+          "start": 104.68,
+          "end": 104.98,
+          "p": 0.978
+        },
+        {
+          "w": " not",
+          "start": 104.98,
+          "end": 105.3,
+          "p": 0.994
+        },
+        {
+          "w": " a",
+          "start": 105.3,
+          "end": 105.46,
+          "p": 0.978
+        },
+        {
+          "w": " partial",
+          "start": 105.46,
+          "end": 105.76,
+          "p": 0.992
+        },
+        {
+          "w": " translation",
+          "start": 105.76,
+          "end": 106.26,
+          "p": 0.989
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "start": 106.92,
+      "end": 108.84,
+      "text": "based on where attention points to.",
+      "words": [
+        {
+          "w": " based",
+          "start": 106.92,
+          "end": 107.24,
+          "p": 0.743
+        },
+        {
+          "w": " on",
+          "start": 107.24,
+          "end": 107.46,
+          "p": 0.998
+        },
+        {
+          "w": " where",
+          "start": 107.46,
+          "end": 107.7,
+          "p": 0.991
+        },
+        {
+          "w": " attention",
+          "start": 107.7,
+          "end": 107.98,
+          "p": 0.533
+        },
+        {
+          "w": " points",
+          "start": 107.98,
+          "end": 108.52,
+          "p": 0.997
+        },
+        {
+          "w": " to.",
+          "start": 108.52,
+          "end": 108.84,
+          "p": 0.993
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "start": 109.68,
+      "end": 115.76,
+      "text": "A word is emitted if the attention is not concentrated, that is, its sum is below a certain threshold alpha,",
+      "words": [
+        {
+          "w": " A",
+          "start": 109.68,
+          "end": 110.0,
+          "p": 0.882
+        },
+        {
+          "w": " word",
+          "start": 110.0,
+          "end": 110.24,
+          "p": 0.996
+        },
+        {
+          "w": " is",
+          "start": 110.24,
+          "end": 110.36,
+          "p": 0.998
+        },
+        {
+          "w": " emitted",
+          "start": 110.36,
+          "end": 110.66,
+          "p": 0.997
+        },
+        {
+          "w": " if",
+          "start": 110.66,
+          "end": 110.98,
+          "p": 0.985
+        },
+        {
+          "w": " the",
+          "start": 110.98,
+          "end": 111.1,
+          "p": 0.993
+        },
+        {
+          "w": " attention",
+          "start": 111.1,
+          "end": 111.32,
+          "p": 0.971
+        },
+        {
+          "w": " is",
+          "start": 111.32,
+          "end": 111.56,
+          "p": 0.998
+        },
+        {
+          "w": " not",
+          "start": 111.56,
+          "end": 111.74,
+          "p": 0.998
+        },
+        {
+          "w": " concentrated,",
+          "start": 111.74,
+          "end": 112.26,
+          "p": 0.997
+        },
+        {
+          "w": " that",
+          "start": 112.6,
+          "end": 112.92,
+          "p": 0.99
+        },
+        {
+          "w": " is,",
+          "start": 112.92,
+          "end": 113.16,
+          "p": 0.998
+        },
+        {
+          "w": " its",
+          "start": 113.16,
+          "end": 113.32,
+          "p": 0.746
+        },
+        {
+          "w": " sum",
+          "start": 113.32,
+          "end": 113.7,
+          "p": 0.995
+        },
+        {
+          "w": " is",
+          "start": 113.7,
+          "end": 113.92,
+          "p": 0.994
+        },
+        {
+          "w": " below",
+          "start": 113.92,
+          "end": 114.28,
+          "p": 0.996
+        },
+        {
+          "w": " a",
+          "start": 114.28,
+          "end": 114.46,
+          "p": 0.996
+        },
+        {
+          "w": " certain",
+          "start": 114.46,
+          "end": 114.8,
+          "p": 0.997
+        },
+        {
+          "w": " threshold",
+          "start": 114.8,
+          "end": 115.22,
+          "p": 0.986
+        },
+        {
+          "w": " alpha,",
+          "start": 115.22,
+          "end": 115.76,
+          "p": 0.671
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "start": 116.04,
+      "end": 117.96,
+      "text": "towards the last lambda-space.",
+      "words": [
+        {
+          "w": " towards",
+          "start": 116.04,
+          "end": 116.82,
+          "p": 0.969
+        },
+        {
+          "w": " the",
+          "start": 116.82,
+          "end": 117.02,
+          "p": 0.734
+        },
+        {
+          "w": " last",
+          "start": 117.02,
+          "end": 117.36,
+          "p": 0.884
+        },
+        {
+          "w": " lambda",
+          "start": 117.36,
+          "end": 117.8,
+          "p": 0.224
+        },
+        {
+          "w": "-space.",
+          "start": 117.8,
+          "end": 117.96,
+          "p": 0.217
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "start": 117.98,
+      "end": 120.34,
+      "text": "And if the attention points to the speech frames, meaning that the received information",
+      "words": [
+        {
+          "w": " And",
+          "start": 117.98,
+          "end": 118.06,
+          "p": 0.003
+        },
+        {
+          "w": " if",
+          "start": 118.06,
+          "end": 118.06,
+          "p": 0.127
+        },
+        {
+          "w": " the",
+          "start": 118.06,
+          "end": 118.06,
+          "p": 0.073
+        },
+        {
+          "w": " attention",
+          "start": 118.06,
+          "end": 118.06,
+          "p": 0.0
+        },
+        {
+          "w": " points",
+          "start": 118.06,
+          "end": 118.06,
+          "p": 0.003
+        },
+        {
+          "w": " to",
+          "start": 118.06,
+          "end": 118.06,
+          "p": 0.72
+        },
+        {
+          "w": " the",
+          "start": 118.06,
+          "end": 118.06,
+          "p": 0.595
+        },
+        {
+          "w": " speech",
+          "start": 118.06,
+          "end": 118.06,
+          "p": 0.291
+        },
+        {
+          "w": " frames,",
+          "start": 118.06,
+          "end": 118.3,
+          "p": 0.847
+        },
+        {
+          "w": " meaning",
+          "start": 118.62,
+          "end": 119.36,
+          "p": 0.875
+        },
+        {
+          "w": " that",
+          "start": 119.36,
+          "end": 119.56,
+          "p": 0.889
+        },
+        {
+          "w": " the",
+          "start": 119.56,
+          "end": 119.62,
+          "p": 0.923
+        },
+        {
+          "w": " received",
+          "start": 119.62,
+          "end": 119.88,
+          "p": 0.917
+        },
+        {
+          "w": " information",
+          "start": 119.88,
+          "end": 120.34,
+          "p": 0.992
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "start": 120.34,
+      "end": 121.44,
+      "text": "is enough stable.",
+      "words": [
+        {
+          "w": " is",
+          "start": 120.34,
+          "end": 120.82,
+          "p": 0.88
+        },
+        {
+          "w": " enough",
+          "start": 120.82,
+          "end": 121.04,
+          "p": 0.621
+        },
+        {
+          "w": " stable.",
+          "start": 121.04,
+          "end": 121.44,
+          "p": 0.995
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "start": 121.68,
+      "end": 131.34,
+      "text": "For example, if we receive a speech chunk containing I'm going to talk about, and our model predicts",
+      "words": [
+        {
+          "w": " For",
+          "start": 121.68,
+          "end": 122.44,
+          "p": 0.967
+        },
+        {
+          "w": " example,",
+          "start": 122.44,
+          "end": 122.94,
+          "p": 0.998
+        },
+        {
+          "w": " if",
+          "start": 123.0,
+          "end": 123.28,
+          "p": 0.984
+        },
+        {
+          "w": " we",
+          "start": 123.28,
+          "end": 123.88,
+          "p": 0.871
+        },
+        {
+          "w": " receive",
+          "start": 123.88,
+          "end": 124.38,
+          "p": 0.872
+        },
+        {
+          "w": " a",
+          "start": 124.38,
+          "end": 124.98,
+          "p": 0.96
+        },
+        {
+          "w": " speech",
+          "start": 124.98,
+          "end": 125.28,
+          "p": 0.939
+        },
+        {
+          "w": " chunk",
+          "start": 125.28,
+          "end": 125.64,
+          "p": 0.421
+        },
+        {
+          "w": " containing",
+          "start": 125.64,
+          "end": 126.3,
+          "p": 0.943
+        },
+        {
+          "w": " I'm",
+          "start": 126.3,
+          "end": 126.92,
+          "p": 0.49
+        },
+        {
+          "w": " going",
+          "start": 126.92,
+          "end": 127.14,
+          "p": 0.992
+        },
+        {
+          "w": " to",
+          "start": 127.14,
+          "end": 127.26,
+          "p": 0.995
+        },
+        {
+          "w": " talk",
+          "start": 127.26,
+          "end": 127.48,
+          "p": 0.997
+        },
+        {
+          "w": " about,",
+          "start": 127.48,
+          "end": 127.8,
+          "p": 0.998
+        },
+        {
+          "w": " and",
+          "start": 128.0,
+          "end": 128.9,
+          "p": 0.975
+        },
+        {
+          "w": " our",
+          "start": 128.9,
+          "end": 129.52,
+          "p": 0.992
+        },
+        {
+          "w": " model",
+          "start": 129.52,
+          "end": 130.14,
+          "p": 0.994
+        },
+        {
+          "w": " predicts",
+          "start": 130.14,
+          "end": 131.34,
+          "p": 0.984
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "start": 131.34,
+      "end": 141.0,
+      "text": "the translation in German, and we will look at the cross-attention weights, we will see",
+      "words": [
+        {
+          "w": " the",
+          "start": 131.34,
+          "end": 131.36,
+          "p": 0.859
+        },
+        {
+          "w": " translation",
+          "start": 131.36,
+          "end": 131.8,
+          "p": 0.992
+        },
+        {
+          "w": " in",
+          "start": 131.8,
+          "end": 132.4,
+          "p": 0.991
+        },
+        {
+          "w": " German,",
+          "start": 132.4,
+          "end": 132.82,
+          "p": 0.991
+        },
+        {
+          "w": " and",
+          "start": 133.0,
+          "end": 134.32,
+          "p": 0.97
+        },
+        {
+          "w": " we",
+          "start": 134.32,
+          "end": 134.6,
+          "p": 0.99
+        },
+        {
+          "w": " will",
+          "start": 134.6,
+          "end": 134.84,
+          "p": 0.951
+        },
+        {
+          "w": " look",
+          "start": 134.84,
+          "end": 135.32,
+          "p": 0.998
+        },
+        {
+          "w": " at",
+          "start": 135.32,
+          "end": 135.84,
+          "p": 0.995
+        },
+        {
+          "w": " the",
+          "start": 135.84,
+          "end": 136.04,
+          "p": 0.955
+        },
+        {
+          "w": " cross",
+          "start": 136.04,
+          "end": 136.62,
+          "p": 0.727
+        },
+        {
+          "w": "-attention",
+          "start": 136.62,
+          "end": 137.24,
+          "p": 0.844
+        },
+        {
+          "w": " weights,",
+          "start": 137.24,
+          "end": 138.76,
+          "p": 0.816
+        },
+        {
+          "w": " we",
+          "start": 140.0,
+          "end": 140.68,
+          "p": 0.985
+        },
+        {
+          "w": " will",
+          "start": 140.68,
+          "end": 140.8,
+          "p": 0.608
+        },
+        {
+          "w": " see",
+          "start": 140.8,
+          "end": 141.0,
+          "p": 0.946
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "start": 141.0,
+      "end": 147.96,
+      "text": "that the first two words points to the earliest received speech frames, while the last words",
+      "words": [
+        {
+          "w": " that",
+          "start": 141.0,
+          "end": 141.22,
+          "p": 0.997
+        },
+        {
+          "w": " the",
+          "start": 141.22,
+          "end": 141.5,
+          "p": 0.995
+        },
+        {
+          "w": " first",
+          "start": 141.5,
+          "end": 141.7,
+          "p": 0.998
+        },
+        {
+          "w": " two",
+          "start": 141.7,
+          "end": 141.92,
+          "p": 0.971
+        },
+        {
+          "w": " words",
+          "start": 141.92,
+          "end": 142.2,
+          "p": 0.997
+        },
+        {
+          "w": " points",
+          "start": 142.2,
+          "end": 142.58,
+          "p": 0.755
+        },
+        {
+          "w": " to",
+          "start": 142.58,
+          "end": 142.98,
+          "p": 0.998
+        },
+        {
+          "w": " the",
+          "start": 142.98,
+          "end": 143.74,
+          "p": 0.996
+        },
+        {
+          "w": " earliest",
+          "start": 143.74,
+          "end": 144.12,
+          "p": 0.981
+        },
+        {
+          "w": " received",
+          "start": 144.12,
+          "end": 144.66,
+          "p": 0.984
+        },
+        {
+          "w": " speech",
+          "start": 144.66,
+          "end": 145.34,
+          "p": 0.997
+        },
+        {
+          "w": " frames,",
+          "start": 145.34,
+          "end": 145.82,
+          "p": 0.994
+        },
+        {
+          "w": " while",
+          "start": 145.92,
+          "end": 146.26,
+          "p": 0.991
+        },
+        {
+          "w": " the",
+          "start": 146.26,
+          "end": 147.18,
+          "p": 0.982
+        },
+        {
+          "w": " last",
+          "start": 147.18,
+          "end": 147.8,
+          "p": 0.996
+        },
+        {
+          "w": " words",
+          "start": 147.8,
+          "end": 147.96,
+          "p": 0.489
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "start": 147.98,
+      "end": 152.42,
+      "text": "points to the last received speech frames as lambda speech frames.",
+      "words": [
+        {
+          "w": " points",
+          "start": 147.98,
+          "end": 148.28,
+          "p": 0.014
+        },
+        {
+          "w": " to",
+          "start": 148.28,
+          "end": 148.74,
+          "p": 0.991
+        },
+        {
+          "w": " the",
+          "start": 148.74,
+          "end": 148.94,
+          "p": 0.934
+        },
+        {
+          "w": " last",
+          "start": 148.94,
+          "end": 149.16,
+          "p": 0.98
+        },
+        {
+          "w": " received",
+          "start": 149.16,
+          "end": 149.54,
+          "p": 0.959
+        },
+        {
+          "w": " speech",
+          "start": 149.54,
+          "end": 149.82,
+          "p": 0.941
+        },
+        {
+          "w": " frames",
+          "start": 149.82,
+          "end": 150.3,
+          "p": 0.947
+        },
+        {
+          "w": " as",
+          "start": 150.3,
+          "end": 150.76,
+          "p": 0.549
+        },
+        {
+          "w": " lambda",
+          "start": 150.76,
+          "end": 151.34,
+          "p": 0.693
+        },
+        {
+          "w": " speech",
+          "start": 151.34,
+          "end": 151.98,
+          "p": 0.903
+        },
+        {
+          "w": " frames.",
+          "start": 151.98,
+          "end": 152.42,
+          "p": 0.988
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "start": 152.8,
+      "end": 160.0,
+      "text": "This means that the first two words will be emitted, while since the sum of the cross-attention",
+      "words": [
+        {
+          "w": " This",
+          "start": 152.8,
+          "end": 153.48,
+          "p": 0.982
+        },
+        {
+          "w": " means",
+          "start": 153.48,
+          "end": 153.78,
+          "p": 0.998
+        },
+        {
+          "w": " that",
+          "start": 153.78,
+          "end": 154.04,
+          "p": 0.981
+        },
+        {
+          "w": " the",
+          "start": 154.04,
+          "end": 154.44,
+          "p": 0.992
+        },
+        {
+          "w": " first",
+          "start": 154.44,
+          "end": 154.66,
+          "p": 0.995
+        },
+        {
+          "w": " two",
+          "start": 154.66,
+          "end": 154.86,
+          "p": 0.947
+        },
+        {
+          "w": " words",
+          "start": 154.86,
+          "end": 155.22,
+          "p": 0.997
+        },
+        {
+          "w": " will",
+          "start": 155.22,
+          "end": 155.56,
+          "p": 0.991
+        },
+        {
+          "w": " be",
+          "start": 155.56,
+          "end": 155.8,
+          "p": 0.998
+        },
+        {
+          "w": " emitted,",
+          "start": 155.8,
+          "end": 156.26,
+          "p": 0.714
+        },
+        {
+          "w": " while",
+          "start": 156.5,
+          "end": 157.38,
+          "p": 0.984
+        },
+        {
+          "w": " since",
+          "start": 157.38,
+          "end": 157.94,
+          "p": 0.935
+        },
+        {
+          "w": " the",
+          "start": 157.94,
+          "end": 158.56,
+          "p": 0.996
+        },
+        {
+          "w": " sum",
+          "start": 158.56,
+          "end": 158.92,
+          "p": 0.999
+        },
+        {
+          "w": " of",
+          "start": 158.92,
+          "end": 159.14,
+          "p": 0.995
+        },
+        {
+          "w": " the",
+          "start": 159.14,
+          "end": 159.26,
+          "p": 0.985
+        },
+        {
+          "w": " cross",
+          "start": 159.26,
+          "end": 159.52,
+          "p": 0.609
+        },
+        {
+          "w": "-attention",
+          "start": 159.52,
+          "end": 160.0,
+          "p": 0.847
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "start": 160.0,
+      "end": 169.22,
+      "text": "is above a certain threshold alpha, we will not emit the last word, and we wait for another speech chunk.",
+      "words": [
+        {
+          "w": " is",
+          "start": 160.0,
+          "end": 160.56,
+          "p": 0.986
+        },
+        {
+          "w": " above",
+          "start": 160.56,
+          "end": 161.22,
+          "p": 0.945
+        },
+        {
+          "w": " a",
+          "start": 161.22,
+          "end": 161.54,
+          "p": 0.959
+        },
+        {
+          "w": " certain",
+          "start": 161.54,
+          "end": 162.22,
+          "p": 0.995
+        },
+        {
+          "w": " threshold",
+          "start": 162.22,
+          "end": 162.52,
+          "p": 0.794
+        },
+        {
+          "w": " alpha,",
+          "start": 162.52,
+          "end": 163.06,
+          "p": 0.847
+        },
+        {
+          "w": " we",
+          "start": 163.36,
+          "end": 164.52,
+          "p": 0.985
+        },
+        {
+          "w": " will",
+          "start": 164.52,
+          "end": 164.7,
+          "p": 0.992
+        },
+        {
+          "w": " not",
+          "start": 164.7,
+          "end": 164.94,
+          "p": 0.994
+        },
+        {
+          "w": " emit",
+          "start": 164.94,
+          "end": 165.18,
+          "p": 0.989
+        },
+        {
+          "w": " the",
+          "start": 165.18,
+          "end": 165.62,
+          "p": 0.998
+        },
+        {
+          "w": " last",
+          "start": 165.62,
+          "end": 166.06,
+          "p": 0.998
+        },
+        {
+          "w": " word,",
+          "start": 166.06,
+          "end": 166.5,
+          "p": 0.951
+        },
+        {
+          "w": " and",
+          "start": 166.7,
+          "end": 167.62,
+          "p": 0.97
+        },
+        {
+          "w": " we",
+          "start": 167.62,
+          "end": 167.74,
+          "p": 0.983
+        },
+        {
+          "w": " wait",
+          "start": 167.74,
+          "end": 167.98,
+          "p": 0.982
+        },
+        {
+          "w": " for",
+          "start": 167.98,
+          "end": 168.22,
+          "p": 0.999
+        },
+        {
+          "w": " another",
+          "start": 168.22,
+          "end": 168.56,
+          "p": 0.986
+        },
+        {
+          "w": " speech",
+          "start": 168.56,
+          "end": 168.9,
+          "p": 0.992
+        },
+        {
+          "w": " chunk.",
+          "start": 168.9,
+          "end": 169.22,
+          "p": 0.946
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "start": 169.84,
+      "end": 176.98,
+      "text": "If we go on and we receive another speech chunk, and our model predicts other three words,",
+      "words": [
+        {
+          "w": " If",
+          "start": 169.84,
+          "end": 170.52,
+          "p": 0.966
+        },
+        {
+          "w": " we",
+          "start": 170.52,
+          "end": 170.62,
+          "p": 0.996
+        },
+        {
+          "w": " go",
+          "start": 170.62,
+          "end": 170.76,
+          "p": 0.996
+        },
+        {
+          "w": " on",
+          "start": 170.76,
+          "end": 171.16,
+          "p": 0.989
+        },
+        {
+          "w": " and",
+          "start": 171.16,
+          "end": 171.28,
+          "p": 0.602
+        },
+        {
+          "w": " we",
+          "start": 171.28,
+          "end": 171.44,
+          "p": 0.968
+        },
+        {
+          "w": " receive",
+          "start": 171.44,
+          "end": 171.74,
+          "p": 0.872
+        },
+        {
+          "w": " another",
+          "start": 171.74,
+          "end": 171.96,
+          "p": 0.983
+        },
+        {
+          "w": " speech",
+          "start": 171.96,
+          "end": 172.28,
+          "p": 0.996
+        },
+        {
+          "w": " chunk,",
+          "start": 172.28,
+          "end": 172.64,
+          "p": 0.988
+        },
+        {
+          "w": " and",
+          "start": 172.8,
+          "end": 173.6,
+          "p": 0.865
+        },
+        {
+          "w": " our",
+          "start": 173.6,
+          "end": 173.94,
+          "p": 0.998
+        },
+        {
+          "w": " model",
+          "start": 173.94,
+          "end": 174.28,
+          "p": 0.998
+        },
+        {
+          "w": " predicts",
+          "start": 174.28,
+          "end": 175.06,
+          "p": 0.997
+        },
+        {
+          "w": " other",
+          "start": 175.06,
+          "end": 175.98,
+          "p": 0.834
+        },
+        {
+          "w": " three",
+          "start": 175.98,
+          "end": 176.62,
+          "p": 0.882
+        },
+        {
+          "w": " words,",
+          "start": 176.62,
+          "end": 176.98,
+          "p": 0.996
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "start": 176.98,
+      "end": 184.48,
+      "text": "and we will look at the cross-attention weights, we will see that no word points to the last",
+      "words": [
+        {
+          "w": " and",
+          "start": 176.98,
+          "end": 177.96,
+          "p": 0.15
+        },
+        {
+          "w": " we",
+          "start": 177.96,
+          "end": 178.24,
+          "p": 0.812
+        },
+        {
+          "w": " will",
+          "start": 178.24,
+          "end": 178.44,
+          "p": 0.732
+        },
+        {
+          "w": " look",
+          "start": 178.44,
+          "end": 178.74,
+          "p": 0.986
+        },
+        {
+          "w": " at",
+          "start": 178.74,
+          "end": 178.94,
+          "p": 0.991
+        },
+        {
+          "w": " the",
+          "start": 178.94,
+          "end": 179.18,
+          "p": 0.853
+        },
+        {
+          "w": " cross",
+          "start": 179.18,
+          "end": 179.76,
+          "p": 0.886
+        },
+        {
+          "w": "-attention",
+          "start": 179.76,
+          "end": 180.12,
+          "p": 0.901
+        },
+        {
+          "w": " weights,",
+          "start": 180.12,
+          "end": 180.54,
+          "p": 0.925
+        },
+        {
+          "w": " we",
+          "start": 180.74,
+          "end": 181.2,
+          "p": 0.986
+        },
+        {
+          "w": " will",
+          "start": 181.2,
+          "end": 181.34,
+          "p": 0.949
+        },
+        {
+          "w": " see",
+          "start": 181.34,
+          "end": 181.6,
+          "p": 0.997
+        },
+        {
+          "w": " that",
+          "start": 181.6,
+          "end": 181.9,
+          "p": 0.993
+        },
+        {
+          "w": " no",
+          "start": 181.9,
+          "end": 182.34,
+          "p": 0.982
+        },
+        {
+          "w": " word",
+          "start": 182.34,
+          "end": 182.62,
+          "p": 0.62
+        },
+        {
+          "w": " points",
+          "start": 182.62,
+          "end": 182.88,
+          "p": 0.988
+        },
+        {
+          "w": " to",
+          "start": 182.88,
+          "end": 183.34,
+          "p": 0.982
+        },
+        {
+          "w": " the",
+          "start": 183.34,
+          "end": 184.16,
+          "p": 0.937
+        },
+        {
+          "w": " last",
+          "start": 184.16,
+          "end": 184.48,
+          "p": 0.825
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "start": 184.48,
+      "end": 186.54,
+      "text": "lambda speech frames.",
+      "words": [
+        {
+          "w": " lambda",
+          "start": 184.48,
+          "end": 185.34,
+          "p": 0.843
+        },
+        {
+          "w": " speech",
+          "start": 185.34,
+          "end": 186.06,
+          "p": 0.842
+        },
+        {
+          "w": " frames.",
+          "start": 186.06,
+          "end": 186.54,
+          "p": 0.833
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "start": 186.72,
+      "end": 189.72,
+      "text": "This means that these three words will be emitted.",
+      "words": [
+        {
+          "w": " This",
+          "start": 186.72,
+          "end": 187.38,
+          "p": 0.989
+        },
+        {
+          "w": " means",
+          "start": 187.38,
+          "end": 187.6,
+          "p": 0.999
+        },
+        {
+          "w": " that",
+          "start": 187.6,
+          "end": 187.88,
+          "p": 0.99
+        },
+        {
+          "w": " these",
+          "start": 187.88,
+          "end": 188.24,
+          "p": 0.965
+        },
+        {
+          "w": " three",
+          "start": 188.24,
+          "end": 188.52,
+          "p": 0.916
+        },
+        {
+          "w": " words",
+          "start": 188.52,
+          "end": 188.86,
+          "p": 0.995
+        },
+        {
+          "w": " will",
+          "start": 188.86,
+          "end": 189.24,
+          "p": 0.987
+        },
+        {
+          "w": " be",
+          "start": 189.24,
+          "end": 189.42,
+          "p": 0.999
+        },
+        {
+          "w": " emitted.",
+          "start": 189.42,
+          "end": 189.72,
+          "p": 0.468
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "start": 190.84,
+      "end": 197.06,
+      "text": "If we look at the main results of the data, we plot the simultaneous speech translation",
+      "words": [
+        {
+          "w": " If",
+          "start": 190.84,
+          "end": 191.5,
+          "p": 0.975
+        },
+        {
+          "w": " we",
+          "start": 191.5,
+          "end": 191.64,
+          "p": 0.926
+        },
+        {
+          "w": " look",
+          "start": 191.64,
+          "end": 191.86,
+          "p": 0.996
+        },
+        {
+          "w": " at",
+          "start": 191.86,
+          "end": 192.0,
+          "p": 0.997
+        },
+        {
+          "w": " the",
+          "start": 192.0,
+          "end": 192.14,
+          "p": 0.99
+        },
+        {
+          "w": " main",
+          "start": 192.14,
+          "end": 192.4,
+          "p": 0.992
+        },
+        {
+          "w": " results",
+          "start": 192.4,
+          "end": 192.8,
+          "p": 0.984
+        },
+        {
+          "w": " of",
+          "start": 192.8,
+          "end": 193.06,
+          "p": 0.812
+        },
+        {
+          "w": " the",
+          "start": 193.06,
+          "end": 193.14,
+          "p": 0.308
+        },
+        {
+          "w": " data,",
+          "start": 193.14,
+          "end": 193.34,
+          "p": 0.433
+        },
+        {
+          "w": " we",
+          "start": 193.68,
+          "end": 194.44,
+          "p": 0.982
+        },
+        {
+          "w": " plot",
+          "start": 194.44,
+          "end": 194.72,
+          "p": 0.515
+        },
+        {
+          "w": " the",
+          "start": 194.72,
+          "end": 195.38,
+          "p": 0.975
+        },
+        {
+          "w": " simultaneous",
+          "start": 195.38,
+          "end": 196.42,
+          "p": 0.964
+        },
+        {
+          "w": " speech",
+          "start": 196.42,
+          "end": 196.78,
+          "p": 0.96
+        },
+        {
+          "w": " translation",
+          "start": 196.78,
+          "end": 197.06,
+          "p": 0.979
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "start": 197.06,
+      "end": 204.42,
+      "text": "results on graphs in which we have blue on one side that measure the translation quality,",
+      "words": [
+        {
+          "w": " results",
+          "start": 197.06,
+          "end": 197.9,
+          "p": 0.994
+        },
+        {
+          "w": " on",
+          "start": 197.9,
+          "end": 198.52,
+          "p": 0.979
+        },
+        {
+          "w": " graphs",
+          "start": 198.52,
+          "end": 199.38,
+          "p": 0.983
+        },
+        {
+          "w": " in",
+          "start": 199.38,
+          "end": 200.14,
+          "p": 0.77
+        },
+        {
+          "w": " which",
+          "start": 200.14,
+          "end": 200.36,
+          "p": 0.999
+        },
+        {
+          "w": " we",
+          "start": 200.36,
+          "end": 200.52,
+          "p": 0.996
+        },
+        {
+          "w": " have",
+          "start": 200.52,
+          "end": 200.86,
+          "p": 0.998
+        },
+        {
+          "w": " blue",
+          "start": 200.86,
+          "end": 201.48,
+          "p": 0.965
+        },
+        {
+          "w": " on",
+          "start": 201.48,
+          "end": 201.96,
+          "p": 0.951
+        },
+        {
+          "w": " one",
+          "start": 201.96,
+          "end": 202.24,
+          "p": 0.996
+        },
+        {
+          "w": " side",
+          "start": 202.24,
+          "end": 202.62,
+          "p": 0.997
+        },
+        {
+          "w": " that",
+          "start": 202.62,
+          "end": 202.86,
+          "p": 0.839
+        },
+        {
+          "w": " measure",
+          "start": 202.86,
+          "end": 203.26,
+          "p": 0.747
+        },
+        {
+          "w": " the",
+          "start": 203.26,
+          "end": 203.48,
+          "p": 0.979
+        },
+        {
+          "w": " translation",
+          "start": 203.48,
+          "end": 203.78,
+          "p": 0.996
+        },
+        {
+          "w": " quality,",
+          "start": 203.78,
+          "end": 204.42,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "start": 204.7,
+      "end": 206.96,
+      "text": "and average lagging on the other side.",
+      "words": [
+        {
+          "w": " and",
+          "start": 204.7,
+          "end": 205.48,
+          "p": 0.989
+        },
+        {
+          "w": " average",
+          "start": 205.48,
+          "end": 206.48,
+          "p": 0.801
+        },
+        {
+          "w": " lagging",
+          "start": 206.48,
+          "end": 206.88,
+          "p": 0.528
+        },
+        {
+          "w": " on",
+          "start": 206.88,
+          "end": 206.96,
+          "p": 0.494
+        },
+        {
+          "w": " the",
+          "start": 206.96,
+          "end": 206.96,
+          "p": 0.915
+        },
+        {
+          "w": " other",
+          "start": 206.96,
+          "end": 206.96,
+          "p": 0.773
+        },
+        {
+          "w": " side.",
+          "start": 206.96,
+          "end": 206.96,
+          "p": 0.502
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "start": 211.1,
+      "end": 219.96,
+      "text": "We also consider the computational-aware average lagging that accounts for the model's computational",
+      "words": [
+        {
+          "w": " We",
+          "start": 211.1,
+          "end": 211.9,
+          "p": 0.08
+        },
+        {
+          "w": " also",
+          "start": 211.9,
+          "end": 212.7,
+          "p": 0.456
+        },
+        {
+          "w": " consider",
+          "start": 212.7,
+          "end": 213.6,
+          "p": 0.962
+        },
+        {
+          "w": " the",
+          "start": 213.6,
+          "end": 213.92,
+          "p": 0.939
+        },
+        {
+          "w": " computational",
+          "start": 213.92,
+          "end": 214.4,
+          "p": 0.811
+        },
+        {
+          "w": "-aware",
+          "start": 214.4,
+          "end": 214.96,
+          "p": 0.778
+        },
+        {
+          "w": " average",
+          "start": 214.96,
+          "end": 215.56,
+          "p": 0.951
+        },
+        {
+          "w": " lagging",
+          "start": 215.56,
+          "end": 216.22,
+          "p": 0.937
+        },
+        {
+          "w": " that",
+          "start": 216.22,
+          "end": 216.72,
+          "p": 0.733
+        },
+        {
+          "w": " accounts",
+          "start": 216.72,
+          "end": 217.42,
+          "p": 0.892
+        },
+        {
+          "w": " for",
+          "start": 217.42,
+          "end": 217.9,
+          "p": 0.997
+        },
+        {
+          "w": " the",
+          "start": 217.9,
+          "end": 219.14,
+          "p": 0.937
+        },
+        {
+          "w": " model's",
+          "start": 219.14,
+          "end": 219.64,
+          "p": 0.95
+        },
+        {
+          "w": " computational",
+          "start": 219.64,
+          "end": 219.96,
+          "p": 0.968
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "start": 219.96,
+      "end": 223.2,
+      "text": "time to predict the output.",
+      "words": [
+        {
+          "w": " time",
+          "start": 219.96,
+          "end": 220.54,
+          "p": 0.532
+        },
+        {
+          "w": " to",
+          "start": 220.54,
+          "end": 220.88,
+          "p": 0.924
+        },
+        {
+          "w": " predict",
+          "start": 220.88,
+          "end": 221.68,
+          "p": 0.991
+        },
+        {
+          "w": " the",
+          "start": 221.68,
+          "end": 221.98,
+          "p": 0.951
+        },
+        {
+          "w": " output.",
+          "start": 221.98,
+          "end": 223.2,
+          "p": 0.957
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "start": 223.9,
+      "end": 233.38,
+      "text": "So we want our curves to be as high as possible on this plot, but also we want that they are",
+      "words": [
+        {
+          "w": " So",
+          "start": 223.9,
+          "end": 224.7,
+          "p": 0.229
+        },
+        {
+          "w": " we",
+          "start": 224.7,
+          "end": 224.92,
+          "p": 0.788
+        },
+        {
+          "w": " want",
+          "start": 224.92,
+          "end": 225.2,
+          "p": 0.999
+        },
+        {
+          "w": " our",
+          "start": 225.2,
+          "end": 225.5,
+          "p": 0.978
+        },
+        {
+          "w": " curves",
+          "start": 225.5,
+          "end": 226.0,
+          "p": 0.935
+        },
+        {
+          "w": " to",
+          "start": 226.0,
+          "end": 226.24,
+          "p": 0.994
+        },
+        {
+          "w": " be",
+          "start": 226.24,
+          "end": 226.46,
+          "p": 0.999
+        },
+        {
+          "w": " as",
+          "start": 226.46,
+          "end": 226.84,
+          "p": 0.994
+        },
+        {
+          "w": " high",
+          "start": 226.84,
+          "end": 227.26,
+          "p": 0.997
+        },
+        {
+          "w": " as",
+          "start": 227.26,
+          "end": 227.52,
+          "p": 0.994
+        },
+        {
+          "w": " possible",
+          "start": 227.52,
+          "end": 228.2,
+          "p": 0.999
+        },
+        {
+          "w": " on",
+          "start": 228.2,
+          "end": 228.82,
+          "p": 0.98
+        },
+        {
+          "w": " this",
+          "start": 228.82,
+          "end": 229.48,
+          "p": 0.968
+        },
+        {
+          "w": " plot,",
+          "start": 229.48,
+          "end": 229.86,
+          "p": 0.998
+        },
+        {
+          "w": " but",
+          "start": 230.16,
+          "end": 231.96,
+          "p": 0.978
+        },
+        {
+          "w": " also",
+          "start": 231.96,
+          "end": 232.24,
+          "p": 0.886
+        },
+        {
+          "w": " we",
+          "start": 232.24,
+          "end": 232.48,
+          "p": 0.952
+        },
+        {
+          "w": " want",
+          "start": 232.48,
+          "end": 232.76,
+          "p": 0.998
+        },
+        {
+          "w": " that",
+          "start": 232.76,
+          "end": 232.94,
+          "p": 0.962
+        },
+        {
+          "w": " they",
+          "start": 232.94,
+          "end": 233.18,
+          "p": 0.996
+        },
+        {
+          "w": " are",
+          "start": 233.18,
+          "end": 233.38,
+          "p": 0.992
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "start": 233.38,
+      "end": 234.66,
+      "text": "shifted on the left.",
+      "words": [
+        {
+          "w": " shifted",
+          "start": 233.38,
+          "end": 233.78,
+          "p": 0.994
+        },
+        {
+          "w": " on",
+          "start": 233.78,
+          "end": 234.18,
+          "p": 0.903
+        },
+        {
+          "w": " the",
+          "start": 234.18,
+          "end": 234.32,
+          "p": 0.973
+        },
+        {
+          "w": " left.",
+          "start": 234.32,
+          "end": 234.66,
+          "p": 0.995
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "start": 235.88,
+      "end": 241.46,
+      "text": "And we compare with proper strategies that are also applied to offline models that are",
+      "words": [
+        {
+          "w": " And",
+          "start": 235.88,
+          "end": 236.58,
+          "p": 0.165
+        },
+        {
+          "w": " we",
+          "start": 236.58,
+          "end": 236.9,
+          "p": 0.939
+        },
+        {
+          "w": " compare",
+          "start": 236.9,
+          "end": 237.38,
+          "p": 0.936
+        },
+        {
+          "w": " with",
+          "start": 237.38,
+          "end": 237.68,
+          "p": 0.916
+        },
+        {
+          "w": " proper",
+          "start": 237.68,
+          "end": 237.96,
+          "p": 0.362
+        },
+        {
+          "w": " strategies",
+          "start": 237.96,
+          "end": 238.34,
+          "p": 0.987
+        },
+        {
+          "w": " that",
+          "start": 238.34,
+          "end": 239.1,
+          "p": 0.933
+        },
+        {
+          "w": " are",
+          "start": 239.1,
+          "end": 239.2,
+          "p": 0.535
+        },
+        {
+          "w": " also",
+          "start": 239.2,
+          "end": 239.62,
+          "p": 0.991
+        },
+        {
+          "w": " applied",
+          "start": 239.62,
+          "end": 239.92,
+          "p": 0.99
+        },
+        {
+          "w": " to",
+          "start": 239.92,
+          "end": 240.2,
+          "p": 0.998
+        },
+        {
+          "w": " offline",
+          "start": 240.2,
+          "end": 240.44,
+          "p": 0.96
+        },
+        {
+          "w": " models",
+          "start": 240.44,
+          "end": 240.92,
+          "p": 0.983
+        },
+        {
+          "w": " that",
+          "start": 240.92,
+          "end": 241.22,
+          "p": 0.539
+        },
+        {
+          "w": " are",
+          "start": 241.22,
+          "end": 241.46,
+          "p": 0.995
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "start": 241.46,
+      "end": 244.18,
+      "text": "the weight-key strategy and the local agreement.",
+      "words": [
+        {
+          "w": " the",
+          "start": 241.46,
+          "end": 241.84,
+          "p": 0.967
+        },
+        {
+          "w": " weight",
+          "start": 241.84,
+          "end": 242.24,
+          "p": 0.071
+        },
+        {
+          "w": "-key",
+          "start": 242.24,
+          "end": 242.38,
+          "p": 0.601
+        },
+        {
+          "w": " strategy",
+          "start": 242.38,
+          "end": 242.82,
+          "p": 0.978
+        },
+        {
+          "w": " and",
+          "start": 242.82,
+          "end": 243.38,
+          "p": 0.987
+        },
+        {
+          "w": " the",
+          "start": 243.38,
+          "end": 243.54,
+          "p": 0.965
+        },
+        {
+          "w": " local",
+          "start": 243.54,
+          "end": 243.8,
+          "p": 0.946
+        },
+        {
+          "w": " agreement.",
+          "start": 243.8,
+          "end": 244.18,
+          "p": 0.992
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "start": 244.52,
+      "end": 249.42,
+      "text": "And we compare also with the state-of-the-art architecture specifically tailored for simultaneous",
+      "words": [
+        {
+          "w": " And",
+          "start": 244.52,
+          "end": 245.22,
+          "p": 0.894
+        },
+        {
+          "w": " we",
+          "start": 245.22,
+          "end": 245.36,
+          "p": 0.991
+        },
+        {
+          "w": " compare",
+          "start": 245.36,
+          "end": 245.66,
+          "p": 0.989
+        },
+        {
+          "w": " also",
+          "start": 245.66,
+          "end": 246.08,
+          "p": 0.988
+        },
+        {
+          "w": " with",
+          "start": 246.08,
+          "end": 246.42,
+          "p": 0.976
+        },
+        {
+          "w": " the",
+          "start": 246.42,
+          "end": 246.6,
+          "p": 0.892
+        },
+        {
+          "w": " state",
+          "start": 246.6,
+          "end": 246.8,
+          "p": 0.964
+        },
+        {
+          "w": "-of",
+          "start": 246.8,
+          "end": 246.92,
+          "p": 0.883
+        },
+        {
+          "w": "-the",
+          "start": 246.92,
+          "end": 247.04,
+          "p": 0.996
+        },
+        {
+          "w": "-art",
+          "start": 247.04,
+          "end": 247.12,
+          "p": 0.992
+        },
+        {
+          "w": " architecture",
+          "start": 247.12,
+          "end": 247.56,
+          "p": 0.928
+        },
+        {
+          "w": " specifically",
+          "start": 247.56,
+          "end": 248.08,
+          "p": 0.842
+        },
+        {
+          "w": " tailored",
+          "start": 248.08,
+          "end": 248.72,
+          "p": 0.998
+        },
+        {
+          "w": " for",
+          "start": 248.72,
+          "end": 248.98,
+          "p": 0.997
+        },
+        {
+          "w": " simultaneous",
+          "start": 248.98,
+          "end": 249.42,
+          "p": 0.884
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "start": 249.42,
+      "end": 249.96,
+      "text": "speech translation.",
+      "words": [
+        {
+          "w": " speech",
+          "start": 249.42,
+          "end": 249.72,
+          "p": 0.637
+        },
+        {
+          "w": " translation.",
+          "start": 249.72,
+          "end": 249.96,
+          "p": 0.976
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "start": 251.06,
+      "end": 257.08,
+      "text": "These are all the results of the simultaneous speech translation strategy on German.",
+      "words": [
+        {
+          "w": " These",
+          "start": 251.06,
+          "end": 251.76,
+          "p": 0.981
+        },
+        {
+          "w": " are",
+          "start": 251.76,
+          "end": 252.0,
+          "p": 1.0
+        },
+        {
+          "w": " all",
+          "start": 252.0,
+          "end": 252.3,
+          "p": 0.993
+        },
+        {
+          "w": " the",
+          "start": 252.3,
+          "end": 252.5,
+          "p": 0.999
+        },
+        {
+          "w": " results",
+          "start": 252.5,
+          "end": 253.1,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 253.1,
+          "end": 253.72,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 253.72,
+          "end": 254.26,
+          "p": 0.996
+        },
+        {
+          "w": " simultaneous",
+          "start": 254.26,
+          "end": 254.72,
+          "p": 0.985
+        },
+        {
+          "w": " speech",
+          "start": 254.72,
+          "end": 255.08,
+          "p": 0.951
+        },
+        {
+          "w": " translation",
+          "start": 255.08,
+          "end": 255.34,
+          "p": 0.996
+        },
+        {
+          "w": " strategy",
+          "start": 255.34,
+          "end": 256.1,
+          "p": 0.994
+        },
+        {
+          "w": " on",
+          "start": 256.1,
+          "end": 256.48,
+          "p": 0.89
+        },
+        {
+          "w": " German.",
+          "start": 256.48,
+          "end": 257.08,
+          "p": 0.917
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "start": 258.02,
+      "end": 264.64,
+      "text": "And we see that it outperforms all the strategies applied to all three models.",
+      "words": [
+        {
+          "w": " And",
+          "start": 258.02,
+          "end": 258.72,
+          "p": 0.914
+        },
+        {
+          "w": " we",
+          "start": 258.72,
+          "end": 259.42,
+          "p": 0.968
+        },
+        {
+          "w": " see",
+          "start": 259.42,
+          "end": 260.34,
+          "p": 0.999
+        },
+        {
+          "w": " that",
+          "start": 260.34,
+          "end": 260.64,
+          "p": 0.999
+        },
+        {
+          "w": " it",
+          "start": 260.64,
+          "end": 262.1,
+          "p": 0.437
+        },
+        {
+          "w": " outperforms",
+          "start": 262.1,
+          "end": 262.98,
+          "p": 0.98
+        },
+        {
+          "w": " all",
+          "start": 262.98,
+          "end": 263.14,
+          "p": 0.998
+        },
+        {
+          "w": " the",
+          "start": 263.14,
+          "end": 263.32,
+          "p": 0.998
+        },
+        {
+          "w": " strategies",
+          "start": 263.32,
+          "end": 263.82,
+          "p": 0.998
+        },
+        {
+          "w": " applied",
+          "start": 263.82,
+          "end": 264.22,
+          "p": 0.989
+        },
+        {
+          "w": " to",
+          "start": 264.22,
+          "end": 264.5,
+          "p": 0.998
+        },
+        {
+          "w": " all",
+          "start": 264.5,
+          "end": 264.64,
+          "p": 0.755
+        },
+        {
+          "w": " three",
+          "start": 264.64,
+          "end": 264.64,
+          "p": 0.012
+        },
+        {
+          "w": " models.",
+          "start": 264.64,
+          "end": 264.64,
+          "p": 0.021
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "start": 264.64,
+      "end": 269.4,
+      "text": "Since the curves are shifted over the left.",
+      "words": [
+        {
+          "w": " Since",
+          "start": 264.64,
+          "end": 265.54,
+          "p": 0.023
+        },
+        {
+          "w": " the",
+          "start": 265.54,
+          "end": 266.2,
+          "p": 0.882
+        },
+        {
+          "w": " curves",
+          "start": 266.2,
+          "end": 266.82,
+          "p": 0.962
+        },
+        {
+          "w": " are",
+          "start": 266.82,
+          "end": 267.52,
+          "p": 0.965
+        },
+        {
+          "w": " shifted",
+          "start": 267.52,
+          "end": 268.42,
+          "p": 0.977
+        },
+        {
+          "w": " over",
+          "start": 268.42,
+          "end": 268.8,
+          "p": 0.761
+        },
+        {
+          "w": " the",
+          "start": 268.8,
+          "end": 269.02,
+          "p": 0.724
+        },
+        {
+          "w": " left.",
+          "start": 269.02,
+          "end": 269.4,
+          "p": 0.984
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "start": 270.38,
+      "end": 276.32,
+      "text": "And we also see that if we consider the actual elapsed time or the computational-aware time,",
+      "words": [
+        {
+          "w": " And",
+          "start": 270.38,
+          "end": 270.78,
+          "p": 0.713
+        },
+        {
+          "w": " we",
+          "start": 270.78,
+          "end": 271.0,
+          "p": 0.975
+        },
+        {
+          "w": " also",
+          "start": 271.0,
+          "end": 271.26,
+          "p": 0.981
+        },
+        {
+          "w": " see",
+          "start": 271.26,
+          "end": 271.54,
+          "p": 0.991
+        },
+        {
+          "w": " that",
+          "start": 271.54,
+          "end": 271.76,
+          "p": 0.986
+        },
+        {
+          "w": " if",
+          "start": 271.76,
+          "end": 272.42,
+          "p": 0.85
+        },
+        {
+          "w": " we",
+          "start": 272.42,
+          "end": 272.52,
+          "p": 0.935
+        },
+        {
+          "w": " consider",
+          "start": 272.52,
+          "end": 273.04,
+          "p": 0.988
+        },
+        {
+          "w": " the",
+          "start": 273.04,
+          "end": 273.4,
+          "p": 0.95
+        },
+        {
+          "w": " actual",
+          "start": 273.4,
+          "end": 273.82,
+          "p": 0.957
+        },
+        {
+          "w": " elapsed",
+          "start": 273.82,
+          "end": 274.2,
+          "p": 0.954
+        },
+        {
+          "w": " time",
+          "start": 274.2,
+          "end": 274.5,
+          "p": 0.955
+        },
+        {
+          "w": " or",
+          "start": 274.5,
+          "end": 274.84,
+          "p": 0.775
+        },
+        {
+          "w": " the",
+          "start": 274.84,
+          "end": 275.06,
+          "p": 0.957
+        },
+        {
+          "w": " computational",
+          "start": 275.06,
+          "end": 275.6,
+          "p": 0.895
+        },
+        {
+          "w": "-aware",
+          "start": 275.6,
+          "end": 276.0,
+          "p": 0.484
+        },
+        {
+          "w": " time,",
+          "start": 276.0,
+          "end": 276.32,
+          "p": 0.964
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "start": 276.56,
+      "end": 278.6,
+      "text": "that is the fastest strategy.",
+      "words": [
+        {
+          "w": " that",
+          "start": 276.56,
+          "end": 277.04,
+          "p": 0.528
+        },
+        {
+          "w": " is",
+          "start": 277.04,
+          "end": 277.46,
+          "p": 0.957
+        },
+        {
+          "w": " the",
+          "start": 277.46,
+          "end": 277.68,
+          "p": 0.993
+        },
+        {
+          "w": " fastest",
+          "start": 277.68,
+          "end": 278.12,
+          "p": 0.989
+        },
+        {
+          "w": " strategy.",
+          "start": 278.12,
+          "end": 278.6,
+          "p": 0.996
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "start": 279.6,
+      "end": 283.82,
+      "text": "If you want to discover more results, read our paper.",
+      "words": [
+        {
+          "w": " If",
+          "start": 279.6,
+          "end": 280.4,
+          "p": 0.951
+        },
+        {
+          "w": " you",
+          "start": 280.4,
+          "end": 280.54,
+          "p": 0.998
+        },
+        {
+          "w": " want",
+          "start": 280.54,
+          "end": 280.76,
+          "p": 0.999
+        },
+        {
+          "w": " to",
+          "start": 280.76,
+          "end": 280.88,
+          "p": 0.996
+        },
+        {
+          "w": " discover",
+          "start": 280.88,
+          "end": 281.3,
+          "p": 0.997
+        },
+        {
+          "w": " more",
+          "start": 281.3,
+          "end": 281.64,
+          "p": 0.996
+        },
+        {
+          "w": " results,",
+          "start": 281.64,
+          "end": 282.02,
+          "p": 0.997
+        },
+        {
+          "w": " read",
+          "start": 282.28,
+          "end": 282.74,
+          "p": 0.98
+        },
+        {
+          "w": " our",
+          "start": 282.74,
+          "end": 283.22,
+          "p": 0.992
+        },
+        {
+          "w": " paper.",
+          "start": 283.22,
+          "end": 283.82,
+          "p": 0.993
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "start": 284.0,
+      "end": 292.36,
+      "text": "And we also released open source, the code and models and simultaneous output to facilitate",
+      "words": [
+        {
+          "w": " And",
+          "start": 284.0,
+          "end": 284.64,
+          "p": 0.684
+        },
+        {
+          "w": " we",
+          "start": 284.64,
+          "end": 285.06,
+          "p": 0.991
+        },
+        {
+          "w": " also",
+          "start": 285.06,
+          "end": 285.38,
+          "p": 0.99
+        },
+        {
+          "w": " released",
+          "start": 285.38,
+          "end": 285.74,
+          "p": 0.917
+        },
+        {
+          "w": " open",
+          "start": 285.74,
+          "end": 286.16,
+          "p": 0.894
+        },
+        {
+          "w": " source,",
+          "start": 286.16,
+          "end": 286.66,
+          "p": 0.737
+        },
+        {
+          "w": " the",
+          "start": 286.98,
+          "end": 287.38,
+          "p": 0.895
+        },
+        {
+          "w": " code",
+          "start": 287.38,
+          "end": 287.7,
+          "p": 0.992
+        },
+        {
+          "w": " and",
+          "start": 287.7,
+          "end": 288.16,
+          "p": 0.816
+        },
+        {
+          "w": " models",
+          "start": 288.16,
+          "end": 289.64,
+          "p": 0.682
+        },
+        {
+          "w": " and",
+          "start": 289.64,
+          "end": 290.24,
+          "p": 0.828
+        },
+        {
+          "w": " simultaneous",
+          "start": 290.24,
+          "end": 290.68,
+          "p": 0.983
+        },
+        {
+          "w": " output",
+          "start": 290.68,
+          "end": 291.24,
+          "p": 0.614
+        },
+        {
+          "w": " to",
+          "start": 291.24,
+          "end": 291.68,
+          "p": 0.946
+        },
+        {
+          "w": " facilitate",
+          "start": 291.68,
+          "end": 292.36,
+          "p": 0.988
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "start": 292.36,
+      "end": 294.5,
+      "text": "the reproducibility of our work.",
+      "words": [
+        {
+          "w": " the",
+          "start": 292.36,
+          "end": 292.72,
+          "p": 0.992
+        },
+        {
+          "w": " reproducibility",
+          "start": 292.72,
+          "end": 293.34,
+          "p": 0.998
+        },
+        {
+          "w": " of",
+          "start": 293.34,
+          "end": 293.84,
+          "p": 0.998
+        },
+        {
+          "w": " our",
+          "start": 293.84,
+          "end": 294.04,
+          "p": 0.999
+        },
+        {
+          "w": " work.",
+          "start": 294.04,
+          "end": 294.5,
+          "p": 0.989
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "start": 294.64,
+      "end": 295.7,
+      "text": "Thanks for your attention.",
+      "words": [
+        {
+          "w": " Thanks",
+          "start": 294.64,
+          "end": 295.12,
+          "p": 0.918
+        },
+        {
+          "w": " for",
+          "start": 295.12,
+          "end": 295.26,
+          "p": 0.998
+        },
+        {
+          "w": " your",
+          "start": 295.26,
+          "end": 295.42,
+          "p": 0.987
+        },
+        {
+          "w": " attention.",
+          "start": 295.42,
+          "end": 295.7,
+          "p": 0.998
+        }
+      ]
+    }
+  ]
+}

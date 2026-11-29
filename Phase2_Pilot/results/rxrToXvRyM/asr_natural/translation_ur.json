@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "stage": "translate",
+    "language": "Urdu",
+    "language_code": "urd_Arab",
+    "model": "facebook/nllb-200-distilled-600M",
+    "device": "cpu",
+    "config_hash": "e7c452e453",
+    "condition": "asr_natural",
+    "time": "2026-11-29 20:57:47"
+  },
+  "chunks": [
+    {
+      "index": 0,
+      "english_notes": "Marked Personas, Using Natural Language Prompts to Measure Stereotypes in Language Models.",
+      "translation": "نشان زد افراد، زبان کے ماڈل میں دقیانوسی تصورات کی پیمائش کے لئے قدرتی زبان کے اشارے کا استعمال کرتے ہوئے."
+    },
+    {
+      "index": 1,
+      "english_notes": "GPLM are a way to measure the number of people in a group.",
+      "translation": "جی پی ایل ایم ایک گروپ میں لوگوں کی تعداد کی پیمائش کا ایک طریقہ ہے."
+    },
+    {
+      "index": 2,
+      "english_notes": "Marked Words method uses to identify the words that distinguish marked and unmarked groups from marked ones.",
+      "translation": "نشان زد الفاظ کا طریقہ ایسے الفاظ کی نشاندہی کرنے کے لئے استعمال ہوتا ہے جو نشان زد اور غیر نشان زد گروپوں کو نشان زد گروپوں سے ممتاز کرتے ہیں۔"
+    },
+    {
+      "index": 3,
+      "english_notes": "We find that the generated personas have a much wider distribution of words than the human written ones.",
+      "translation": "ہم یہ دریافت کرتے ہیں کہ جنریٹڈ شخصیات میں انسانوں کے تحریری الفاظ سے کہیں زیادہ الفاظ کی تقسیم ہوتی ہے۔"
+    },
+    {
+      "index": 4,
+      "english_notes": "The word \"stylized\" is a very strong word for describing women of color.",
+      "translation": "\"اسٹیلیزڈ\" لفظ رنگین خواتین کے لئے ایک بہت ہی مضبوط لفظ ہے."
+    },
+    {
+      "index": 5,
+      "english_notes": "broader range of biases and harms.",
+      "translation": "تعصب اور نقصانات کی وسیع رینج۔"
+    },
+    {
+      "index": 6,
+      "english_notes": "I'm at ACL.",
+      "translation": "میں ACL میں ہوں."
+    }
+  ],
+  "notes": "نشان زد افراد، زبان کے ماڈل میں دقیانوسی تصورات کی پیمائش کے لئے قدرتی زبان کے اشارے کا استعمال کرتے ہوئے.\n\nجی پی ایل ایم ایک گروپ میں لوگوں کی تعداد کی پیمائش کا ایک طریقہ ہے.\n\nنشان زد الفاظ کا طریقہ ایسے الفاظ کی نشاندہی کرنے کے لئے استعمال ہوتا ہے جو نشان زد اور غیر نشان زد گروپوں کو نشان زد گروپوں سے ممتاز کرتے ہیں۔\n\nہم یہ دریافت کرتے ہیں کہ جنریٹڈ شخصیات میں انسانوں کے تحریری الفاظ سے کہیں زیادہ الفاظ کی تقسیم ہوتی ہے۔\n\n\"اسٹیلیزڈ\" لفظ رنگین خواتین کے لئے ایک بہت ہی مضبوط لفظ ہے.\n\nتعصب اور نقصانات کی وسیع رینج۔\n\nمیں ACL میں ہوں."
+}

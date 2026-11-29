@@ -1,0 +1,5364 @@
+{
+  "meta": {
+    "stage": "asr",
+    "model": "large-v3",
+    "language": "en",
+    "condition": "asr_natural",
+    "time": "2026-11-29 19:52:30"
+  },
+  "text": "Hi! Welcome to our presentation of dPLAIN, a new corpus for German text simplification on the document level and on the sentence level. My name is Regina Stodden and I will guide you through the first part of the presentation. Let's first define text simplification. Text simplification is a process of adapting a text to improve the text comprehension of it for a specific target group, as people with reading problems or non-native speakers. To train a text simplification model, we require parallel pairs of text, for example, of documents or sentences. In the example here, you can see a parallel aligned sentence pair of a complex German sentence and its translation into plain language. To simplify the sentence, different techniques are possible, as you can see in the example, such as lexical substitution, clause deletion, clause deletion reordering, or insertion of words. We now propose our new corpus dPLAIN, because in the recent years there were some problems with existing corpora. So, for example, these corpora here are too small to train a text simplification model on. The other three models, which are proposed in recent years, are all automatically aligned, which means they can be error-prone in their alignments. Therefore, we propose our new corpus dPLAIN, which is split into two subcorpora, dPLAIN and dPLAIN. dPLAIN APA and dPLAIN Web. dPLAIN APA is based on used texts. In dPLAIN APA, we aligned 483 documents all manually. It results in roughly 30,000-13,000 parallel sentence pairs. For dPLAIN Web, this corpus includes different domains and we also align all of these 750 documents on the one hand manually and on the other hand with automatic alignment methods. In total we result in 30,450 sentence pairs. We analyzed our sentence pairs a little bit more, for example on the type of simplification. As you can see here, the Bible texts are much stronger simplified than, for example, the news texts or language learner texts. On all levels, regarding, for example, lexical simplification, structural simplification, also overall level of simplification. Furthermore, you can see that our D-Plane corpus has a high variety of different simplification transformations. So for example, in the D-Plane API corpus, we have much more reorderings and word additions than we have in the D-Plane web corpus. On the other hand, in the web corpus, we have much more rephrasing. So let's now see what we can do with this corpus. Hello, I am Omar, and now I will talk about the use cases for our dataset D-Plane. So for the first use case, we can evaluate automatic alignment methods. In the recent years, there has been a lot of alignment methods, but in the context of machine translations, where we have two parallel documents written in different languages, and we want to extract alignments of sentences in both documents. But in our use case, we are trying to extract alignments between sentences of two parallel documents, having the same language, having the same content, but they are on a different complexity levels. And now, as we have our dataset D-Plane, which have manually aligned sentences, we can use these sentences as gold standard alignments to evaluate some of the proposed alignment methods. And we did some adaptations to the proposed methods, and we have published all these adaptations and the codes to run our experiments in the paper. At the end, we concluded that the best alignment, automatic alignment method to use for German text simplification is the method of mass align. And you can also find the code to run this method on your own documents in the paper. The second use case that we showed in our paper is a case of automatic text simplification by fine tuning language models to produce a simplified text from the complex input text. We have fine tuned two different models. We have fine tuned the model of long in part to produce document level simplifications. And we also fine tuned the normal base long, the normal base in part to produce sentence level simplifications. You can also find all the checkpoints and you can look into more details at the scores and the evaluation metrics of our experiments in the paper. We concluded that this basic fine tuning, could produce or could get scores better than the baseline scores. And we propose those results as a benchmark, a base benchmark for the problem of automatic text simplification in the future. Thank you so much for your attention. And we hope to meet all of you during the conference. Thank you.",
+  "segments": [
+    {
+      "id": 1,
+      "start": 0.66,
+      "end": 6.76,
+      "text": "Hi! Welcome to our presentation of dPLAIN, a new corpus for German text simplification",
+      "words": [
+        {
+          "w": " Hi!",
+          "start": 0.66,
+          "end": 1.08,
+          "p": 0.921
+        },
+        {
+          "w": " Welcome",
+          "start": 1.34,
+          "end": 1.96,
+          "p": 0.985
+        },
+        {
+          "w": " to",
+          "start": 1.96,
+          "end": 2.28,
+          "p": 0.998
+        },
+        {
+          "w": " our",
+          "start": 2.28,
+          "end": 2.54,
+          "p": 0.957
+        },
+        {
+          "w": " presentation",
+          "start": 2.54,
+          "end": 3.1,
+          "p": 0.993
+        },
+        {
+          "w": " of",
+          "start": 3.1,
+          "end": 3.6,
+          "p": 0.982
+        },
+        {
+          "w": " dPLAIN,",
+          "start": 3.6,
+          "end": 4.12,
+          "p": 0.552
+        },
+        {
+          "w": " a",
+          "start": 4.24,
+          "end": 4.7,
+          "p": 0.979
+        },
+        {
+          "w": " new",
+          "start": 4.7,
+          "end": 4.9,
+          "p": 0.997
+        },
+        {
+          "w": " corpus",
+          "start": 4.9,
+          "end": 5.32,
+          "p": 0.99
+        },
+        {
+          "w": " for",
+          "start": 5.32,
+          "end": 5.66,
+          "p": 0.992
+        },
+        {
+          "w": " German",
+          "start": 5.66,
+          "end": 5.94,
+          "p": 0.986
+        },
+        {
+          "w": " text",
+          "start": 5.94,
+          "end": 6.26,
+          "p": 0.868
+        },
+        {
+          "w": " simplification",
+          "start": 6.26,
+          "end": 6.76,
+          "p": 0.895
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 7.15,
+      "end": 10.08,
+      "text": "on the document level and on the sentence level.",
+      "words": [
+        {
+          "w": " on",
+          "start": 7.15,
+          "end": 7.46,
+          "p": 0.948
+        },
+        {
+          "w": " the",
+          "start": 7.46,
+          "end": 7.64,
+          "p": 0.994
+        },
+        {
+          "w": " document",
+          "start": 7.64,
+          "end": 7.92,
+          "p": 0.974
+        },
+        {
+          "w": " level",
+          "start": 7.92,
+          "end": 8.26,
+          "p": 0.92
+        },
+        {
+          "w": " and",
+          "start": 8.26,
+          "end": 8.98,
+          "p": 0.96
+        },
+        {
+          "w": " on",
+          "start": 8.98,
+          "end": 9.32,
+          "p": 0.949
+        },
+        {
+          "w": " the",
+          "start": 9.32,
+          "end": 9.5,
+          "p": 0.993
+        },
+        {
+          "w": " sentence",
+          "start": 9.5,
+          "end": 9.78,
+          "p": 0.997
+        },
+        {
+          "w": " level.",
+          "start": 9.78,
+          "end": 10.08,
+          "p": 0.995
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start": 11.47,
+      "end": 14.88,
+      "text": "My name is Regina Stodden and I will guide you through the first part of the",
+      "words": [
+        {
+          "w": " My",
+          "start": 11.47,
+          "end": 11.78,
+          "p": 0.99
+        },
+        {
+          "w": " name",
+          "start": 11.78,
+          "end": 12.06,
+          "p": 0.997
+        },
+        {
+          "w": " is",
+          "start": 12.06,
+          "end": 12.24,
+          "p": 0.998
+        },
+        {
+          "w": " Regina",
+          "start": 12.24,
+          "end": 12.52,
+          "p": 0.991
+        },
+        {
+          "w": " Stodden",
+          "start": 12.52,
+          "end": 12.9,
+          "p": 0.846
+        },
+        {
+          "w": " and",
+          "start": 12.9,
+          "end": 13.14,
+          "p": 0.781
+        },
+        {
+          "w": " I",
+          "start": 13.14,
+          "end": 13.26,
+          "p": 0.98
+        },
+        {
+          "w": " will",
+          "start": 13.26,
+          "end": 13.42,
+          "p": 0.992
+        },
+        {
+          "w": " guide",
+          "start": 13.42,
+          "end": 13.62,
+          "p": 0.998
+        },
+        {
+          "w": " you",
+          "start": 13.62,
+          "end": 13.74,
+          "p": 0.997
+        },
+        {
+          "w": " through",
+          "start": 13.74,
+          "end": 13.92,
+          "p": 0.995
+        },
+        {
+          "w": " the",
+          "start": 13.92,
+          "end": 14.08,
+          "p": 0.996
+        },
+        {
+          "w": " first",
+          "start": 14.08,
+          "end": 14.28,
+          "p": 0.997
+        },
+        {
+          "w": " part",
+          "start": 14.28,
+          "end": 14.5,
+          "p": 0.999
+        },
+        {
+          "w": " of",
+          "start": 14.5,
+          "end": 14.72,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 14.72,
+          "end": 14.88,
+          "p": 0.979
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "start": 14.88,
+      "end": 19.99,
+      "text": "presentation. Let's first define text simplification.",
+      "words": [
+        {
+          "w": " presentation.",
+          "start": 14.88,
+          "end": 15.66,
+          "p": 0.996
+        },
+        {
+          "w": " Let's",
+          "start": 18.05,
+          "end": 18.67,
+          "p": 0.986
+        },
+        {
+          "w": " first",
+          "start": 18.67,
+          "end": 18.85,
+          "p": 0.98
+        },
+        {
+          "w": " define",
+          "start": 18.85,
+          "end": 19.11,
+          "p": 0.996
+        },
+        {
+          "w": " text",
+          "start": 19.11,
+          "end": 19.43,
+          "p": 0.928
+        },
+        {
+          "w": " simplification.",
+          "start": 19.43,
+          "end": 19.99,
+          "p": 0.989
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "start": 21.39,
+      "end": 26.85,
+      "text": "Text simplification is a process of adapting a text to improve the text comprehension of it",
+      "words": [
+        {
+          "w": " Text",
+          "start": 21.39,
+          "end": 22.01,
+          "p": 0.992
+        },
+        {
+          "w": " simplification",
+          "start": 22.01,
+          "end": 22.53,
+          "p": 0.985
+        },
+        {
+          "w": " is",
+          "start": 22.53,
+          "end": 22.93,
+          "p": 0.998
+        },
+        {
+          "w": " a",
+          "start": 22.93,
+          "end": 23.01,
+          "p": 0.83
+        },
+        {
+          "w": " process",
+          "start": 23.01,
+          "end": 23.35,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 23.35,
+          "end": 23.75,
+          "p": 0.997
+        },
+        {
+          "w": " adapting",
+          "start": 23.75,
+          "end": 24.19,
+          "p": 0.992
+        },
+        {
+          "w": " a",
+          "start": 24.19,
+          "end": 24.47,
+          "p": 0.995
+        },
+        {
+          "w": " text",
+          "start": 24.47,
+          "end": 24.75,
+          "p": 1.0
+        },
+        {
+          "w": " to",
+          "start": 24.75,
+          "end": 25.09,
+          "p": 0.992
+        },
+        {
+          "w": " improve",
+          "start": 25.09,
+          "end": 25.37,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 25.37,
+          "end": 25.65,
+          "p": 0.997
+        },
+        {
+          "w": " text",
+          "start": 25.65,
+          "end": 25.87,
+          "p": 0.994
+        },
+        {
+          "w": " comprehension",
+          "start": 25.87,
+          "end": 26.25,
+          "p": 0.996
+        },
+        {
+          "w": " of",
+          "start": 26.25,
+          "end": 26.65,
+          "p": 0.986
+        },
+        {
+          "w": " it",
+          "start": 26.65,
+          "end": 26.85,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "start": 26.85,
+      "end": 31.71,
+      "text": "for a specific target group, as people with reading problems or non-native speakers.",
+      "words": [
+        {
+          "w": " for",
+          "start": 26.85,
+          "end": 27.29,
+          "p": 0.98
+        },
+        {
+          "w": " a",
+          "start": 27.29,
+          "end": 27.39,
+          "p": 0.984
+        },
+        {
+          "w": " specific",
+          "start": 27.39,
+          "end": 27.79,
+          "p": 0.997
+        },
+        {
+          "w": " target",
+          "start": 27.79,
+          "end": 28.23,
+          "p": 0.992
+        },
+        {
+          "w": " group,",
+          "start": 28.23,
+          "end": 28.57,
+          "p": 0.997
+        },
+        {
+          "w": " as",
+          "start": 28.71,
+          "end": 29.45,
+          "p": 0.952
+        },
+        {
+          "w": " people",
+          "start": 29.45,
+          "end": 29.77,
+          "p": 0.986
+        },
+        {
+          "w": " with",
+          "start": 29.77,
+          "end": 30.03,
+          "p": 0.994
+        },
+        {
+          "w": " reading",
+          "start": 30.03,
+          "end": 30.25,
+          "p": 0.995
+        },
+        {
+          "w": " problems",
+          "start": 30.25,
+          "end": 30.67,
+          "p": 0.997
+        },
+        {
+          "w": " or",
+          "start": 30.67,
+          "end": 31.01,
+          "p": 0.894
+        },
+        {
+          "w": " non",
+          "start": 31.01,
+          "end": 31.19,
+          "p": 0.99
+        },
+        {
+          "w": "-native",
+          "start": 31.19,
+          "end": 31.43,
+          "p": 0.985
+        },
+        {
+          "w": " speakers.",
+          "start": 31.43,
+          "end": 31.71,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "start": 32.71,
+      "end": 37.07,
+      "text": "To train a text simplification model, we require parallel pairs of text,",
+      "words": [
+        {
+          "w": " To",
+          "start": 32.71,
+          "end": 33.03,
+          "p": 0.947
+        },
+        {
+          "w": " train",
+          "start": 33.03,
+          "end": 33.33,
+          "p": 0.992
+        },
+        {
+          "w": " a",
+          "start": 33.33,
+          "end": 33.45,
+          "p": 0.981
+        },
+        {
+          "w": " text",
+          "start": 33.45,
+          "end": 33.67,
+          "p": 0.919
+        },
+        {
+          "w": " simplification",
+          "start": 33.67,
+          "end": 34.07,
+          "p": 0.783
+        },
+        {
+          "w": " model,",
+          "start": 34.07,
+          "end": 34.53,
+          "p": 0.952
+        },
+        {
+          "w": " we",
+          "start": 34.75,
+          "end": 35.11,
+          "p": 0.994
+        },
+        {
+          "w": " require",
+          "start": 35.11,
+          "end": 35.47,
+          "p": 0.975
+        },
+        {
+          "w": " parallel",
+          "start": 35.47,
+          "end": 36.13,
+          "p": 0.946
+        },
+        {
+          "w": " pairs",
+          "start": 36.13,
+          "end": 36.41,
+          "p": 0.994
+        },
+        {
+          "w": " of",
+          "start": 36.41,
+          "end": 36.77,
+          "p": 0.995
+        },
+        {
+          "w": " text,",
+          "start": 36.77,
+          "end": 37.07,
+          "p": 0.839
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "start": 37.23,
+      "end": 43.51,
+      "text": "for example, of documents or sentences. In the example here, you can see a parallel",
+      "words": [
+        {
+          "w": " for",
+          "start": 37.23,
+          "end": 37.57,
+          "p": 0.85
+        },
+        {
+          "w": " example,",
+          "start": 37.57,
+          "end": 38.09,
+          "p": 0.986
+        },
+        {
+          "w": " of",
+          "start": 38.19,
+          "end": 38.89,
+          "p": 0.794
+        },
+        {
+          "w": " documents",
+          "start": 38.89,
+          "end": 39.59,
+          "p": 0.978
+        },
+        {
+          "w": " or",
+          "start": 39.59,
+          "end": 40.01,
+          "p": 0.97
+        },
+        {
+          "w": " sentences.",
+          "start": 40.01,
+          "end": 40.41,
+          "p": 0.998
+        },
+        {
+          "w": " In",
+          "start": 40.81,
+          "end": 41.41,
+          "p": 0.98
+        },
+        {
+          "w": " the",
+          "start": 41.41,
+          "end": 41.55,
+          "p": 0.98
+        },
+        {
+          "w": " example",
+          "start": 41.55,
+          "end": 41.83,
+          "p": 0.997
+        },
+        {
+          "w": " here,",
+          "start": 41.83,
+          "end": 42.19,
+          "p": 0.968
+        },
+        {
+          "w": " you",
+          "start": 42.31,
+          "end": 42.71,
+          "p": 0.992
+        },
+        {
+          "w": " can",
+          "start": 42.71,
+          "end": 42.87,
+          "p": 0.997
+        },
+        {
+          "w": " see",
+          "start": 42.87,
+          "end": 43.11,
+          "p": 0.999
+        },
+        {
+          "w": " a",
+          "start": 43.11,
+          "end": 43.21,
+          "p": 0.991
+        },
+        {
+          "w": " parallel",
+          "start": 43.21,
+          "end": 43.51,
+          "p": 0.991
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "start": 43.51,
+      "end": 48.79,
+      "text": "aligned sentence pair of a complex German sentence and its translation into plain language.",
+      "words": [
+        {
+          "w": " aligned",
+          "start": 43.51,
+          "end": 43.83,
+          "p": 0.674
+        },
+        {
+          "w": " sentence",
+          "start": 43.83,
+          "end": 44.13,
+          "p": 0.991
+        },
+        {
+          "w": " pair",
+          "start": 44.13,
+          "end": 44.51,
+          "p": 0.982
+        },
+        {
+          "w": " of",
+          "start": 44.51,
+          "end": 44.81,
+          "p": 0.993
+        },
+        {
+          "w": " a",
+          "start": 44.81,
+          "end": 44.93,
+          "p": 0.997
+        },
+        {
+          "w": " complex",
+          "start": 44.93,
+          "end": 45.25,
+          "p": 0.997
+        },
+        {
+          "w": " German",
+          "start": 45.25,
+          "end": 45.55,
+          "p": 0.977
+        },
+        {
+          "w": " sentence",
+          "start": 45.55,
+          "end": 46.05,
+          "p": 0.997
+        },
+        {
+          "w": " and",
+          "start": 46.05,
+          "end": 46.61,
+          "p": 0.979
+        },
+        {
+          "w": " its",
+          "start": 46.61,
+          "end": 46.81,
+          "p": 0.938
+        },
+        {
+          "w": " translation",
+          "start": 46.81,
+          "end": 47.19,
+          "p": 0.968
+        },
+        {
+          "w": " into",
+          "start": 47.19,
+          "end": 48.17,
+          "p": 0.993
+        },
+        {
+          "w": " plain",
+          "start": 48.17,
+          "end": 48.43,
+          "p": 0.988
+        },
+        {
+          "w": " language.",
+          "start": 48.43,
+          "end": 48.79,
+          "p": 0.994
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "start": 49.99,
+      "end": 54.15,
+      "text": "To simplify the sentence, different techniques are possible, as you can see in the example,",
+      "words": [
+        {
+          "w": " To",
+          "start": 49.99,
+          "end": 50.31,
+          "p": 0.998
+        },
+        {
+          "w": " simplify",
+          "start": 50.31,
+          "end": 50.79,
+          "p": 0.997
+        },
+        {
+          "w": " the",
+          "start": 50.79,
+          "end": 51.01,
+          "p": 0.993
+        },
+        {
+          "w": " sentence,",
+          "start": 51.01,
+          "end": 51.31,
+          "p": 0.995
+        },
+        {
+          "w": " different",
+          "start": 51.45,
+          "end": 51.75,
+          "p": 0.997
+        },
+        {
+          "w": " techniques",
+          "start": 51.75,
+          "end": 52.15,
+          "p": 0.989
+        },
+        {
+          "w": " are",
+          "start": 52.15,
+          "end": 52.47,
+          "p": 0.997
+        },
+        {
+          "w": " possible,",
+          "start": 52.47,
+          "end": 52.77,
+          "p": 0.999
+        },
+        {
+          "w": " as",
+          "start": 52.99,
+          "end": 53.21,
+          "p": 0.976
+        },
+        {
+          "w": " you",
+          "start": 53.21,
+          "end": 53.29,
+          "p": 0.995
+        },
+        {
+          "w": " can",
+          "start": 53.29,
+          "end": 53.43,
+          "p": 0.998
+        },
+        {
+          "w": " see",
+          "start": 53.43,
+          "end": 53.59,
+          "p": 0.999
+        },
+        {
+          "w": " in",
+          "start": 53.59,
+          "end": 53.75,
+          "p": 0.998
+        },
+        {
+          "w": " the",
+          "start": 53.75,
+          "end": 53.81,
+          "p": 0.981
+        },
+        {
+          "w": " example,",
+          "start": 53.81,
+          "end": 54.15,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "start": 54.79,
+      "end": 62.03,
+      "text": "such as lexical substitution, clause deletion, clause deletion reordering, or insertion of",
+      "words": [
+        {
+          "w": " such",
+          "start": 54.79,
+          "end": 55.11,
+          "p": 0.999
+        },
+        {
+          "w": " as",
+          "start": 55.11,
+          "end": 55.39,
+          "p": 1.0
+        },
+        {
+          "w": " lexical",
+          "start": 55.39,
+          "end": 55.83,
+          "p": 0.992
+        },
+        {
+          "w": " substitution,",
+          "start": 55.83,
+          "end": 56.25,
+          "p": 0.996
+        },
+        {
+          "w": " clause",
+          "start": 56.89,
+          "end": 57.93,
+          "p": 0.498
+        },
+        {
+          "w": " deletion,",
+          "start": 57.93,
+          "end": 58.61,
+          "p": 0.993
+        },
+        {
+          "w": " clause",
+          "start": 58.63,
+          "end": 59.39,
+          "p": 0.926
+        },
+        {
+          "w": " deletion",
+          "start": 59.39,
+          "end": 59.93,
+          "p": 0.999
+        },
+        {
+          "w": " reordering,",
+          "start": 59.93,
+          "end": 60.59,
+          "p": 0.986
+        },
+        {
+          "w": " or",
+          "start": 60.69,
+          "end": 61.29,
+          "p": 0.998
+        },
+        {
+          "w": " insertion",
+          "start": 61.29,
+          "end": 61.89,
+          "p": 0.997
+        },
+        {
+          "w": " of",
+          "start": 61.89,
+          "end": 62.03,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "start": 62.03,
+      "end": 62.23,
+      "text": "words.",
+      "words": [
+        {
+          "w": " words.",
+          "start": 62.03,
+          "end": 62.23,
+          "p": 0.367
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "start": 62.35,
+      "end": 70.96,
+      "text": "We now propose our new corpus dPLAIN, because in the recent years there were some problems with",
+      "words": [
+        {
+          "w": " We",
+          "start": 62.35,
+          "end": 63.29,
+          "p": 0.751
+        },
+        {
+          "w": " now",
+          "start": 65.24,
+          "end": 65.44,
+          "p": 0.958
+        },
+        {
+          "w": " propose",
+          "start": 65.44,
+          "end": 66.06,
+          "p": 0.985
+        },
+        {
+          "w": " our",
+          "start": 66.06,
+          "end": 66.3,
+          "p": 0.976
+        },
+        {
+          "w": " new",
+          "start": 66.3,
+          "end": 66.5,
+          "p": 0.981
+        },
+        {
+          "w": " corpus",
+          "start": 66.5,
+          "end": 66.9,
+          "p": 0.947
+        },
+        {
+          "w": " dPLAIN,",
+          "start": 66.9,
+          "end": 67.5,
+          "p": 0.349
+        },
+        {
+          "w": " because",
+          "start": 67.62,
+          "end": 68.66,
+          "p": 0.982
+        },
+        {
+          "w": " in",
+          "start": 68.66,
+          "end": 68.96,
+          "p": 0.985
+        },
+        {
+          "w": " the",
+          "start": 68.96,
+          "end": 69.06,
+          "p": 0.869
+        },
+        {
+          "w": " recent",
+          "start": 69.06,
+          "end": 69.32,
+          "p": 0.991
+        },
+        {
+          "w": " years",
+          "start": 69.32,
+          "end": 69.66,
+          "p": 0.998
+        },
+        {
+          "w": " there",
+          "start": 69.66,
+          "end": 70.12,
+          "p": 0.84
+        },
+        {
+          "w": " were",
+          "start": 70.12,
+          "end": 70.26,
+          "p": 0.983
+        },
+        {
+          "w": " some",
+          "start": 70.26,
+          "end": 70.46,
+          "p": 0.97
+        },
+        {
+          "w": " problems",
+          "start": 70.46,
+          "end": 70.78,
+          "p": 0.998
+        },
+        {
+          "w": " with",
+          "start": 70.78,
+          "end": 70.96,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "start": 70.96,
+      "end": 77.28,
+      "text": "existing corpora. So, for example, these corpora here are too small to train a text simplification",
+      "words": [
+        {
+          "w": " existing",
+          "start": 70.96,
+          "end": 71.28,
+          "p": 0.944
+        },
+        {
+          "w": " corpora.",
+          "start": 71.28,
+          "end": 71.82,
+          "p": 0.881
+        },
+        {
+          "w": " So,",
+          "start": 72.02,
+          "end": 72.58,
+          "p": 0.716
+        },
+        {
+          "w": " for",
+          "start": 72.6,
+          "end": 72.78,
+          "p": 0.992
+        },
+        {
+          "w": " example,",
+          "start": 72.78,
+          "end": 73.18,
+          "p": 0.998
+        },
+        {
+          "w": " these",
+          "start": 73.18,
+          "end": 73.38,
+          "p": 0.978
+        },
+        {
+          "w": " corpora",
+          "start": 73.38,
+          "end": 73.92,
+          "p": 0.971
+        },
+        {
+          "w": " here",
+          "start": 73.92,
+          "end": 74.14,
+          "p": 0.855
+        },
+        {
+          "w": " are",
+          "start": 74.14,
+          "end": 74.94,
+          "p": 0.972
+        },
+        {
+          "w": " too",
+          "start": 74.94,
+          "end": 75.18,
+          "p": 0.996
+        },
+        {
+          "w": " small",
+          "start": 75.18,
+          "end": 75.62,
+          "p": 0.999
+        },
+        {
+          "w": " to",
+          "start": 75.62,
+          "end": 76.06,
+          "p": 0.993
+        },
+        {
+          "w": " train",
+          "start": 76.06,
+          "end": 76.46,
+          "p": 0.947
+        },
+        {
+          "w": " a",
+          "start": 76.46,
+          "end": 76.58,
+          "p": 0.817
+        },
+        {
+          "w": " text",
+          "start": 76.58,
+          "end": 76.78,
+          "p": 0.128
+        },
+        {
+          "w": " simplification",
+          "start": 76.78,
+          "end": 77.28,
+          "p": 0.684
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "start": 77.28,
+      "end": 82.9,
+      "text": "model on. The other three models, which are proposed in recent years, are all automatically",
+      "words": [
+        {
+          "w": " model",
+          "start": 77.28,
+          "end": 77.64,
+          "p": 0.994
+        },
+        {
+          "w": " on.",
+          "start": 77.64,
+          "end": 77.88,
+          "p": 0.965
+        },
+        {
+          "w": " The",
+          "start": 78.84,
+          "end": 79.4,
+          "p": 0.994
+        },
+        {
+          "w": " other",
+          "start": 79.4,
+          "end": 79.6,
+          "p": 0.986
+        },
+        {
+          "w": " three",
+          "start": 79.6,
+          "end": 79.82,
+          "p": 0.933
+        },
+        {
+          "w": " models,",
+          "start": 79.82,
+          "end": 80.18,
+          "p": 0.992
+        },
+        {
+          "w": " which",
+          "start": 80.28,
+          "end": 80.5,
+          "p": 0.999
+        },
+        {
+          "w": " are",
+          "start": 80.5,
+          "end": 80.58,
+          "p": 0.61
+        },
+        {
+          "w": " proposed",
+          "start": 80.58,
+          "end": 80.92,
+          "p": 0.997
+        },
+        {
+          "w": " in",
+          "start": 80.92,
+          "end": 81.14,
+          "p": 0.999
+        },
+        {
+          "w": " recent",
+          "start": 81.14,
+          "end": 81.34,
+          "p": 0.99
+        },
+        {
+          "w": " years,",
+          "start": 81.34,
+          "end": 81.68,
+          "p": 1.0
+        },
+        {
+          "w": " are",
+          "start": 81.78,
+          "end": 82.12,
+          "p": 0.993
+        },
+        {
+          "w": " all",
+          "start": 82.12,
+          "end": 82.4,
+          "p": 0.981
+        },
+        {
+          "w": " automatically",
+          "start": 82.4,
+          "end": 82.9,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "start": 82.9,
+      "end": 89.66,
+      "text": "aligned, which means they can be error-prone in their alignments. Therefore, we propose",
+      "words": [
+        {
+          "w": " aligned,",
+          "start": 82.9,
+          "end": 83.34,
+          "p": 0.993
+        },
+        {
+          "w": " which",
+          "start": 83.62,
+          "end": 84.0,
+          "p": 0.997
+        },
+        {
+          "w": " means",
+          "start": 84.0,
+          "end": 84.22,
+          "p": 0.998
+        },
+        {
+          "w": " they",
+          "start": 84.22,
+          "end": 84.62,
+          "p": 0.936
+        },
+        {
+          "w": " can",
+          "start": 84.62,
+          "end": 84.8,
+          "p": 0.996
+        },
+        {
+          "w": " be",
+          "start": 84.8,
+          "end": 85.0,
+          "p": 0.996
+        },
+        {
+          "w": " error",
+          "start": 85.0,
+          "end": 85.26,
+          "p": 0.937
+        },
+        {
+          "w": "-prone",
+          "start": 85.26,
+          "end": 85.9,
+          "p": 0.876
+        },
+        {
+          "w": " in",
+          "start": 85.9,
+          "end": 86.18,
+          "p": 0.99
+        },
+        {
+          "w": " their",
+          "start": 86.18,
+          "end": 86.52,
+          "p": 0.997
+        },
+        {
+          "w": " alignments.",
+          "start": 86.52,
+          "end": 87.06,
+          "p": 0.832
+        },
+        {
+          "w": " Therefore,",
+          "start": 88.42,
+          "end": 88.98,
+          "p": 0.997
+        },
+        {
+          "w": " we",
+          "start": 89.08,
+          "end": 89.32,
+          "p": 0.999
+        },
+        {
+          "w": " propose",
+          "start": 89.32,
+          "end": 89.66,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "start": 90.16,
+      "end": 94.28,
+      "text": "our new corpus dPLAIN, which is split into two subcorpora, dPLAIN and dPLAIN.",
+      "words": [
+        {
+          "w": " our",
+          "start": 90.16,
+          "end": 90.44,
+          "p": 0.998
+        },
+        {
+          "w": " new",
+          "start": 90.44,
+          "end": 90.68,
+          "p": 0.997
+        },
+        {
+          "w": " corpus",
+          "start": 90.68,
+          "end": 91.1,
+          "p": 0.994
+        },
+        {
+          "w": " dPLAIN,",
+          "start": 91.1,
+          "end": 91.62,
+          "p": 0.988
+        },
+        {
+          "w": " which",
+          "start": 91.68,
+          "end": 92.18,
+          "p": 0.999
+        },
+        {
+          "w": " is",
+          "start": 92.18,
+          "end": 92.3,
+          "p": 0.998
+        },
+        {
+          "w": " split",
+          "start": 92.3,
+          "end": 92.48,
+          "p": 0.998
+        },
+        {
+          "w": " into",
+          "start": 92.48,
+          "end": 92.72,
+          "p": 0.997
+        },
+        {
+          "w": " two",
+          "start": 92.72,
+          "end": 92.98,
+          "p": 0.992
+        },
+        {
+          "w": " subcorpora,",
+          "start": 92.98,
+          "end": 93.74,
+          "p": 0.819
+        },
+        {
+          "w": " dPLAIN",
+          "start": 93.86,
+          "end": 94.28,
+          "p": 0.982
+        },
+        {
+          "w": " and",
+          "start": 94.28,
+          "end": 94.28,
+          "p": 0.127
+        },
+        {
+          "w": " dPLAIN.",
+          "start": 94.28,
+          "end": 94.28,
+          "p": 0.856
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "start": 94.3,
+      "end": 99.32,
+      "text": "dPLAIN APA and dPLAIN Web. dPLAIN APA is based on used texts.",
+      "words": [
+        {
+          "w": " dPLAIN",
+          "start": 94.3,
+          "end": 94.4,
+          "p": 0.304
+        },
+        {
+          "w": " APA",
+          "start": 94.4,
+          "end": 94.9,
+          "p": 0.626
+        },
+        {
+          "w": " and",
+          "start": 94.9,
+          "end": 95.14,
+          "p": 0.678
+        },
+        {
+          "w": " dPLAIN",
+          "start": 95.14,
+          "end": 95.84,
+          "p": 0.995
+        },
+        {
+          "w": " Web.",
+          "start": 95.84,
+          "end": 96.02,
+          "p": 0.437
+        },
+        {
+          "w": " dPLAIN",
+          "start": 96.28,
+          "end": 97.18,
+          "p": 0.99
+        },
+        {
+          "w": " APA",
+          "start": 97.18,
+          "end": 97.72,
+          "p": 0.989
+        },
+        {
+          "w": " is",
+          "start": 97.72,
+          "end": 97.96,
+          "p": 0.981
+        },
+        {
+          "w": " based",
+          "start": 97.96,
+          "end": 98.42,
+          "p": 0.99
+        },
+        {
+          "w": " on",
+          "start": 98.42,
+          "end": 98.72,
+          "p": 0.998
+        },
+        {
+          "w": " used",
+          "start": 98.72,
+          "end": 98.92,
+          "p": 0.342
+        },
+        {
+          "w": " texts.",
+          "start": 98.92,
+          "end": 99.32,
+          "p": 0.872
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "start": 101.11,
+      "end": 108.74,
+      "text": "In dPLAIN APA, we aligned 483 documents all manually. It results in",
+      "words": [
+        {
+          "w": " In",
+          "start": 101.11,
+          "end": 101.56,
+          "p": 0.948
+        },
+        {
+          "w": " dPLAIN",
+          "start": 101.56,
+          "end": 102.46,
+          "p": 0.992
+        },
+        {
+          "w": " APA,",
+          "start": 102.46,
+          "end": 102.96,
+          "p": 0.992
+        },
+        {
+          "w": " we",
+          "start": 102.96,
+          "end": 103.4,
+          "p": 0.994
+        },
+        {
+          "w": " aligned",
+          "start": 103.4,
+          "end": 103.66,
+          "p": 0.881
+        },
+        {
+          "w": " 483",
+          "start": 103.66,
+          "end": 104.82,
+          "p": 0.992
+        },
+        {
+          "w": " documents",
+          "start": 104.82,
+          "end": 105.48,
+          "p": 0.984
+        },
+        {
+          "w": " all",
+          "start": 105.48,
+          "end": 106.32,
+          "p": 0.647
+        },
+        {
+          "w": " manually.",
+          "start": 106.32,
+          "end": 106.82,
+          "p": 0.992
+        },
+        {
+          "w": " It",
+          "start": 107.12,
+          "end": 108.0,
+          "p": 0.886
+        },
+        {
+          "w": " results",
+          "start": 108.0,
+          "end": 108.36,
+          "p": 0.983
+        },
+        {
+          "w": " in",
+          "start": 108.36,
+          "end": 108.74,
+          "p": 0.988
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "start": 108.74,
+      "end": 113.42,
+      "text": "roughly 30,000-13,000 parallel sentence pairs.",
+      "words": [
+        {
+          "w": " roughly",
+          "start": 108.74,
+          "end": 109.38,
+          "p": 0.965
+        },
+        {
+          "w": " 30",
+          "start": 109.38,
+          "end": 110.0,
+          "p": 0.92
+        },
+        {
+          "w": ",000",
+          "start": 110.0,
+          "end": 110.6,
+          "p": 0.851
+        },
+        {
+          "w": "-13",
+          "start": 110.6,
+          "end": 111.08,
+          "p": 0.612
+        },
+        {
+          "w": ",000",
+          "start": 111.08,
+          "end": 112.0,
+          "p": 0.989
+        },
+        {
+          "w": " parallel",
+          "start": 112.0,
+          "end": 112.64,
+          "p": 0.903
+        },
+        {
+          "w": " sentence",
+          "start": 112.64,
+          "end": 113.02,
+          "p": 0.978
+        },
+        {
+          "w": " pairs.",
+          "start": 113.02,
+          "end": 113.42,
+          "p": 0.995
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "start": 115.75,
+      "end": 124.5,
+      "text": "For dPLAIN Web, this corpus includes different domains and we also align all of these 750 documents",
+      "words": [
+        {
+          "w": " For",
+          "start": 115.75,
+          "end": 116.2,
+          "p": 0.983
+        },
+        {
+          "w": " dPLAIN",
+          "start": 116.2,
+          "end": 116.78,
+          "p": 0.997
+        },
+        {
+          "w": " Web,",
+          "start": 116.78,
+          "end": 117.0,
+          "p": 0.964
+        },
+        {
+          "w": " this",
+          "start": 117.16,
+          "end": 117.96,
+          "p": 0.917
+        },
+        {
+          "w": " corpus",
+          "start": 117.96,
+          "end": 118.32,
+          "p": 0.996
+        },
+        {
+          "w": " includes",
+          "start": 118.32,
+          "end": 118.58,
+          "p": 0.844
+        },
+        {
+          "w": " different",
+          "start": 118.58,
+          "end": 119.2,
+          "p": 0.988
+        },
+        {
+          "w": " domains",
+          "start": 119.2,
+          "end": 119.72,
+          "p": 0.99
+        },
+        {
+          "w": " and",
+          "start": 119.72,
+          "end": 120.5,
+          "p": 0.498
+        },
+        {
+          "w": " we",
+          "start": 120.5,
+          "end": 120.7,
+          "p": 0.989
+        },
+        {
+          "w": " also",
+          "start": 120.7,
+          "end": 121.02,
+          "p": 0.981
+        },
+        {
+          "w": " align",
+          "start": 121.02,
+          "end": 121.3,
+          "p": 0.481
+        },
+        {
+          "w": " all",
+          "start": 121.3,
+          "end": 121.64,
+          "p": 0.993
+        },
+        {
+          "w": " of",
+          "start": 121.64,
+          "end": 121.82,
+          "p": 0.964
+        },
+        {
+          "w": " these",
+          "start": 121.82,
+          "end": 122.02,
+          "p": 0.973
+        },
+        {
+          "w": " 750",
+          "start": 122.02,
+          "end": 122.9,
+          "p": 0.976
+        },
+        {
+          "w": " documents",
+          "start": 122.9,
+          "end": 124.5,
+          "p": 0.981
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "start": 124.5,
+      "end": 130.02,
+      "text": "on the one hand manually and on the other hand with automatic alignment methods.",
+      "words": [
+        {
+          "w": " on",
+          "start": 124.5,
+          "end": 125.16,
+          "p": 0.21
+        },
+        {
+          "w": " the",
+          "start": 125.16,
+          "end": 125.94,
+          "p": 0.974
+        },
+        {
+          "w": " one",
+          "start": 125.94,
+          "end": 126.12,
+          "p": 0.992
+        },
+        {
+          "w": " hand",
+          "start": 126.12,
+          "end": 126.38,
+          "p": 0.998
+        },
+        {
+          "w": " manually",
+          "start": 126.38,
+          "end": 126.72,
+          "p": 0.889
+        },
+        {
+          "w": " and",
+          "start": 126.72,
+          "end": 127.16,
+          "p": 0.776
+        },
+        {
+          "w": " on",
+          "start": 127.16,
+          "end": 127.32,
+          "p": 0.98
+        },
+        {
+          "w": " the",
+          "start": 127.32,
+          "end": 127.46,
+          "p": 0.999
+        },
+        {
+          "w": " other",
+          "start": 127.46,
+          "end": 127.68,
+          "p": 0.999
+        },
+        {
+          "w": " hand",
+          "start": 127.68,
+          "end": 127.9,
+          "p": 0.982
+        },
+        {
+          "w": " with",
+          "start": 127.9,
+          "end": 128.32,
+          "p": 0.965
+        },
+        {
+          "w": " automatic",
+          "start": 128.32,
+          "end": 129.14,
+          "p": 0.963
+        },
+        {
+          "w": " alignment",
+          "start": 129.14,
+          "end": 129.54,
+          "p": 0.995
+        },
+        {
+          "w": " methods.",
+          "start": 129.54,
+          "end": 130.02,
+          "p": 0.978
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "start": 131.12,
+      "end": 135.48,
+      "text": "In total we result in 30,450 sentence pairs.",
+      "words": [
+        {
+          "w": " In",
+          "start": 131.12,
+          "end": 131.76,
+          "p": 0.948
+        },
+        {
+          "w": " total",
+          "start": 131.76,
+          "end": 132.04,
+          "p": 0.996
+        },
+        {
+          "w": " we",
+          "start": 132.04,
+          "end": 132.24,
+          "p": 0.61
+        },
+        {
+          "w": " result",
+          "start": 132.24,
+          "end": 132.6,
+          "p": 0.931
+        },
+        {
+          "w": " in",
+          "start": 132.6,
+          "end": 132.98,
+          "p": 0.996
+        },
+        {
+          "w": " 30",
+          "start": 132.98,
+          "end": 133.42,
+          "p": 0.949
+        },
+        {
+          "w": ",450",
+          "start": 133.42,
+          "end": 134.08,
+          "p": 0.801
+        },
+        {
+          "w": " sentence",
+          "start": 134.08,
+          "end": 135.14,
+          "p": 0.99
+        },
+        {
+          "w": " pairs.",
+          "start": 135.14,
+          "end": 135.48,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "start": 137.16,
+      "end": 142.86,
+      "text": "We analyzed our sentence pairs a little bit more, for example on the type of simplification.",
+      "words": [
+        {
+          "w": " We",
+          "start": 137.16,
+          "end": 137.8,
+          "p": 0.949
+        },
+        {
+          "w": " analyzed",
+          "start": 137.8,
+          "end": 138.18,
+          "p": 0.731
+        },
+        {
+          "w": " our",
+          "start": 138.18,
+          "end": 138.44,
+          "p": 0.98
+        },
+        {
+          "w": " sentence",
+          "start": 138.44,
+          "end": 138.82,
+          "p": 0.992
+        },
+        {
+          "w": " pairs",
+          "start": 138.82,
+          "end": 139.42,
+          "p": 0.988
+        },
+        {
+          "w": " a",
+          "start": 139.42,
+          "end": 139.64,
+          "p": 0.993
+        },
+        {
+          "w": " little",
+          "start": 139.64,
+          "end": 139.78,
+          "p": 0.993
+        },
+        {
+          "w": " bit",
+          "start": 139.78,
+          "end": 139.94,
+          "p": 0.984
+        },
+        {
+          "w": " more,",
+          "start": 139.94,
+          "end": 140.2,
+          "p": 0.999
+        },
+        {
+          "w": " for",
+          "start": 140.32,
+          "end": 140.72,
+          "p": 0.219
+        },
+        {
+          "w": " example",
+          "start": 140.72,
+          "end": 141.24,
+          "p": 0.997
+        },
+        {
+          "w": " on",
+          "start": 141.24,
+          "end": 141.64,
+          "p": 0.772
+        },
+        {
+          "w": " the",
+          "start": 141.64,
+          "end": 141.94,
+          "p": 0.99
+        },
+        {
+          "w": " type",
+          "start": 141.94,
+          "end": 142.22,
+          "p": 0.973
+        },
+        {
+          "w": " of",
+          "start": 142.22,
+          "end": 142.38,
+          "p": 0.992
+        },
+        {
+          "w": " simplification.",
+          "start": 142.38,
+          "end": 142.86,
+          "p": 0.708
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "start": 143.52,
+      "end": 146.76,
+      "text": "As you can see here, the Bible texts are much",
+      "words": [
+        {
+          "w": " As",
+          "start": 143.52,
+          "end": 144.16,
+          "p": 0.986
+        },
+        {
+          "w": " you",
+          "start": 144.16,
+          "end": 144.28,
+          "p": 0.991
+        },
+        {
+          "w": " can",
+          "start": 144.28,
+          "end": 144.42,
+          "p": 0.997
+        },
+        {
+          "w": " see",
+          "start": 144.42,
+          "end": 144.66,
+          "p": 0.999
+        },
+        {
+          "w": " here,",
+          "start": 144.66,
+          "end": 144.94,
+          "p": 0.98
+        },
+        {
+          "w": " the",
+          "start": 145.12,
+          "end": 145.48,
+          "p": 0.986
+        },
+        {
+          "w": " Bible",
+          "start": 145.48,
+          "end": 145.78,
+          "p": 0.774
+        },
+        {
+          "w": " texts",
+          "start": 145.78,
+          "end": 146.04,
+          "p": 0.912
+        },
+        {
+          "w": " are",
+          "start": 146.04,
+          "end": 146.44,
+          "p": 0.992
+        },
+        {
+          "w": " much",
+          "start": 146.44,
+          "end": 146.76,
+          "p": 0.992
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "start": 147.3,
+      "end": 154.06,
+      "text": "stronger simplified than, for example, the news texts or language learner texts. On all levels,",
+      "words": [
+        {
+          "w": " stronger",
+          "start": 147.3,
+          "end": 147.7,
+          "p": 0.97
+        },
+        {
+          "w": " simplified",
+          "start": 147.7,
+          "end": 148.0,
+          "p": 0.816
+        },
+        {
+          "w": " than,",
+          "start": 148.0,
+          "end": 149.06,
+          "p": 0.943
+        },
+        {
+          "w": " for",
+          "start": 149.08,
+          "end": 149.18,
+          "p": 0.996
+        },
+        {
+          "w": " example,",
+          "start": 149.18,
+          "end": 149.58,
+          "p": 0.998
+        },
+        {
+          "w": " the",
+          "start": 149.58,
+          "end": 149.78,
+          "p": 0.963
+        },
+        {
+          "w": " news",
+          "start": 149.78,
+          "end": 150.0,
+          "p": 0.855
+        },
+        {
+          "w": " texts",
+          "start": 150.0,
+          "end": 150.22,
+          "p": 0.55
+        },
+        {
+          "w": " or",
+          "start": 150.22,
+          "end": 150.9,
+          "p": 0.837
+        },
+        {
+          "w": " language",
+          "start": 150.9,
+          "end": 151.2,
+          "p": 0.154
+        },
+        {
+          "w": " learner",
+          "start": 151.2,
+          "end": 151.62,
+          "p": 0.921
+        },
+        {
+          "w": " texts.",
+          "start": 151.62,
+          "end": 151.98,
+          "p": 0.99
+        },
+        {
+          "w": " On",
+          "start": 152.8,
+          "end": 153.44,
+          "p": 0.988
+        },
+        {
+          "w": " all",
+          "start": 153.44,
+          "end": 153.7,
+          "p": 0.995
+        },
+        {
+          "w": " levels,",
+          "start": 153.7,
+          "end": 154.06,
+          "p": 0.897
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "start": 154.5,
+      "end": 156.54,
+      "text": "regarding, for example, lexical simplification,",
+      "words": [
+        {
+          "w": " regarding,",
+          "start": 154.5,
+          "end": 154.86,
+          "p": 0.921
+        },
+        {
+          "w": " for",
+          "start": 154.96,
+          "end": 155.14,
+          "p": 0.996
+        },
+        {
+          "w": " example,",
+          "start": 155.14,
+          "end": 155.52,
+          "p": 0.999
+        },
+        {
+          "w": " lexical",
+          "start": 155.52,
+          "end": 156.04,
+          "p": 0.986
+        },
+        {
+          "w": " simplification,",
+          "start": 156.04,
+          "end": 156.54,
+          "p": 0.911
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "start": 156.84,
+      "end": 157.74,
+      "text": "structural simplification,",
+      "words": [
+        {
+          "w": " structural",
+          "start": 156.84,
+          "end": 157.14,
+          "p": 0.706
+        },
+        {
+          "w": " simplification,",
+          "start": 157.14,
+          "end": 157.74,
+          "p": 0.996
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "start": 157.92,
+      "end": 159.8,
+      "text": "also overall level of simplification.",
+      "words": [
+        {
+          "w": " also",
+          "start": 157.92,
+          "end": 158.38,
+          "p": 0.402
+        },
+        {
+          "w": " overall",
+          "start": 158.38,
+          "end": 158.7,
+          "p": 0.558
+        },
+        {
+          "w": " level",
+          "start": 158.7,
+          "end": 159.12,
+          "p": 0.982
+        },
+        {
+          "w": " of",
+          "start": 159.12,
+          "end": 159.3,
+          "p": 0.991
+        },
+        {
+          "w": " simplification.",
+          "start": 159.3,
+          "end": 159.8,
+          "p": 0.996
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "start": 162.37,
+      "end": 165.21,
+      "text": "Furthermore, you can see that our D-Plane corpus",
+      "words": [
+        {
+          "w": " Furthermore,",
+          "start": 162.37,
+          "end": 162.89,
+          "p": 0.949
+        },
+        {
+          "w": " you",
+          "start": 163.09,
+          "end": 163.21,
+          "p": 0.996
+        },
+        {
+          "w": " can",
+          "start": 163.21,
+          "end": 163.35,
+          "p": 0.999
+        },
+        {
+          "w": " see",
+          "start": 163.35,
+          "end": 163.59,
+          "p": 0.999
+        },
+        {
+          "w": " that",
+          "start": 163.59,
+          "end": 163.87,
+          "p": 0.992
+        },
+        {
+          "w": " our",
+          "start": 163.87,
+          "end": 164.19,
+          "p": 0.99
+        },
+        {
+          "w": " D",
+          "start": 164.19,
+          "end": 164.57,
+          "p": 0.234
+        },
+        {
+          "w": "-Plane",
+          "start": 164.57,
+          "end": 164.79,
+          "p": 0.672
+        },
+        {
+          "w": " corpus",
+          "start": 164.79,
+          "end": 165.21,
+          "p": 0.964
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "start": 165.89,
+      "end": 167.01,
+      "text": "has a high variety",
+      "words": [
+        {
+          "w": " has",
+          "start": 165.89,
+          "end": 166.15,
+          "p": 0.987
+        },
+        {
+          "w": " a",
+          "start": 166.15,
+          "end": 166.41,
+          "p": 0.844
+        },
+        {
+          "w": " high",
+          "start": 166.41,
+          "end": 166.71,
+          "p": 0.995
+        },
+        {
+          "w": " variety",
+          "start": 166.71,
+          "end": 167.01,
+          "p": 0.554
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "start": 167.01,
+      "end": 169.27,
+      "text": "of different simplification transformations.",
+      "words": [
+        {
+          "w": " of",
+          "start": 167.01,
+          "end": 167.67,
+          "p": 0.999
+        },
+        {
+          "w": " different",
+          "start": 167.67,
+          "end": 168.23,
+          "p": 0.98
+        },
+        {
+          "w": " simplification",
+          "start": 168.23,
+          "end": 168.75,
+          "p": 0.994
+        },
+        {
+          "w": " transformations.",
+          "start": 168.75,
+          "end": 169.27,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "start": 169.97,
+      "end": 172.69,
+      "text": "So for example, in the D-Plane API corpus,",
+      "words": [
+        {
+          "w": " So",
+          "start": 169.97,
+          "end": 170.49,
+          "p": 0.88
+        },
+        {
+          "w": " for",
+          "start": 170.49,
+          "end": 170.75,
+          "p": 0.429
+        },
+        {
+          "w": " example,",
+          "start": 170.75,
+          "end": 171.23,
+          "p": 0.999
+        },
+        {
+          "w": " in",
+          "start": 171.27,
+          "end": 171.47,
+          "p": 0.997
+        },
+        {
+          "w": " the",
+          "start": 171.47,
+          "end": 171.57,
+          "p": 0.997
+        },
+        {
+          "w": " D",
+          "start": 171.57,
+          "end": 171.73,
+          "p": 0.982
+        },
+        {
+          "w": "-Plane",
+          "start": 171.73,
+          "end": 171.95,
+          "p": 0.997
+        },
+        {
+          "w": " API",
+          "start": 171.95,
+          "end": 172.11,
+          "p": 0.985
+        },
+        {
+          "w": " corpus,",
+          "start": 172.11,
+          "end": 172.69,
+          "p": 0.987
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "start": 172.87,
+      "end": 175.59,
+      "text": "we have much more reorderings and word additions",
+      "words": [
+        {
+          "w": " we",
+          "start": 172.87,
+          "end": 173.19,
+          "p": 0.997
+        },
+        {
+          "w": " have",
+          "start": 173.19,
+          "end": 173.33,
+          "p": 0.999
+        },
+        {
+          "w": " much",
+          "start": 173.33,
+          "end": 173.61,
+          "p": 0.997
+        },
+        {
+          "w": " more",
+          "start": 173.61,
+          "end": 173.87,
+          "p": 0.998
+        },
+        {
+          "w": " reorderings",
+          "start": 173.87,
+          "end": 174.59,
+          "p": 0.985
+        },
+        {
+          "w": " and",
+          "start": 174.59,
+          "end": 175.09,
+          "p": 0.976
+        },
+        {
+          "w": " word",
+          "start": 175.09,
+          "end": 175.33,
+          "p": 0.909
+        },
+        {
+          "w": " additions",
+          "start": 175.33,
+          "end": 175.59,
+          "p": 0.963
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "start": 175.59,
+      "end": 177.79,
+      "text": "than we have in the D-Plane web corpus.",
+      "words": [
+        {
+          "w": " than",
+          "start": 175.59,
+          "end": 176.25,
+          "p": 0.956
+        },
+        {
+          "w": " we",
+          "start": 176.25,
+          "end": 176.45,
+          "p": 0.998
+        },
+        {
+          "w": " have",
+          "start": 176.45,
+          "end": 176.69,
+          "p": 1.0
+        },
+        {
+          "w": " in",
+          "start": 176.69,
+          "end": 176.89,
+          "p": 0.972
+        },
+        {
+          "w": " the",
+          "start": 176.89,
+          "end": 177.01,
+          "p": 0.996
+        },
+        {
+          "w": " D",
+          "start": 177.01,
+          "end": 177.11,
+          "p": 0.99
+        },
+        {
+          "w": "-Plane",
+          "start": 177.11,
+          "end": 177.27,
+          "p": 0.997
+        },
+        {
+          "w": " web",
+          "start": 177.27,
+          "end": 177.45,
+          "p": 0.591
+        },
+        {
+          "w": " corpus.",
+          "start": 177.45,
+          "end": 177.79,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "start": 178.35,
+      "end": 180.27,
+      "text": "On the other hand, in the web corpus,",
+      "words": [
+        {
+          "w": " On",
+          "start": 178.35,
+          "end": 178.87,
+          "p": 0.998
+        },
+        {
+          "w": " the",
+          "start": 178.87,
+          "end": 178.99,
+          "p": 1.0
+        },
+        {
+          "w": " other",
+          "start": 178.99,
+          "end": 179.19,
+          "p": 1.0
+        },
+        {
+          "w": " hand,",
+          "start": 179.19,
+          "end": 179.49,
+          "p": 0.997
+        },
+        {
+          "w": " in",
+          "start": 179.51,
+          "end": 179.61,
+          "p": 0.997
+        },
+        {
+          "w": " the",
+          "start": 179.61,
+          "end": 179.71,
+          "p": 0.999
+        },
+        {
+          "w": " web",
+          "start": 179.71,
+          "end": 179.91,
+          "p": 0.99
+        },
+        {
+          "w": " corpus,",
+          "start": 179.91,
+          "end": 180.27,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "start": 180.39,
+      "end": 181.75,
+      "text": "we have much more rephrasing.",
+      "words": [
+        {
+          "w": " we",
+          "start": 180.39,
+          "end": 180.55,
+          "p": 0.999
+        },
+        {
+          "w": " have",
+          "start": 180.55,
+          "end": 180.69,
+          "p": 1.0
+        },
+        {
+          "w": " much",
+          "start": 180.69,
+          "end": 180.93,
+          "p": 0.998
+        },
+        {
+          "w": " more",
+          "start": 180.93,
+          "end": 181.19,
+          "p": 0.998
+        },
+        {
+          "w": " rephrasing.",
+          "start": 181.19,
+          "end": 181.75,
+          "p": 0.846
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "start": 183.83,
+      "end": 187.05,
+      "text": "So let's now see what we can do with this corpus.",
+      "words": [
+        {
+          "w": " So",
+          "start": 183.83,
+          "end": 184.35,
+          "p": 0.992
+        },
+        {
+          "w": " let's",
+          "start": 184.35,
+          "end": 184.63,
+          "p": 0.983
+        },
+        {
+          "w": " now",
+          "start": 184.63,
+          "end": 184.77,
+          "p": 0.995
+        },
+        {
+          "w": " see",
+          "start": 184.77,
+          "end": 185.01,
+          "p": 0.999
+        },
+        {
+          "w": " what",
+          "start": 185.01,
+          "end": 185.21,
+          "p": 0.997
+        },
+        {
+          "w": " we",
+          "start": 185.21,
+          "end": 185.41,
+          "p": 0.999
+        },
+        {
+          "w": " can",
+          "start": 185.41,
+          "end": 185.61,
+          "p": 0.999
+        },
+        {
+          "w": " do",
+          "start": 185.61,
+          "end": 186.23,
+          "p": 1.0
+        },
+        {
+          "w": " with",
+          "start": 186.23,
+          "end": 186.53,
+          "p": 0.999
+        },
+        {
+          "w": " this",
+          "start": 186.53,
+          "end": 186.67,
+          "p": 0.953
+        },
+        {
+          "w": " corpus.",
+          "start": 186.67,
+          "end": 187.05,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "start": 187.85,
+      "end": 189.27,
+      "text": "Hello, I am Omar,",
+      "words": [
+        {
+          "w": " Hello,",
+          "start": 187.85,
+          "end": 188.41,
+          "p": 0.827
+        },
+        {
+          "w": " I",
+          "start": 188.49,
+          "end": 188.87,
+          "p": 0.971
+        },
+        {
+          "w": " am",
+          "start": 188.87,
+          "end": 189.03,
+          "p": 0.754
+        },
+        {
+          "w": " Omar,",
+          "start": 189.03,
+          "end": 189.27,
+          "p": 0.923
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "start": 189.41,
+      "end": 191.55,
+      "text": "and now I will talk about the use cases",
+      "words": [
+        {
+          "w": " and",
+          "start": 189.41,
+          "end": 189.67,
+          "p": 0.983
+        },
+        {
+          "w": " now",
+          "start": 189.67,
+          "end": 189.93,
+          "p": 0.989
+        },
+        {
+          "w": " I",
+          "start": 189.93,
+          "end": 190.19,
+          "p": 0.966
+        },
+        {
+          "w": " will",
+          "start": 190.19,
+          "end": 190.35,
+          "p": 0.981
+        },
+        {
+          "w": " talk",
+          "start": 190.35,
+          "end": 190.57,
+          "p": 0.997
+        },
+        {
+          "w": " about",
+          "start": 190.57,
+          "end": 190.87,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 190.87,
+          "end": 191.07,
+          "p": 0.986
+        },
+        {
+          "w": " use",
+          "start": 191.07,
+          "end": 191.27,
+          "p": 0.981
+        },
+        {
+          "w": " cases",
+          "start": 191.27,
+          "end": 191.55,
+          "p": 0.965
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "start": 191.55,
+      "end": 193.41,
+      "text": "for our dataset D-Plane.",
+      "words": [
+        {
+          "w": " for",
+          "start": 191.55,
+          "end": 191.87,
+          "p": 0.992
+        },
+        {
+          "w": " our",
+          "start": 191.87,
+          "end": 192.19,
+          "p": 0.994
+        },
+        {
+          "w": " dataset",
+          "start": 192.19,
+          "end": 192.61,
+          "p": 0.857
+        },
+        {
+          "w": " D",
+          "start": 192.61,
+          "end": 193.11,
+          "p": 0.394
+        },
+        {
+          "w": "-Plane.",
+          "start": 193.11,
+          "end": 193.41,
+          "p": 0.568
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "start": 193.89,
+      "end": 195.43,
+      "text": "So for the first use case,",
+      "words": [
+        {
+          "w": " So",
+          "start": 193.89,
+          "end": 194.17,
+          "p": 0.86
+        },
+        {
+          "w": " for",
+          "start": 194.17,
+          "end": 194.41,
+          "p": 0.685
+        },
+        {
+          "w": " the",
+          "start": 194.41,
+          "end": 194.53,
+          "p": 0.999
+        },
+        {
+          "w": " first",
+          "start": 194.53,
+          "end": 194.79,
+          "p": 0.997
+        },
+        {
+          "w": " use",
+          "start": 194.79,
+          "end": 195.07,
+          "p": 0.99
+        },
+        {
+          "w": " case,",
+          "start": 195.07,
+          "end": 195.43,
+          "p": 0.995
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "start": 195.65,
+      "end": 199.33,
+      "text": "we can evaluate automatic alignment methods.",
+      "words": [
+        {
+          "w": " we",
+          "start": 195.65,
+          "end": 196.31,
+          "p": 0.99
+        },
+        {
+          "w": " can",
+          "start": 196.31,
+          "end": 196.55,
+          "p": 0.999
+        },
+        {
+          "w": " evaluate",
+          "start": 196.55,
+          "end": 197.03,
+          "p": 0.998
+        },
+        {
+          "w": " automatic",
+          "start": 197.03,
+          "end": 198.31,
+          "p": 0.94
+        },
+        {
+          "w": " alignment",
+          "start": 198.31,
+          "end": 198.87,
+          "p": 0.998
+        },
+        {
+          "w": " methods.",
+          "start": 198.87,
+          "end": 199.33,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "start": 200.19,
+      "end": 201.45,
+      "text": "In the recent years,",
+      "words": [
+        {
+          "w": " In",
+          "start": 200.19,
+          "end": 200.75,
+          "p": 0.993
+        },
+        {
+          "w": " the",
+          "start": 200.75,
+          "end": 200.89,
+          "p": 0.884
+        },
+        {
+          "w": " recent",
+          "start": 200.89,
+          "end": 201.13,
+          "p": 0.999
+        },
+        {
+          "w": " years,",
+          "start": 201.13,
+          "end": 201.45,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "start": 201.57,
+      "end": 203.57,
+      "text": "there has been a lot of alignment methods,",
+      "words": [
+        {
+          "w": " there",
+          "start": 201.57,
+          "end": 201.71,
+          "p": 0.999
+        },
+        {
+          "w": " has",
+          "start": 201.71,
+          "end": 201.89,
+          "p": 0.927
+        },
+        {
+          "w": " been",
+          "start": 201.89,
+          "end": 202.15,
+          "p": 1.0
+        },
+        {
+          "w": " a",
+          "start": 202.15,
+          "end": 202.29,
+          "p": 0.998
+        },
+        {
+          "w": " lot",
+          "start": 202.29,
+          "end": 202.51,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 202.51,
+          "end": 202.67,
+          "p": 0.999
+        },
+        {
+          "w": " alignment",
+          "start": 202.67,
+          "end": 203.07,
+          "p": 0.998
+        },
+        {
+          "w": " methods,",
+          "start": 203.07,
+          "end": 203.57,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "start": 204.07,
+      "end": 206.27,
+      "text": "but in the context of machine translations,",
+      "words": [
+        {
+          "w": " but",
+          "start": 204.07,
+          "end": 204.35,
+          "p": 0.998
+        },
+        {
+          "w": " in",
+          "start": 204.35,
+          "end": 204.51,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 204.51,
+          "end": 204.61,
+          "p": 1.0
+        },
+        {
+          "w": " context",
+          "start": 204.61,
+          "end": 205.01,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 205.01,
+          "end": 205.27,
+          "p": 1.0
+        },
+        {
+          "w": " machine",
+          "start": 205.27,
+          "end": 205.69,
+          "p": 0.995
+        },
+        {
+          "w": " translations,",
+          "start": 205.69,
+          "end": 206.27,
+          "p": 0.99
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "start": 206.87,
+      "end": 209.17,
+      "text": "where we have two parallel documents",
+      "words": [
+        {
+          "w": " where",
+          "start": 206.87,
+          "end": 207.43,
+          "p": 0.998
+        },
+        {
+          "w": " we",
+          "start": 207.43,
+          "end": 207.73,
+          "p": 0.992
+        },
+        {
+          "w": " have",
+          "start": 207.73,
+          "end": 208.05,
+          "p": 1.0
+        },
+        {
+          "w": " two",
+          "start": 208.05,
+          "end": 208.33,
+          "p": 0.995
+        },
+        {
+          "w": " parallel",
+          "start": 208.33,
+          "end": 208.77,
+          "p": 0.989
+        },
+        {
+          "w": " documents",
+          "start": 208.77,
+          "end": 209.17,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "start": 209.17,
+      "end": 211.05,
+      "text": "written in different languages,",
+      "words": [
+        {
+          "w": " written",
+          "start": 209.17,
+          "end": 209.77,
+          "p": 0.995
+        },
+        {
+          "w": " in",
+          "start": 209.77,
+          "end": 210.19,
+          "p": 1.0
+        },
+        {
+          "w": " different",
+          "start": 210.19,
+          "end": 210.57,
+          "p": 0.999
+        },
+        {
+          "w": " languages,",
+          "start": 210.57,
+          "end": 211.05,
+          "p": 0.993
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "start": 211.23,
+      "end": 214.45,
+      "text": "and we want to extract alignments of sentences",
+      "words": [
+        {
+          "w": " and",
+          "start": 211.23,
+          "end": 211.71,
+          "p": 0.998
+        },
+        {
+          "w": " we",
+          "start": 211.71,
+          "end": 211.83,
+          "p": 1.0
+        },
+        {
+          "w": " want",
+          "start": 211.83,
+          "end": 212.03,
+          "p": 1.0
+        },
+        {
+          "w": " to",
+          "start": 212.03,
+          "end": 212.21,
+          "p": 1.0
+        },
+        {
+          "w": " extract",
+          "start": 212.21,
+          "end": 212.69,
+          "p": 0.999
+        },
+        {
+          "w": " alignments",
+          "start": 212.69,
+          "end": 213.63,
+          "p": 0.993
+        },
+        {
+          "w": " of",
+          "start": 213.63,
+          "end": 213.91,
+          "p": 1.0
+        },
+        {
+          "w": " sentences",
+          "start": 213.91,
+          "end": 214.45,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "start": 215.03,
+      "end": 216.01,
+      "text": "in both documents.",
+      "words": [
+        {
+          "w": " in",
+          "start": 215.03,
+          "end": 215.31,
+          "p": 0.997
+        },
+        {
+          "w": " both",
+          "start": 215.31,
+          "end": 215.53,
+          "p": 0.832
+        },
+        {
+          "w": " documents.",
+          "start": 215.53,
+          "end": 216.01,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "start": 216.21,
+      "end": 217.57,
+      "text": "But in our use case,",
+      "words": [
+        {
+          "w": " But",
+          "start": 216.21,
+          "end": 216.63,
+          "p": 0.998
+        },
+        {
+          "w": " in",
+          "start": 216.63,
+          "end": 216.79,
+          "p": 0.998
+        },
+        {
+          "w": " our",
+          "start": 216.79,
+          "end": 216.97,
+          "p": 1.0
+        },
+        {
+          "w": " use",
+          "start": 216.97,
+          "end": 217.21,
+          "p": 0.999
+        },
+        {
+          "w": " case,",
+          "start": 217.21,
+          "end": 217.57,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "start": 218.39,
+      "end": 221.53,
+      "text": "we are trying to extract alignments",
+      "words": [
+        {
+          "w": " we",
+          "start": 218.39,
+          "end": 219.15,
+          "p": 0.802
+        },
+        {
+          "w": " are",
+          "start": 219.15,
+          "end": 219.35,
+          "p": 0.995
+        },
+        {
+          "w": " trying",
+          "start": 219.35,
+          "end": 219.73,
+          "p": 0.999
+        },
+        {
+          "w": " to",
+          "start": 219.73,
+          "end": 220.13,
+          "p": 1.0
+        },
+        {
+          "w": " extract",
+          "start": 220.13,
+          "end": 220.73,
+          "p": 0.997
+        },
+        {
+          "w": " alignments",
+          "start": 220.73,
+          "end": 221.53,
+          "p": 0.996
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "start": 221.53,
+      "end": 224.57,
+      "text": "between sentences of two parallel documents,",
+      "words": [
+        {
+          "w": " between",
+          "start": 221.53,
+          "end": 221.89,
+          "p": 0.999
+        },
+        {
+          "w": " sentences",
+          "start": 221.89,
+          "end": 222.59,
+          "p": 0.998
+        },
+        {
+          "w": " of",
+          "start": 222.59,
+          "end": 223.01,
+          "p": 0.997
+        },
+        {
+          "w": " two",
+          "start": 223.01,
+          "end": 223.63,
+          "p": 0.986
+        },
+        {
+          "w": " parallel",
+          "start": 223.63,
+          "end": 224.15,
+          "p": 0.991
+        },
+        {
+          "w": " documents,",
+          "start": 224.15,
+          "end": 224.57,
+          "p": 0.994
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "start": 224.91,
+      "end": 227.89,
+      "text": "having the same language, having the same content,",
+      "words": [
+        {
+          "w": " having",
+          "start": 224.91,
+          "end": 225.49,
+          "p": 0.997
+        },
+        {
+          "w": " the",
+          "start": 225.49,
+          "end": 225.73,
+          "p": 1.0
+        },
+        {
+          "w": " same",
+          "start": 225.73,
+          "end": 225.95,
+          "p": 0.999
+        },
+        {
+          "w": " language,",
+          "start": 225.95,
+          "end": 226.35,
+          "p": 0.998
+        },
+        {
+          "w": " having",
+          "start": 226.57,
+          "end": 227.09,
+          "p": 0.995
+        },
+        {
+          "w": " the",
+          "start": 227.09,
+          "end": 227.29,
+          "p": 1.0
+        },
+        {
+          "w": " same",
+          "start": 227.29,
+          "end": 227.45,
+          "p": 1.0
+        },
+        {
+          "w": " content,",
+          "start": 227.45,
+          "end": 227.89,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "start": 228.41,
+      "end": 231.19,
+      "text": "but they are on a different complexity levels.",
+      "words": [
+        {
+          "w": " but",
+          "start": 228.41,
+          "end": 228.79,
+          "p": 0.998
+        },
+        {
+          "w": " they",
+          "start": 228.79,
+          "end": 229.53,
+          "p": 0.986
+        },
+        {
+          "w": " are",
+          "start": 229.53,
+          "end": 229.73,
+          "p": 0.997
+        },
+        {
+          "w": " on",
+          "start": 229.73,
+          "end": 229.97,
+          "p": 0.992
+        },
+        {
+          "w": " a",
+          "start": 229.97,
+          "end": 230.05,
+          "p": 0.782
+        },
+        {
+          "w": " different",
+          "start": 230.05,
+          "end": 230.31,
+          "p": 0.999
+        },
+        {
+          "w": " complexity",
+          "start": 230.31,
+          "end": 230.85,
+          "p": 0.998
+        },
+        {
+          "w": " levels.",
+          "start": 230.85,
+          "end": 231.19,
+          "p": 0.802
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "start": 232.13,
+      "end": 234.87,
+      "text": "And now, as we have our dataset D-Plane,",
+      "words": [
+        {
+          "w": " And",
+          "start": 232.13,
+          "end": 232.51,
+          "p": 0.918
+        },
+        {
+          "w": " now,",
+          "start": 232.51,
+          "end": 232.81,
+          "p": 0.99
+        },
+        {
+          "w": " as",
+          "start": 232.85,
+          "end": 233.01,
+          "p": 0.998
+        },
+        {
+          "w": " we",
+          "start": 233.01,
+          "end": 233.13,
+          "p": 1.0
+        },
+        {
+          "w": " have",
+          "start": 233.13,
+          "end": 233.49,
+          "p": 1.0
+        },
+        {
+          "w": " our",
+          "start": 233.49,
+          "end": 233.75,
+          "p": 0.998
+        },
+        {
+          "w": " dataset",
+          "start": 233.75,
+          "end": 234.15,
+          "p": 0.885
+        },
+        {
+          "w": " D",
+          "start": 234.15,
+          "end": 234.53,
+          "p": 0.416
+        },
+        {
+          "w": "-Plane,",
+          "start": 234.53,
+          "end": 234.87,
+          "p": 0.587
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "start": 234.97,
+      "end": 238.05,
+      "text": "which have manually aligned sentences,",
+      "words": [
+        {
+          "w": " which",
+          "start": 234.97,
+          "end": 235.19,
+          "p": 0.997
+        },
+        {
+          "w": " have",
+          "start": 235.19,
+          "end": 235.43,
+          "p": 0.895
+        },
+        {
+          "w": " manually",
+          "start": 235.43,
+          "end": 236.37,
+          "p": 0.989
+        },
+        {
+          "w": " aligned",
+          "start": 236.37,
+          "end": 237.31,
+          "p": 0.957
+        },
+        {
+          "w": " sentences,",
+          "start": 237.31,
+          "end": 238.05,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "start": 238.45,
+      "end": 242.87,
+      "text": "we can use these sentences as gold standard alignments",
+      "words": [
+        {
+          "w": " we",
+          "start": 238.45,
+          "end": 239.35,
+          "p": 0.993
+        },
+        {
+          "w": " can",
+          "start": 239.35,
+          "end": 239.57,
+          "p": 1.0
+        },
+        {
+          "w": " use",
+          "start": 239.57,
+          "end": 239.85,
+          "p": 1.0
+        },
+        {
+          "w": " these",
+          "start": 239.85,
+          "end": 240.13,
+          "p": 0.977
+        },
+        {
+          "w": " sentences",
+          "start": 240.13,
+          "end": 240.67,
+          "p": 0.998
+        },
+        {
+          "w": " as",
+          "start": 240.67,
+          "end": 241.17,
+          "p": 0.995
+        },
+        {
+          "w": " gold",
+          "start": 241.17,
+          "end": 241.47,
+          "p": 0.946
+        },
+        {
+          "w": " standard",
+          "start": 241.47,
+          "end": 241.89,
+          "p": 0.955
+        },
+        {
+          "w": " alignments",
+          "start": 241.89,
+          "end": 242.87,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "start": 242.87,
+      "end": 246.91,
+      "text": "to evaluate some of the proposed alignment methods.",
+      "words": [
+        {
+          "w": " to",
+          "start": 242.87,
+          "end": 243.37,
+          "p": 0.923
+        },
+        {
+          "w": " evaluate",
+          "start": 243.37,
+          "end": 243.75,
+          "p": 0.999
+        },
+        {
+          "w": " some",
+          "start": 243.75,
+          "end": 244.21,
+          "p": 0.999
+        },
+        {
+          "w": " of",
+          "start": 244.21,
+          "end": 244.41,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 244.41,
+          "end": 244.53,
+          "p": 0.999
+        },
+        {
+          "w": " proposed",
+          "start": 244.53,
+          "end": 244.97,
+          "p": 0.999
+        },
+        {
+          "w": " alignment",
+          "start": 244.97,
+          "end": 246.43,
+          "p": 0.992
+        },
+        {
+          "w": " methods.",
+          "start": 246.43,
+          "end": 246.91,
+          "p": 0.996
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "start": 248.03,
+      "end": 251.47,
+      "text": "And we did some adaptations to the proposed methods,",
+      "words": [
+        {
+          "w": " And",
+          "start": 248.03,
+          "end": 248.67,
+          "p": 0.181
+        },
+        {
+          "w": " we",
+          "start": 248.67,
+          "end": 249.07,
+          "p": 0.92
+        },
+        {
+          "w": " did",
+          "start": 249.07,
+          "end": 249.27,
+          "p": 0.984
+        },
+        {
+          "w": " some",
+          "start": 249.27,
+          "end": 249.43,
+          "p": 0.996
+        },
+        {
+          "w": " adaptations",
+          "start": 249.43,
+          "end": 249.93,
+          "p": 0.981
+        },
+        {
+          "w": " to",
+          "start": 249.93,
+          "end": 250.47,
+          "p": 0.984
+        },
+        {
+          "w": " the",
+          "start": 250.47,
+          "end": 250.61,
+          "p": 0.994
+        },
+        {
+          "w": " proposed",
+          "start": 250.61,
+          "end": 250.99,
+          "p": 0.996
+        },
+        {
+          "w": " methods,",
+          "start": 250.99,
+          "end": 251.47,
+          "p": 0.969
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "start": 251.75,
+      "end": 254.25,
+      "text": "and we have published all these adaptations",
+      "words": [
+        {
+          "w": " and",
+          "start": 251.75,
+          "end": 252.09,
+          "p": 0.951
+        },
+        {
+          "w": " we",
+          "start": 252.09,
+          "end": 252.31,
+          "p": 0.986
+        },
+        {
+          "w": " have",
+          "start": 252.31,
+          "end": 252.45,
+          "p": 0.972
+        },
+        {
+          "w": " published",
+          "start": 252.45,
+          "end": 252.89,
+          "p": 0.995
+        },
+        {
+          "w": " all",
+          "start": 252.89,
+          "end": 253.17,
+          "p": 0.99
+        },
+        {
+          "w": " these",
+          "start": 253.17,
+          "end": 253.75,
+          "p": 0.959
+        },
+        {
+          "w": " adaptations",
+          "start": 253.75,
+          "end": 254.25,
+          "p": 0.97
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "start": 254.61,
+      "end": 257.67,
+      "text": "and the codes to run our experiments in the paper.",
+      "words": [
+        {
+          "w": " and",
+          "start": 254.61,
+          "end": 254.93,
+          "p": 0.911
+        },
+        {
+          "w": " the",
+          "start": 254.93,
+          "end": 255.21,
+          "p": 0.868
+        },
+        {
+          "w": " codes",
+          "start": 255.21,
+          "end": 255.53,
+          "p": 0.951
+        },
+        {
+          "w": " to",
+          "start": 255.53,
+          "end": 255.79,
+          "p": 0.989
+        },
+        {
+          "w": " run",
+          "start": 255.79,
+          "end": 256.07,
+          "p": 0.997
+        },
+        {
+          "w": " our",
+          "start": 256.07,
+          "end": 256.31,
+          "p": 0.993
+        },
+        {
+          "w": " experiments",
+          "start": 256.31,
+          "end": 256.93,
+          "p": 0.991
+        },
+        {
+          "w": " in",
+          "start": 256.93,
+          "end": 257.23,
+          "p": 0.98
+        },
+        {
+          "w": " the",
+          "start": 257.23,
+          "end": 257.35,
+          "p": 0.995
+        },
+        {
+          "w": " paper.",
+          "start": 257.35,
+          "end": 257.67,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "start": 259.03,
+      "end": 263.53,
+      "text": "At the end, we concluded that the best alignment,",
+      "words": [
+        {
+          "w": " At",
+          "start": 259.03,
+          "end": 259.35,
+          "p": 0.983
+        },
+        {
+          "w": " the",
+          "start": 259.35,
+          "end": 259.51,
+          "p": 0.999
+        },
+        {
+          "w": " end,",
+          "start": 259.51,
+          "end": 259.91,
+          "p": 0.999
+        },
+        {
+          "w": " we",
+          "start": 259.93,
+          "end": 260.21,
+          "p": 0.997
+        },
+        {
+          "w": " concluded",
+          "start": 260.21,
+          "end": 260.79,
+          "p": 0.995
+        },
+        {
+          "w": " that",
+          "start": 260.79,
+          "end": 261.19,
+          "p": 0.992
+        },
+        {
+          "w": " the",
+          "start": 261.19,
+          "end": 262.65,
+          "p": 0.923
+        },
+        {
+          "w": " best",
+          "start": 262.65,
+          "end": 262.95,
+          "p": 0.994
+        },
+        {
+          "w": " alignment,",
+          "start": 262.95,
+          "end": 263.53,
+          "p": 0.57
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "start": 263.67,
+      "end": 265.75,
+      "text": "automatic alignment method to use",
+      "words": [
+        {
+          "w": " automatic",
+          "start": 263.67,
+          "end": 264.01,
+          "p": 0.958
+        },
+        {
+          "w": " alignment",
+          "start": 264.01,
+          "end": 264.59,
+          "p": 0.997
+        },
+        {
+          "w": " method",
+          "start": 264.59,
+          "end": 265.17,
+          "p": 0.962
+        },
+        {
+          "w": " to",
+          "start": 265.17,
+          "end": 265.43,
+          "p": 0.911
+        },
+        {
+          "w": " use",
+          "start": 265.43,
+          "end": 265.75,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "start": 266.17,
+      "end": 268.97,
+      "text": "for German text simplification",
+      "words": [
+        {
+          "w": " for",
+          "start": 266.17,
+          "end": 266.49,
+          "p": 0.979
+        },
+        {
+          "w": " German",
+          "start": 266.49,
+          "end": 267.03,
+          "p": 0.604
+        },
+        {
+          "w": " text",
+          "start": 267.03,
+          "end": 268.27,
+          "p": 0.973
+        },
+        {
+          "w": " simplification",
+          "start": 268.27,
+          "end": 268.97,
+          "p": 0.981
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "start": 269.85,
+      "end": 271.53,
+      "text": "is the method of mass align.",
+      "words": [
+        {
+          "w": " is",
+          "start": 269.85,
+          "end": 270.17,
+          "p": 0.85
+        },
+        {
+          "w": " the",
+          "start": 270.17,
+          "end": 270.35,
+          "p": 0.948
+        },
+        {
+          "w": " method",
+          "start": 270.35,
+          "end": 270.61,
+          "p": 0.995
+        },
+        {
+          "w": " of",
+          "start": 270.61,
+          "end": 270.93,
+          "p": 0.994
+        },
+        {
+          "w": " mass",
+          "start": 270.93,
+          "end": 271.21,
+          "p": 0.247
+        },
+        {
+          "w": " align.",
+          "start": 271.21,
+          "end": 271.53,
+          "p": 0.6
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "start": 272.51,
+      "end": 276.55,
+      "text": "And you can also find the code to run this method",
+      "words": [
+        {
+          "w": " And",
+          "start": 272.51,
+          "end": 272.83,
+          "p": 0.992
+        },
+        {
+          "w": " you",
+          "start": 272.83,
+          "end": 273.01,
+          "p": 0.997
+        },
+        {
+          "w": " can",
+          "start": 273.01,
+          "end": 273.17,
+          "p": 1.0
+        },
+        {
+          "w": " also",
+          "start": 273.17,
+          "end": 273.51,
+          "p": 0.999
+        },
+        {
+          "w": " find",
+          "start": 273.51,
+          "end": 273.83,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 273.83,
+          "end": 274.01,
+          "p": 0.977
+        },
+        {
+          "w": " code",
+          "start": 274.01,
+          "end": 274.23,
+          "p": 0.997
+        },
+        {
+          "w": " to",
+          "start": 274.23,
+          "end": 274.57,
+          "p": 0.998
+        },
+        {
+          "w": " run",
+          "start": 274.57,
+          "end": 275.75,
+          "p": 0.997
+        },
+        {
+          "w": " this",
+          "start": 275.75,
+          "end": 276.15,
+          "p": 0.998
+        },
+        {
+          "w": " method",
+          "start": 276.15,
+          "end": 276.55,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "start": 276.55,
+      "end": 278.97,
+      "text": "on your own documents in the paper.",
+      "words": [
+        {
+          "w": " on",
+          "start": 276.55,
+          "end": 276.87,
+          "p": 0.3
+        },
+        {
+          "w": " your",
+          "start": 276.87,
+          "end": 277.27,
+          "p": 0.988
+        },
+        {
+          "w": " own",
+          "start": 277.27,
+          "end": 277.55,
+          "p": 0.982
+        },
+        {
+          "w": " documents",
+          "start": 277.55,
+          "end": 278.07,
+          "p": 0.979
+        },
+        {
+          "w": " in",
+          "start": 278.07,
+          "end": 278.53,
+          "p": 0.973
+        },
+        {
+          "w": " the",
+          "start": 278.53,
+          "end": 278.67,
+          "p": 0.996
+        },
+        {
+          "w": " paper.",
+          "start": 278.67,
+          "end": 278.97,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "start": 280.05,
+      "end": 284.23,
+      "text": "The second use case that we showed in our paper",
+      "words": [
+        {
+          "w": " The",
+          "start": 280.05,
+          "end": 280.73,
+          "p": 0.988
+        },
+        {
+          "w": " second",
+          "start": 280.73,
+          "end": 281.01,
+          "p": 0.994
+        },
+        {
+          "w": " use",
+          "start": 281.01,
+          "end": 281.25,
+          "p": 0.987
+        },
+        {
+          "w": " case",
+          "start": 281.25,
+          "end": 281.51,
+          "p": 0.982
+        },
+        {
+          "w": " that",
+          "start": 281.51,
+          "end": 282.07,
+          "p": 0.976
+        },
+        {
+          "w": " we",
+          "start": 282.07,
+          "end": 282.41,
+          "p": 0.998
+        },
+        {
+          "w": " showed",
+          "start": 282.41,
+          "end": 282.97,
+          "p": 0.982
+        },
+        {
+          "w": " in",
+          "start": 282.97,
+          "end": 283.53,
+          "p": 0.994
+        },
+        {
+          "w": " our",
+          "start": 283.53,
+          "end": 283.85,
+          "p": 0.995
+        },
+        {
+          "w": " paper",
+          "start": 283.85,
+          "end": 284.23,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "start": 284.23,
+      "end": 287.55,
+      "text": "is a case of automatic text simplification",
+      "words": [
+        {
+          "w": " is",
+          "start": 284.23,
+          "end": 284.57,
+          "p": 0.982
+        },
+        {
+          "w": " a",
+          "start": 284.57,
+          "end": 284.83,
+          "p": 0.403
+        },
+        {
+          "w": " case",
+          "start": 284.83,
+          "end": 285.95,
+          "p": 0.995
+        },
+        {
+          "w": " of",
+          "start": 285.95,
+          "end": 286.19,
+          "p": 0.999
+        },
+        {
+          "w": " automatic",
+          "start": 286.19,
+          "end": 286.59,
+          "p": 0.893
+        },
+        {
+          "w": " text",
+          "start": 286.59,
+          "end": 286.93,
+          "p": 0.966
+        },
+        {
+          "w": " simplification",
+          "start": 286.93,
+          "end": 287.55,
+          "p": 0.993
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "start": 288.25,
+      "end": 290.41,
+      "text": "by fine tuning language models",
+      "words": [
+        {
+          "w": " by",
+          "start": 288.25,
+          "end": 288.59,
+          "p": 0.872
+        },
+        {
+          "w": " fine",
+          "start": 288.59,
+          "end": 289.19,
+          "p": 0.974
+        },
+        {
+          "w": " tuning",
+          "start": 289.19,
+          "end": 289.45,
+          "p": 0.378
+        },
+        {
+          "w": " language",
+          "start": 289.45,
+          "end": 289.99,
+          "p": 0.987
+        },
+        {
+          "w": " models",
+          "start": 289.99,
+          "end": 290.41,
+          "p": 0.993
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "start": 290.41,
+      "end": 296.85,
+      "text": "to produce a simplified text from the complex input text.",
+      "words": [
+        {
+          "w": " to",
+          "start": 290.41,
+          "end": 291.17,
+          "p": 0.989
+        },
+        {
+          "w": " produce",
+          "start": 291.17,
+          "end": 291.71,
+          "p": 0.998
+        },
+        {
+          "w": " a",
+          "start": 291.71,
+          "end": 292.03,
+          "p": 0.233
+        },
+        {
+          "w": " simplified",
+          "start": 292.03,
+          "end": 292.79,
+          "p": 0.988
+        },
+        {
+          "w": " text",
+          "start": 292.79,
+          "end": 293.39,
+          "p": 0.953
+        },
+        {
+          "w": " from",
+          "start": 293.39,
+          "end": 294.53,
+          "p": 0.983
+        },
+        {
+          "w": " the",
+          "start": 294.53,
+          "end": 294.89,
+          "p": 0.978
+        },
+        {
+          "w": " complex",
+          "start": 294.89,
+          "end": 295.99,
+          "p": 0.988
+        },
+        {
+          "w": " input",
+          "start": 295.99,
+          "end": 296.41,
+          "p": 0.937
+        },
+        {
+          "w": " text.",
+          "start": 296.41,
+          "end": 296.85,
+          "p": 0.979
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "start": 297.61,
+      "end": 300.15,
+      "text": "We have fine tuned two different models.",
+      "words": [
+        {
+          "w": " We",
+          "start": 297.61,
+          "end": 297.95,
+          "p": 0.977
+        },
+        {
+          "w": " have",
+          "start": 297.95,
+          "end": 298.23,
+          "p": 0.998
+        },
+        {
+          "w": " fine",
+          "start": 298.23,
+          "end": 298.55,
+          "p": 0.953
+        },
+        {
+          "w": " tuned",
+          "start": 298.55,
+          "end": 298.77,
+          "p": 0.701
+        },
+        {
+          "w": " two",
+          "start": 298.77,
+          "end": 299.17,
+          "p": 0.952
+        },
+        {
+          "w": " different",
+          "start": 299.17,
+          "end": 299.65,
+          "p": 0.999
+        },
+        {
+          "w": " models.",
+          "start": 299.65,
+          "end": 300.15,
+          "p": 0.995
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "start": 300.67,
+      "end": 303.55,
+      "text": "We have fine tuned the model of long in part",
+      "words": [
+        {
+          "w": " We",
+          "start": 300.67,
+          "end": 301.35,
+          "p": 0.945
+        },
+        {
+          "w": " have",
+          "start": 301.35,
+          "end": 301.59,
+          "p": 0.999
+        },
+        {
+          "w": " fine",
+          "start": 301.59,
+          "end": 301.85,
+          "p": 0.961
+        },
+        {
+          "w": " tuned",
+          "start": 301.85,
+          "end": 302.05,
+          "p": 0.853
+        },
+        {
+          "w": " the",
+          "start": 302.05,
+          "end": 302.29,
+          "p": 0.855
+        },
+        {
+          "w": " model",
+          "start": 302.29,
+          "end": 302.55,
+          "p": 0.994
+        },
+        {
+          "w": " of",
+          "start": 302.55,
+          "end": 302.81,
+          "p": 0.994
+        },
+        {
+          "w": " long",
+          "start": 302.81,
+          "end": 303.09,
+          "p": 0.566
+        },
+        {
+          "w": " in",
+          "start": 303.09,
+          "end": 303.25,
+          "p": 0.149
+        },
+        {
+          "w": " part",
+          "start": 303.25,
+          "end": 303.55,
+          "p": 0.93
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "start": 303.55,
+      "end": 306.57,
+      "text": "to produce document level simplifications.",
+      "words": [
+        {
+          "w": " to",
+          "start": 303.55,
+          "end": 303.85,
+          "p": 0.355
+        },
+        {
+          "w": " produce",
+          "start": 303.85,
+          "end": 304.35,
+          "p": 0.996
+        },
+        {
+          "w": " document",
+          "start": 304.35,
+          "end": 305.41,
+          "p": 0.919
+        },
+        {
+          "w": " level",
+          "start": 305.41,
+          "end": 305.81,
+          "p": 0.572
+        },
+        {
+          "w": " simplifications.",
+          "start": 305.81,
+          "end": 306.57,
+          "p": 0.979
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "start": 306.85,
+      "end": 310.01,
+      "text": "And we also fine tuned the normal base long,",
+      "words": [
+        {
+          "w": " And",
+          "start": 306.85,
+          "end": 307.35,
+          "p": 0.895
+        },
+        {
+          "w": " we",
+          "start": 307.35,
+          "end": 307.49,
+          "p": 0.98
+        },
+        {
+          "w": " also",
+          "start": 307.49,
+          "end": 307.75,
+          "p": 0.994
+        },
+        {
+          "w": " fine",
+          "start": 307.75,
+          "end": 308.05,
+          "p": 0.862
+        },
+        {
+          "w": " tuned",
+          "start": 308.05,
+          "end": 308.41,
+          "p": 0.431
+        },
+        {
+          "w": " the",
+          "start": 308.41,
+          "end": 308.99,
+          "p": 0.975
+        },
+        {
+          "w": " normal",
+          "start": 308.99,
+          "end": 309.29,
+          "p": 0.96
+        },
+        {
+          "w": " base",
+          "start": 309.29,
+          "end": 309.65,
+          "p": 0.528
+        },
+        {
+          "w": " long,",
+          "start": 309.65,
+          "end": 310.01,
+          "p": 0.306
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "start": 310.13,
+      "end": 311.81,
+      "text": "the normal base in part",
+      "words": [
+        {
+          "w": " the",
+          "start": 310.13,
+          "end": 310.73,
+          "p": 0.965
+        },
+        {
+          "w": " normal",
+          "start": 310.73,
+          "end": 310.99,
+          "p": 0.998
+        },
+        {
+          "w": " base",
+          "start": 310.99,
+          "end": 311.31,
+          "p": 0.911
+        },
+        {
+          "w": " in",
+          "start": 311.31,
+          "end": 311.53,
+          "p": 0.405
+        },
+        {
+          "w": " part",
+          "start": 311.53,
+          "end": 311.81,
+          "p": 0.983
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "start": 312.11,
+      "end": 314.49,
+      "text": "to produce sentence level simplifications.",
+      "words": [
+        {
+          "w": " to",
+          "start": 312.11,
+          "end": 312.47,
+          "p": 0.874
+        },
+        {
+          "w": " produce",
+          "start": 312.47,
+          "end": 312.85,
+          "p": 0.999
+        },
+        {
+          "w": " sentence",
+          "start": 312.85,
+          "end": 313.31,
+          "p": 0.998
+        },
+        {
+          "w": " level",
+          "start": 313.31,
+          "end": 313.71,
+          "p": 0.973
+        },
+        {
+          "w": " simplifications.",
+          "start": 313.71,
+          "end": 314.49,
+          "p": 0.989
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "start": 315.57,
+      "end": 318.29,
+      "text": "You can also find all the checkpoints",
+      "words": [
+        {
+          "w": " You",
+          "start": 315.57,
+          "end": 316.29,
+          "p": 0.938
+        },
+        {
+          "w": " can",
+          "start": 316.29,
+          "end": 316.43,
+          "p": 0.998
+        },
+        {
+          "w": " also",
+          "start": 316.43,
+          "end": 316.67,
+          "p": 0.999
+        },
+        {
+          "w": " find",
+          "start": 316.67,
+          "end": 317.07,
+          "p": 0.999
+        },
+        {
+          "w": " all",
+          "start": 317.07,
+          "end": 317.27,
+          "p": 0.954
+        },
+        {
+          "w": " the",
+          "start": 317.27,
+          "end": 317.49,
+          "p": 0.861
+        },
+        {
+          "w": " checkpoints",
+          "start": 317.49,
+          "end": 318.29,
+          "p": 0.953
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "start": 318.29,
+      "end": 322.25,
+      "text": "and you can look into more details at the scores",
+      "words": [
+        {
+          "w": " and",
+          "start": 318.29,
+          "end": 318.75,
+          "p": 0.835
+        },
+        {
+          "w": " you",
+          "start": 318.75,
+          "end": 319.89,
+          "p": 0.955
+        },
+        {
+          "w": " can",
+          "start": 319.89,
+          "end": 320.05,
+          "p": 0.997
+        },
+        {
+          "w": " look",
+          "start": 320.05,
+          "end": 320.27,
+          "p": 0.999
+        },
+        {
+          "w": " into",
+          "start": 320.27,
+          "end": 320.51,
+          "p": 0.997
+        },
+        {
+          "w": " more",
+          "start": 320.51,
+          "end": 320.85,
+          "p": 0.999
+        },
+        {
+          "w": " details",
+          "start": 320.85,
+          "end": 321.23,
+          "p": 0.995
+        },
+        {
+          "w": " at",
+          "start": 321.23,
+          "end": 321.73,
+          "p": 0.896
+        },
+        {
+          "w": " the",
+          "start": 321.73,
+          "end": 321.91,
+          "p": 0.983
+        },
+        {
+          "w": " scores",
+          "start": 321.91,
+          "end": 322.25,
+          "p": 0.994
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "start": 322.25,
+      "end": 325.83,
+      "text": "and the evaluation metrics of our experiments in the paper.",
+      "words": [
+        {
+          "w": " and",
+          "start": 322.25,
+          "end": 322.53,
+          "p": 0.991
+        },
+        {
+          "w": " the",
+          "start": 322.53,
+          "end": 322.63,
+          "p": 0.907
+        },
+        {
+          "w": " evaluation",
+          "start": 322.63,
+          "end": 322.97,
+          "p": 0.998
+        },
+        {
+          "w": " metrics",
+          "start": 322.97,
+          "end": 323.41,
+          "p": 0.984
+        },
+        {
+          "w": " of",
+          "start": 323.41,
+          "end": 324.35,
+          "p": 0.988
+        },
+        {
+          "w": " our",
+          "start": 324.35,
+          "end": 324.55,
+          "p": 0.987
+        },
+        {
+          "w": " experiments",
+          "start": 324.55,
+          "end": 325.15,
+          "p": 0.997
+        },
+        {
+          "w": " in",
+          "start": 325.15,
+          "end": 325.45,
+          "p": 0.983
+        },
+        {
+          "w": " the",
+          "start": 325.45,
+          "end": 325.53,
+          "p": 0.998
+        },
+        {
+          "w": " paper.",
+          "start": 325.53,
+          "end": 325.83,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "start": 328.15,
+      "end": 333.05,
+      "text": "We concluded that this basic fine tuning,",
+      "words": [
+        {
+          "w": " We",
+          "start": 328.15,
+          "end": 328.87,
+          "p": 0.967
+        },
+        {
+          "w": " concluded",
+          "start": 328.87,
+          "end": 329.39,
+          "p": 0.998
+        },
+        {
+          "w": " that",
+          "start": 329.39,
+          "end": 329.71,
+          "p": 0.998
+        },
+        {
+          "w": " this",
+          "start": 329.71,
+          "end": 330.51,
+          "p": 0.825
+        },
+        {
+          "w": " basic",
+          "start": 330.51,
+          "end": 331.33,
+          "p": 0.756
+        },
+        {
+          "w": " fine",
+          "start": 331.33,
+          "end": 332.53,
+          "p": 0.992
+        },
+        {
+          "w": " tuning,",
+          "start": 332.53,
+          "end": 333.05,
+          "p": 0.922
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "start": 333.05,
+      "end": 338.27,
+      "text": "could produce or could get scores better",
+      "words": [
+        {
+          "w": " could",
+          "start": 333.05,
+          "end": 333.79,
+          "p": 0.729
+        },
+        {
+          "w": " produce",
+          "start": 333.79,
+          "end": 334.21,
+          "p": 0.961
+        },
+        {
+          "w": " or",
+          "start": 334.21,
+          "end": 335.17,
+          "p": 0.875
+        },
+        {
+          "w": " could",
+          "start": 335.17,
+          "end": 335.71,
+          "p": 0.888
+        },
+        {
+          "w": " get",
+          "start": 335.71,
+          "end": 336.05,
+          "p": 0.997
+        },
+        {
+          "w": " scores",
+          "start": 336.05,
+          "end": 337.71,
+          "p": 0.98
+        },
+        {
+          "w": " better",
+          "start": 337.71,
+          "end": 338.27,
+          "p": 0.996
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "start": 338.27,
+      "end": 339.47,
+      "text": "than the baseline scores.",
+      "words": [
+        {
+          "w": " than",
+          "start": 338.27,
+          "end": 338.53,
+          "p": 0.998
+        },
+        {
+          "w": " the",
+          "start": 338.53,
+          "end": 338.73,
+          "p": 0.992
+        },
+        {
+          "w": " baseline",
+          "start": 338.73,
+          "end": 339.07,
+          "p": 0.981
+        },
+        {
+          "w": " scores.",
+          "start": 339.07,
+          "end": 339.47,
+          "p": 0.992
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "start": 340.41,
+      "end": 343.83,
+      "text": "And we propose those results as a benchmark,",
+      "words": [
+        {
+          "w": " And",
+          "start": 340.41,
+          "end": 340.75,
+          "p": 0.87
+        },
+        {
+          "w": " we",
+          "start": 340.75,
+          "end": 341.13,
+          "p": 0.965
+        },
+        {
+          "w": " propose",
+          "start": 341.13,
+          "end": 341.71,
+          "p": 0.862
+        },
+        {
+          "w": " those",
+          "start": 341.71,
+          "end": 342.21,
+          "p": 0.996
+        },
+        {
+          "w": " results",
+          "start": 342.21,
+          "end": 342.71,
+          "p": 0.999
+        },
+        {
+          "w": " as",
+          "start": 342.71,
+          "end": 343.29,
+          "p": 0.998
+        },
+        {
+          "w": " a",
+          "start": 343.29,
+          "end": 343.45,
+          "p": 0.993
+        },
+        {
+          "w": " benchmark,",
+          "start": 343.45,
+          "end": 343.83,
+          "p": 0.987
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "start": 344.19,
+      "end": 346.45,
+      "text": "a base benchmark for the problem",
+      "words": [
+        {
+          "w": " a",
+          "start": 344.19,
+          "end": 344.45,
+          "p": 0.992
+        },
+        {
+          "w": " base",
+          "start": 344.45,
+          "end": 344.75,
+          "p": 0.99
+        },
+        {
+          "w": " benchmark",
+          "start": 344.75,
+          "end": 345.09,
+          "p": 0.995
+        },
+        {
+          "w": " for",
+          "start": 345.09,
+          "end": 345.95,
+          "p": 0.591
+        },
+        {
+          "w": " the",
+          "start": 345.95,
+          "end": 346.11,
+          "p": 0.999
+        },
+        {
+          "w": " problem",
+          "start": 346.11,
+          "end": 346.45,
+          "p": 0.987
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "start": 346.45,
+      "end": 348.91,
+      "text": "of automatic text simplification in the future.",
+      "words": [
+        {
+          "w": " of",
+          "start": 346.45,
+          "end": 346.69,
+          "p": 0.999
+        },
+        {
+          "w": " automatic",
+          "start": 346.69,
+          "end": 347.03,
+          "p": 0.839
+        },
+        {
+          "w": " text",
+          "start": 347.03,
+          "end": 347.43,
+          "p": 0.968
+        },
+        {
+          "w": " simplification",
+          "start": 347.43,
+          "end": 348.09,
+          "p": 0.994
+        },
+        {
+          "w": " in",
+          "start": 348.09,
+          "end": 348.45,
+          "p": 0.997
+        },
+        {
+          "w": " the",
+          "start": 348.45,
+          "end": 348.57,
+          "p": 1.0
+        },
+        {
+          "w": " future.",
+          "start": 348.57,
+          "end": 348.91,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "start": 349.85,
+      "end": 351.65,
+      "text": "Thank you so much for your attention.",
+      "words": [
+        {
+          "w": " Thank",
+          "start": 349.85,
+          "end": 350.19,
+          "p": 0.998
+        },
+        {
+          "w": " you",
+          "start": 350.19,
+          "end": 350.37,
+          "p": 1.0
+        },
+        {
+          "w": " so",
+          "start": 350.37,
+          "end": 350.59,
+          "p": 0.998
+        },
+        {
+          "w": " much",
+          "start": 350.59,
+          "end": 350.89,
+          "p": 1.0
+        },
+        {
+          "w": " for",
+          "start": 350.89,
+          "end": 351.13,
+          "p": 0.999
+        },
+        {
+          "w": " your",
+          "start": 351.13,
+          "end": 351.25,
+          "p": 0.999
+        },
+        {
+          "w": " attention.",
+          "start": 351.25,
+          "end": 351.65,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "start": 351.77,
+      "end": 355.87,
+      "text": "And we hope to meet all of you during the conference.",
+      "words": [
+        {
+          "w": " And",
+          "start": 351.77,
+          "end": 352.21,
+          "p": 0.991
+        },
+        {
+          "w": " we",
+          "start": 352.21,
+          "end": 352.63,
+          "p": 0.998
+        },
+        {
+          "w": " hope",
+          "start": 352.63,
+          "end": 352.89,
+          "p": 0.999
+        },
+        {
+          "w": " to",
+          "start": 352.89,
+          "end": 353.17,
+          "p": 1.0
+        },
+        {
+          "w": " meet",
+          "start": 353.17,
+          "end": 353.51,
+          "p": 1.0
+        },
+        {
+          "w": " all",
+          "start": 353.51,
+          "end": 353.83,
+          "p": 0.999
+        },
+        {
+          "w": " of",
+          "start": 353.83,
+          "end": 353.95,
+          "p": 1.0
+        },
+        {
+          "w": " you",
+          "start": 353.95,
+          "end": 354.19,
+          "p": 1.0
+        },
+        {
+          "w": " during",
+          "start": 354.19,
+          "end": 355.31,
+          "p": 0.953
+        },
+        {
+          "w": " the",
+          "start": 355.31,
+          "end": 355.47,
+          "p": 0.923
+        },
+        {
+          "w": " conference.",
+          "start": 355.47,
+          "end": 355.87,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "start": 356.55,
+      "end": 357.09,
+      "text": "Thank you.",
+      "words": [
+        {
+          "w": " Thank",
+          "start": 356.55,
+          "end": 356.89,
+          "p": 0.999
+        },
+        {
+          "w": " you.",
+          "start": 356.89,
+          "end": 357.09,
+          "p": 0.999
+        }
+      ]
+    }
+  ]
+}

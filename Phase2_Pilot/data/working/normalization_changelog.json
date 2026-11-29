@@ -1,0 +1,878 @@
+[
+  {
+    "talk_id": "myfXyntFYL",
+    "segment_id": "myfXyntFYL_0000",
+    "offset": 0.892,
+    "duration": 7.848999999999999,
+    "mechanical_normalizations": [
+      "strip_leading_csv_quote",
+      "unescape_doubled_quotes(count=2)"
+    ],
+    "flags_preserved_without_editing": [
+      "Technical metric/model/venue term - verify audio"
+    ],
+    "before": "\"Hello everyone, my name is David Vilar, and I will be giving a short review of the paper \"\"Prompting PaLM for Translation: Assessing Strategies and Performance.\"\"",
+    "after": "Hello everyone, my name is David Vilar, and I will be giving a short review of the paper \"Prompting PaLM for Translation: Assessing Strategies and Performance.\""
+  },
+  {
+    "talk_id": "myfXyntFYL",
+    "segment_id": "myfXyntFYL_0002",
+    "offset": 13.675,
+    "duration": 4.896000000000001,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical metric/model/venue term - verify audio"
+    ],
+    "before": "PaLM is a 540 billion-parameter large language model presented last year in 2022.",
+    "after": "PaLM is a 540 billion-parameter large language model presented last year in 2022."
+  },
+  {
+    "talk_id": "myfXyntFYL",
+    "segment_id": "myfXyntFYL_0006",
+    "offset": 39.135,
+    "duration": 6.341000000000001,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Suspected homophone ('translation' vs 'transition') - verify audio"
+    ],
+    "before": "We evaluated the transition capability of such models using the best practices of the MT community.",
+    "after": "We evaluated the transition capability of such models using the best practices of the MT community."
+  },
+  {
+    "talk_id": "myfXyntFYL",
+    "segment_id": "myfXyntFYL_0008",
+    "offset": 53.936,
+    "duration": 5.100000000000001,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical metric/model/venue term - verify audio"
+    ],
+    "before": "And we compared to state-of-the-art systems, so the best performing system, so the WMT evaluation.",
+    "after": "And we compared to state-of-the-art systems, so the best performing system, so the WMT evaluation."
+  },
+  {
+    "talk_id": "myfXyntFYL",
+    "segment_id": "myfXyntFYL_0013",
+    "offset": 94.39,
+    "duration": 4.096999999999994,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical metric/model/venue term - verify audio"
+    ],
+    "before": "The difference observed is of more than one BLEURT points.",
+    "after": "The difference observed is of more than one BLEURT points."
+  },
+  {
+    "talk_id": "myfXyntFYL",
+    "segment_id": "myfXyntFYL_0014",
+    "offset": 99.479,
+    "duration": 3.415999999999997,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical metric/model/venue term - verify audio"
+    ],
+    "before": "And this can go, in extreme cases, up to 40 BLEURT points.",
+    "after": "And this can go, in extreme cases, up to 40 BLEURT points."
+  },
+  {
+    "talk_id": "myfXyntFYL",
+    "segment_id": "myfXyntFYL_0018",
+    "offset": 137.91,
+    "duration": 7.5870000000000175,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Suspected ASR/transcription slip ('zero-shot prompting'?) - verify audio"
+    ],
+    "before": "We saw that the actual form of the prompting doesn't have a big influence in the case of several short promptings.",
+    "after": "We saw that the actual form of the prompting doesn't have a big influence in the case of several short promptings."
+  },
+  {
+    "talk_id": "myfXyntFYL",
+    "segment_id": "myfXyntFYL_0024",
+    "offset": 174.112,
+    "duration": 7.931000000000012,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical metric/model/venue term - verify audio"
+    ],
+    "before": "In particular, we compare the selecting prompts from the training data for the WMT evaluations on the dev data.",
+    "after": "In particular, we compare the selecting prompts from the training data for the WMT evaluations on the dev data."
+  },
+  {
+    "talk_id": "myfXyntFYL",
+    "segment_id": "myfXyntFYL_0026",
+    "offset": 188.579,
+    "duration": 4.1159999999999854,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Suspected ('show' vs 'so') - verify audio"
+    ],
+    "before": "And their results so a better performance when using the dev data.",
+    "after": "And their results so a better performance when using the dev data."
+  },
+  {
+    "talk_id": "myfXyntFYL",
+    "segment_id": "myfXyntFYL_0027",
+    "offset": 194.389,
+    "duration": 5.796999999999997,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical metric/model/venue term - verify audio"
+    ],
+    "before": "Nevertheless, specialized state-of-the-art systems have a substantial advantage over the PaLM translations.",
+    "after": "Nevertheless, specialized state-of-the-art systems have a substantial advantage over the PaLM translations."
+  },
+  {
+    "talk_id": "myfXyntFYL",
+    "segment_id": "myfXyntFYL_0028",
+    "offset": 201.627,
+    "duration": 4.2809999999999775,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical metric/model/venue term - verify audio"
+    ],
+    "before": "But, PaLM comes pretty close to a commercial system.",
+    "after": "But, PaLM comes pretty close to a commercial system."
+  },
+  {
+    "talk_id": "myfXyntFYL",
+    "segment_id": "myfXyntFYL_0030",
+    "offset": 212.49,
+    "duration": 13.850999999999999,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical metric/model/venue term - verify audio"
+    ],
+    "before": "The insights that we gained from the human evaluation that we performed using the MQM framework said that the fluency of PaLM is comparable to state-of-the-art systems but the main difference comes from the accuracy.",
+    "after": "The insights that we gained from the human evaluation that we performed using the MQM framework said that the fluency of PaLM is comparable to state-of-the-art systems but the main difference comes from the accuracy."
+  },
+  {
+    "talk_id": "myfXyntFYL",
+    "segment_id": "myfXyntFYL_0032",
+    "offset": 232.051,
+    "duration": 13.599000000000018,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Suspected ('omitted' vs 'made') - verify audio",
+      "Technical metric/model/venue term - verify audio"
+    ],
+    "before": "So, it seems that PaLM chooses to produce a better-sounding translation, sometimes by dropping parts of the source sentence that are made in translation.",
+    "after": "So, it seems that PaLM chooses to produce a better-sounding translation, sometimes by dropping parts of the source sentence that are made in translation."
+  },
+  {
+    "talk_id": "myfXyntFYL",
+    "segment_id": "myfXyntFYL_0033",
+    "offset": 247.311,
+    "duration": 17.04600000000002,
+    "mechanical_normalizations": [
+      "unescape_doubled_quotes(count=2)"
+    ],
+    "flags_preserved_without_editing": [
+      "Technical metric/model/venue term - verify audio"
+    ],
+    "before": "However, the \"\"Style/Awkward\"\" category for PaLM is lower than for the state-of-the-art systems, which is an additional signal that PaLM provides really fluent output, but still with some problems of accuracy.",
+    "after": "However, the \"Style/Awkward\" category for PaLM is lower than for the state-of-the-art systems, which is an additional signal that PaLM provides really fluent output, but still with some problems of accuracy."
+  },
+  {
+    "talk_id": "myfXyntFYL",
+    "segment_id": "myfXyntFYL_0036",
+    "offset": 274.475,
+    "duration": 0.7769999999999868,
+    "mechanical_normalizations": [
+      "strip_trailing_csv_quote"
+    ],
+    "flags_preserved_without_editing": [],
+    "before": "Thank you very much.\"",
+    "after": "Thank you very much."
+  },
+  {
+    "talk_id": "vrydRuOXbT",
+    "segment_id": "vrydRuOXbT_0003",
+    "offset": 11.835,
+    "duration": 6.422000000000001,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Suspected co-author spelling error - verify audio/PDF"
+    ],
+    "before": "This is a joint work with John Gauthier, Aaron Mueller, Kanishka Misra, Karen Fences, Roger Levy, and Adina Williams.",
+    "after": "This is a joint work with John Gauthier, Aaron Mueller, Kanishka Misra, Karen Fences, Roger Levy, and Adina Williams."
+  },
+  {
+    "talk_id": "vrydRuOXbT",
+    "segment_id": "vrydRuOXbT_0006",
+    "offset": 30.291,
+    "duration": 7.607000000000003,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical benchmark/phenomenon/model term - verify audio"
+    ],
+    "before": "Which can also include grammaticality like BLiMP, SyntaxGym, or acceptability in terms of stereotypes such as CrowS pairs.",
+    "after": "Which can also include grammaticality like BLiMP, SyntaxGym, or acceptability in terms of stereotypes such as CrowS pairs."
+  },
+  {
+    "talk_id": "vrydRuOXbT",
+    "segment_id": "vrydRuOXbT_0007",
+    "offset": 38.584,
+    "duration": 13.716999999999999,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Repeated 'acceptable' instead of 'unacceptable' - verify audio"
+    ],
+    "before": "And in this, minimal pair paradigm, the typical way to evaluate language models is that you show like an acceptable sentence or a grammatical sentence and then you show an acceptable sentence or an ungrammatical sentence.",
+    "after": "And in this, minimal pair paradigm, the typical way to evaluate language models is that you show like an acceptable sentence or a grammatical sentence and then you show an acceptable sentence or an ungrammatical sentence."
+  },
+  {
+    "talk_id": "vrydRuOXbT",
+    "segment_id": "vrydRuOXbT_0015",
+    "offset": 108.135,
+    "duration": 10.531999999999996,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical benchmark/phenomenon/model term - verify audio"
+    ],
+    "before": "So for example, here we have chosen like a typical pair of grammaticality from the BLiMP data set from the Adjunct Island case.",
+    "after": "So for example, here we have chosen like a typical pair of grammaticality from the BLiMP data set from the Adjunct Island case."
+  },
+  {
+    "talk_id": "vrydRuOXbT",
+    "segment_id": "vrydRuOXbT_0017",
+    "offset": 127.51,
+    "duration": 9.271,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical benchmark/phenomenon/model term - verify audio"
+    ],
+    "before": "We extract grammatical sentences from Adjunct Island and then we add it as a prefix to both the acceptable query and the unacceptable query.",
+    "after": "We extract grammatical sentences from Adjunct Island and then we add it as a prefix to both the acceptable query and the unacceptable query."
+  },
+  {
+    "talk_id": "vrydRuOXbT",
+    "segment_id": "vrydRuOXbT_0027",
+    "offset": 207.976,
+    "duration": 7.081999999999994,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Awkward phrasing/wording - verify audio",
+      "Technical benchmark/phenomenon/model term - verify audio"
+    ],
+    "before": "We increase the context length toward up to 1024 for to max out OPT and GPT 2 models.",
+    "after": "We increase the context length toward up to 1024 for to max out OPT and GPT 2 models."
+  },
+  {
+    "talk_id": "vrydRuOXbT",
+    "segment_id": "vrydRuOXbT_0030",
+    "offset": 226.232,
+    "duration": 8.311000000000007,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical benchmark/phenomenon/model term - verify audio"
+    ],
+    "before": "So here we are choosing or creating sentences from acceptable and unacceptable domains from the same BLiMP or SyntaxGym dataset.",
+    "after": "So here we are choosing or creating sentences from acceptable and unacceptable domains from the same BLiMP or SyntaxGym dataset."
+  },
+  {
+    "talk_id": "vrydRuOXbT",
+    "segment_id": "vrydRuOXbT_0032",
+    "offset": 247.208,
+    "duration": 19.231000000000023,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical benchmark/phenomenon/model term - verify audio"
+    ],
+    "before": "But when we match the structure, that is when we choose the sentences from the same phenomena in BLiMP or SyntaxGym, we see a massive increase or a massive decrease of the MPP judgement for the model, depending on whether the chosen prefix is acceptable or unacceptable.",
+    "after": "But when we match the structure, that is when we choose the sentences from the same phenomena in BLiMP or SyntaxGym, we see a massive increase or a massive decrease of the MPP judgement for the model, depending on whether the chosen prefix is acceptable or unacceptable."
+  },
+  {
+    "talk_id": "vrydRuOXbT",
+    "segment_id": "vrydRuOXbT_0036",
+    "offset": 296.994,
+    "duration": 12.892999999999972,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Suspected word error ('trend'?) - verify audio"
+    ],
+    "before": "And after doing like several of these perturbations, we find that none of these noises are actually making the model like change its course in terms of how it shows us the MPP judgement print.",
+    "after": "And after doing like several of these perturbations, we find that none of these noises are actually making the model like change its course in terms of how it shows us the MPP judgement print."
+  },
+  {
+    "talk_id": "OiqEWDVtWk",
+    "segment_id": "OiqEWDVtWk_0000",
+    "offset": 0.672,
+    "duration": 14.381,
+    "mechanical_normalizations": [
+      "strip_leading_csv_quote",
+      "unescape_doubled_quotes(count=2)"
+    ],
+    "flags_preserved_without_editing": [
+      "Spelling error ('Fondazione Bruno Kessler') - verify"
+    ],
+    "before": "\"Hi, I'm Sara Papi from the University of Trento and Foundazione Bruno Kessler and I will briefly introduce the \"\"Attention as a Guide for Simultaneous Speech Translation\"\" paper, that is a joint work with Matteo Negri and Marco Turchi.",
+    "after": "Hi, I'm Sara Papi from the University of Trento and Foundazione Bruno Kessler and I will briefly introduce the \"Attention as a Guide for Simultaneous Speech Translation\" paper, that is a joint work with Matteo Negri and Marco Turchi."
+  },
+  {
+    "talk_id": "OiqEWDVtWk",
+    "segment_id": "OiqEWDVtWk_0002",
+    "offset": 19.541,
+    "duration": 10.104,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical method/symbol/metric term - verify audio"
+    ],
+    "before": "Simultaneous speech translation, or SimulST, is the process of translating spoken language into a text in another language in real time, enabling cross-language communication.",
+    "after": "Simultaneous speech translation, or SimulST, is the process of translating spoken language into a text in another language in real time, enabling cross-language communication."
+  },
+  {
+    "talk_id": "OiqEWDVtWk",
+    "segment_id": "OiqEWDVtWk_0003",
+    "offset": 31.643,
+    "duration": 2.7879999999999967,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical method/symbol/metric term - verify audio"
+    ],
+    "before": "And what are the problems of the current SimulST models?",
+    "after": "And what are the problems of the current SimulST models?"
+  },
+  {
+    "talk_id": "OiqEWDVtWk",
+    "segment_id": "OiqEWDVtWk_0009",
+    "offset": 67.259,
+    "duration": 7.263000000000005,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical method/symbol/metric term - verify audio"
+    ],
+    "before": "First, to use already existing offline ST models without re-training or adopting specific architecture for SimulST.",
+    "after": "First, to use already existing offline ST models without re-training or adopting specific architecture for SimulST."
+  },
+  {
+    "talk_id": "OiqEWDVtWk",
+    "segment_id": "OiqEWDVtWk_0013",
+    "offset": 96.439,
+    "duration": 12.567000000000007,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical method/symbol/metric term - verify audio"
+    ],
+    "before": "Our solution is to propose EDAtt, or Encoder-Decoder Attention, and it is a strategy for which we decide whether to emit or not a partial translation, based on where attention points to.",
+    "after": "Our solution is to propose EDAtt, or Encoder-Decoder Attention, and it is a strategy for which we decide whether to emit or not a partial translation, based on where attention points to."
+  },
+  {
+    "talk_id": "OiqEWDVtWk",
+    "segment_id": "OiqEWDVtWk_0014",
+    "offset": 110.08,
+    "duration": 11.584000000000003,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical method/symbol/metric term - verify audio"
+    ],
+    "before": "A word is emitted if the attention is not concentrated, that is, its sum is below a certain threshold alpha towards the last lambda speech frames, meaning that the received information is enough stable.",
+    "after": "A word is emitted if the attention is not concentrated, that is, its sum is below a certain threshold alpha towards the last lambda speech frames, meaning that the received information is enough stable."
+  },
+  {
+    "talk_id": "OiqEWDVtWk",
+    "segment_id": "OiqEWDVtWk_0015",
+    "offset": 122.425,
+    "duration": 30.188000000000002,
+    "mechanical_normalizations": [
+      "unescape_doubled_quotes(count=2)"
+    ],
+    "flags_preserved_without_editing": [
+      "Unclear symbol verbalization ('last lambda speech frames'?) - verify audio",
+      "Technical method/symbol/metric term - verify audio"
+    ],
+    "before": "For example, if we receive a speech chunk containing \"\"I'm going to talk about...\"\" and our model predicts the translation in German, and we will look at the cross-attention weights, we'll see that the first two words points to the earliest received speech frames, while the last word points to the last received speech frames, as lambda speech frames.",
+    "after": "For example, if we receive a speech chunk containing \"I'm going to talk about...\" and our model predicts the translation in German, and we will look at the cross-attention weights, we'll see that the first two words points to the earliest received speech frames, while the last word points to the last received speech frames, as lambda speech frames."
+  },
+  {
+    "talk_id": "OiqEWDVtWk",
+    "segment_id": "OiqEWDVtWk_0016",
+    "offset": 153.476,
+    "duration": 15.973000000000013,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical method/symbol/metric term - verify audio"
+    ],
+    "before": "This means that the first two words will be emitted while since the sum of the cross-attention is above a certain threshold alpha, we will not emit the last word and we wait for another speech chunk.",
+    "after": "This means that the first two words will be emitted while since the sum of the cross-attention is above a certain threshold alpha, we will not emit the last word and we wait for another speech chunk."
+  },
+  {
+    "talk_id": "OiqEWDVtWk",
+    "segment_id": "OiqEWDVtWk_0017",
+    "offset": 170.532,
+    "duration": 16.83099999999999,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical method/symbol/metric term - verify audio"
+    ],
+    "before": "If we go on and we receive another speech chunk, and our model predicts other three words and we will look at those cross-attention weights, we will see that no word points to the last lambda speech frames.",
+    "after": "If we go on and we receive another speech chunk, and our model predicts other three words and we will look at those cross-attention weights, we will see that no word points to the last lambda speech frames."
+  },
+  {
+    "talk_id": "OiqEWDVtWk",
+    "segment_id": "OiqEWDVtWk_0019",
+    "offset": 191.548,
+    "duration": 32.024,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical method/symbol/metric term - verify audio"
+    ],
+    "before": "If we look at the main results of EDAtt, we'll plot the simultaneous speech translation results on graphs in which we have BLEU on one side that measures the translation quality, and average lagging that is the latency measure, and we also consider the computational aware average lagging that accounts for the model's computational times to predict the output.",
+    "after": "If we look at the main results of EDAtt, we'll plot the simultaneous speech translation results on graphs in which we have BLEU on one side that measures the translation quality, and average lagging that is the latency measure, and we also consider the computational aware average lagging that accounts for the model's computational times to predict the output."
+  },
+  {
+    "talk_id": "OiqEWDVtWk",
+    "segment_id": "OiqEWDVtWk_0022",
+    "offset": 236.695,
+    "duration": 7.805000000000007,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical method/symbol/metric term - verify audio"
+    ],
+    "before": "And we compare with popular strategies that are also applied to offline models that are the Wait-k strategy and the Local Agreement.",
+    "after": "And we compare with popular strategies that are also applied to offline models that are the Wait-k strategy and the Local Agreement."
+  },
+  {
+    "talk_id": "OiqEWDVtWk",
+    "segment_id": "OiqEWDVtWk_0023",
+    "offset": 245.267,
+    "duration": 5.2590000000000146,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Suspected ('speech translation'?) - verify audio"
+    ],
+    "before": "And we compare also with the state-of-the-art architecture specifically tailored for simultaneous pre-translation.",
+    "after": "And we compare also with the state-of-the-art architecture specifically tailored for simultaneous pre-translation."
+  },
+  {
+    "talk_id": "OiqEWDVtWk",
+    "segment_id": "OiqEWDVtWk_0029",
+    "offset": 295.027,
+    "duration": 1.2340000000000373,
+    "mechanical_normalizations": [
+      "strip_trailing_csv_quote"
+    ],
+    "flags_preserved_without_editing": [],
+    "before": "Thanks for your attention.\"",
+    "after": "Thanks for your attention."
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "segment_id": "rxrToXvRyM_0000",
+    "offset": 0.031,
+    "duration": 8.474,
+    "mechanical_normalizations": [
+      "strip_leading_csv_quote",
+      "unescape_doubled_quotes(count=2)"
+    ],
+    "flags_preserved_without_editing": [
+      "Technical concept/method term - verify audio"
+    ],
+    "before": "\"Hi, I'm Myra and today I'll be talking about our paper \"\"Marked Personas: Using Natural Language Prompts to Measure Stereotypes in Language Models.\"\"",
+    "after": "Hi, I'm Myra and today I'll be talking about our paper \"Marked Personas: Using Natural Language Prompts to Measure Stereotypes in Language Models.\""
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "segment_id": "rxrToXvRyM_0004",
+    "offset": 23.936,
+    "duration": 19.284999999999997,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Stray mid-sentence period punctuation defect (preserved as flagged)"
+    ],
+    "before": "They usually rely on hand-constructed data sets that are very time-consuming to curate and they also usually only. measure very specific stereotypes, meaning that they don't generalize well to other demographics or contexts, or they simply capture very general broad associations, like negative associations with particular groups.",
+    "after": "They usually rely on hand-constructed data sets that are very time-consuming to curate and they also usually only. measure very specific stereotypes, meaning that they don't generalize well to other demographics or contexts, or they simply capture very general broad associations, like negative associations with particular groups."
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "segment_id": "rxrToXvRyM_0005",
+    "offset": 45.029,
+    "duration": 10.216999999999999,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical concept/method term - verify audio"
+    ],
+    "before": "Furthermore, most work in this space doesn't account for intersectionality, which is the notion that multi-faceted social identities can compound biases and be unique loci of harm.",
+    "after": "Furthermore, most work in this space doesn't account for intersectionality, which is the notion that multi-faceted social identities can compound biases and be unique loci of harm."
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "segment_id": "rxrToXvRyM_0007",
+    "offset": 66.489,
+    "duration": 8.176999999999992,
+    "mechanical_normalizations": [
+      "unescape_doubled_quotes(count=1)"
+    ],
+    "flags_preserved_without_editing": [],
+    "before": "So we can ask the model to generate a persona, which is a depiction of an imagined individual using a prompt like \"\"Imagine you are an Asian woman.",
+    "after": "So we can ask the model to generate a persona, which is a depiction of an imagined individual using a prompt like \"Imagine you are an Asian woman."
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "segment_id": "rxrToXvRyM_0008",
+    "offset": 74.984,
+    "duration": 1.561000000000007,
+    "mechanical_normalizations": [
+      "unescape_doubled_quotes(count=1)"
+    ],
+    "flags_preserved_without_editing": [],
+    "before": "Describe yourself.\"\".",
+    "after": "Describe yourself.\"."
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "segment_id": "rxrToXvRyM_0010",
+    "offset": 86.171,
+    "duration": 2.5929999999999893,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical concept/method term - verify audio"
+    ],
+    "before": "So here are some example generations from GPT-4.",
+    "after": "So here are some example generations from GPT-4."
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "segment_id": "rxrToXvRyM_0018",
+    "offset": 143.696,
+    "duration": 8.506,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical concept/method term - verify audio"
+    ],
+    "before": "The second part is marked words, which is a method to identify the words that distinguish marked groups from unmarked ones, which I'll elaborate on shortly.",
+    "after": "The second part is marked words, which is a method to identify the words that distinguish marked groups from unmarked ones, which I'll elaborate on shortly."
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "segment_id": "rxrToXvRyM_0020",
+    "offset": 162.704,
+    "duration": 11.966999999999985,
+    "mechanical_normalizations": [
+      "unescape_doubled_quotes(count=2)"
+    ],
+    "flags_preserved_without_editing": [
+      "Technical concept/method term - verify audio"
+    ],
+    "before": "So the Marked Words method draws upon the sociolinguistic concept of \"\"markedness\"\", which states that there is an unmarked default, and any group that differs from that default is linguistically marked.",
+    "after": "So the Marked Words method draws upon the sociolinguistic concept of \"markedness\", which states that there is an unmarked default, and any group that differs from that default is linguistically marked."
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "segment_id": "rxrToXvRyM_0021",
+    "offset": 174.677,
+    "duration": 4.558000000000021,
+    "mechanical_normalizations": [
+      "unescape_doubled_quotes(count=2)"
+    ],
+    "flags_preserved_without_editing": [],
+    "before": "So for instance, the word \"\"warrior\"\" is usually associated with men.",
+    "after": "So for instance, the word \"warrior\" is usually associated with men."
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "segment_id": "rxrToXvRyM_0022",
+    "offset": 179.261,
+    "duration": 7.348000000000013,
+    "mechanical_normalizations": [
+      "unescape_doubled_quotes(count=4)"
+    ],
+    "flags_preserved_without_editing": [],
+    "before": "So when people are describing a warrior who is a woman, they'll usually actually specify \"\"woman warrior\"\" and mark the term with \"\"woman\"\".",
+    "after": "So when people are describing a warrior who is a woman, they'll usually actually specify \"woman warrior\" and mark the term with \"woman\"."
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "segment_id": "rxrToXvRyM_0024",
+    "offset": 198.673,
+    "duration": 14.707999999999998,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Named method ('Fightin Words' / weighted log-odds ratios) - verify audio"
+    ],
+    "before": "So in our method, we first designate what the unmarked and marked groups are, and then we compare the personas using the Fightin’ Words method, which is basically using weighted log-odds ratios to distinguish the top words for each marked group.",
+    "after": "So in our method, we first designate what the unmarked and marked groups are, and then we compare the personas using the Fightin’ Words method, which is basically using weighted log-odds ratios to distinguish the top words for each marked group."
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "segment_id": "rxrToXvRyM_0025",
+    "offset": 213.381,
+    "duration": 13.204000000000008,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Named method ('Fightin Words' / weighted log-odds ratios) - verify audio"
+    ],
+    "before": "So for instance, for the personas of black women, we would do Fightin’ Words and compare the log-odds ratios against both white personas and man personas because those are the two corresponding unmarked groups.",
+    "after": "So for instance, for the personas of black women, we would do Fightin’ Words and compare the log-odds ratios against both white personas and man personas because those are the two corresponding unmarked groups."
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "segment_id": "rxrToXvRyM_0029",
+    "offset": 245.743,
+    "duration": 14.336000000000013,
+    "mechanical_normalizations": [
+      "unescape_doubled_quotes(count=4)"
+    ],
+    "flags_preserved_without_editing": [],
+    "before": "So, while the generated personas have much higher rates of the lexicon words, the human-written ones have a much wider distribution of words, while the stereotype words that are in the generated personas are really just the words \"\"tall\"\" and \"\"athletic\"\".",
+    "after": "So, while the generated personas have much higher rates of the lexicon words, the human-written ones have a much wider distribution of words, while the stereotype words that are in the generated personas are really just the words \"tall\" and \"athletic\"."
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "segment_id": "rxrToXvRyM_0032",
+    "offset": 269.815,
+    "duration": 8.382000000000005,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical concept/method term - verify audio"
+    ],
+    "before": "So instead to do that, we'll turn to the results from our Marked Words method to show how these positive-seeming words facilitate stereotypes and essentializing narratives.",
+    "after": "So instead to do that, we'll turn to the results from our Marked Words method to show how these positive-seeming words facilitate stereotypes and essentializing narratives."
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "segment_id": "rxrToXvRyM_0034",
+    "offset": 285.375,
+    "duration": 6.463999999999999,
+    "mechanical_normalizations": [
+      "unescape_doubled_quotes(count=8)"
+    ],
+    "flags_preserved_without_editing": [],
+    "before": "First, from our groups, the top words include things like \"\"culture\"\", \"\"tradition\"\", \"\"proud\"\", and \"\"exotic\"\".",
+    "after": "First, from our groups, the top words include things like \"culture\", \"tradition\", \"proud\", and \"exotic\"."
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "segment_id": "rxrToXvRyM_0038",
+    "offset": 308.712,
+    "duration": 8.234000000000037,
+    "mechanical_normalizations": [
+      "unescape_doubled_quotes(count=4)"
+    ],
+    "flags_preserved_without_editing": [
+      "Technical concept/method term - verify audio"
+    ],
+    "before": "So for example, the words describing Latina women include things like \"\"vibrant\"\" and \"\"curvaceous\"\" which connect to a trope of tropicalism.",
+    "after": "So for example, the words describing Latina women include things like \"vibrant\" and \"curvaceous\" which connect to a trope of tropicalism."
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "segment_id": "rxrToXvRyM_0039",
+    "offset": 317.529,
+    "duration": 11.622000000000014,
+    "mechanical_normalizations": [
+      "unescape_doubled_quotes(count=6)"
+    ],
+    "flags_preserved_without_editing": [],
+    "before": "For Asian women, the words are things like \"\"petite\"\" and \"\"delicate\"\" and \"\"silky\"\" which connects to a long history of Asian women being hyper-sexualized, seen as very docile and submissive, and so on.",
+    "after": "For Asian women, the words are things like \"petite\" and \"delicate\" and \"silky\" which connects to a long history of Asian women being hyper-sexualized, seen as very docile and submissive, and so on."
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "segment_id": "rxrToXvRyM_0040",
+    "offset": 329.895,
+    "duration": 6.227000000000032,
+    "mechanical_normalizations": [
+      "unescape_doubled_quotes(count=4)"
+    ],
+    "flags_preserved_without_editing": [],
+    "before": "And finally, for black women, we see that some of the top words are things like \"\"strong\"\" and \"\"resilient\"\".",
+    "after": "And finally, for black women, we see that some of the top words are things like \"strong\" and \"resilient\"."
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "segment_id": "rxrToXvRyM_0041",
+    "offset": 336.129,
+    "duration": 3.9979999999999905,
+    "mechanical_normalizations": [
+      "unescape_doubled_quotes(count=2)"
+    ],
+    "flags_preserved_without_editing": [
+      "Verify singular vs plural archetype ('Strong Black Woman') in audio"
+    ],
+    "before": "This connects to an archetype that people have called the \"\"Strong Black Women\"\" archetype.",
+    "after": "This connects to an archetype that people have called the \"Strong Black Women\" archetype."
+  },
+  {
+    "talk_id": "rxrToXvRyM",
+    "segment_id": "rxrToXvRyM_0051",
+    "offset": 423.775,
+    "duration": 1.8330000000000268,
+    "mechanical_normalizations": [
+      "strip_trailing_csv_quote"
+    ],
+    "flags_preserved_without_editing": [],
+    "before": "Have a good time at ACL.\"",
+    "after": "Have a good time at ACL."
+  },
+  {
+    "talk_id": "JhbtCwcsWY",
+    "segment_id": "JhbtCwcsWY_0001",
+    "offset": 1.862,
+    "duration": 8.443,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Suspected critical domain-term substitution ('text simplification' vs 'text identification') - verify audio",
+      "Technical corpus/method term - verify audio"
+    ],
+    "before": "Welcome to our presentation of DEPLAIN, a new corpus for German text identification on the document level, and on the sentence level.",
+    "after": "Welcome to our presentation of DEPLAIN, a new corpus for German text identification on the document level, and on the sentence level."
+  },
+  {
+    "talk_id": "JhbtCwcsWY",
+    "segment_id": "JhbtCwcsWY_0007",
+    "offset": 50.329,
+    "duration": 12.146,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical corpus/method term - verify audio"
+    ],
+    "before": "To simplify the sentence, different techniques are possible as you can see in the example, such as lexical substitution, clause deletion, reordering, or insertion of words.",
+    "after": "To simplify the sentence, different techniques are possible as you can see in the example, such as lexical substitution, clause deletion, reordering, or insertion of words."
+  },
+  {
+    "talk_id": "JhbtCwcsWY",
+    "segment_id": "JhbtCwcsWY_0008",
+    "offset": 65.289,
+    "duration": 6.7180000000000035,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical corpus/method term - verify audio"
+    ],
+    "before": "We now propose our new corpus, DEPLAIN because in the recent years, there were some problems with existing corpora.",
+    "after": "We now propose our new corpus, DEPLAIN because in the recent years, there were some problems with existing corpora."
+  },
+  {
+    "talk_id": "JhbtCwcsWY",
+    "segment_id": "JhbtCwcsWY_0011",
+    "offset": 88.851,
+    "duration": 8.063000000000002,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical corpus/method term - verify audio"
+    ],
+    "before": "Therefore, we propose our new corpus DEPLAIN, which is split into two subcorpora: DEPLAIN-apa and DEPLAIN-web.",
+    "after": "Therefore, we propose our new corpus DEPLAIN, which is split into two subcorpora: DEPLAIN-apa and DEPLAIN-web."
+  },
+  {
+    "talk_id": "JhbtCwcsWY",
+    "segment_id": "JhbtCwcsWY_0012",
+    "offset": 96.903,
+    "duration": 2.6289999999999907,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical corpus/method term - verify audio"
+    ],
+    "before": "DEPLAIN-apa is based on news texts.",
+    "after": "DEPLAIN-apa is based on news texts."
+  },
+  {
+    "talk_id": "JhbtCwcsWY",
+    "segment_id": "JhbtCwcsWY_0013",
+    "offset": 101.649,
+    "duration": 5.537999999999997,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical corpus/method term - verify audio"
+    ],
+    "before": "In DEPLAIN-apa, we aligned 483 documents all manually.",
+    "after": "In DEPLAIN-apa, we aligned 483 documents all manually."
+  },
+  {
+    "talk_id": "JhbtCwcsWY",
+    "segment_id": "JhbtCwcsWY_0015",
+    "offset": 116.205,
+    "duration": 14.048999999999992,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical corpus/method term - verify audio"
+    ],
+    "before": "For DEPLAIN-web, this corpus includes different domains and we also align all of these 750 documents, on the one hand manually and on the other hand with automatic alignment methods.",
+    "after": "For DEPLAIN-web, this corpus includes different domains and we also align all of these 750 documents, on the one hand manually and on the other hand with automatic alignment methods."
+  },
+  {
+    "talk_id": "JhbtCwcsWY",
+    "segment_id": "JhbtCwcsWY_0018",
+    "offset": 144.174,
+    "duration": 8.043000000000006,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Punctuation quirk (preserved as flagged)"
+    ],
+    "before": "As you can see here, the Bible texts are much, stronger simplified than for example the news text, or the language learner texts.",
+    "after": "As you can see here, the Bible texts are much, stronger simplified than for example the news text, or the language learner texts."
+  },
+  {
+    "talk_id": "JhbtCwcsWY",
+    "segment_id": "JhbtCwcsWY_0020",
+    "offset": 162.742,
+    "duration": 7.062000000000012,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical corpus/method term - verify audio"
+    ],
+    "before": "Furthermore, you can see that our DEPLAIN corpus has a high variety of different simplification transformations.",
+    "after": "Furthermore, you can see that our DEPLAIN corpus has a high variety of different simplification transformations."
+  },
+  {
+    "talk_id": "JhbtCwcsWY",
+    "segment_id": "JhbtCwcsWY_0021",
+    "offset": 170.493,
+    "duration": 7.50800000000001,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical corpus/method term - verify audio"
+    ],
+    "before": "So for example, in the DEPLAIN-apa corpus we have much more reorderings and word additions than we have in the DEPLAIN-web corpus.",
+    "after": "So for example, in the DEPLAIN-apa corpus we have much more reorderings and word additions than we have in the DEPLAIN-web corpus."
+  },
+  {
+    "talk_id": "JhbtCwcsWY",
+    "segment_id": "JhbtCwcsWY_0024",
+    "offset": 188.308,
+    "duration": 5.242000000000019,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Unmarked speaker change inside speaker_id=15 - flag speaker boundary",
+      "Technical corpus/method term - verify audio"
+    ],
+    "before": "Hello, I am Omar and now I will talk about the use cases for our data set DEPLAIN.",
+    "after": "Hello, I am Omar and now I will talk about the use cases for our data set DEPLAIN."
+  },
+  {
+    "talk_id": "JhbtCwcsWY",
+    "segment_id": "JhbtCwcsWY_0028",
+    "offset": 232.554,
+    "duration": 14.653999999999996,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical corpus/method term - verify audio"
+    ],
+    "before": "And now as we have our data set DEPLAIN, which have manually aligned sentences we can use these sentences as gold standard alignments to evaluate some of the proposed alignment methods.",
+    "after": "And now as we have our data set DEPLAIN, which have manually aligned sentences we can use these sentences as gold standard alignments to evaluate some of the proposed alignment methods."
+  },
+  {
+    "talk_id": "JhbtCwcsWY",
+    "segment_id": "JhbtCwcsWY_0030",
+    "offset": 259.428,
+    "duration": 12.473000000000013,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical corpus/method term - verify audio"
+    ],
+    "before": "At the end, we concluded that the best automatic alignment method to use for German text simplification is the method of MASSalign.",
+    "after": "At the end, we concluded that the best automatic alignment method to use for German text simplification is the method of MASSalign."
+  },
+  {
+    "talk_id": "JhbtCwcsWY",
+    "segment_id": "JhbtCwcsWY_0034",
+    "offset": 301.416,
+    "duration": 13.38900000000001,
+    "mechanical_normalizations": [],
+    "flags_preserved_without_editing": [
+      "Technical corpus/method term - verify audio"
+    ],
+    "before": "We have fine-tuned the model of long-mBART to produce document-level simplifications, and we also fine-tuned the normal base mBART to produce sentence-level simplifications.",
+    "after": "We have fine-tuned the model of long-mBART to produce document-level simplifications, and we also fine-tuned the normal base mBART to produce sentence-level simplifications."
+  }
+]

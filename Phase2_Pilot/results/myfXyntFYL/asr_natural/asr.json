@@ -1,0 +1,4260 @@
+{
+  "meta": {
+    "stage": "asr",
+    "model": "large-v3",
+    "language": "en",
+    "condition": "asr_natural",
+    "time": "2026-11-29 19:08:41"
+  },
+  "text": "Hello everyone! My name is David Vilar and I will be giving a short overview of the paper Grunting Parm from Translation, Assessing Strategies and Performance. This is joint work with my colleagues from Google Translate. Parm is a 540 billion parameters large language model presented last year, in 2022. It is trained on a large collection of tags comprising 780 billion tokens. In the time of publication, it achieves state-of-the-art in hundreds of NLP tasks. In this work, we present the first systematic study of large language model prompting for machine translation. We evaluate the translation capability of such models using the best practices of the IMT community. This involves using the latest test sets to avoid an overlap of the test data with the training data of the language model. We compare two state-of-the-art systems, the best performing systems and the WMT evaluation. We use state-of-the-art neural IMT metrics and additionally also show expert-based human evaluation results. Finally, we provide some recommendations for parm selection strategies. The prompting has a big influence on the performance of LLMs for translation. As we can see in a simple experiment where we used one-shot prompting and provided two different parms for each sentence. The method is simple. The majority of sentences, 516 out of 1000, the difference observed is of more than one blur point and this can go in extreme cases up to 40 blur points. So it's important to select a good prompting strategy. In our experiments, we settled for a five-shot prompting strategy where we just mark each sentence that we provide to the system with the language it's in. So in this example here, where we perform translation from German into English, the German sentences, the source sentences are marked with German colon and the English translations with English colon. We saw that the actual form of the prompting doesn't have a big influence in the case of several-shot prompting. It's crucial for zero and one-shot prompting and when we go, as in our case, to five-shot prompting. There's definitely no difference to the actual form of the prompting. It's the examples that carry most of the weight. The summary of our experimental results is that the example quality is more important than the similarity to the source sentence. So it's important to select the examples from high-quality translations. In particular, we compare the selecting prompts from the training data of the WMT evaluations or the dev data. The dev data is much more accurate. It's much more integrated and with higher quality than the training data that it's more noisy. And the results show a better performance when using the dev data. Nevertheless, specialized state-of-the-art systems have a substantial advantage over the palm translations, but palm comes pretty close to a commercial system. In our case, we chose to evaluate with Google Translate. The insights that we gained from the email analysis that we performed in the WMT evaluations showed that palm's fluency is comparable to state-of-the-art systems, but the main difference comes from the accuracy. In particular, the most common errors are omission errors. So it seems that palm chooses to produce a better sounding translation sometimes by dropping parts of the source sentence that are animated in the translation. However, the style-output category for palm is lower than for the state-of-the-art systems, which is an additional signal that palm provides really fluent output, but still with some problems of accuracy. And that's it for this really short overview. For more details, please come to the full presentation of the paper. Thank you very much. Thank you.",
+  "segments": [
+    {
+      "id": 1,
+      "start": 0.53,
+      "end": 1.25,
+      "text": "Hello everyone!",
+      "words": [
+        {
+          "w": " Hello",
+          "start": 0.53,
+          "end": 0.99,
+          "p": 0.812
+        },
+        {
+          "w": " everyone!",
+          "start": 0.99,
+          "end": 1.25,
+          "p": 0.827
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 1.41,
+      "end": 5.43,
+      "text": "My name is David Vilar and I will be giving a short overview of the paper Grunting Parm",
+      "words": [
+        {
+          "w": " My",
+          "start": 1.41,
+          "end": 1.57,
+          "p": 0.926
+        },
+        {
+          "w": " name",
+          "start": 1.57,
+          "end": 1.75,
+          "p": 0.999
+        },
+        {
+          "w": " is",
+          "start": 1.75,
+          "end": 1.89,
+          "p": 0.995
+        },
+        {
+          "w": " David",
+          "start": 1.89,
+          "end": 2.05,
+          "p": 0.387
+        },
+        {
+          "w": " Vilar",
+          "start": 2.05,
+          "end": 2.31,
+          "p": 0.767
+        },
+        {
+          "w": " and",
+          "start": 2.31,
+          "end": 2.57,
+          "p": 0.668
+        },
+        {
+          "w": " I",
+          "start": 2.57,
+          "end": 2.73,
+          "p": 0.95
+        },
+        {
+          "w": " will",
+          "start": 2.73,
+          "end": 2.87,
+          "p": 0.962
+        },
+        {
+          "w": " be",
+          "start": 2.87,
+          "end": 2.99,
+          "p": 0.777
+        },
+        {
+          "w": " giving",
+          "start": 2.99,
+          "end": 3.23,
+          "p": 0.992
+        },
+        {
+          "w": " a",
+          "start": 3.23,
+          "end": 3.55,
+          "p": 0.964
+        },
+        {
+          "w": " short",
+          "start": 3.55,
+          "end": 3.73,
+          "p": 0.926
+        },
+        {
+          "w": " overview",
+          "start": 3.73,
+          "end": 3.99,
+          "p": 0.983
+        },
+        {
+          "w": " of",
+          "start": 3.99,
+          "end": 4.23,
+          "p": 0.988
+        },
+        {
+          "w": " the",
+          "start": 4.23,
+          "end": 4.33,
+          "p": 0.987
+        },
+        {
+          "w": " paper",
+          "start": 4.33,
+          "end": 4.63,
+          "p": 0.992
+        },
+        {
+          "w": " Grunting",
+          "start": 4.63,
+          "end": 5.07,
+          "p": 0.429
+        },
+        {
+          "w": " Parm",
+          "start": 5.07,
+          "end": 5.43,
+          "p": 0.608
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start": 5.43,
+      "end": 7.69,
+      "text": "from Translation, Assessing Strategies and Performance.",
+      "words": [
+        {
+          "w": " from",
+          "start": 5.43,
+          "end": 5.55,
+          "p": 0.422
+        },
+        {
+          "w": " Translation,",
+          "start": 5.55,
+          "end": 5.99,
+          "p": 0.921
+        },
+        {
+          "w": " Assessing",
+          "start": 6.19,
+          "end": 6.73,
+          "p": 0.804
+        },
+        {
+          "w": " Strategies",
+          "start": 6.73,
+          "end": 7.25,
+          "p": 0.974
+        },
+        {
+          "w": " and",
+          "start": 7.25,
+          "end": 7.37,
+          "p": 0.928
+        },
+        {
+          "w": " Performance.",
+          "start": 7.37,
+          "end": 7.69,
+          "p": 0.989
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "start": 8.17,
+      "end": 11.09,
+      "text": "This is joint work with my colleagues from Google Translate.",
+      "words": [
+        {
+          "w": " This",
+          "start": 8.17,
+          "end": 8.73,
+          "p": 0.993
+        },
+        {
+          "w": " is",
+          "start": 8.73,
+          "end": 8.89,
+          "p": 0.997
+        },
+        {
+          "w": " joint",
+          "start": 8.89,
+          "end": 9.11,
+          "p": 0.953
+        },
+        {
+          "w": " work",
+          "start": 9.11,
+          "end": 9.33,
+          "p": 0.995
+        },
+        {
+          "w": " with",
+          "start": 9.33,
+          "end": 9.69,
+          "p": 0.995
+        },
+        {
+          "w": " my",
+          "start": 9.69,
+          "end": 9.85,
+          "p": 0.993
+        },
+        {
+          "w": " colleagues",
+          "start": 9.85,
+          "end": 10.17,
+          "p": 0.991
+        },
+        {
+          "w": " from",
+          "start": 10.17,
+          "end": 10.37,
+          "p": 0.992
+        },
+        {
+          "w": " Google",
+          "start": 10.37,
+          "end": 10.57,
+          "p": 0.935
+        },
+        {
+          "w": " Translate.",
+          "start": 10.57,
+          "end": 11.09,
+          "p": 0.988
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "start": 13.26,
+      "end": 18.28,
+      "text": "Parm is a 540 billion parameters large language model presented last year, in 2022.",
+      "words": [
+        {
+          "w": " Parm",
+          "start": 13.26,
+          "end": 13.82,
+          "p": 0.968
+        },
+        {
+          "w": " is",
+          "start": 13.82,
+          "end": 14.12,
+          "p": 0.989
+        },
+        {
+          "w": " a",
+          "start": 14.12,
+          "end": 14.28,
+          "p": 0.99
+        },
+        {
+          "w": " 540",
+          "start": 14.28,
+          "end": 14.98,
+          "p": 0.967
+        },
+        {
+          "w": " billion",
+          "start": 14.98,
+          "end": 15.28,
+          "p": 0.879
+        },
+        {
+          "w": " parameters",
+          "start": 15.28,
+          "end": 15.62,
+          "p": 0.719
+        },
+        {
+          "w": " large",
+          "start": 15.62,
+          "end": 16.06,
+          "p": 0.63
+        },
+        {
+          "w": " language",
+          "start": 16.06,
+          "end": 16.34,
+          "p": 0.832
+        },
+        {
+          "w": " model",
+          "start": 16.34,
+          "end": 16.64,
+          "p": 0.906
+        },
+        {
+          "w": " presented",
+          "start": 16.64,
+          "end": 17.26,
+          "p": 0.791
+        },
+        {
+          "w": " last",
+          "start": 17.26,
+          "end": 17.52,
+          "p": 0.995
+        },
+        {
+          "w": " year,",
+          "start": 17.52,
+          "end": 17.8,
+          "p": 0.999
+        },
+        {
+          "w": " in",
+          "start": 17.86,
+          "end": 17.96,
+          "p": 0.935
+        },
+        {
+          "w": " 2022.",
+          "start": 17.96,
+          "end": 18.28,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "start": 19.08,
+      "end": 24.24,
+      "text": "It is trained on a large collection of tags comprising 780 billion tokens.",
+      "words": [
+        {
+          "w": " It",
+          "start": 19.08,
+          "end": 19.64,
+          "p": 0.981
+        },
+        {
+          "w": " is",
+          "start": 19.64,
+          "end": 19.74,
+          "p": 0.432
+        },
+        {
+          "w": " trained",
+          "start": 19.74,
+          "end": 20.02,
+          "p": 0.961
+        },
+        {
+          "w": " on",
+          "start": 20.02,
+          "end": 20.26,
+          "p": 0.987
+        },
+        {
+          "w": " a",
+          "start": 20.26,
+          "end": 20.34,
+          "p": 0.992
+        },
+        {
+          "w": " large",
+          "start": 20.34,
+          "end": 20.54,
+          "p": 0.998
+        },
+        {
+          "w": " collection",
+          "start": 20.54,
+          "end": 20.9,
+          "p": 0.993
+        },
+        {
+          "w": " of",
+          "start": 20.9,
+          "end": 21.4,
+          "p": 0.998
+        },
+        {
+          "w": " tags",
+          "start": 21.4,
+          "end": 21.68,
+          "p": 0.414
+        },
+        {
+          "w": " comprising",
+          "start": 21.68,
+          "end": 22.72,
+          "p": 0.802
+        },
+        {
+          "w": " 780",
+          "start": 22.72,
+          "end": 23.44,
+          "p": 0.98
+        },
+        {
+          "w": " billion",
+          "start": 23.44,
+          "end": 23.82,
+          "p": 0.978
+        },
+        {
+          "w": " tokens.",
+          "start": 23.82,
+          "end": 24.24,
+          "p": 0.99
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "start": 24.94,
+      "end": 29.52,
+      "text": "In the time of publication, it achieves state-of-the-art in hundreds of NLP tasks.",
+      "words": [
+        {
+          "w": " In",
+          "start": 24.94,
+          "end": 25.5,
+          "p": 0.47
+        },
+        {
+          "w": " the",
+          "start": 25.5,
+          "end": 25.62,
+          "p": 0.982
+        },
+        {
+          "w": " time",
+          "start": 25.62,
+          "end": 25.78,
+          "p": 0.958
+        },
+        {
+          "w": " of",
+          "start": 25.78,
+          "end": 25.88,
+          "p": 0.997
+        },
+        {
+          "w": " publication,",
+          "start": 25.88,
+          "end": 26.2,
+          "p": 0.764
+        },
+        {
+          "w": " it",
+          "start": 26.54,
+          "end": 26.7,
+          "p": 0.993
+        },
+        {
+          "w": " achieves",
+          "start": 26.7,
+          "end": 27.08,
+          "p": 0.876
+        },
+        {
+          "w": " state",
+          "start": 27.08,
+          "end": 27.3,
+          "p": 0.953
+        },
+        {
+          "w": "-of",
+          "start": 27.3,
+          "end": 27.52,
+          "p": 0.777
+        },
+        {
+          "w": "-the",
+          "start": 27.52,
+          "end": 27.62,
+          "p": 0.996
+        },
+        {
+          "w": "-art",
+          "start": 27.62,
+          "end": 27.76,
+          "p": 0.987
+        },
+        {
+          "w": " in",
+          "start": 27.76,
+          "end": 28.32,
+          "p": 0.899
+        },
+        {
+          "w": " hundreds",
+          "start": 28.32,
+          "end": 28.66,
+          "p": 0.988
+        },
+        {
+          "w": " of",
+          "start": 28.66,
+          "end": 28.84,
+          "p": 0.998
+        },
+        {
+          "w": " NLP",
+          "start": 28.84,
+          "end": 29.2,
+          "p": 0.97
+        },
+        {
+          "w": " tasks.",
+          "start": 29.2,
+          "end": 29.52,
+          "p": 0.976
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "start": 31.08,
+      "end": 36.9,
+      "text": "In this work, we present the first systematic study of large language model prompting for",
+      "words": [
+        {
+          "w": " In",
+          "start": 31.08,
+          "end": 31.68,
+          "p": 0.725
+        },
+        {
+          "w": " this",
+          "start": 31.68,
+          "end": 32.02,
+          "p": 0.983
+        },
+        {
+          "w": " work,",
+          "start": 32.02,
+          "end": 32.3,
+          "p": 0.984
+        },
+        {
+          "w": " we",
+          "start": 32.4,
+          "end": 32.6,
+          "p": 0.995
+        },
+        {
+          "w": " present",
+          "start": 32.6,
+          "end": 32.9,
+          "p": 0.95
+        },
+        {
+          "w": " the",
+          "start": 32.9,
+          "end": 33.06,
+          "p": 0.943
+        },
+        {
+          "w": " first",
+          "start": 33.06,
+          "end": 33.22,
+          "p": 0.969
+        },
+        {
+          "w": " systematic",
+          "start": 33.22,
+          "end": 33.56,
+          "p": 0.986
+        },
+        {
+          "w": " study",
+          "start": 33.56,
+          "end": 34.04,
+          "p": 0.977
+        },
+        {
+          "w": " of",
+          "start": 34.04,
+          "end": 34.8,
+          "p": 0.965
+        },
+        {
+          "w": " large",
+          "start": 34.8,
+          "end": 35.68,
+          "p": 0.463
+        },
+        {
+          "w": " language",
+          "start": 35.68,
+          "end": 35.94,
+          "p": 0.786
+        },
+        {
+          "w": " model",
+          "start": 35.94,
+          "end": 36.2,
+          "p": 0.966
+        },
+        {
+          "w": " prompting",
+          "start": 36.2,
+          "end": 36.74,
+          "p": 0.98
+        },
+        {
+          "w": " for",
+          "start": 36.74,
+          "end": 36.9,
+          "p": 0.987
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "start": 36.9,
+      "end": 37.5,
+      "text": "machine translation.",
+      "words": [
+        {
+          "w": " machine",
+          "start": 36.9,
+          "end": 37.1,
+          "p": 0.967
+        },
+        {
+          "w": " translation.",
+          "start": 37.1,
+          "end": 37.5,
+          "p": 0.989
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "start": 38.56,
+      "end": 44.36,
+      "text": "We evaluate the translation capability of such models using the best practices of the",
+      "words": [
+        {
+          "w": " We",
+          "start": 38.56,
+          "end": 39.16,
+          "p": 0.985
+        },
+        {
+          "w": " evaluate",
+          "start": 39.16,
+          "end": 39.34,
+          "p": 0.593
+        },
+        {
+          "w": " the",
+          "start": 39.34,
+          "end": 39.62,
+          "p": 0.996
+        },
+        {
+          "w": " translation",
+          "start": 39.62,
+          "end": 39.88,
+          "p": 0.947
+        },
+        {
+          "w": " capability",
+          "start": 39.88,
+          "end": 40.28,
+          "p": 0.9
+        },
+        {
+          "w": " of",
+          "start": 40.28,
+          "end": 40.76,
+          "p": 0.996
+        },
+        {
+          "w": " such",
+          "start": 40.76,
+          "end": 40.92,
+          "p": 0.984
+        },
+        {
+          "w": " models",
+          "start": 40.92,
+          "end": 41.28,
+          "p": 0.947
+        },
+        {
+          "w": " using",
+          "start": 41.28,
+          "end": 42.04,
+          "p": 0.923
+        },
+        {
+          "w": " the",
+          "start": 42.04,
+          "end": 42.72,
+          "p": 0.97
+        },
+        {
+          "w": " best",
+          "start": 42.72,
+          "end": 43.54,
+          "p": 0.994
+        },
+        {
+          "w": " practices",
+          "start": 43.54,
+          "end": 43.96,
+          "p": 0.979
+        },
+        {
+          "w": " of",
+          "start": 43.96,
+          "end": 44.22,
+          "p": 0.992
+        },
+        {
+          "w": " the",
+          "start": 44.22,
+          "end": 44.36,
+          "p": 0.994
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "start": 44.36,
+      "end": 44.94,
+      "text": "IMT community.",
+      "words": [
+        {
+          "w": " IMT",
+          "start": 44.36,
+          "end": 44.7,
+          "p": 0.765
+        },
+        {
+          "w": " community.",
+          "start": 44.7,
+          "end": 44.94,
+          "p": 0.94
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "start": 45.66,
+      "end": 50.46,
+      "text": "This involves using the latest test sets to avoid an overlap of the test data with the",
+      "words": [
+        {
+          "w": " This",
+          "start": 45.66,
+          "end": 45.94,
+          "p": 0.989
+        },
+        {
+          "w": " involves",
+          "start": 45.94,
+          "end": 46.22,
+          "p": 0.991
+        },
+        {
+          "w": " using",
+          "start": 46.22,
+          "end": 46.54,
+          "p": 0.991
+        },
+        {
+          "w": " the",
+          "start": 46.54,
+          "end": 46.84,
+          "p": 0.991
+        },
+        {
+          "w": " latest",
+          "start": 46.84,
+          "end": 47.06,
+          "p": 0.997
+        },
+        {
+          "w": " test",
+          "start": 47.06,
+          "end": 47.34,
+          "p": 0.917
+        },
+        {
+          "w": " sets",
+          "start": 47.34,
+          "end": 47.56,
+          "p": 0.974
+        },
+        {
+          "w": " to",
+          "start": 47.56,
+          "end": 47.96,
+          "p": 0.968
+        },
+        {
+          "w": " avoid",
+          "start": 47.96,
+          "end": 48.28,
+          "p": 0.998
+        },
+        {
+          "w": " an",
+          "start": 48.28,
+          "end": 49.0,
+          "p": 0.895
+        },
+        {
+          "w": " overlap",
+          "start": 49.0,
+          "end": 49.3,
+          "p": 0.983
+        },
+        {
+          "w": " of",
+          "start": 49.3,
+          "end": 49.58,
+          "p": 0.989
+        },
+        {
+          "w": " the",
+          "start": 49.58,
+          "end": 49.66,
+          "p": 0.945
+        },
+        {
+          "w": " test",
+          "start": 49.66,
+          "end": 49.9,
+          "p": 0.988
+        },
+        {
+          "w": " data",
+          "start": 49.9,
+          "end": 50.1,
+          "p": 0.994
+        },
+        {
+          "w": " with",
+          "start": 50.1,
+          "end": 50.32,
+          "p": 0.99
+        },
+        {
+          "w": " the",
+          "start": 50.32,
+          "end": 50.46,
+          "p": 0.956
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "start": 50.46,
+      "end": 52.34,
+      "text": "training data of the language model.",
+      "words": [
+        {
+          "w": " training",
+          "start": 50.46,
+          "end": 50.88,
+          "p": 0.988
+        },
+        {
+          "w": " data",
+          "start": 50.88,
+          "end": 51.3,
+          "p": 0.998
+        },
+        {
+          "w": " of",
+          "start": 51.3,
+          "end": 51.72,
+          "p": 0.987
+        },
+        {
+          "w": " the",
+          "start": 51.72,
+          "end": 51.84,
+          "p": 0.99
+        },
+        {
+          "w": " language",
+          "start": 51.84,
+          "end": 52.1,
+          "p": 0.987
+        },
+        {
+          "w": " model.",
+          "start": 52.1,
+          "end": 52.34,
+          "p": 0.97
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "start": 53.36,
+      "end": 58.64,
+      "text": "We compare two state-of-the-art systems, the best performing systems and the WMT evaluation.",
+      "words": [
+        {
+          "w": " We",
+          "start": 53.36,
+          "end": 53.96,
+          "p": 0.219
+        },
+        {
+          "w": " compare",
+          "start": 53.96,
+          "end": 54.32,
+          "p": 0.957
+        },
+        {
+          "w": " two",
+          "start": 54.32,
+          "end": 54.96,
+          "p": 0.947
+        },
+        {
+          "w": " state",
+          "start": 54.96,
+          "end": 55.26,
+          "p": 0.96
+        },
+        {
+          "w": "-of",
+          "start": 55.26,
+          "end": 55.44,
+          "p": 0.887
+        },
+        {
+          "w": "-the",
+          "start": 55.44,
+          "end": 55.5,
+          "p": 0.998
+        },
+        {
+          "w": "-art",
+          "start": 55.5,
+          "end": 55.58,
+          "p": 0.994
+        },
+        {
+          "w": " systems,",
+          "start": 55.58,
+          "end": 56.0,
+          "p": 0.991
+        },
+        {
+          "w": " the",
+          "start": 56.1,
+          "end": 56.34,
+          "p": 0.689
+        },
+        {
+          "w": " best",
+          "start": 56.34,
+          "end": 56.58,
+          "p": 0.905
+        },
+        {
+          "w": " performing",
+          "start": 56.58,
+          "end": 56.84,
+          "p": 0.594
+        },
+        {
+          "w": " systems",
+          "start": 56.84,
+          "end": 57.2,
+          "p": 0.911
+        },
+        {
+          "w": " and",
+          "start": 57.2,
+          "end": 57.58,
+          "p": 0.492
+        },
+        {
+          "w": " the",
+          "start": 57.58,
+          "end": 57.8,
+          "p": 0.912
+        },
+        {
+          "w": " WMT",
+          "start": 57.8,
+          "end": 58.34,
+          "p": 0.93
+        },
+        {
+          "w": " evaluation.",
+          "start": 58.34,
+          "end": 58.64,
+          "p": 0.916
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "start": 59.94,
+      "end": 66.52,
+      "text": "We use state-of-the-art neural IMT metrics and additionally also show expert-based human",
+      "words": [
+        {
+          "w": " We",
+          "start": 59.94,
+          "end": 60.66,
+          "p": 0.613
+        },
+        {
+          "w": " use",
+          "start": 60.66,
+          "end": 60.94,
+          "p": 0.654
+        },
+        {
+          "w": " state",
+          "start": 60.94,
+          "end": 61.24,
+          "p": 0.973
+        },
+        {
+          "w": "-of",
+          "start": 61.24,
+          "end": 61.4,
+          "p": 0.874
+        },
+        {
+          "w": "-the",
+          "start": 61.4,
+          "end": 61.54,
+          "p": 0.998
+        },
+        {
+          "w": "-art",
+          "start": 61.54,
+          "end": 61.7,
+          "p": 0.985
+        },
+        {
+          "w": " neural",
+          "start": 61.7,
+          "end": 62.36,
+          "p": 0.98
+        },
+        {
+          "w": " IMT",
+          "start": 62.36,
+          "end": 62.68,
+          "p": 0.482
+        },
+        {
+          "w": " metrics",
+          "start": 62.68,
+          "end": 63.08,
+          "p": 0.981
+        },
+        {
+          "w": " and",
+          "start": 63.08,
+          "end": 63.88,
+          "p": 0.691
+        },
+        {
+          "w": " additionally",
+          "start": 63.88,
+          "end": 64.24,
+          "p": 0.946
+        },
+        {
+          "w": " also",
+          "start": 64.24,
+          "end": 65.08,
+          "p": 0.74
+        },
+        {
+          "w": " show",
+          "start": 65.08,
+          "end": 65.52,
+          "p": 0.97
+        },
+        {
+          "w": " expert",
+          "start": 65.52,
+          "end": 65.96,
+          "p": 0.943
+        },
+        {
+          "w": "-based",
+          "start": 65.96,
+          "end": 66.24,
+          "p": 0.911
+        },
+        {
+          "w": " human",
+          "start": 66.24,
+          "end": 66.52,
+          "p": 0.951
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "start": 66.52,
+      "end": 67.3,
+      "text": "evaluation results.",
+      "words": [
+        {
+          "w": " evaluation",
+          "start": 66.52,
+          "end": 66.82,
+          "p": 0.967
+        },
+        {
+          "w": " results.",
+          "start": 66.82,
+          "end": 67.3,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "start": 68.3,
+      "end": 71.94,
+      "text": "Finally, we provide some recommendations for parm selection strategies.",
+      "words": [
+        {
+          "w": " Finally,",
+          "start": 68.3,
+          "end": 69.02,
+          "p": 0.996
+        },
+        {
+          "w": " we",
+          "start": 69.2,
+          "end": 69.56,
+          "p": 0.998
+        },
+        {
+          "w": " provide",
+          "start": 69.56,
+          "end": 69.98,
+          "p": 0.973
+        },
+        {
+          "w": " some",
+          "start": 69.98,
+          "end": 70.16,
+          "p": 0.981
+        },
+        {
+          "w": " recommendations",
+          "start": 70.16,
+          "end": 70.68,
+          "p": 0.998
+        },
+        {
+          "w": " for",
+          "start": 70.68,
+          "end": 71.04,
+          "p": 0.996
+        },
+        {
+          "w": " parm",
+          "start": 71.04,
+          "end": 71.24,
+          "p": 0.186
+        },
+        {
+          "w": " selection",
+          "start": 71.24,
+          "end": 71.4,
+          "p": 0.877
+        },
+        {
+          "w": " strategies.",
+          "start": 71.4,
+          "end": 71.94,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "start": 73.97,
+      "end": 80.67,
+      "text": "The prompting has a big influence on the performance of LLMs for translation.",
+      "words": [
+        {
+          "w": " The",
+          "start": 73.97,
+          "end": 74.63,
+          "p": 0.99
+        },
+        {
+          "w": " prompting",
+          "start": 74.63,
+          "end": 75.05,
+          "p": 0.972
+        },
+        {
+          "w": " has",
+          "start": 75.05,
+          "end": 75.55,
+          "p": 0.99
+        },
+        {
+          "w": " a",
+          "start": 75.55,
+          "end": 75.73,
+          "p": 0.987
+        },
+        {
+          "w": " big",
+          "start": 75.73,
+          "end": 75.91,
+          "p": 0.998
+        },
+        {
+          "w": " influence",
+          "start": 75.91,
+          "end": 76.25,
+          "p": 0.998
+        },
+        {
+          "w": " on",
+          "start": 76.25,
+          "end": 76.59,
+          "p": 0.994
+        },
+        {
+          "w": " the",
+          "start": 76.59,
+          "end": 76.71,
+          "p": 0.995
+        },
+        {
+          "w": " performance",
+          "start": 76.71,
+          "end": 77.29,
+          "p": 0.994
+        },
+        {
+          "w": " of",
+          "start": 77.29,
+          "end": 78.01,
+          "p": 0.991
+        },
+        {
+          "w": " LLMs",
+          "start": 78.01,
+          "end": 80.07,
+          "p": 0.846
+        },
+        {
+          "w": " for",
+          "start": 80.07,
+          "end": 80.29,
+          "p": 0.991
+        },
+        {
+          "w": " translation.",
+          "start": 80.29,
+          "end": 80.67,
+          "p": 0.978
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "start": 81.15,
+      "end": 87.73,
+      "text": "As we can see in a simple experiment where we used one-shot prompting and provided two",
+      "words": [
+        {
+          "w": " As",
+          "start": 81.15,
+          "end": 81.87,
+          "p": 0.956
+        },
+        {
+          "w": " we",
+          "start": 81.87,
+          "end": 82.01,
+          "p": 0.996
+        },
+        {
+          "w": " can",
+          "start": 82.01,
+          "end": 82.17,
+          "p": 0.997
+        },
+        {
+          "w": " see",
+          "start": 82.17,
+          "end": 82.43,
+          "p": 0.999
+        },
+        {
+          "w": " in",
+          "start": 82.43,
+          "end": 82.57,
+          "p": 0.964
+        },
+        {
+          "w": " a",
+          "start": 82.57,
+          "end": 82.65,
+          "p": 0.967
+        },
+        {
+          "w": " simple",
+          "start": 82.65,
+          "end": 83.15,
+          "p": 0.965
+        },
+        {
+          "w": " experiment",
+          "start": 83.15,
+          "end": 83.41,
+          "p": 0.988
+        },
+        {
+          "w": " where",
+          "start": 83.41,
+          "end": 84.37,
+          "p": 0.71
+        },
+        {
+          "w": " we",
+          "start": 84.37,
+          "end": 84.49,
+          "p": 0.999
+        },
+        {
+          "w": " used",
+          "start": 84.49,
+          "end": 84.75,
+          "p": 0.261
+        },
+        {
+          "w": " one",
+          "start": 84.75,
+          "end": 85.09,
+          "p": 0.947
+        },
+        {
+          "w": "-shot",
+          "start": 85.09,
+          "end": 85.21,
+          "p": 0.927
+        },
+        {
+          "w": " prompting",
+          "start": 85.21,
+          "end": 85.79,
+          "p": 0.987
+        },
+        {
+          "w": " and",
+          "start": 85.79,
+          "end": 86.39,
+          "p": 0.933
+        },
+        {
+          "w": " provided",
+          "start": 86.39,
+          "end": 87.09,
+          "p": 0.974
+        },
+        {
+          "w": " two",
+          "start": 87.09,
+          "end": 87.73,
+          "p": 0.964
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "start": 87.73,
+      "end": 89.39,
+      "text": "different parms for each sentence.",
+      "words": [
+        {
+          "w": " different",
+          "start": 87.73,
+          "end": 88.09,
+          "p": 0.998
+        },
+        {
+          "w": " parms",
+          "start": 88.09,
+          "end": 88.47,
+          "p": 0.806
+        },
+        {
+          "w": " for",
+          "start": 88.47,
+          "end": 88.73,
+          "p": 0.979
+        },
+        {
+          "w": " each",
+          "start": 88.73,
+          "end": 89.11,
+          "p": 0.368
+        },
+        {
+          "w": " sentence.",
+          "start": 89.11,
+          "end": 89.39,
+          "p": 0.931
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "start": 90.03,
+      "end": 90.91,
+      "text": "The method is simple.",
+      "words": [
+        {
+          "w": " The",
+          "start": 90.03,
+          "end": 90.75,
+          "p": 0.906
+        },
+        {
+          "w": " method",
+          "start": 90.75,
+          "end": 90.91,
+          "p": 0.162
+        },
+        {
+          "w": " is",
+          "start": 90.91,
+          "end": 90.91,
+          "p": 0.31
+        },
+        {
+          "w": " simple.",
+          "start": 90.91,
+          "end": 90.91,
+          "p": 0.086
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "start": 90.93,
+      "end": 97.73,
+      "text": "The majority of sentences, 516 out of 1000, the difference observed is of more than one",
+      "words": [
+        {
+          "w": " The",
+          "start": 90.93,
+          "end": 91.03,
+          "p": 0.07
+        },
+        {
+          "w": " majority",
+          "start": 91.03,
+          "end": 91.03,
+          "p": 0.943
+        },
+        {
+          "w": " of",
+          "start": 91.03,
+          "end": 91.31,
+          "p": 0.987
+        },
+        {
+          "w": " sentences,",
+          "start": 91.31,
+          "end": 91.71,
+          "p": 0.948
+        },
+        {
+          "w": " 516",
+          "start": 91.95,
+          "end": 93.07,
+          "p": 0.956
+        },
+        {
+          "w": " out",
+          "start": 93.07,
+          "end": 93.57,
+          "p": 0.897
+        },
+        {
+          "w": " of",
+          "start": 93.57,
+          "end": 93.73,
+          "p": 0.995
+        },
+        {
+          "w": " 1000,",
+          "start": 93.73,
+          "end": 93.99,
+          "p": 0.744
+        },
+        {
+          "w": " the",
+          "start": 94.35,
+          "end": 95.43,
+          "p": 0.947
+        },
+        {
+          "w": " difference",
+          "start": 95.43,
+          "end": 95.77,
+          "p": 0.976
+        },
+        {
+          "w": " observed",
+          "start": 95.77,
+          "end": 96.13,
+          "p": 0.992
+        },
+        {
+          "w": " is",
+          "start": 96.13,
+          "end": 96.61,
+          "p": 0.961
+        },
+        {
+          "w": " of",
+          "start": 96.61,
+          "end": 96.81,
+          "p": 0.872
+        },
+        {
+          "w": " more",
+          "start": 96.81,
+          "end": 97.29,
+          "p": 0.993
+        },
+        {
+          "w": " than",
+          "start": 97.29,
+          "end": 97.51,
+          "p": 0.995
+        },
+        {
+          "w": " one",
+          "start": 97.51,
+          "end": 97.73,
+          "p": 0.676
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "start": 97.73,
+      "end": 102.65,
+      "text": "blur point and this can go in extreme cases up to 40 blur points.",
+      "words": [
+        {
+          "w": " blur",
+          "start": 97.73,
+          "end": 97.97,
+          "p": 0.753
+        },
+        {
+          "w": " point",
+          "start": 97.97,
+          "end": 98.15,
+          "p": 0.65
+        },
+        {
+          "w": " and",
+          "start": 98.15,
+          "end": 99.25,
+          "p": 0.254
+        },
+        {
+          "w": " this",
+          "start": 99.25,
+          "end": 99.89,
+          "p": 0.961
+        },
+        {
+          "w": " can",
+          "start": 99.89,
+          "end": 100.11,
+          "p": 0.993
+        },
+        {
+          "w": " go",
+          "start": 100.11,
+          "end": 100.43,
+          "p": 0.986
+        },
+        {
+          "w": " in",
+          "start": 100.43,
+          "end": 100.63,
+          "p": 0.685
+        },
+        {
+          "w": " extreme",
+          "start": 100.63,
+          "end": 100.91,
+          "p": 0.985
+        },
+        {
+          "w": " cases",
+          "start": 100.91,
+          "end": 101.25,
+          "p": 0.996
+        },
+        {
+          "w": " up",
+          "start": 101.25,
+          "end": 101.59,
+          "p": 0.962
+        },
+        {
+          "w": " to",
+          "start": 101.59,
+          "end": 101.75,
+          "p": 0.991
+        },
+        {
+          "w": " 40",
+          "start": 101.75,
+          "end": 102.19,
+          "p": 0.955
+        },
+        {
+          "w": " blur",
+          "start": 102.19,
+          "end": 102.43,
+          "p": 0.982
+        },
+        {
+          "w": " points.",
+          "start": 102.43,
+          "end": 102.65,
+          "p": 0.971
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "start": 102.93,
+      "end": 107.09,
+      "text": "So it's important to select a good prompting strategy.",
+      "words": [
+        {
+          "w": " So",
+          "start": 102.93,
+          "end": 103.21,
+          "p": 0.847
+        },
+        {
+          "w": " it's",
+          "start": 103.21,
+          "end": 103.65,
+          "p": 0.874
+        },
+        {
+          "w": " important",
+          "start": 103.65,
+          "end": 103.99,
+          "p": 0.998
+        },
+        {
+          "w": " to",
+          "start": 103.99,
+          "end": 104.61,
+          "p": 0.993
+        },
+        {
+          "w": " select",
+          "start": 104.61,
+          "end": 104.87,
+          "p": 0.986
+        },
+        {
+          "w": " a",
+          "start": 104.87,
+          "end": 105.09,
+          "p": 0.831
+        },
+        {
+          "w": " good",
+          "start": 105.09,
+          "end": 105.61,
+          "p": 0.998
+        },
+        {
+          "w": " prompting",
+          "start": 105.61,
+          "end": 106.79,
+          "p": 0.974
+        },
+        {
+          "w": " strategy.",
+          "start": 106.79,
+          "end": 107.09,
+          "p": 0.996
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "start": 110.18,
+      "end": 116.68,
+      "text": "In our experiments, we settled for a five-shot prompting strategy where we just mark each",
+      "words": [
+        {
+          "w": " In",
+          "start": 110.18,
+          "end": 110.82,
+          "p": 0.968
+        },
+        {
+          "w": " our",
+          "start": 110.82,
+          "end": 110.9,
+          "p": 0.991
+        },
+        {
+          "w": " experiments,",
+          "start": 110.9,
+          "end": 111.38,
+          "p": 0.981
+        },
+        {
+          "w": " we",
+          "start": 111.64,
+          "end": 112.06,
+          "p": 0.992
+        },
+        {
+          "w": " settled",
+          "start": 112.06,
+          "end": 112.34,
+          "p": 0.483
+        },
+        {
+          "w": " for",
+          "start": 112.34,
+          "end": 112.66,
+          "p": 0.998
+        },
+        {
+          "w": " a",
+          "start": 112.66,
+          "end": 112.9,
+          "p": 0.985
+        },
+        {
+          "w": " five",
+          "start": 112.9,
+          "end": 113.16,
+          "p": 0.779
+        },
+        {
+          "w": "-shot",
+          "start": 113.16,
+          "end": 113.32,
+          "p": 0.862
+        },
+        {
+          "w": " prompting",
+          "start": 113.32,
+          "end": 113.82,
+          "p": 0.994
+        },
+        {
+          "w": " strategy",
+          "start": 113.82,
+          "end": 114.16,
+          "p": 0.997
+        },
+        {
+          "w": " where",
+          "start": 114.16,
+          "end": 115.2,
+          "p": 0.706
+        },
+        {
+          "w": " we",
+          "start": 115.2,
+          "end": 115.42,
+          "p": 0.999
+        },
+        {
+          "w": " just",
+          "start": 115.42,
+          "end": 115.7,
+          "p": 0.98
+        },
+        {
+          "w": " mark",
+          "start": 115.7,
+          "end": 116.22,
+          "p": 0.942
+        },
+        {
+          "w": " each",
+          "start": 116.22,
+          "end": 116.68,
+          "p": 0.966
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "start": 117.54,
+      "end": 121.92,
+      "text": "sentence that we provide to the system with the language it's in.",
+      "words": [
+        {
+          "w": " sentence",
+          "start": 117.54,
+          "end": 118.18,
+          "p": 0.974
+        },
+        {
+          "w": " that",
+          "start": 118.18,
+          "end": 118.66,
+          "p": 0.979
+        },
+        {
+          "w": " we",
+          "start": 118.66,
+          "end": 118.82,
+          "p": 0.993
+        },
+        {
+          "w": " provide",
+          "start": 118.82,
+          "end": 119.12,
+          "p": 0.881
+        },
+        {
+          "w": " to",
+          "start": 119.12,
+          "end": 119.46,
+          "p": 0.914
+        },
+        {
+          "w": " the",
+          "start": 119.46,
+          "end": 119.78,
+          "p": 0.999
+        },
+        {
+          "w": " system",
+          "start": 119.78,
+          "end": 120.14,
+          "p": 0.997
+        },
+        {
+          "w": " with",
+          "start": 120.14,
+          "end": 120.84,
+          "p": 0.963
+        },
+        {
+          "w": " the",
+          "start": 120.84,
+          "end": 120.92,
+          "p": 0.652
+        },
+        {
+          "w": " language",
+          "start": 120.92,
+          "end": 121.22,
+          "p": 0.963
+        },
+        {
+          "w": " it's",
+          "start": 121.22,
+          "end": 121.78,
+          "p": 0.886
+        },
+        {
+          "w": " in.",
+          "start": 121.78,
+          "end": 121.92,
+          "p": 0.888
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "start": 121.92,
+      "end": 127.6,
+      "text": "So in this example here, where we perform translation from German into English, the",
+      "words": [
+        {
+          "w": " So",
+          "start": 121.92,
+          "end": 122.22,
+          "p": 0.229
+        },
+        {
+          "w": " in",
+          "start": 122.22,
+          "end": 122.4,
+          "p": 0.74
+        },
+        {
+          "w": " this",
+          "start": 122.4,
+          "end": 122.6,
+          "p": 0.99
+        },
+        {
+          "w": " example",
+          "start": 122.6,
+          "end": 122.92,
+          "p": 0.996
+        },
+        {
+          "w": " here,",
+          "start": 122.92,
+          "end": 123.84,
+          "p": 0.839
+        },
+        {
+          "w": " where",
+          "start": 124.06,
+          "end": 124.58,
+          "p": 0.908
+        },
+        {
+          "w": " we",
+          "start": 124.58,
+          "end": 124.76,
+          "p": 0.998
+        },
+        {
+          "w": " perform",
+          "start": 124.76,
+          "end": 125.08,
+          "p": 0.835
+        },
+        {
+          "w": " translation",
+          "start": 125.08,
+          "end": 125.6,
+          "p": 0.666
+        },
+        {
+          "w": " from",
+          "start": 125.6,
+          "end": 126.04,
+          "p": 0.995
+        },
+        {
+          "w": " German",
+          "start": 126.04,
+          "end": 126.38,
+          "p": 0.981
+        },
+        {
+          "w": " into",
+          "start": 126.38,
+          "end": 126.64,
+          "p": 0.862
+        },
+        {
+          "w": " English,",
+          "start": 126.64,
+          "end": 127.16,
+          "p": 0.996
+        },
+        {
+          "w": " the",
+          "start": 127.32,
+          "end": 127.6,
+          "p": 0.976
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "start": 127.6,
+      "end": 133.98,
+      "text": "German sentences, the source sentences are marked with German colon and the English translations",
+      "words": [
+        {
+          "w": " German",
+          "start": 127.6,
+          "end": 127.9,
+          "p": 0.91
+        },
+        {
+          "w": " sentences,",
+          "start": 127.9,
+          "end": 128.3,
+          "p": 0.866
+        },
+        {
+          "w": " the",
+          "start": 128.5,
+          "end": 129.38,
+          "p": 0.966
+        },
+        {
+          "w": " source",
+          "start": 129.38,
+          "end": 129.58,
+          "p": 0.844
+        },
+        {
+          "w": " sentences",
+          "start": 129.58,
+          "end": 129.94,
+          "p": 0.991
+        },
+        {
+          "w": " are",
+          "start": 129.94,
+          "end": 130.32,
+          "p": 0.842
+        },
+        {
+          "w": " marked",
+          "start": 130.32,
+          "end": 130.54,
+          "p": 0.973
+        },
+        {
+          "w": " with",
+          "start": 130.54,
+          "end": 130.74,
+          "p": 0.995
+        },
+        {
+          "w": " German",
+          "start": 130.74,
+          "end": 131.02,
+          "p": 0.882
+        },
+        {
+          "w": " colon",
+          "start": 131.02,
+          "end": 131.4,
+          "p": 0.614
+        },
+        {
+          "w": " and",
+          "start": 131.4,
+          "end": 132.68,
+          "p": 0.62
+        },
+        {
+          "w": " the",
+          "start": 132.68,
+          "end": 132.98,
+          "p": 0.88
+        },
+        {
+          "w": " English",
+          "start": 132.98,
+          "end": 133.52,
+          "p": 0.996
+        },
+        {
+          "w": " translations",
+          "start": 133.52,
+          "end": 133.98,
+          "p": 0.951
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "start": 133.98,
+      "end": 135.88,
+      "text": "with English colon.",
+      "words": [
+        {
+          "w": " with",
+          "start": 133.98,
+          "end": 134.4,
+          "p": 0.979
+        },
+        {
+          "w": " English",
+          "start": 134.4,
+          "end": 134.84,
+          "p": 0.988
+        },
+        {
+          "w": " colon.",
+          "start": 134.84,
+          "end": 135.88,
+          "p": 0.845
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "start": 137.28,
+      "end": 143.38,
+      "text": "We saw that the actual form of the prompting doesn't have a big influence in the case of",
+      "words": [
+        {
+          "w": " We",
+          "start": 137.28,
+          "end": 137.88,
+          "p": 0.985
+        },
+        {
+          "w": " saw",
+          "start": 137.88,
+          "end": 138.08,
+          "p": 0.996
+        },
+        {
+          "w": " that",
+          "start": 138.08,
+          "end": 138.26,
+          "p": 0.998
+        },
+        {
+          "w": " the",
+          "start": 138.26,
+          "end": 138.48,
+          "p": 0.991
+        },
+        {
+          "w": " actual",
+          "start": 138.48,
+          "end": 139.12,
+          "p": 0.994
+        },
+        {
+          "w": " form",
+          "start": 139.12,
+          "end": 139.38,
+          "p": 0.988
+        },
+        {
+          "w": " of",
+          "start": 139.38,
+          "end": 139.58,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 139.58,
+          "end": 139.68,
+          "p": 0.987
+        },
+        {
+          "w": " prompting",
+          "start": 139.68,
+          "end": 140.08,
+          "p": 0.987
+        },
+        {
+          "w": " doesn't",
+          "start": 140.08,
+          "end": 140.58,
+          "p": 0.974
+        },
+        {
+          "w": " have",
+          "start": 140.58,
+          "end": 140.82,
+          "p": 0.999
+        },
+        {
+          "w": " a",
+          "start": 140.82,
+          "end": 140.96,
+          "p": 0.996
+        },
+        {
+          "w": " big",
+          "start": 140.96,
+          "end": 141.24,
+          "p": 0.999
+        },
+        {
+          "w": " influence",
+          "start": 141.24,
+          "end": 141.74,
+          "p": 0.999
+        },
+        {
+          "w": " in",
+          "start": 141.74,
+          "end": 142.26,
+          "p": 0.96
+        },
+        {
+          "w": " the",
+          "start": 142.26,
+          "end": 142.74,
+          "p": 0.958
+        },
+        {
+          "w": " case",
+          "start": 142.74,
+          "end": 143.04,
+          "p": 0.999
+        },
+        {
+          "w": " of",
+          "start": 143.04,
+          "end": 143.38,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "start": 143.88,
+      "end": 144.92,
+      "text": "several-shot prompting.",
+      "words": [
+        {
+          "w": " several",
+          "start": 143.88,
+          "end": 144.18,
+          "p": 0.946
+        },
+        {
+          "w": "-shot",
+          "start": 144.18,
+          "end": 144.36,
+          "p": 0.706
+        },
+        {
+          "w": " prompting.",
+          "start": 144.36,
+          "end": 144.92,
+          "p": 0.992
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "start": 144.96,
+      "end": 150.54,
+      "text": "It's crucial for zero and one-shot prompting and when we go, as in our case, to five-shot",
+      "words": [
+        {
+          "w": " It's",
+          "start": 144.96,
+          "end": 145.52,
+          "p": 0.992
+        },
+        {
+          "w": " crucial",
+          "start": 145.52,
+          "end": 145.72,
+          "p": 0.999
+        },
+        {
+          "w": " for",
+          "start": 145.72,
+          "end": 146.1,
+          "p": 0.999
+        },
+        {
+          "w": " zero",
+          "start": 146.1,
+          "end": 146.46,
+          "p": 0.774
+        },
+        {
+          "w": " and",
+          "start": 146.46,
+          "end": 146.72,
+          "p": 0.637
+        },
+        {
+          "w": " one",
+          "start": 146.72,
+          "end": 146.96,
+          "p": 0.989
+        },
+        {
+          "w": "-shot",
+          "start": 146.96,
+          "end": 147.1,
+          "p": 0.977
+        },
+        {
+          "w": " prompting",
+          "start": 147.1,
+          "end": 147.62,
+          "p": 0.998
+        },
+        {
+          "w": " and",
+          "start": 147.62,
+          "end": 148.02,
+          "p": 0.224
+        },
+        {
+          "w": " when",
+          "start": 148.02,
+          "end": 148.2,
+          "p": 0.99
+        },
+        {
+          "w": " we",
+          "start": 148.2,
+          "end": 148.42,
+          "p": 0.999
+        },
+        {
+          "w": " go,",
+          "start": 148.42,
+          "end": 148.76,
+          "p": 0.997
+        },
+        {
+          "w": " as",
+          "start": 148.88,
+          "end": 149.42,
+          "p": 0.98
+        },
+        {
+          "w": " in",
+          "start": 149.42,
+          "end": 149.56,
+          "p": 0.998
+        },
+        {
+          "w": " our",
+          "start": 149.56,
+          "end": 149.72,
+          "p": 0.999
+        },
+        {
+          "w": " case,",
+          "start": 149.72,
+          "end": 149.96,
+          "p": 1.0
+        },
+        {
+          "w": " to",
+          "start": 150.02,
+          "end": 150.12,
+          "p": 0.979
+        },
+        {
+          "w": " five",
+          "start": 150.12,
+          "end": 150.42,
+          "p": 0.978
+        },
+        {
+          "w": "-shot",
+          "start": 150.42,
+          "end": 150.54,
+          "p": 0.993
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "start": 150.54,
+      "end": 151.06,
+      "text": "prompting.",
+      "words": [
+        {
+          "w": " prompting.",
+          "start": 150.54,
+          "end": 151.06,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "start": 151.92,
+      "end": 155.38,
+      "text": "There's definitely no difference to the actual form of the prompting.",
+      "words": [
+        {
+          "w": " There's",
+          "start": 151.92,
+          "end": 152.02,
+          "p": 0.109
+        },
+        {
+          "w": " definitely",
+          "start": 152.02,
+          "end": 152.02,
+          "p": 0.135
+        },
+        {
+          "w": " no",
+          "start": 152.02,
+          "end": 152.24,
+          "p": 0.989
+        },
+        {
+          "w": " difference",
+          "start": 152.24,
+          "end": 152.6,
+          "p": 0.987
+        },
+        {
+          "w": " to",
+          "start": 152.6,
+          "end": 152.98,
+          "p": 0.833
+        },
+        {
+          "w": " the",
+          "start": 152.98,
+          "end": 153.18,
+          "p": 0.982
+        },
+        {
+          "w": " actual",
+          "start": 153.18,
+          "end": 153.6,
+          "p": 0.988
+        },
+        {
+          "w": " form",
+          "start": 153.6,
+          "end": 153.88,
+          "p": 0.741
+        },
+        {
+          "w": " of",
+          "start": 153.88,
+          "end": 154.24,
+          "p": 0.986
+        },
+        {
+          "w": " the",
+          "start": 154.24,
+          "end": 154.36,
+          "p": 0.983
+        },
+        {
+          "w": " prompting.",
+          "start": 154.36,
+          "end": 155.38,
+          "p": 0.957
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "start": 155.48,
+      "end": 158.9,
+      "text": "It's the examples that carry most of the weight.",
+      "words": [
+        {
+          "w": " It's",
+          "start": 155.48,
+          "end": 156.08,
+          "p": 0.944
+        },
+        {
+          "w": " the",
+          "start": 156.08,
+          "end": 156.2,
+          "p": 0.992
+        },
+        {
+          "w": " examples",
+          "start": 156.2,
+          "end": 156.66,
+          "p": 0.98
+        },
+        {
+          "w": " that",
+          "start": 156.66,
+          "end": 156.96,
+          "p": 0.995
+        },
+        {
+          "w": " carry",
+          "start": 156.96,
+          "end": 157.46,
+          "p": 0.979
+        },
+        {
+          "w": " most",
+          "start": 157.46,
+          "end": 158.04,
+          "p": 0.966
+        },
+        {
+          "w": " of",
+          "start": 158.04,
+          "end": 158.2,
+          "p": 0.996
+        },
+        {
+          "w": " the",
+          "start": 158.2,
+          "end": 158.3,
+          "p": 0.994
+        },
+        {
+          "w": " weight.",
+          "start": 158.3,
+          "end": 158.9,
+          "p": 0.975
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "start": 160.99,
+      "end": 165.75,
+      "text": "The summary of our experimental results is that the example quality is more important",
+      "words": [
+        {
+          "w": " The",
+          "start": 160.99,
+          "end": 161.59,
+          "p": 0.983
+        },
+        {
+          "w": " summary",
+          "start": 161.59,
+          "end": 162.01,
+          "p": 0.989
+        },
+        {
+          "w": " of",
+          "start": 162.01,
+          "end": 162.39,
+          "p": 0.996
+        },
+        {
+          "w": " our",
+          "start": 162.39,
+          "end": 162.57,
+          "p": 0.993
+        },
+        {
+          "w": " experimental",
+          "start": 162.57,
+          "end": 162.97,
+          "p": 0.985
+        },
+        {
+          "w": " results",
+          "start": 162.97,
+          "end": 163.37,
+          "p": 0.987
+        },
+        {
+          "w": " is",
+          "start": 163.37,
+          "end": 164.09,
+          "p": 0.931
+        },
+        {
+          "w": " that",
+          "start": 164.09,
+          "end": 164.29,
+          "p": 0.985
+        },
+        {
+          "w": " the",
+          "start": 164.29,
+          "end": 164.41,
+          "p": 0.933
+        },
+        {
+          "w": " example",
+          "start": 164.41,
+          "end": 164.63,
+          "p": 0.961
+        },
+        {
+          "w": " quality",
+          "start": 164.63,
+          "end": 164.93,
+          "p": 0.929
+        },
+        {
+          "w": " is",
+          "start": 164.93,
+          "end": 165.21,
+          "p": 0.987
+        },
+        {
+          "w": " more",
+          "start": 165.21,
+          "end": 165.35,
+          "p": 0.994
+        },
+        {
+          "w": " important",
+          "start": 165.35,
+          "end": 165.75,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "start": 165.75,
+      "end": 168.29,
+      "text": "than the similarity to the source sentence.",
+      "words": [
+        {
+          "w": " than",
+          "start": 165.75,
+          "end": 165.93,
+          "p": 0.937
+        },
+        {
+          "w": " the",
+          "start": 165.93,
+          "end": 166.07,
+          "p": 0.972
+        },
+        {
+          "w": " similarity",
+          "start": 166.07,
+          "end": 166.39,
+          "p": 0.931
+        },
+        {
+          "w": " to",
+          "start": 166.39,
+          "end": 167.57,
+          "p": 0.98
+        },
+        {
+          "w": " the",
+          "start": 167.57,
+          "end": 167.75,
+          "p": 0.992
+        },
+        {
+          "w": " source",
+          "start": 167.75,
+          "end": 167.99,
+          "p": 0.982
+        },
+        {
+          "w": " sentence.",
+          "start": 167.99,
+          "end": 168.29,
+          "p": 0.99
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "start": 168.71,
+      "end": 173.67,
+      "text": "So it's important to select the examples from high-quality translations.",
+      "words": [
+        {
+          "w": " So",
+          "start": 168.71,
+          "end": 169.31,
+          "p": 0.825
+        },
+        {
+          "w": " it's",
+          "start": 169.31,
+          "end": 169.73,
+          "p": 0.852
+        },
+        {
+          "w": " important",
+          "start": 169.73,
+          "end": 169.99,
+          "p": 0.999
+        },
+        {
+          "w": " to",
+          "start": 169.99,
+          "end": 170.27,
+          "p": 1.0
+        },
+        {
+          "w": " select",
+          "start": 170.27,
+          "end": 170.59,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 170.59,
+          "end": 170.87,
+          "p": 0.992
+        },
+        {
+          "w": " examples",
+          "start": 170.87,
+          "end": 171.59,
+          "p": 0.993
+        },
+        {
+          "w": " from",
+          "start": 171.59,
+          "end": 172.03,
+          "p": 0.995
+        },
+        {
+          "w": " high",
+          "start": 172.03,
+          "end": 172.59,
+          "p": 0.905
+        },
+        {
+          "w": "-quality",
+          "start": 172.59,
+          "end": 173.07,
+          "p": 0.708
+        },
+        {
+          "w": " translations.",
+          "start": 173.07,
+          "end": 173.67,
+          "p": 0.992
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "start": 174.01,
+      "end": 180.27,
+      "text": "In particular, we compare the selecting prompts from the training data of the WMT evaluations",
+      "words": [
+        {
+          "w": " In",
+          "start": 174.01,
+          "end": 174.09,
+          "p": 0.94
+        },
+        {
+          "w": " particular,",
+          "start": 174.09,
+          "end": 174.47,
+          "p": 0.999
+        },
+        {
+          "w": " we",
+          "start": 174.65,
+          "end": 175.31,
+          "p": 0.991
+        },
+        {
+          "w": " compare",
+          "start": 175.31,
+          "end": 175.63,
+          "p": 0.809
+        },
+        {
+          "w": " the",
+          "start": 175.63,
+          "end": 176.17,
+          "p": 0.424
+        },
+        {
+          "w": " selecting",
+          "start": 176.17,
+          "end": 177.77,
+          "p": 0.896
+        },
+        {
+          "w": " prompts",
+          "start": 177.77,
+          "end": 178.15,
+          "p": 0.994
+        },
+        {
+          "w": " from",
+          "start": 178.15,
+          "end": 178.49,
+          "p": 0.993
+        },
+        {
+          "w": " the",
+          "start": 178.49,
+          "end": 178.63,
+          "p": 0.995
+        },
+        {
+          "w": " training",
+          "start": 178.63,
+          "end": 178.99,
+          "p": 0.875
+        },
+        {
+          "w": " data",
+          "start": 178.99,
+          "end": 179.25,
+          "p": 0.996
+        },
+        {
+          "w": " of",
+          "start": 179.25,
+          "end": 179.43,
+          "p": 0.886
+        },
+        {
+          "w": " the",
+          "start": 179.43,
+          "end": 179.49,
+          "p": 0.976
+        },
+        {
+          "w": " WMT",
+          "start": 179.49,
+          "end": 179.93,
+          "p": 0.972
+        },
+        {
+          "w": " evaluations",
+          "start": 179.93,
+          "end": 180.27,
+          "p": 0.961
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "start": 180.77,
+      "end": 181.75,
+      "text": "or the dev data.",
+      "words": [
+        {
+          "w": " or",
+          "start": 180.77,
+          "end": 181.07,
+          "p": 0.775
+        },
+        {
+          "w": " the",
+          "start": 181.07,
+          "end": 181.21,
+          "p": 0.993
+        },
+        {
+          "w": " dev",
+          "start": 181.21,
+          "end": 181.51,
+          "p": 0.518
+        },
+        {
+          "w": " data.",
+          "start": 181.51,
+          "end": 181.75,
+          "p": 0.985
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "start": 181.97,
+      "end": 183.57,
+      "text": "The dev data is much more accurate.",
+      "words": [
+        {
+          "w": " The",
+          "start": 181.97,
+          "end": 182.17,
+          "p": 0.995
+        },
+        {
+          "w": " dev",
+          "start": 182.17,
+          "end": 182.35,
+          "p": 0.99
+        },
+        {
+          "w": " data",
+          "start": 182.35,
+          "end": 182.55,
+          "p": 0.997
+        },
+        {
+          "w": " is",
+          "start": 182.55,
+          "end": 182.79,
+          "p": 0.999
+        },
+        {
+          "w": " much",
+          "start": 182.79,
+          "end": 183.13,
+          "p": 0.997
+        },
+        {
+          "w": " more",
+          "start": 183.13,
+          "end": 183.33,
+          "p": 0.998
+        },
+        {
+          "w": " accurate.",
+          "start": 183.33,
+          "end": 183.57,
+          "p": 0.21
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "start": 183.59,
+      "end": 188.01,
+      "text": "It's much more integrated and with higher quality than the training data that it's more",
+      "words": [
+        {
+          "w": " It's",
+          "start": 183.59,
+          "end": 183.71,
+          "p": 0.157
+        },
+        {
+          "w": " much",
+          "start": 183.71,
+          "end": 183.71,
+          "p": 0.054
+        },
+        {
+          "w": " more",
+          "start": 183.71,
+          "end": 183.71,
+          "p": 0.357
+        },
+        {
+          "w": " integrated",
+          "start": 183.71,
+          "end": 183.71,
+          "p": 0.074
+        },
+        {
+          "w": " and",
+          "start": 183.71,
+          "end": 184.47,
+          "p": 0.694
+        },
+        {
+          "w": " with",
+          "start": 184.47,
+          "end": 184.95,
+          "p": 0.781
+        },
+        {
+          "w": " higher",
+          "start": 184.95,
+          "end": 185.15,
+          "p": 0.935
+        },
+        {
+          "w": " quality",
+          "start": 185.15,
+          "end": 185.57,
+          "p": 0.988
+        },
+        {
+          "w": " than",
+          "start": 185.57,
+          "end": 186.05,
+          "p": 0.27
+        },
+        {
+          "w": " the",
+          "start": 186.05,
+          "end": 186.19,
+          "p": 0.891
+        },
+        {
+          "w": " training",
+          "start": 186.19,
+          "end": 186.45,
+          "p": 0.482
+        },
+        {
+          "w": " data",
+          "start": 186.45,
+          "end": 186.73,
+          "p": 0.986
+        },
+        {
+          "w": " that",
+          "start": 186.73,
+          "end": 187.15,
+          "p": 0.21
+        },
+        {
+          "w": " it's",
+          "start": 187.15,
+          "end": 187.49,
+          "p": 0.653
+        },
+        {
+          "w": " more",
+          "start": 187.49,
+          "end": 188.01,
+          "p": 0.939
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "start": 188.01,
+      "end": 188.19,
+      "text": "noisy.",
+      "words": [
+        {
+          "w": " noisy.",
+          "start": 188.01,
+          "end": 188.19,
+          "p": 0.522
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "start": 188.41,
+      "end": 192.41,
+      "text": "And the results show a better performance when using the dev data.",
+      "words": [
+        {
+          "w": " And",
+          "start": 188.41,
+          "end": 188.57,
+          "p": 0.799
+        },
+        {
+          "w": " the",
+          "start": 188.57,
+          "end": 188.65,
+          "p": 0.87
+        },
+        {
+          "w": " results",
+          "start": 188.65,
+          "end": 189.03,
+          "p": 0.982
+        },
+        {
+          "w": " show",
+          "start": 189.03,
+          "end": 189.93,
+          "p": 0.946
+        },
+        {
+          "w": " a",
+          "start": 189.93,
+          "end": 190.13,
+          "p": 0.512
+        },
+        {
+          "w": " better",
+          "start": 190.13,
+          "end": 190.33,
+          "p": 0.998
+        },
+        {
+          "w": " performance",
+          "start": 190.33,
+          "end": 190.83,
+          "p": 0.999
+        },
+        {
+          "w": " when",
+          "start": 190.83,
+          "end": 191.19,
+          "p": 0.968
+        },
+        {
+          "w": " using",
+          "start": 191.19,
+          "end": 191.51,
+          "p": 0.989
+        },
+        {
+          "w": " the",
+          "start": 191.51,
+          "end": 191.79,
+          "p": 0.989
+        },
+        {
+          "w": " dev",
+          "start": 191.79,
+          "end": 192.21,
+          "p": 0.474
+        },
+        {
+          "w": " data.",
+          "start": 192.21,
+          "end": 192.41,
+          "p": 0.986
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "start": 193.87,
+      "end": 198.87,
+      "text": "Nevertheless, specialized state-of-the-art systems have a substantial advantage over",
+      "words": [
+        {
+          "w": " Nevertheless,",
+          "start": 193.87,
+          "end": 194.49,
+          "p": 0.334
+        },
+        {
+          "w": " specialized",
+          "start": 194.97,
+          "end": 195.55,
+          "p": 0.646
+        },
+        {
+          "w": " state",
+          "start": 195.55,
+          "end": 196.15,
+          "p": 0.949
+        },
+        {
+          "w": "-of",
+          "start": 196.15,
+          "end": 196.27,
+          "p": 0.84
+        },
+        {
+          "w": "-the",
+          "start": 196.27,
+          "end": 196.39,
+          "p": 0.999
+        },
+        {
+          "w": "-art",
+          "start": 196.39,
+          "end": 196.49,
+          "p": 0.994
+        },
+        {
+          "w": " systems",
+          "start": 196.49,
+          "end": 196.85,
+          "p": 0.993
+        },
+        {
+          "w": " have",
+          "start": 196.85,
+          "end": 197.21,
+          "p": 0.989
+        },
+        {
+          "w": " a",
+          "start": 197.21,
+          "end": 197.33,
+          "p": 0.94
+        },
+        {
+          "w": " substantial",
+          "start": 197.33,
+          "end": 197.71,
+          "p": 0.997
+        },
+        {
+          "w": " advantage",
+          "start": 197.71,
+          "end": 198.31,
+          "p": 0.998
+        },
+        {
+          "w": " over",
+          "start": 198.31,
+          "end": 198.87,
+          "p": 0.996
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "start": 198.87,
+      "end": 205.67,
+      "text": "the palm translations, but palm comes pretty close to a commercial system.",
+      "words": [
+        {
+          "w": " the",
+          "start": 198.87,
+          "end": 199.11,
+          "p": 0.947
+        },
+        {
+          "w": " palm",
+          "start": 199.11,
+          "end": 199.41,
+          "p": 0.227
+        },
+        {
+          "w": " translations,",
+          "start": 199.41,
+          "end": 199.77,
+          "p": 0.972
+        },
+        {
+          "w": " but",
+          "start": 200.17,
+          "end": 201.63,
+          "p": 0.992
+        },
+        {
+          "w": " palm",
+          "start": 201.63,
+          "end": 202.79,
+          "p": 0.571
+        },
+        {
+          "w": " comes",
+          "start": 202.79,
+          "end": 203.03,
+          "p": 0.987
+        },
+        {
+          "w": " pretty",
+          "start": 203.03,
+          "end": 203.73,
+          "p": 0.993
+        },
+        {
+          "w": " close",
+          "start": 203.73,
+          "end": 204.17,
+          "p": 0.999
+        },
+        {
+          "w": " to",
+          "start": 204.17,
+          "end": 204.75,
+          "p": 0.999
+        },
+        {
+          "w": " a",
+          "start": 204.75,
+          "end": 204.97,
+          "p": 0.921
+        },
+        {
+          "w": " commercial",
+          "start": 204.97,
+          "end": 205.25,
+          "p": 0.998
+        },
+        {
+          "w": " system.",
+          "start": 205.25,
+          "end": 205.67,
+          "p": 0.996
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "start": 205.87,
+      "end": 209.63,
+      "text": "In our case, we chose to evaluate with Google Translate.",
+      "words": [
+        {
+          "w": " In",
+          "start": 205.87,
+          "end": 206.11,
+          "p": 0.863
+        },
+        {
+          "w": " our",
+          "start": 206.11,
+          "end": 206.13,
+          "p": 0.996
+        },
+        {
+          "w": " case,",
+          "start": 206.13,
+          "end": 207.03,
+          "p": 0.991
+        },
+        {
+          "w": " we",
+          "start": 207.25,
+          "end": 207.39,
+          "p": 0.963
+        },
+        {
+          "w": " chose",
+          "start": 207.39,
+          "end": 207.61,
+          "p": 0.944
+        },
+        {
+          "w": " to",
+          "start": 207.61,
+          "end": 207.85,
+          "p": 0.981
+        },
+        {
+          "w": " evaluate",
+          "start": 207.85,
+          "end": 208.07,
+          "p": 0.548
+        },
+        {
+          "w": " with",
+          "start": 208.07,
+          "end": 208.47,
+          "p": 0.934
+        },
+        {
+          "w": " Google",
+          "start": 208.47,
+          "end": 209.15,
+          "p": 0.974
+        },
+        {
+          "w": " Translate.",
+          "start": 209.15,
+          "end": 209.63,
+          "p": 0.948
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "start": 211.82,
+      "end": 215.42,
+      "text": "The insights that we gained from the email analysis that we performed in the WMT evaluations",
+      "words": [
+        {
+          "w": " The",
+          "start": 211.82,
+          "end": 212.44,
+          "p": 0.994
+        },
+        {
+          "w": " insights",
+          "start": 212.44,
+          "end": 212.72,
+          "p": 0.994
+        },
+        {
+          "w": " that",
+          "start": 212.72,
+          "end": 213.04,
+          "p": 0.99
+        },
+        {
+          "w": " we",
+          "start": 213.04,
+          "end": 213.22,
+          "p": 0.999
+        },
+        {
+          "w": " gained",
+          "start": 213.22,
+          "end": 213.48,
+          "p": 0.647
+        },
+        {
+          "w": " from",
+          "start": 213.48,
+          "end": 213.72,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 213.72,
+          "end": 213.86,
+          "p": 0.993
+        },
+        {
+          "w": " email",
+          "start": 213.86,
+          "end": 214.06,
+          "p": 0.932
+        },
+        {
+          "w": " analysis",
+          "start": 214.06,
+          "end": 214.38,
+          "p": 0.106
+        },
+        {
+          "w": " that",
+          "start": 214.38,
+          "end": 215.0,
+          "p": 0.444
+        },
+        {
+          "w": " we",
+          "start": 215.0,
+          "end": 215.16,
+          "p": 0.998
+        },
+        {
+          "w": " performed",
+          "start": 215.16,
+          "end": 215.42,
+          "p": 0.855
+        },
+        {
+          "w": " in",
+          "start": 215.42,
+          "end": 215.42,
+          "p": 0.132
+        },
+        {
+          "w": " the",
+          "start": 215.42,
+          "end": 215.42,
+          "p": 0.414
+        },
+        {
+          "w": " WMT",
+          "start": 215.42,
+          "end": 215.42,
+          "p": 0.027
+        },
+        {
+          "w": " evaluations",
+          "start": 215.42,
+          "end": 215.42,
+          "p": 0.0
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "start": 216.46,
+      "end": 223.92,
+      "text": "showed that palm's fluency is comparable to state-of-the-art systems, but the main",
+      "words": [
+        {
+          "w": " showed",
+          "start": 216.46,
+          "end": 217.26,
+          "p": 0.0
+        },
+        {
+          "w": " that",
+          "start": 217.26,
+          "end": 217.26,
+          "p": 0.056
+        },
+        {
+          "w": " palm's",
+          "start": 217.26,
+          "end": 218.32,
+          "p": 0.024
+        },
+        {
+          "w": " fluency",
+          "start": 218.32,
+          "end": 218.7,
+          "p": 0.849
+        },
+        {
+          "w": " is",
+          "start": 218.7,
+          "end": 219.42,
+          "p": 0.826
+        },
+        {
+          "w": " comparable",
+          "start": 219.42,
+          "end": 219.76,
+          "p": 0.957
+        },
+        {
+          "w": " to",
+          "start": 219.76,
+          "end": 220.28,
+          "p": 0.959
+        },
+        {
+          "w": " state",
+          "start": 220.28,
+          "end": 220.64,
+          "p": 0.707
+        },
+        {
+          "w": "-of",
+          "start": 220.64,
+          "end": 220.8,
+          "p": 0.745
+        },
+        {
+          "w": "-the",
+          "start": 220.8,
+          "end": 220.92,
+          "p": 0.994
+        },
+        {
+          "w": "-art",
+          "start": 220.92,
+          "end": 221.74,
+          "p": 0.976
+        },
+        {
+          "w": " systems,",
+          "start": 221.74,
+          "end": 222.4,
+          "p": 0.866
+        },
+        {
+          "w": " but",
+          "start": 222.62,
+          "end": 223.5,
+          "p": 0.941
+        },
+        {
+          "w": " the",
+          "start": 223.5,
+          "end": 223.7,
+          "p": 0.856
+        },
+        {
+          "w": " main",
+          "start": 223.7,
+          "end": 223.92,
+          "p": 0.909
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "start": 223.92,
+      "end": 225.92,
+      "text": "difference comes from the accuracy.",
+      "words": [
+        {
+          "w": " difference",
+          "start": 223.92,
+          "end": 224.34,
+          "p": 0.979
+        },
+        {
+          "w": " comes",
+          "start": 224.34,
+          "end": 224.82,
+          "p": 0.849
+        },
+        {
+          "w": " from",
+          "start": 224.82,
+          "end": 225.14,
+          "p": 0.99
+        },
+        {
+          "w": " the",
+          "start": 225.14,
+          "end": 225.32,
+          "p": 0.749
+        },
+        {
+          "w": " accuracy.",
+          "start": 225.32,
+          "end": 225.92,
+          "p": 0.991
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "start": 226.3,
+      "end": 231.52,
+      "text": "In particular, the most common errors are omission errors.",
+      "words": [
+        {
+          "w": " In",
+          "start": 226.3,
+          "end": 226.8,
+          "p": 0.655
+        },
+        {
+          "w": " particular,",
+          "start": 226.8,
+          "end": 227.4,
+          "p": 0.995
+        },
+        {
+          "w": " the",
+          "start": 227.62,
+          "end": 228.54,
+          "p": 0.716
+        },
+        {
+          "w": " most",
+          "start": 228.54,
+          "end": 229.62,
+          "p": 0.967
+        },
+        {
+          "w": " common",
+          "start": 229.62,
+          "end": 229.96,
+          "p": 0.993
+        },
+        {
+          "w": " errors",
+          "start": 229.96,
+          "end": 230.3,
+          "p": 0.82
+        },
+        {
+          "w": " are",
+          "start": 230.3,
+          "end": 230.78,
+          "p": 0.987
+        },
+        {
+          "w": " omission",
+          "start": 230.78,
+          "end": 231.22,
+          "p": 0.965
+        },
+        {
+          "w": " errors.",
+          "start": 231.22,
+          "end": 231.52,
+          "p": 0.988
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "start": 231.9,
+      "end": 241.36,
+      "text": "So it seems that palm chooses to produce a better sounding translation sometimes by dropping",
+      "words": [
+        {
+          "w": " So",
+          "start": 231.9,
+          "end": 232.04,
+          "p": 0.486
+        },
+        {
+          "w": " it",
+          "start": 232.04,
+          "end": 232.22,
+          "p": 0.62
+        },
+        {
+          "w": " seems",
+          "start": 232.22,
+          "end": 232.54,
+          "p": 0.992
+        },
+        {
+          "w": " that",
+          "start": 232.54,
+          "end": 233.0,
+          "p": 0.965
+        },
+        {
+          "w": " palm",
+          "start": 233.0,
+          "end": 234.14,
+          "p": 0.789
+        },
+        {
+          "w": " chooses",
+          "start": 234.14,
+          "end": 234.96,
+          "p": 0.767
+        },
+        {
+          "w": " to",
+          "start": 234.96,
+          "end": 235.66,
+          "p": 0.944
+        },
+        {
+          "w": " produce",
+          "start": 235.66,
+          "end": 236.92,
+          "p": 0.996
+        },
+        {
+          "w": " a",
+          "start": 236.92,
+          "end": 237.36,
+          "p": 0.94
+        },
+        {
+          "w": " better",
+          "start": 237.36,
+          "end": 237.56,
+          "p": 0.994
+        },
+        {
+          "w": " sounding",
+          "start": 237.56,
+          "end": 237.82,
+          "p": 0.882
+        },
+        {
+          "w": " translation",
+          "start": 237.82,
+          "end": 238.22,
+          "p": 0.979
+        },
+        {
+          "w": " sometimes",
+          "start": 238.22,
+          "end": 239.62,
+          "p": 0.553
+        },
+        {
+          "w": " by",
+          "start": 239.62,
+          "end": 240.96,
+          "p": 0.964
+        },
+        {
+          "w": " dropping",
+          "start": 240.96,
+          "end": 241.36,
+          "p": 0.98
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "start": 241.36,
+      "end": 245.3,
+      "text": "parts of the source sentence that are animated in the translation.",
+      "words": [
+        {
+          "w": " parts",
+          "start": 241.36,
+          "end": 241.84,
+          "p": 0.937
+        },
+        {
+          "w": " of",
+          "start": 241.84,
+          "end": 242.06,
+          "p": 0.993
+        },
+        {
+          "w": " the",
+          "start": 242.06,
+          "end": 242.2,
+          "p": 0.96
+        },
+        {
+          "w": " source",
+          "start": 242.2,
+          "end": 242.36,
+          "p": 0.736
+        },
+        {
+          "w": " sentence",
+          "start": 242.36,
+          "end": 242.68,
+          "p": 0.883
+        },
+        {
+          "w": " that",
+          "start": 242.68,
+          "end": 243.1,
+          "p": 0.957
+        },
+        {
+          "w": " are",
+          "start": 243.1,
+          "end": 243.7,
+          "p": 0.969
+        },
+        {
+          "w": " animated",
+          "start": 243.7,
+          "end": 244.26,
+          "p": 0.081
+        },
+        {
+          "w": " in",
+          "start": 244.26,
+          "end": 244.62,
+          "p": 0.93
+        },
+        {
+          "w": " the",
+          "start": 244.62,
+          "end": 244.66,
+          "p": 0.874
+        },
+        {
+          "w": " translation.",
+          "start": 244.66,
+          "end": 245.3,
+          "p": 0.736
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "start": 247.04,
+      "end": 254.88,
+      "text": "However, the style-output category for palm is lower than for the state-of-the-art systems,",
+      "words": [
+        {
+          "w": " However,",
+          "start": 247.04,
+          "end": 247.72,
+          "p": 0.768
+        },
+        {
+          "w": " the",
+          "start": 247.72,
+          "end": 248.4,
+          "p": 0.975
+        },
+        {
+          "w": " style",
+          "start": 248.4,
+          "end": 249.48,
+          "p": 0.631
+        },
+        {
+          "w": "-output",
+          "start": 249.48,
+          "end": 249.92,
+          "p": 0.526
+        },
+        {
+          "w": " category",
+          "start": 249.92,
+          "end": 250.86,
+          "p": 0.819
+        },
+        {
+          "w": " for",
+          "start": 250.86,
+          "end": 251.98,
+          "p": 0.846
+        },
+        {
+          "w": " palm",
+          "start": 251.98,
+          "end": 252.26,
+          "p": 0.014
+        },
+        {
+          "w": " is",
+          "start": 252.26,
+          "end": 252.6,
+          "p": 0.967
+        },
+        {
+          "w": " lower",
+          "start": 252.6,
+          "end": 252.96,
+          "p": 0.984
+        },
+        {
+          "w": " than",
+          "start": 252.96,
+          "end": 253.22,
+          "p": 0.983
+        },
+        {
+          "w": " for",
+          "start": 253.22,
+          "end": 253.64,
+          "p": 0.903
+        },
+        {
+          "w": " the",
+          "start": 253.64,
+          "end": 253.86,
+          "p": 0.855
+        },
+        {
+          "w": " state",
+          "start": 253.86,
+          "end": 254.18,
+          "p": 0.933
+        },
+        {
+          "w": "-of",
+          "start": 254.18,
+          "end": 254.34,
+          "p": 0.906
+        },
+        {
+          "w": "-the",
+          "start": 254.34,
+          "end": 254.44,
+          "p": 0.998
+        },
+        {
+          "w": "-art",
+          "start": 254.44,
+          "end": 254.52,
+          "p": 0.994
+        },
+        {
+          "w": " systems,",
+          "start": 254.52,
+          "end": 254.88,
+          "p": 0.567
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "start": 255.04,
+      "end": 262.54,
+      "text": "which is an additional signal that palm provides really fluent output, but still with some",
+      "words": [
+        {
+          "w": " which",
+          "start": 255.04,
+          "end": 255.2,
+          "p": 0.989
+        },
+        {
+          "w": " is",
+          "start": 255.2,
+          "end": 255.38,
+          "p": 0.995
+        },
+        {
+          "w": " an",
+          "start": 255.38,
+          "end": 255.6,
+          "p": 0.984
+        },
+        {
+          "w": " additional",
+          "start": 255.6,
+          "end": 256.08,
+          "p": 0.997
+        },
+        {
+          "w": " signal",
+          "start": 256.08,
+          "end": 256.46,
+          "p": 0.988
+        },
+        {
+          "w": " that",
+          "start": 256.46,
+          "end": 257.56,
+          "p": 0.953
+        },
+        {
+          "w": " palm",
+          "start": 257.56,
+          "end": 257.88,
+          "p": 0.825
+        },
+        {
+          "w": " provides",
+          "start": 257.88,
+          "end": 258.56,
+          "p": 0.993
+        },
+        {
+          "w": " really",
+          "start": 258.56,
+          "end": 259.6,
+          "p": 0.849
+        },
+        {
+          "w": " fluent",
+          "start": 259.6,
+          "end": 260.1,
+          "p": 0.933
+        },
+        {
+          "w": " output,",
+          "start": 260.1,
+          "end": 260.76,
+          "p": 0.988
+        },
+        {
+          "w": " but",
+          "start": 261.04,
+          "end": 261.54,
+          "p": 0.998
+        },
+        {
+          "w": " still",
+          "start": 261.54,
+          "end": 262.14,
+          "p": 0.977
+        },
+        {
+          "w": " with",
+          "start": 262.14,
+          "end": 262.36,
+          "p": 0.982
+        },
+        {
+          "w": " some",
+          "start": 262.36,
+          "end": 262.54,
+          "p": 0.994
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "start": 262.54,
+      "end": 263.9,
+      "text": "problems of accuracy.",
+      "words": [
+        {
+          "w": " problems",
+          "start": 262.54,
+          "end": 262.9,
+          "p": 0.989
+        },
+        {
+          "w": " of",
+          "start": 262.9,
+          "end": 263.28,
+          "p": 0.986
+        },
+        {
+          "w": " accuracy.",
+          "start": 263.28,
+          "end": 263.9,
+          "p": 0.988
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "start": 265.86,
+      "end": 268.64,
+      "text": "And that's it for this really short overview.",
+      "words": [
+        {
+          "w": " And",
+          "start": 265.86,
+          "end": 266.54,
+          "p": 0.873
+        },
+        {
+          "w": " that's",
+          "start": 266.54,
+          "end": 266.8,
+          "p": 0.987
+        },
+        {
+          "w": " it",
+          "start": 266.8,
+          "end": 266.94,
+          "p": 0.998
+        },
+        {
+          "w": " for",
+          "start": 266.94,
+          "end": 267.16,
+          "p": 0.997
+        },
+        {
+          "w": " this",
+          "start": 267.16,
+          "end": 267.58,
+          "p": 0.998
+        },
+        {
+          "w": " really",
+          "start": 267.58,
+          "end": 268.02,
+          "p": 0.966
+        },
+        {
+          "w": " short",
+          "start": 268.02,
+          "end": 268.3,
+          "p": 0.997
+        },
+        {
+          "w": " overview.",
+          "start": 268.3,
+          "end": 268.64,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "start": 269.04,
+      "end": 273.56,
+      "text": "For more details, please come to the full presentation of the paper.",
+      "words": [
+        {
+          "w": " For",
+          "start": 269.04,
+          "end": 269.72,
+          "p": 0.996
+        },
+        {
+          "w": " more",
+          "start": 269.72,
+          "end": 269.92,
+          "p": 0.999
+        },
+        {
+          "w": " details,",
+          "start": 269.92,
+          "end": 270.2,
+          "p": 0.999
+        },
+        {
+          "w": " please",
+          "start": 270.46,
+          "end": 270.86,
+          "p": 0.997
+        },
+        {
+          "w": " come",
+          "start": 270.86,
+          "end": 271.1,
+          "p": 0.951
+        },
+        {
+          "w": " to",
+          "start": 271.1,
+          "end": 271.5,
+          "p": 0.965
+        },
+        {
+          "w": " the",
+          "start": 271.5,
+          "end": 272.1,
+          "p": 0.976
+        },
+        {
+          "w": " full",
+          "start": 272.1,
+          "end": 272.5,
+          "p": 0.997
+        },
+        {
+          "w": " presentation",
+          "start": 272.5,
+          "end": 272.92,
+          "p": 0.999
+        },
+        {
+          "w": " of",
+          "start": 272.92,
+          "end": 273.22,
+          "p": 0.995
+        },
+        {
+          "w": " the",
+          "start": 273.22,
+          "end": 273.3,
+          "p": 0.992
+        },
+        {
+          "w": " paper.",
+          "start": 273.3,
+          "end": 273.56,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "start": 273.8,
+      "end": 274.92,
+      "text": "Thank you very much.",
+      "words": [
+        {
+          "w": " Thank",
+          "start": 273.8,
+          "end": 274.48,
+          "p": 0.998
+        },
+        {
+          "w": " you",
+          "start": 274.48,
+          "end": 274.6,
+          "p": 1.0
+        },
+        {
+          "w": " very",
+          "start": 274.6,
+          "end": 274.68,
+          "p": 0.997
+        },
+        {
+          "w": " much.",
+          "start": 274.68,
+          "end": 274.92,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "start": 276.84,
+      "end": 276.9,
+      "text": "Thank you.",
+      "words": [
+        {
+          "w": " Thank",
+          "start": 276.84,
+          "end": 276.88,
+          "p": 0.132
+        },
+        {
+          "w": " you.",
+          "start": 276.88,
+          "end": 276.9,
+          "p": 0.999
+        }
+      ]
+    }
+  ]
+}

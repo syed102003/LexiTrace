@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "stage": "translate",
+    "language": "Urdu",
+    "language_code": "urd_Arab",
+    "model": "facebook/nllb-200-distilled-600M",
+    "device": "cpu",
+    "config_hash": "e7c452e453",
+    "condition": "asr_natural",
+    "time": "2026-11-29 20:57:17"
+  },
+  "chunks": [
+    {
+      "index": 0,
+      "english_notes": "Language Model Acceptability Judgments Are Not Always Robust to Context.",
+      "translation": "زبان کے ماڈل قبولیت کے فیصلے ہمیشہ سیاق و سباق کے مطابق نہیں ہوتے"
+    },
+    {
+      "index": 1,
+      "english_notes": "We can use the same approach to evaluate acceptability on longer sequences.",
+      "translation": "ہم طویل سیکنڈز پر قبولیت کا اندازہ کرنے کے لئے اسی نقطہ نظر کا استعمال کر سکتے ہیں."
+    },
+    {
+      "index": 2,
+      "english_notes": "We find that the mpp judgments are mostly robust for arbitrary context length",
+      "translation": "ہم نے پایا کہ MPP فیصلے زیادہ تر تعمیری سیاق و سباق کی لمبائی کے لئے مضبوط ہیں"
+    },
+    {
+      "index": 3,
+      "english_notes": "We found that when we match the structure of the sentence with the prefix of acceptable or unacceptable, the mpp judgments increase or decrease significantly.",
+      "translation": "ہم نے پایا کہ جب ہم سزا کی ساخت کو قابل قبول یا ناقابل قبول کے پیش لفظ سے ملا دیتے ہیں تو ایم پی پی کے فیصلے نمایاں طور پر بڑھتے یا کم ہوتے ہیں۔"
+    },
+    {
+      "index": 4,
+      "english_notes": "language models are sensitive to latent syntactic and semantic features which are shared across the sentences and the mpp evaluation",
+      "translation": "زبان کے ماڈل لغت اور سیمانٹک خصوصیات کے لئے حساس ہیں جو جملوں اور mpp تشخیص میں مشترک ہیں"
+    },
+    {
+      "index": 5,
+      "english_notes": "- Our experiments thank you for listening",
+      "translation": "- ہمارے تجربات آپ کو سننے کے لئے شکریہ"
+    }
+  ],
+  "notes": "زبان کے ماڈل قبولیت کے فیصلے ہمیشہ سیاق و سباق کے مطابق نہیں ہوتے\n\nہم طویل سیکنڈز پر قبولیت کا اندازہ کرنے کے لئے اسی نقطہ نظر کا استعمال کر سکتے ہیں.\n\nہم نے پایا کہ MPP فیصلے زیادہ تر تعمیری سیاق و سباق کی لمبائی کے لئے مضبوط ہیں\n\nہم نے پایا کہ جب ہم سزا کی ساخت کو قابل قبول یا ناقابل قبول کے پیش لفظ سے ملا دیتے ہیں تو ایم پی پی کے فیصلے نمایاں طور پر بڑھتے یا کم ہوتے ہیں۔\n\nزبان کے ماڈل لغت اور سیمانٹک خصوصیات کے لئے حساس ہیں جو جملوں اور mpp تشخیص میں مشترک ہیں\n\n- ہمارے تجربات آپ کو سننے کے لئے شکریہ"
+}

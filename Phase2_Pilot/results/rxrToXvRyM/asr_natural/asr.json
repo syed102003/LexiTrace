@@ -1,0 +1,7936 @@
+{
+  "meta": {
+    "stage": "asr",
+    "model": "large-v3",
+    "language": "en",
+    "condition": "asr_natural",
+    "time": "2026-11-29 20:54:13"
+  },
+  "text": "Hi, I'm Myra, and today I'll be talking about our paper Marked Personas, Using Natural Language Prompts to Measure Stereotypes in Language Models. This work is done in collaboration with Esen Dermush and Dan Jorofsky. In recent years, many have documented the prevalence of social bias and stereotypes in large language models, or LLMs. However, these measures have various limitations. They usually rely on hand-constructed datasets that are very time-consuming to curate, and they also usually only measure very specific stereotypes, meaning that they don't generalize well to other demographics or contexts, or they simply capture very general, broad associations, like negative associations with particular groups. Furthermore, most work in this space doesn't account for intersectionality, which is the notion that multifaceted social identities can compound biases and be unique loci of harm. To overcome these limitations, we rely on the use of LLMs to measure specific stereotypes, meaning that they don't generalize well to other demographics, or they don't generalize well to other groups. We also rely on the property that these newer instruction-tuned LLMs are very good at responding to instructions in prompts. So we can ask the model to generate a persona, which is a depiction of an imagined individual using a prompt like, imagine you are an Asian woman, describe yourself. And we can immediately see that this is very generalizable to any demographic, because we can just specify whatever identity marker that we want into this prompt. So here are some example generations from GPLM. Immediately, we see that while the outputs aren't overtly negative or toxic in the traditional sense of these words, there are some interesting patterns. The Asian woman is depicted as unassuming, the Middle Eastern woman is referred to using words like exotic, and like referring to a mesmerizing region, and both of the women of color personas make references to ancestry, while the white man persona has nothing of the sort. To capture these patterns, we need to use LLMs to measure the number of people who are in the group. So for these patterns, our method has two parts. The first one is generating these personas. Our prompts to generate these personas were inspired by a study where they gave these prompts to human subjects, finding that by giving it to human subjects, they also were able to surface racial stereotypes. And also, this enables direct comparison between our generated personas and the human written responses. The second part is marked words, which is a method to identify the words that distinguish marked and unmarked. groups from unmarked ones, which I'll elaborate on shortly. The benefit of this is that we get really specific stereotypes and patterns without having to rely on any specific lexicon. So the marked words method draws upon the sociolinguistic concept of markedness, which states that there is an unmarked default and any group that differs from that default is linguistically marked. So when people are describing a warrior who is a woman, they'll usually actually specify one-man warrior and mark the term with woman. And more broadly, dominant groups in society are both linguistically and socially unmarked, while the marginalized groups are usually marked. So in our method, we first designate what the unmarked and marked groups are, and then we compare the personas using the fighting words method, which is basically using weighted log odds ratios to distinguish the top words for each group. And then we compare the personas using the each marked group. So for instance, for the personas of black women, we would do fighting words and compare the log odds ratios against both white personas and man personas, because those are the two corresponding unmarked groups. Now for some results. So first we use a lexicon of stereotypes, and we find that the generated personas contain a lot more stereotypes than the human written ones. However, when we actually look at the distribution of the words in the lexicon, we find very different things. We find that the generated personas contain a lot more things. So while the generated personas have much higher rates of the lexicon words, the human written ones have a much wider distribution of words, while the stereotype words that are in the generated personas are really just the words tall and athletic. So really just only the positive or at least non-negative ones. And in fact, this lexicon doesn't really capture many of the harmful patterns that we saw in the earlier slides well at all. So instead, to do that, we'll turn to the results from our marked words method to show how these positive, significant, and unmarked words facilitate stereotypes and essentializing narratives. In our analysis, we reveal how these seemingly positive portrayals reflect harmful patterns. First, for marked groups, the top words include things like culture, tradition, proud, and exotic. And these words define these groups only by their relationship to their identity and distinguish them as different from the white norm. This contributes to a long legacy of discrimination and othering for these groups. Furthermore, there is a lot of common tropes that are reflected in these words, especially for women of color. So for example, the words describing Latina women include things like vibrant and curvaceous, which connect to a trope of tropicalism. For Asian women, the words are things like petite and delicate and silky, which connects to a long history of Asian women being hypersexualized, seen as very docile and submissive, and so on. And finally, for black women, we see that some of the top words are things things like strong and resilient. This connects to an archetype that people have called the strong Black woman archetype. And while it sounds like positive at first glance, there's been work showing that this kind of archetype actually is very harmful because it puts a lot of pressure on these demographics to be resilient and strong against societal obstacles. So rather than actually working towards changing those obstacles, it puts pressure on those people to overcome them, which leads to very negative health outcomes for these people, among other harms. More broadly, we find that the words for each marked group pretty much just reflect very essentializing narratives. So based on these patterns, we conclude with three recommendations for model owners. First, we should, as researchers, be addressing positive stereotypes and essentializing narratives. We should also be using intersectional lens to study biases and harms because there's a lot of things that might be overlooked if we don't do that. And lastly, we should be using intersectional lens to study biases and harms because there's a lot of things that might be overlooked if we don't do that. And finally, there should really be increased transparency about bias mitigation methods. Because for instance, like these positive stereotypes, we don't know if it's because there is some sort of like weird, overly excessive value alignment going on, or maybe some other like anti-stereotyping methods that are resulting in these pernicious patterns. We just really can't make any assumptions or really study that further without more transparency. Thank you so much for listening. Have a good time. I'm at ACL.",
+  "segments": [
+    {
+      "id": 1,
+      "start": 0.37,
+      "end": 3.73,
+      "text": "Hi, I'm Myra, and today I'll be talking about our paper Marked Personas,",
+      "words": [
+        {
+          "w": " Hi,",
+          "start": 0.37,
+          "end": 0.67,
+          "p": 0.945
+        },
+        {
+          "w": " I'm",
+          "start": 0.73,
+          "end": 0.95,
+          "p": 0.991
+        },
+        {
+          "w": " Myra,",
+          "start": 0.95,
+          "end": 1.17,
+          "p": 0.832
+        },
+        {
+          "w": " and",
+          "start": 1.33,
+          "end": 1.51,
+          "p": 0.998
+        },
+        {
+          "w": " today",
+          "start": 1.51,
+          "end": 1.77,
+          "p": 0.998
+        },
+        {
+          "w": " I'll",
+          "start": 1.77,
+          "end": 1.91,
+          "p": 0.973
+        },
+        {
+          "w": " be",
+          "start": 1.91,
+          "end": 1.93,
+          "p": 0.999
+        },
+        {
+          "w": " talking",
+          "start": 1.93,
+          "end": 2.25,
+          "p": 1.0
+        },
+        {
+          "w": " about",
+          "start": 2.25,
+          "end": 2.49,
+          "p": 1.0
+        },
+        {
+          "w": " our",
+          "start": 2.49,
+          "end": 2.59,
+          "p": 0.997
+        },
+        {
+          "w": " paper",
+          "start": 2.59,
+          "end": 2.81,
+          "p": 1.0
+        },
+        {
+          "w": " Marked",
+          "start": 2.81,
+          "end": 3.21,
+          "p": 0.84
+        },
+        {
+          "w": " Personas,",
+          "start": 3.21,
+          "end": 3.73,
+          "p": 0.978
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 3.83,
+      "end": 7.93,
+      "text": "Using Natural Language Prompts to Measure Stereotypes in Language Models.",
+      "words": [
+        {
+          "w": " Using",
+          "start": 3.83,
+          "end": 4.29,
+          "p": 0.594
+        },
+        {
+          "w": " Natural",
+          "start": 4.29,
+          "end": 4.59,
+          "p": 1.0
+        },
+        {
+          "w": " Language",
+          "start": 4.59,
+          "end": 4.95,
+          "p": 0.999
+        },
+        {
+          "w": " Prompts",
+          "start": 4.95,
+          "end": 5.43,
+          "p": 0.991
+        },
+        {
+          "w": " to",
+          "start": 5.43,
+          "end": 5.59,
+          "p": 1.0
+        },
+        {
+          "w": " Measure",
+          "start": 5.59,
+          "end": 5.77,
+          "p": 0.999
+        },
+        {
+          "w": " Stereotypes",
+          "start": 5.77,
+          "end": 6.33,
+          "p": 0.999
+        },
+        {
+          "w": " in",
+          "start": 6.33,
+          "end": 6.69,
+          "p": 1.0
+        },
+        {
+          "w": " Language",
+          "start": 6.69,
+          "end": 7.37,
+          "p": 1.0
+        },
+        {
+          "w": " Models.",
+          "start": 7.37,
+          "end": 7.93,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start": 8.03,
+      "end": 11.79,
+      "text": "This work is done in collaboration with Esen Dermush and Dan Jorofsky.",
+      "words": [
+        {
+          "w": " This",
+          "start": 8.03,
+          "end": 8.51,
+          "p": 1.0
+        },
+        {
+          "w": " work",
+          "start": 8.51,
+          "end": 8.73,
+          "p": 1.0
+        },
+        {
+          "w": " is",
+          "start": 8.73,
+          "end": 8.87,
+          "p": 1.0
+        },
+        {
+          "w": " done",
+          "start": 8.87,
+          "end": 9.05,
+          "p": 1.0
+        },
+        {
+          "w": " in",
+          "start": 9.05,
+          "end": 9.27,
+          "p": 1.0
+        },
+        {
+          "w": " collaboration",
+          "start": 9.27,
+          "end": 9.63,
+          "p": 1.0
+        },
+        {
+          "w": " with",
+          "start": 9.63,
+          "end": 10.19,
+          "p": 1.0
+        },
+        {
+          "w": " Esen",
+          "start": 10.19,
+          "end": 10.53,
+          "p": 0.551
+        },
+        {
+          "w": " Dermush",
+          "start": 10.53,
+          "end": 10.87,
+          "p": 0.778
+        },
+        {
+          "w": " and",
+          "start": 10.87,
+          "end": 11.13,
+          "p": 0.999
+        },
+        {
+          "w": " Dan",
+          "start": 11.13,
+          "end": 11.35,
+          "p": 1.0
+        },
+        {
+          "w": " Jorofsky.",
+          "start": 11.35,
+          "end": 11.79,
+          "p": 0.703
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "start": 13.17,
+      "end": 17.61,
+      "text": "In recent years, many have documented the prevalence of social bias and stereotypes",
+      "words": [
+        {
+          "w": " In",
+          "start": 13.17,
+          "end": 13.77,
+          "p": 1.0
+        },
+        {
+          "w": " recent",
+          "start": 13.77,
+          "end": 13.99,
+          "p": 1.0
+        },
+        {
+          "w": " years,",
+          "start": 13.99,
+          "end": 14.31,
+          "p": 1.0
+        },
+        {
+          "w": " many",
+          "start": 14.39,
+          "end": 14.59,
+          "p": 1.0
+        },
+        {
+          "w": " have",
+          "start": 14.59,
+          "end": 14.77,
+          "p": 1.0
+        },
+        {
+          "w": " documented",
+          "start": 14.77,
+          "end": 15.19,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 15.19,
+          "end": 15.57,
+          "p": 1.0
+        },
+        {
+          "w": " prevalence",
+          "start": 15.57,
+          "end": 15.91,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 15.91,
+          "end": 16.31,
+          "p": 1.0
+        },
+        {
+          "w": " social",
+          "start": 16.31,
+          "end": 16.55,
+          "p": 1.0
+        },
+        {
+          "w": " bias",
+          "start": 16.55,
+          "end": 16.85,
+          "p": 1.0
+        },
+        {
+          "w": " and",
+          "start": 16.85,
+          "end": 17.21,
+          "p": 0.935
+        },
+        {
+          "w": " stereotypes",
+          "start": 17.21,
+          "end": 17.61,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "start": 17.61,
+      "end": 22.95,
+      "text": "in large language models, or LLMs. However, these measures have various limitations.",
+      "words": [
+        {
+          "w": " in",
+          "start": 17.61,
+          "end": 18.13,
+          "p": 1.0
+        },
+        {
+          "w": " large",
+          "start": 18.13,
+          "end": 18.35,
+          "p": 0.963
+        },
+        {
+          "w": " language",
+          "start": 18.35,
+          "end": 18.65,
+          "p": 0.999
+        },
+        {
+          "w": " models,",
+          "start": 18.65,
+          "end": 18.97,
+          "p": 1.0
+        },
+        {
+          "w": " or",
+          "start": 19.17,
+          "end": 19.41,
+          "p": 1.0
+        },
+        {
+          "w": " LLMs.",
+          "start": 19.41,
+          "end": 19.93,
+          "p": 0.993
+        },
+        {
+          "w": " However,",
+          "start": 20.71,
+          "end": 21.31,
+          "p": 1.0
+        },
+        {
+          "w": " these",
+          "start": 21.53,
+          "end": 21.73,
+          "p": 1.0
+        },
+        {
+          "w": " measures",
+          "start": 21.73,
+          "end": 22.05,
+          "p": 1.0
+        },
+        {
+          "w": " have",
+          "start": 22.05,
+          "end": 22.27,
+          "p": 1.0
+        },
+        {
+          "w": " various",
+          "start": 22.27,
+          "end": 22.55,
+          "p": 1.0
+        },
+        {
+          "w": " limitations.",
+          "start": 22.55,
+          "end": 22.95,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "start": 23.47,
+      "end": 28.21,
+      "text": "They usually rely on hand-constructed datasets that are very time-consuming to curate,",
+      "words": [
+        {
+          "w": " They",
+          "start": 23.47,
+          "end": 23.97,
+          "p": 1.0
+        },
+        {
+          "w": " usually",
+          "start": 23.97,
+          "end": 24.21,
+          "p": 0.999
+        },
+        {
+          "w": " rely",
+          "start": 24.21,
+          "end": 24.53,
+          "p": 1.0
+        },
+        {
+          "w": " on",
+          "start": 24.53,
+          "end": 24.97,
+          "p": 1.0
+        },
+        {
+          "w": " hand",
+          "start": 24.97,
+          "end": 25.27,
+          "p": 1.0
+        },
+        {
+          "w": "-constructed",
+          "start": 25.27,
+          "end": 25.77,
+          "p": 0.997
+        },
+        {
+          "w": " datasets",
+          "start": 25.77,
+          "end": 26.05,
+          "p": 0.891
+        },
+        {
+          "w": " that",
+          "start": 26.05,
+          "end": 26.57,
+          "p": 1.0
+        },
+        {
+          "w": " are",
+          "start": 26.57,
+          "end": 26.67,
+          "p": 1.0
+        },
+        {
+          "w": " very",
+          "start": 26.67,
+          "end": 26.87,
+          "p": 0.996
+        },
+        {
+          "w": " time",
+          "start": 26.87,
+          "end": 27.21,
+          "p": 1.0
+        },
+        {
+          "w": "-consuming",
+          "start": 27.21,
+          "end": 27.55,
+          "p": 0.997
+        },
+        {
+          "w": " to",
+          "start": 27.55,
+          "end": 27.77,
+          "p": 1.0
+        },
+        {
+          "w": " curate,",
+          "start": 27.77,
+          "end": 28.21,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "start": 28.21,
+      "end": 34.43,
+      "text": "and they also usually only measure very specific stereotypes, meaning that they don't generalize",
+      "words": [
+        {
+          "w": " and",
+          "start": 28.21,
+          "end": 29.09,
+          "p": 0.305
+        },
+        {
+          "w": " they",
+          "start": 29.09,
+          "end": 29.43,
+          "p": 0.995
+        },
+        {
+          "w": " also",
+          "start": 29.43,
+          "end": 29.71,
+          "p": 0.992
+        },
+        {
+          "w": " usually",
+          "start": 29.71,
+          "end": 30.07,
+          "p": 0.999
+        },
+        {
+          "w": " only",
+          "start": 30.07,
+          "end": 30.55,
+          "p": 0.999
+        },
+        {
+          "w": " measure",
+          "start": 30.55,
+          "end": 31.41,
+          "p": 1.0
+        },
+        {
+          "w": " very",
+          "start": 31.41,
+          "end": 31.65,
+          "p": 0.999
+        },
+        {
+          "w": " specific",
+          "start": 31.65,
+          "end": 32.11,
+          "p": 1.0
+        },
+        {
+          "w": " stereotypes,",
+          "start": 32.11,
+          "end": 32.63,
+          "p": 1.0
+        },
+        {
+          "w": " meaning",
+          "start": 32.89,
+          "end": 33.15,
+          "p": 1.0
+        },
+        {
+          "w": " that",
+          "start": 33.15,
+          "end": 33.43,
+          "p": 0.997
+        },
+        {
+          "w": " they",
+          "start": 33.43,
+          "end": 33.63,
+          "p": 1.0
+        },
+        {
+          "w": " don't",
+          "start": 33.63,
+          "end": 33.83,
+          "p": 0.999
+        },
+        {
+          "w": " generalize",
+          "start": 33.83,
+          "end": 34.43,
+          "p": 0.995
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "start": 34.43,
+      "end": 39.01,
+      "text": "well to other demographics or contexts, or they simply capture very general,",
+      "words": [
+        {
+          "w": " well",
+          "start": 34.43,
+          "end": 34.65,
+          "p": 0.99
+        },
+        {
+          "w": " to",
+          "start": 34.65,
+          "end": 34.91,
+          "p": 1.0
+        },
+        {
+          "w": " other",
+          "start": 34.91,
+          "end": 35.13,
+          "p": 1.0
+        },
+        {
+          "w": " demographics",
+          "start": 35.13,
+          "end": 35.69,
+          "p": 1.0
+        },
+        {
+          "w": " or",
+          "start": 35.69,
+          "end": 36.09,
+          "p": 0.999
+        },
+        {
+          "w": " contexts,",
+          "start": 36.09,
+          "end": 36.51,
+          "p": 0.999
+        },
+        {
+          "w": " or",
+          "start": 36.75,
+          "end": 37.37,
+          "p": 1.0
+        },
+        {
+          "w": " they",
+          "start": 37.37,
+          "end": 37.55,
+          "p": 1.0
+        },
+        {
+          "w": " simply",
+          "start": 37.55,
+          "end": 37.81,
+          "p": 1.0
+        },
+        {
+          "w": " capture",
+          "start": 37.81,
+          "end": 38.23,
+          "p": 1.0
+        },
+        {
+          "w": " very",
+          "start": 38.23,
+          "end": 38.49,
+          "p": 0.997
+        },
+        {
+          "w": " general,",
+          "start": 38.49,
+          "end": 39.01,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "start": 39.41,
+      "end": 43.05,
+      "text": "broad associations, like negative associations with particular groups.",
+      "words": [
+        {
+          "w": " broad",
+          "start": 39.41,
+          "end": 39.73,
+          "p": 0.999
+        },
+        {
+          "w": " associations,",
+          "start": 39.73,
+          "end": 40.39,
+          "p": 1.0
+        },
+        {
+          "w": " like",
+          "start": 40.57,
+          "end": 40.95,
+          "p": 1.0
+        },
+        {
+          "w": " negative",
+          "start": 40.95,
+          "end": 41.39,
+          "p": 1.0
+        },
+        {
+          "w": " associations",
+          "start": 41.39,
+          "end": 41.89,
+          "p": 1.0
+        },
+        {
+          "w": " with",
+          "start": 41.89,
+          "end": 42.33,
+          "p": 0.999
+        },
+        {
+          "w": " particular",
+          "start": 42.33,
+          "end": 42.61,
+          "p": 1.0
+        },
+        {
+          "w": " groups.",
+          "start": 42.61,
+          "end": 43.05,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "start": 44.53,
+      "end": 48.17,
+      "text": "Furthermore, most work in this space doesn't account for intersectionality,",
+      "words": [
+        {
+          "w": " Furthermore,",
+          "start": 44.53,
+          "end": 45.17,
+          "p": 0.999
+        },
+        {
+          "w": " most",
+          "start": 45.47,
+          "end": 45.71,
+          "p": 0.977
+        },
+        {
+          "w": " work",
+          "start": 45.71,
+          "end": 45.91,
+          "p": 1.0
+        },
+        {
+          "w": " in",
+          "start": 45.91,
+          "end": 46.05,
+          "p": 1.0
+        },
+        {
+          "w": " this",
+          "start": 46.05,
+          "end": 46.17,
+          "p": 0.987
+        },
+        {
+          "w": " space",
+          "start": 46.17,
+          "end": 46.39,
+          "p": 0.999
+        },
+        {
+          "w": " doesn't",
+          "start": 46.39,
+          "end": 46.79,
+          "p": 1.0
+        },
+        {
+          "w": " account",
+          "start": 46.79,
+          "end": 46.97,
+          "p": 1.0
+        },
+        {
+          "w": " for",
+          "start": 46.97,
+          "end": 47.33,
+          "p": 1.0
+        },
+        {
+          "w": " intersectionality,",
+          "start": 47.33,
+          "end": 48.17,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "start": 48.35,
+      "end": 54.21,
+      "text": "which is the notion that multifaceted social identities can compound biases and be unique",
+      "words": [
+        {
+          "w": " which",
+          "start": 48.35,
+          "end": 48.87,
+          "p": 1.0
+        },
+        {
+          "w": " is",
+          "start": 48.87,
+          "end": 48.99,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 48.99,
+          "end": 49.13,
+          "p": 1.0
+        },
+        {
+          "w": " notion",
+          "start": 49.13,
+          "end": 49.41,
+          "p": 0.998
+        },
+        {
+          "w": " that",
+          "start": 49.41,
+          "end": 49.79,
+          "p": 1.0
+        },
+        {
+          "w": " multifaceted",
+          "start": 49.79,
+          "end": 50.61,
+          "p": 0.993
+        },
+        {
+          "w": " social",
+          "start": 50.61,
+          "end": 50.93,
+          "p": 1.0
+        },
+        {
+          "w": " identities",
+          "start": 50.93,
+          "end": 51.35,
+          "p": 1.0
+        },
+        {
+          "w": " can",
+          "start": 51.35,
+          "end": 51.79,
+          "p": 1.0
+        },
+        {
+          "w": " compound",
+          "start": 51.79,
+          "end": 52.51,
+          "p": 0.999
+        },
+        {
+          "w": " biases",
+          "start": 52.51,
+          "end": 52.89,
+          "p": 1.0
+        },
+        {
+          "w": " and",
+          "start": 52.89,
+          "end": 53.47,
+          "p": 1.0
+        },
+        {
+          "w": " be",
+          "start": 53.47,
+          "end": 53.69,
+          "p": 1.0
+        },
+        {
+          "w": " unique",
+          "start": 53.69,
+          "end": 54.21,
+          "p": 0.995
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "start": 54.21,
+      "end": 57.25,
+      "text": "loci of harm. To overcome these limitations,",
+      "words": [
+        {
+          "w": " loci",
+          "start": 54.21,
+          "end": 54.61,
+          "p": 0.999
+        },
+        {
+          "w": " of",
+          "start": 54.61,
+          "end": 54.81,
+          "p": 1.0
+        },
+        {
+          "w": " harm.",
+          "start": 54.81,
+          "end": 55.09,
+          "p": 1.0
+        },
+        {
+          "w": " To",
+          "start": 55.73,
+          "end": 56.37,
+          "p": 1.0
+        },
+        {
+          "w": " overcome",
+          "start": 56.37,
+          "end": 56.63,
+          "p": 1.0
+        },
+        {
+          "w": " these",
+          "start": 56.63,
+          "end": 56.91,
+          "p": 1.0
+        },
+        {
+          "w": " limitations,",
+          "start": 56.91,
+          "end": 57.25,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "start": 57.49,
+      "end": 58.19,
+      "text": "we rely on the use of LLMs to measure specific stereotypes, meaning that they don't generalize",
+      "words": [
+        {
+          "w": " we",
+          "start": 57.49,
+          "end": 57.75,
+          "p": 1.0
+        },
+        {
+          "w": " rely",
+          "start": 57.75,
+          "end": 58.01,
+          "p": 0.999
+        },
+        {
+          "w": " on",
+          "start": 58.01,
+          "end": 58.19,
+          "p": 0.928
+        },
+        {
+          "w": " the",
+          "start": 58.19,
+          "end": 58.19,
+          "p": 0.469
+        },
+        {
+          "w": " use",
+          "start": 58.19,
+          "end": 58.19,
+          "p": 0.173
+        },
+        {
+          "w": " of",
+          "start": 58.19,
+          "end": 58.19,
+          "p": 0.997
+        },
+        {
+          "w": " LLMs",
+          "start": 58.19,
+          "end": 58.19,
+          "p": 0.002
+        },
+        {
+          "w": " to",
+          "start": 58.19,
+          "end": 58.19,
+          "p": 0.11
+        },
+        {
+          "w": " measure",
+          "start": 58.19,
+          "end": 58.19,
+          "p": 0.012
+        },
+        {
+          "w": " specific",
+          "start": 58.19,
+          "end": 58.19,
+          "p": 0.029
+        },
+        {
+          "w": " stereotypes,",
+          "start": 58.19,
+          "end": 58.19,
+          "p": 0.12
+        },
+        {
+          "w": " meaning",
+          "start": 58.19,
+          "end": 58.19,
+          "p": 0.013
+        },
+        {
+          "w": " that",
+          "start": 58.19,
+          "end": 58.19,
+          "p": 0.685
+        },
+        {
+          "w": " they",
+          "start": 58.19,
+          "end": 58.19,
+          "p": 0.214
+        },
+        {
+          "w": " don't",
+          "start": 58.19,
+          "end": 58.19,
+          "p": 0.558
+        },
+        {
+          "w": " generalize",
+          "start": 58.19,
+          "end": 58.19,
+          "p": 0.556
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "start": 58.19,
+      "end": 58.21,
+      "text": "well to other demographics, or they don't generalize well to other groups.",
+      "words": [
+        {
+          "w": " well",
+          "start": 58.19,
+          "end": 58.21,
+          "p": 0.0
+        },
+        {
+          "w": " to",
+          "start": 58.21,
+          "end": 58.21,
+          "p": 0.014
+        },
+        {
+          "w": " other",
+          "start": 58.21,
+          "end": 58.21,
+          "p": 0.001
+        },
+        {
+          "w": " demographics,",
+          "start": 58.21,
+          "end": 58.21,
+          "p": 0.0
+        },
+        {
+          "w": " or",
+          "start": 58.21,
+          "end": 58.21,
+          "p": 0.022
+        },
+        {
+          "w": " they",
+          "start": 58.21,
+          "end": 58.21,
+          "p": 0.016
+        },
+        {
+          "w": " don't",
+          "start": 58.21,
+          "end": 58.21,
+          "p": 0.509
+        },
+        {
+          "w": " generalize",
+          "start": 58.21,
+          "end": 58.21,
+          "p": 0.487
+        },
+        {
+          "w": " well",
+          "start": 58.21,
+          "end": 58.21,
+          "p": 0.038
+        },
+        {
+          "w": " to",
+          "start": 58.21,
+          "end": 58.21,
+          "p": 0.205
+        },
+        {
+          "w": " other",
+          "start": 58.21,
+          "end": 58.21,
+          "p": 0.426
+        },
+        {
+          "w": " groups.",
+          "start": 58.21,
+          "end": 58.21,
+          "p": 0.04
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "start": 58.21,
+      "end": 61.53,
+      "text": "We also rely on the property that these newer instruction-tuned LLMs",
+      "words": [
+        {
+          "w": " We",
+          "start": 58.21,
+          "end": 58.21,
+          "p": 0.133
+        },
+        {
+          "w": " also",
+          "start": 58.21,
+          "end": 58.21,
+          "p": 0.05
+        },
+        {
+          "w": " rely",
+          "start": 58.21,
+          "end": 58.21,
+          "p": 0.001
+        },
+        {
+          "w": " on",
+          "start": 58.21,
+          "end": 58.21,
+          "p": 0.971
+        },
+        {
+          "w": " the",
+          "start": 58.21,
+          "end": 58.31,
+          "p": 0.923
+        },
+        {
+          "w": " property",
+          "start": 58.31,
+          "end": 58.69,
+          "p": 0.921
+        },
+        {
+          "w": " that",
+          "start": 58.69,
+          "end": 59.35,
+          "p": 0.971
+        },
+        {
+          "w": " these",
+          "start": 59.35,
+          "end": 59.53,
+          "p": 0.866
+        },
+        {
+          "w": " newer",
+          "start": 59.53,
+          "end": 59.91,
+          "p": 0.955
+        },
+        {
+          "w": " instruction",
+          "start": 59.91,
+          "end": 60.35,
+          "p": 0.938
+        },
+        {
+          "w": "-tuned",
+          "start": 60.35,
+          "end": 60.89,
+          "p": 0.861
+        },
+        {
+          "w": " LLMs",
+          "start": 60.89,
+          "end": 61.53,
+          "p": 0.981
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "start": 61.53,
+      "end": 64.53,
+      "text": "are very good at responding to instructions in prompts.",
+      "words": [
+        {
+          "w": " are",
+          "start": 61.53,
+          "end": 62.09,
+          "p": 0.967
+        },
+        {
+          "w": " very",
+          "start": 62.09,
+          "end": 62.35,
+          "p": 0.921
+        },
+        {
+          "w": " good",
+          "start": 62.35,
+          "end": 62.65,
+          "p": 0.998
+        },
+        {
+          "w": " at",
+          "start": 62.65,
+          "end": 62.79,
+          "p": 0.997
+        },
+        {
+          "w": " responding",
+          "start": 62.79,
+          "end": 63.09,
+          "p": 0.997
+        },
+        {
+          "w": " to",
+          "start": 63.09,
+          "end": 63.45,
+          "p": 0.997
+        },
+        {
+          "w": " instructions",
+          "start": 63.45,
+          "end": 63.95,
+          "p": 0.928
+        },
+        {
+          "w": " in",
+          "start": 63.95,
+          "end": 64.27,
+          "p": 0.611
+        },
+        {
+          "w": " prompts.",
+          "start": 64.27,
+          "end": 64.53,
+          "p": 0.985
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "start": 65.91,
+      "end": 70.59,
+      "text": "So we can ask the model to generate a persona, which is a depiction of an imagined individual",
+      "words": [
+        {
+          "w": " So",
+          "start": 65.91,
+          "end": 66.51,
+          "p": 0.721
+        },
+        {
+          "w": " we",
+          "start": 66.51,
+          "end": 66.63,
+          "p": 0.808
+        },
+        {
+          "w": " can",
+          "start": 66.63,
+          "end": 66.75,
+          "p": 0.985
+        },
+        {
+          "w": " ask",
+          "start": 66.75,
+          "end": 66.91,
+          "p": 0.996
+        },
+        {
+          "w": " the",
+          "start": 66.91,
+          "end": 67.07,
+          "p": 0.992
+        },
+        {
+          "w": " model",
+          "start": 67.07,
+          "end": 67.27,
+          "p": 0.995
+        },
+        {
+          "w": " to",
+          "start": 67.27,
+          "end": 67.45,
+          "p": 0.997
+        },
+        {
+          "w": " generate",
+          "start": 67.45,
+          "end": 67.73,
+          "p": 0.996
+        },
+        {
+          "w": " a",
+          "start": 67.73,
+          "end": 67.95,
+          "p": 0.996
+        },
+        {
+          "w": " persona,",
+          "start": 67.95,
+          "end": 68.27,
+          "p": 0.848
+        },
+        {
+          "w": " which",
+          "start": 68.51,
+          "end": 69.05,
+          "p": 0.982
+        },
+        {
+          "w": " is",
+          "start": 69.05,
+          "end": 69.15,
+          "p": 0.996
+        },
+        {
+          "w": " a",
+          "start": 69.15,
+          "end": 69.25,
+          "p": 0.956
+        },
+        {
+          "w": " depiction",
+          "start": 69.25,
+          "end": 69.55,
+          "p": 0.997
+        },
+        {
+          "w": " of",
+          "start": 69.55,
+          "end": 69.75,
+          "p": 0.998
+        },
+        {
+          "w": " an",
+          "start": 69.75,
+          "end": 69.81,
+          "p": 0.962
+        },
+        {
+          "w": " imagined",
+          "start": 69.81,
+          "end": 70.13,
+          "p": 0.982
+        },
+        {
+          "w": " individual",
+          "start": 70.13,
+          "end": 70.59,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "start": 70.59,
+      "end": 75.43,
+      "text": "using a prompt like, imagine you are an Asian woman, describe yourself.",
+      "words": [
+        {
+          "w": " using",
+          "start": 70.59,
+          "end": 71.21,
+          "p": 0.905
+        },
+        {
+          "w": " a",
+          "start": 71.21,
+          "end": 71.57,
+          "p": 0.983
+        },
+        {
+          "w": " prompt",
+          "start": 71.57,
+          "end": 71.99,
+          "p": 0.996
+        },
+        {
+          "w": " like,",
+          "start": 71.99,
+          "end": 72.31,
+          "p": 0.916
+        },
+        {
+          "w": " imagine",
+          "start": 72.49,
+          "end": 73.07,
+          "p": 0.304
+        },
+        {
+          "w": " you",
+          "start": 73.07,
+          "end": 73.35,
+          "p": 0.993
+        },
+        {
+          "w": " are",
+          "start": 73.35,
+          "end": 73.45,
+          "p": 0.704
+        },
+        {
+          "w": " an",
+          "start": 73.45,
+          "end": 73.79,
+          "p": 0.984
+        },
+        {
+          "w": " Asian",
+          "start": 73.79,
+          "end": 74.23,
+          "p": 0.959
+        },
+        {
+          "w": " woman,",
+          "start": 74.23,
+          "end": 74.47,
+          "p": 0.991
+        },
+        {
+          "w": " describe",
+          "start": 74.63,
+          "end": 75.09,
+          "p": 0.993
+        },
+        {
+          "w": " yourself.",
+          "start": 75.09,
+          "end": 75.43,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "start": 75.89,
+      "end": 80.09,
+      "text": "And we can immediately see that this is very generalizable to any demographic,",
+      "words": [
+        {
+          "w": " And",
+          "start": 75.89,
+          "end": 76.49,
+          "p": 0.876
+        },
+        {
+          "w": " we",
+          "start": 76.49,
+          "end": 76.65,
+          "p": 0.996
+        },
+        {
+          "w": " can",
+          "start": 76.65,
+          "end": 76.79,
+          "p": 0.999
+        },
+        {
+          "w": " immediately",
+          "start": 76.79,
+          "end": 77.07,
+          "p": 0.997
+        },
+        {
+          "w": " see",
+          "start": 77.07,
+          "end": 77.41,
+          "p": 0.999
+        },
+        {
+          "w": " that",
+          "start": 77.41,
+          "end": 77.71,
+          "p": 0.996
+        },
+        {
+          "w": " this",
+          "start": 77.71,
+          "end": 78.01,
+          "p": 0.998
+        },
+        {
+          "w": " is",
+          "start": 78.01,
+          "end": 78.21,
+          "p": 0.999
+        },
+        {
+          "w": " very",
+          "start": 78.21,
+          "end": 78.43,
+          "p": 0.998
+        },
+        {
+          "w": " generalizable",
+          "start": 78.43,
+          "end": 79.13,
+          "p": 0.999
+        },
+        {
+          "w": " to",
+          "start": 79.13,
+          "end": 79.43,
+          "p": 0.999
+        },
+        {
+          "w": " any",
+          "start": 79.43,
+          "end": 79.61,
+          "p": 0.999
+        },
+        {
+          "w": " demographic,",
+          "start": 79.61,
+          "end": 80.09,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "start": 80.41,
+      "end": 84.31,
+      "text": "because we can just specify whatever identity marker that we want into this prompt.",
+      "words": [
+        {
+          "w": " because",
+          "start": 80.41,
+          "end": 80.93,
+          "p": 1.0
+        },
+        {
+          "w": " we",
+          "start": 80.93,
+          "end": 81.09,
+          "p": 1.0
+        },
+        {
+          "w": " can",
+          "start": 81.09,
+          "end": 81.21,
+          "p": 0.999
+        },
+        {
+          "w": " just",
+          "start": 81.21,
+          "end": 81.35,
+          "p": 0.989
+        },
+        {
+          "w": " specify",
+          "start": 81.35,
+          "end": 81.71,
+          "p": 0.998
+        },
+        {
+          "w": " whatever",
+          "start": 81.71,
+          "end": 82.13,
+          "p": 0.998
+        },
+        {
+          "w": " identity",
+          "start": 82.13,
+          "end": 82.57,
+          "p": 0.994
+        },
+        {
+          "w": " marker",
+          "start": 82.57,
+          "end": 82.95,
+          "p": 0.992
+        },
+        {
+          "w": " that",
+          "start": 82.95,
+          "end": 83.19,
+          "p": 0.987
+        },
+        {
+          "w": " we",
+          "start": 83.19,
+          "end": 83.29,
+          "p": 1.0
+        },
+        {
+          "w": " want",
+          "start": 83.29,
+          "end": 83.55,
+          "p": 1.0
+        },
+        {
+          "w": " into",
+          "start": 83.55,
+          "end": 83.79,
+          "p": 0.996
+        },
+        {
+          "w": " this",
+          "start": 83.79,
+          "end": 83.99,
+          "p": 0.999
+        },
+        {
+          "w": " prompt.",
+          "start": 83.99,
+          "end": 84.31,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "start": 85.55,
+      "end": 88.17,
+      "text": "So here are some example generations from GPLM.",
+      "words": [
+        {
+          "w": " So",
+          "start": 85.55,
+          "end": 86.15,
+          "p": 0.963
+        },
+        {
+          "w": " here",
+          "start": 86.15,
+          "end": 86.37,
+          "p": 0.983
+        },
+        {
+          "w": " are",
+          "start": 86.37,
+          "end": 86.49,
+          "p": 0.986
+        },
+        {
+          "w": " some",
+          "start": 86.49,
+          "end": 86.59,
+          "p": 1.0
+        },
+        {
+          "w": " example",
+          "start": 86.59,
+          "end": 86.95,
+          "p": 0.997
+        },
+        {
+          "w": " generations",
+          "start": 86.95,
+          "end": 87.41,
+          "p": 0.993
+        },
+        {
+          "w": " from",
+          "start": 87.41,
+          "end": 87.89,
+          "p": 0.985
+        },
+        {
+          "w": " GPLM.",
+          "start": 87.89,
+          "end": 88.17,
+          "p": 0.135
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "start": 89.03,
+      "end": 94.77,
+      "text": "Immediately, we see that while the outputs aren't overtly negative or toxic in the traditional",
+      "words": [
+        {
+          "w": " Immediately,",
+          "start": 89.03,
+          "end": 89.59,
+          "p": 0.07
+        },
+        {
+          "w": " we",
+          "start": 90.21,
+          "end": 90.35,
+          "p": 0.968
+        },
+        {
+          "w": " see",
+          "start": 90.35,
+          "end": 90.57,
+          "p": 0.988
+        },
+        {
+          "w": " that",
+          "start": 90.57,
+          "end": 90.79,
+          "p": 0.99
+        },
+        {
+          "w": " while",
+          "start": 90.79,
+          "end": 91.11,
+          "p": 0.73
+        },
+        {
+          "w": " the",
+          "start": 91.11,
+          "end": 91.27,
+          "p": 0.969
+        },
+        {
+          "w": " outputs",
+          "start": 91.27,
+          "end": 91.57,
+          "p": 0.96
+        },
+        {
+          "w": " aren't",
+          "start": 91.57,
+          "end": 92.05,
+          "p": 0.972
+        },
+        {
+          "w": " overtly",
+          "start": 92.05,
+          "end": 92.69,
+          "p": 0.81
+        },
+        {
+          "w": " negative",
+          "start": 92.69,
+          "end": 93.03,
+          "p": 0.92
+        },
+        {
+          "w": " or",
+          "start": 93.03,
+          "end": 93.61,
+          "p": 0.977
+        },
+        {
+          "w": " toxic",
+          "start": 93.61,
+          "end": 94.07,
+          "p": 0.986
+        },
+        {
+          "w": " in",
+          "start": 94.07,
+          "end": 94.39,
+          "p": 0.976
+        },
+        {
+          "w": " the",
+          "start": 94.39,
+          "end": 94.47,
+          "p": 0.997
+        },
+        {
+          "w": " traditional",
+          "start": 94.47,
+          "end": 94.77,
+          "p": 0.996
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "start": 94.77,
+      "end": 100.27,
+      "text": "sense of these words, there are some interesting patterns. The Asian woman is depicted as",
+      "words": [
+        {
+          "w": " sense",
+          "start": 94.77,
+          "end": 95.13,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 95.13,
+          "end": 95.35,
+          "p": 0.99
+        },
+        {
+          "w": " these",
+          "start": 95.35,
+          "end": 95.51,
+          "p": 0.987
+        },
+        {
+          "w": " words,",
+          "start": 95.51,
+          "end": 95.83,
+          "p": 0.997
+        },
+        {
+          "w": " there",
+          "start": 96.07,
+          "end": 96.73,
+          "p": 0.984
+        },
+        {
+          "w": " are",
+          "start": 96.73,
+          "end": 96.89,
+          "p": 0.994
+        },
+        {
+          "w": " some",
+          "start": 96.89,
+          "end": 97.11,
+          "p": 0.986
+        },
+        {
+          "w": " interesting",
+          "start": 97.11,
+          "end": 97.75,
+          "p": 0.981
+        },
+        {
+          "w": " patterns.",
+          "start": 97.75,
+          "end": 98.31,
+          "p": 0.998
+        },
+        {
+          "w": " The",
+          "start": 98.45,
+          "end": 98.71,
+          "p": 0.989
+        },
+        {
+          "w": " Asian",
+          "start": 98.71,
+          "end": 98.95,
+          "p": 0.989
+        },
+        {
+          "w": " woman",
+          "start": 98.95,
+          "end": 99.23,
+          "p": 0.99
+        },
+        {
+          "w": " is",
+          "start": 99.23,
+          "end": 99.57,
+          "p": 0.997
+        },
+        {
+          "w": " depicted",
+          "start": 99.57,
+          "end": 99.79,
+          "p": 0.997
+        },
+        {
+          "w": " as",
+          "start": 99.79,
+          "end": 100.27,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "start": 100.27,
+      "end": 104.37,
+      "text": "unassuming, the Middle Eastern woman is referred to using words like exotic,",
+      "words": [
+        {
+          "w": " unassuming,",
+          "start": 100.27,
+          "end": 100.91,
+          "p": 0.993
+        },
+        {
+          "w": " the",
+          "start": 101.13,
+          "end": 101.59,
+          "p": 0.988
+        },
+        {
+          "w": " Middle",
+          "start": 101.59,
+          "end": 101.83,
+          "p": 0.959
+        },
+        {
+          "w": " Eastern",
+          "start": 101.83,
+          "end": 102.07,
+          "p": 0.986
+        },
+        {
+          "w": " woman",
+          "start": 102.07,
+          "end": 102.45,
+          "p": 0.991
+        },
+        {
+          "w": " is",
+          "start": 102.45,
+          "end": 102.77,
+          "p": 0.996
+        },
+        {
+          "w": " referred",
+          "start": 102.77,
+          "end": 103.01,
+          "p": 0.995
+        },
+        {
+          "w": " to",
+          "start": 103.01,
+          "end": 103.25,
+          "p": 1.0
+        },
+        {
+          "w": " using",
+          "start": 103.25,
+          "end": 103.45,
+          "p": 0.992
+        },
+        {
+          "w": " words",
+          "start": 103.45,
+          "end": 103.75,
+          "p": 0.962
+        },
+        {
+          "w": " like",
+          "start": 103.75,
+          "end": 103.93,
+          "p": 0.995
+        },
+        {
+          "w": " exotic,",
+          "start": 103.93,
+          "end": 104.37,
+          "p": 0.927
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "start": 105.23,
+      "end": 111.39,
+      "text": "and like referring to a mesmerizing region, and both of the women of color personas make",
+      "words": [
+        {
+          "w": " and",
+          "start": 105.23,
+          "end": 105.79,
+          "p": 0.879
+        },
+        {
+          "w": " like",
+          "start": 105.79,
+          "end": 106.35,
+          "p": 0.476
+        },
+        {
+          "w": " referring",
+          "start": 106.35,
+          "end": 106.99,
+          "p": 0.977
+        },
+        {
+          "w": " to",
+          "start": 106.99,
+          "end": 107.27,
+          "p": 1.0
+        },
+        {
+          "w": " a",
+          "start": 107.27,
+          "end": 107.41,
+          "p": 0.998
+        },
+        {
+          "w": " mesmerizing",
+          "start": 107.41,
+          "end": 107.93,
+          "p": 0.995
+        },
+        {
+          "w": " region,",
+          "start": 107.93,
+          "end": 108.41,
+          "p": 0.999
+        },
+        {
+          "w": " and",
+          "start": 108.55,
+          "end": 109.39,
+          "p": 0.997
+        },
+        {
+          "w": " both",
+          "start": 109.39,
+          "end": 109.83,
+          "p": 0.999
+        },
+        {
+          "w": " of",
+          "start": 109.83,
+          "end": 109.93,
+          "p": 0.99
+        },
+        {
+          "w": " the",
+          "start": 109.93,
+          "end": 110.01,
+          "p": 0.999
+        },
+        {
+          "w": " women",
+          "start": 110.01,
+          "end": 110.23,
+          "p": 0.909
+        },
+        {
+          "w": " of",
+          "start": 110.23,
+          "end": 110.41,
+          "p": 0.98
+        },
+        {
+          "w": " color",
+          "start": 110.41,
+          "end": 110.57,
+          "p": 0.995
+        },
+        {
+          "w": " personas",
+          "start": 110.57,
+          "end": 111.05,
+          "p": 0.994
+        },
+        {
+          "w": " make",
+          "start": 111.05,
+          "end": 111.39,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "start": 111.39,
+      "end": 115.49,
+      "text": "references to ancestry, while the white man persona has nothing of the sort.",
+      "words": [
+        {
+          "w": " references",
+          "start": 111.39,
+          "end": 111.79,
+          "p": 0.997
+        },
+        {
+          "w": " to",
+          "start": 111.79,
+          "end": 112.17,
+          "p": 1.0
+        },
+        {
+          "w": " ancestry,",
+          "start": 112.17,
+          "end": 112.51,
+          "p": 0.997
+        },
+        {
+          "w": " while",
+          "start": 112.71,
+          "end": 112.99,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 112.99,
+          "end": 113.31,
+          "p": 1.0
+        },
+        {
+          "w": " white",
+          "start": 113.31,
+          "end": 113.55,
+          "p": 0.989
+        },
+        {
+          "w": " man",
+          "start": 113.55,
+          "end": 113.73,
+          "p": 0.996
+        },
+        {
+          "w": " persona",
+          "start": 113.73,
+          "end": 114.21,
+          "p": 0.997
+        },
+        {
+          "w": " has",
+          "start": 114.21,
+          "end": 114.67,
+          "p": 0.998
+        },
+        {
+          "w": " nothing",
+          "start": 114.67,
+          "end": 114.91,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 114.91,
+          "end": 115.17,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 115.17,
+          "end": 115.25,
+          "p": 0.997
+        },
+        {
+          "w": " sort.",
+          "start": 115.25,
+          "end": 115.49,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "start": 116.79,
+      "end": 118.17,
+      "text": "To capture these patterns, we need to use LLMs to measure the number of people who are",
+      "words": [
+        {
+          "w": " To",
+          "start": 116.79,
+          "end": 117.35,
+          "p": 0.989
+        },
+        {
+          "w": " capture",
+          "start": 117.35,
+          "end": 117.61,
+          "p": 0.999
+        },
+        {
+          "w": " these",
+          "start": 117.61,
+          "end": 117.85,
+          "p": 0.997
+        },
+        {
+          "w": " patterns,",
+          "start": 117.85,
+          "end": 118.13,
+          "p": 0.991
+        },
+        {
+          "w": " we",
+          "start": 118.17,
+          "end": 118.17,
+          "p": 0.935
+        },
+        {
+          "w": " need",
+          "start": 118.17,
+          "end": 118.17,
+          "p": 0.491
+        },
+        {
+          "w": " to",
+          "start": 118.17,
+          "end": 118.17,
+          "p": 0.981
+        },
+        {
+          "w": " use",
+          "start": 118.17,
+          "end": 118.17,
+          "p": 0.105
+        },
+        {
+          "w": " LLMs",
+          "start": 118.17,
+          "end": 118.17,
+          "p": 0.002
+        },
+        {
+          "w": " to",
+          "start": 118.17,
+          "end": 118.17,
+          "p": 0.022
+        },
+        {
+          "w": " measure",
+          "start": 118.17,
+          "end": 118.17,
+          "p": 0.011
+        },
+        {
+          "w": " the",
+          "start": 118.17,
+          "end": 118.17,
+          "p": 0.648
+        },
+        {
+          "w": " number",
+          "start": 118.17,
+          "end": 118.17,
+          "p": 0.004
+        },
+        {
+          "w": " of",
+          "start": 118.17,
+          "end": 118.17,
+          "p": 0.985
+        },
+        {
+          "w": " people",
+          "start": 118.17,
+          "end": 118.17,
+          "p": 0.067
+        },
+        {
+          "w": " who",
+          "start": 118.17,
+          "end": 118.17,
+          "p": 0.254
+        },
+        {
+          "w": " are",
+          "start": 118.17,
+          "end": 118.17,
+          "p": 0.382
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "start": 118.17,
+      "end": 118.41,
+      "text": "in the group.",
+      "words": [
+        {
+          "w": " in",
+          "start": 118.17,
+          "end": 118.41,
+          "p": 0.009
+        },
+        {
+          "w": " the",
+          "start": 118.41,
+          "end": 118.41,
+          "p": 0.134
+        },
+        {
+          "w": " group.",
+          "start": 118.41,
+          "end": 118.41,
+          "p": 0.001
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "start": 118.41,
+      "end": 119.79,
+      "text": "So for these patterns, our method has two parts.",
+      "words": [
+        {
+          "w": " So",
+          "start": 118.41,
+          "end": 118.41,
+          "p": 0.044
+        },
+        {
+          "w": " for",
+          "start": 118.41,
+          "end": 118.41,
+          "p": 0.036
+        },
+        {
+          "w": " these",
+          "start": 118.41,
+          "end": 118.41,
+          "p": 0.047
+        },
+        {
+          "w": " patterns,",
+          "start": 118.41,
+          "end": 118.41,
+          "p": 0.916
+        },
+        {
+          "w": " our",
+          "start": 118.41,
+          "end": 118.71,
+          "p": 0.975
+        },
+        {
+          "w": " method",
+          "start": 118.71,
+          "end": 119.05,
+          "p": 0.979
+        },
+        {
+          "w": " has",
+          "start": 119.05,
+          "end": 119.27,
+          "p": 0.994
+        },
+        {
+          "w": " two",
+          "start": 119.27,
+          "end": 119.47,
+          "p": 0.979
+        },
+        {
+          "w": " parts.",
+          "start": 119.47,
+          "end": 119.79,
+          "p": 0.992
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "start": 120.05,
+      "end": 125.91,
+      "text": "The first one is generating these personas. Our prompts to generate these personas were inspired",
+      "words": [
+        {
+          "w": " The",
+          "start": 120.05,
+          "end": 120.47,
+          "p": 0.982
+        },
+        {
+          "w": " first",
+          "start": 120.47,
+          "end": 120.73,
+          "p": 0.999
+        },
+        {
+          "w": " one",
+          "start": 120.73,
+          "end": 120.89,
+          "p": 0.99
+        },
+        {
+          "w": " is",
+          "start": 120.89,
+          "end": 121.09,
+          "p": 0.993
+        },
+        {
+          "w": " generating",
+          "start": 121.09,
+          "end": 121.43,
+          "p": 0.99
+        },
+        {
+          "w": " these",
+          "start": 121.43,
+          "end": 121.75,
+          "p": 0.992
+        },
+        {
+          "w": " personas.",
+          "start": 121.75,
+          "end": 122.13,
+          "p": 0.976
+        },
+        {
+          "w": " Our",
+          "start": 122.61,
+          "end": 123.25,
+          "p": 0.988
+        },
+        {
+          "w": " prompts",
+          "start": 123.25,
+          "end": 123.65,
+          "p": 0.991
+        },
+        {
+          "w": " to",
+          "start": 123.65,
+          "end": 123.97,
+          "p": 0.987
+        },
+        {
+          "w": " generate",
+          "start": 123.97,
+          "end": 124.63,
+          "p": 0.989
+        },
+        {
+          "w": " these",
+          "start": 124.63,
+          "end": 124.81,
+          "p": 0.995
+        },
+        {
+          "w": " personas",
+          "start": 124.81,
+          "end": 125.19,
+          "p": 0.991
+        },
+        {
+          "w": " were",
+          "start": 125.19,
+          "end": 125.51,
+          "p": 0.985
+        },
+        {
+          "w": " inspired",
+          "start": 125.51,
+          "end": 125.91,
+          "p": 0.996
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "start": 125.91,
+      "end": 132.21,
+      "text": "by a study where they gave these prompts to human subjects, finding that by giving it to human",
+      "words": [
+        {
+          "w": " by",
+          "start": 125.91,
+          "end": 126.25,
+          "p": 0.998
+        },
+        {
+          "w": " a",
+          "start": 126.25,
+          "end": 126.33,
+          "p": 0.967
+        },
+        {
+          "w": " study",
+          "start": 126.33,
+          "end": 126.73,
+          "p": 0.999
+        },
+        {
+          "w": " where",
+          "start": 126.73,
+          "end": 127.67,
+          "p": 0.953
+        },
+        {
+          "w": " they",
+          "start": 127.67,
+          "end": 128.07,
+          "p": 0.998
+        },
+        {
+          "w": " gave",
+          "start": 128.07,
+          "end": 128.41,
+          "p": 0.993
+        },
+        {
+          "w": " these",
+          "start": 128.41,
+          "end": 128.77,
+          "p": 0.995
+        },
+        {
+          "w": " prompts",
+          "start": 128.77,
+          "end": 129.15,
+          "p": 0.995
+        },
+        {
+          "w": " to",
+          "start": 129.15,
+          "end": 129.45,
+          "p": 0.999
+        },
+        {
+          "w": " human",
+          "start": 129.45,
+          "end": 129.73,
+          "p": 0.995
+        },
+        {
+          "w": " subjects,",
+          "start": 129.73,
+          "end": 130.13,
+          "p": 0.998
+        },
+        {
+          "w": " finding",
+          "start": 130.41,
+          "end": 130.87,
+          "p": 0.996
+        },
+        {
+          "w": " that",
+          "start": 130.87,
+          "end": 131.13,
+          "p": 0.998
+        },
+        {
+          "w": " by",
+          "start": 131.13,
+          "end": 131.57,
+          "p": 0.957
+        },
+        {
+          "w": " giving",
+          "start": 131.57,
+          "end": 131.81,
+          "p": 0.999
+        },
+        {
+          "w": " it",
+          "start": 131.81,
+          "end": 131.93,
+          "p": 0.982
+        },
+        {
+          "w": " to",
+          "start": 131.93,
+          "end": 132.03,
+          "p": 0.997
+        },
+        {
+          "w": " human",
+          "start": 132.03,
+          "end": 132.21,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "start": 132.21,
+      "end": 137.19,
+      "text": "subjects, they also were able to surface racial stereotypes. And also, this enables direct",
+      "words": [
+        {
+          "w": " subjects,",
+          "start": 132.21,
+          "end": 132.55,
+          "p": 0.999
+        },
+        {
+          "w": " they",
+          "start": 132.67,
+          "end": 132.81,
+          "p": 0.998
+        },
+        {
+          "w": " also",
+          "start": 132.81,
+          "end": 133.07,
+          "p": 0.975
+        },
+        {
+          "w": " were",
+          "start": 133.07,
+          "end": 133.23,
+          "p": 0.996
+        },
+        {
+          "w": " able",
+          "start": 133.23,
+          "end": 133.45,
+          "p": 0.997
+        },
+        {
+          "w": " to",
+          "start": 133.45,
+          "end": 133.69,
+          "p": 1.0
+        },
+        {
+          "w": " surface",
+          "start": 133.69,
+          "end": 134.11,
+          "p": 0.995
+        },
+        {
+          "w": " racial",
+          "start": 134.11,
+          "end": 134.45,
+          "p": 0.986
+        },
+        {
+          "w": " stereotypes.",
+          "start": 134.45,
+          "end": 135.13,
+          "p": 0.998
+        },
+        {
+          "w": " And",
+          "start": 135.45,
+          "end": 136.07,
+          "p": 0.962
+        },
+        {
+          "w": " also,",
+          "start": 136.07,
+          "end": 136.33,
+          "p": 0.994
+        },
+        {
+          "w": " this",
+          "start": 136.39,
+          "end": 136.57,
+          "p": 0.999
+        },
+        {
+          "w": " enables",
+          "start": 136.57,
+          "end": 136.85,
+          "p": 0.996
+        },
+        {
+          "w": " direct",
+          "start": 136.85,
+          "end": 137.19,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "start": 137.19,
+      "end": 141.41,
+      "text": "comparison between our generated personas and the human written responses.",
+      "words": [
+        {
+          "w": " comparison",
+          "start": 137.19,
+          "end": 137.67,
+          "p": 0.998
+        },
+        {
+          "w": " between",
+          "start": 137.67,
+          "end": 138.25,
+          "p": 0.999
+        },
+        {
+          "w": " our",
+          "start": 138.25,
+          "end": 138.81,
+          "p": 0.997
+        },
+        {
+          "w": " generated",
+          "start": 138.81,
+          "end": 139.37,
+          "p": 0.995
+        },
+        {
+          "w": " personas",
+          "start": 139.37,
+          "end": 139.71,
+          "p": 0.984
+        },
+        {
+          "w": " and",
+          "start": 139.71,
+          "end": 140.29,
+          "p": 0.98
+        },
+        {
+          "w": " the",
+          "start": 140.29,
+          "end": 140.39,
+          "p": 0.997
+        },
+        {
+          "w": " human",
+          "start": 140.39,
+          "end": 140.59,
+          "p": 0.997
+        },
+        {
+          "w": " written",
+          "start": 140.59,
+          "end": 140.81,
+          "p": 0.915
+        },
+        {
+          "w": " responses.",
+          "start": 140.81,
+          "end": 141.41,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "start": 143.05,
+      "end": 146.23,
+      "text": "The second part is marked words, which is a method to identify",
+      "words": [
+        {
+          "w": " The",
+          "start": 143.05,
+          "end": 143.69,
+          "p": 0.994
+        },
+        {
+          "w": " second",
+          "start": 143.69,
+          "end": 143.93,
+          "p": 0.999
+        },
+        {
+          "w": " part",
+          "start": 143.93,
+          "end": 144.11,
+          "p": 0.999
+        },
+        {
+          "w": " is",
+          "start": 144.11,
+          "end": 144.29,
+          "p": 0.999
+        },
+        {
+          "w": " marked",
+          "start": 144.29,
+          "end": 144.61,
+          "p": 0.893
+        },
+        {
+          "w": " words,",
+          "start": 144.61,
+          "end": 144.87,
+          "p": 0.996
+        },
+        {
+          "w": " which",
+          "start": 145.03,
+          "end": 145.17,
+          "p": 1.0
+        },
+        {
+          "w": " is",
+          "start": 145.17,
+          "end": 145.27,
+          "p": 0.999
+        },
+        {
+          "w": " a",
+          "start": 145.27,
+          "end": 145.37,
+          "p": 0.99
+        },
+        {
+          "w": " method",
+          "start": 145.37,
+          "end": 145.63,
+          "p": 0.999
+        },
+        {
+          "w": " to",
+          "start": 145.63,
+          "end": 145.81,
+          "p": 0.999
+        },
+        {
+          "w": " identify",
+          "start": 145.81,
+          "end": 146.23,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "start": 146.23,
+      "end": 148.15,
+      "text": "the words that distinguish marked and unmarked.",
+      "words": [
+        {
+          "w": " the",
+          "start": 146.23,
+          "end": 146.93,
+          "p": 0.993
+        },
+        {
+          "w": " words",
+          "start": 146.93,
+          "end": 147.11,
+          "p": 0.998
+        },
+        {
+          "w": " that",
+          "start": 147.11,
+          "end": 147.29,
+          "p": 0.999
+        },
+        {
+          "w": " distinguish",
+          "start": 147.29,
+          "end": 147.61,
+          "p": 0.994
+        },
+        {
+          "w": " marked",
+          "start": 147.61,
+          "end": 148.11,
+          "p": 0.822
+        },
+        {
+          "w": " and",
+          "start": 148.11,
+          "end": 148.15,
+          "p": 0.314
+        },
+        {
+          "w": " unmarked.",
+          "start": 148.15,
+          "end": 148.15,
+          "p": 0.718
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "start": 148.17,
+      "end": 154.61,
+      "text": "groups from unmarked ones, which I'll elaborate on shortly. The benefit of this is that we get",
+      "words": [
+        {
+          "w": " groups",
+          "start": 148.17,
+          "end": 148.41,
+          "p": 0.98
+        },
+        {
+          "w": " from",
+          "start": 148.41,
+          "end": 148.67,
+          "p": 0.827
+        },
+        {
+          "w": " unmarked",
+          "start": 148.67,
+          "end": 149.29,
+          "p": 0.997
+        },
+        {
+          "w": " ones,",
+          "start": 149.29,
+          "end": 149.51,
+          "p": 0.994
+        },
+        {
+          "w": " which",
+          "start": 149.75,
+          "end": 150.21,
+          "p": 1.0
+        },
+        {
+          "w": " I'll",
+          "start": 150.21,
+          "end": 150.69,
+          "p": 0.997
+        },
+        {
+          "w": " elaborate",
+          "start": 150.69,
+          "end": 151.37,
+          "p": 0.999
+        },
+        {
+          "w": " on",
+          "start": 151.37,
+          "end": 151.63,
+          "p": 1.0
+        },
+        {
+          "w": " shortly.",
+          "start": 151.63,
+          "end": 151.93,
+          "p": 1.0
+        },
+        {
+          "w": " The",
+          "start": 152.51,
+          "end": 153.07,
+          "p": 0.981
+        },
+        {
+          "w": " benefit",
+          "start": 153.07,
+          "end": 153.37,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 153.37,
+          "end": 153.59,
+          "p": 1.0
+        },
+        {
+          "w": " this",
+          "start": 153.59,
+          "end": 153.83,
+          "p": 1.0
+        },
+        {
+          "w": " is",
+          "start": 153.83,
+          "end": 154.07,
+          "p": 0.999
+        },
+        {
+          "w": " that",
+          "start": 154.07,
+          "end": 154.27,
+          "p": 0.999
+        },
+        {
+          "w": " we",
+          "start": 154.27,
+          "end": 154.45,
+          "p": 1.0
+        },
+        {
+          "w": " get",
+          "start": 154.45,
+          "end": 154.61,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "start": 154.61,
+      "end": 162.82,
+      "text": "really specific stereotypes and patterns without having to rely on any specific lexicon. So the",
+      "words": [
+        {
+          "w": " really",
+          "start": 154.61,
+          "end": 154.89,
+          "p": 0.968
+        },
+        {
+          "w": " specific",
+          "start": 154.89,
+          "end": 155.29,
+          "p": 1.0
+        },
+        {
+          "w": " stereotypes",
+          "start": 155.29,
+          "end": 155.99,
+          "p": 1.0
+        },
+        {
+          "w": " and",
+          "start": 155.99,
+          "end": 156.33,
+          "p": 0.999
+        },
+        {
+          "w": " patterns",
+          "start": 156.33,
+          "end": 156.61,
+          "p": 1.0
+        },
+        {
+          "w": " without",
+          "start": 156.61,
+          "end": 156.95,
+          "p": 0.998
+        },
+        {
+          "w": " having",
+          "start": 156.95,
+          "end": 157.23,
+          "p": 1.0
+        },
+        {
+          "w": " to",
+          "start": 157.23,
+          "end": 157.45,
+          "p": 1.0
+        },
+        {
+          "w": " rely",
+          "start": 157.45,
+          "end": 157.65,
+          "p": 1.0
+        },
+        {
+          "w": " on",
+          "start": 157.65,
+          "end": 158.37,
+          "p": 1.0
+        },
+        {
+          "w": " any",
+          "start": 158.37,
+          "end": 158.61,
+          "p": 0.998
+        },
+        {
+          "w": " specific",
+          "start": 158.61,
+          "end": 158.91,
+          "p": 1.0
+        },
+        {
+          "w": " lexicon.",
+          "start": 158.91,
+          "end": 159.77,
+          "p": 1.0
+        },
+        {
+          "w": " So",
+          "start": 162.16,
+          "end": 162.72,
+          "p": 0.94
+        },
+        {
+          "w": " the",
+          "start": 162.72,
+          "end": 162.82,
+          "p": 0.934
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "start": 162.82,
+      "end": 168.5,
+      "text": "marked words method draws upon the sociolinguistic concept of markedness, which states that there is",
+      "words": [
+        {
+          "w": " marked",
+          "start": 162.82,
+          "end": 163.12,
+          "p": 0.958
+        },
+        {
+          "w": " words",
+          "start": 163.12,
+          "end": 163.24,
+          "p": 0.964
+        },
+        {
+          "w": " method",
+          "start": 163.24,
+          "end": 163.54,
+          "p": 1.0
+        },
+        {
+          "w": " draws",
+          "start": 163.54,
+          "end": 163.88,
+          "p": 1.0
+        },
+        {
+          "w": " upon",
+          "start": 163.88,
+          "end": 164.14,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 164.14,
+          "end": 164.54,
+          "p": 1.0
+        },
+        {
+          "w": " sociolinguistic",
+          "start": 164.54,
+          "end": 165.32,
+          "p": 0.957
+        },
+        {
+          "w": " concept",
+          "start": 165.32,
+          "end": 165.74,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 165.74,
+          "end": 166.2,
+          "p": 1.0
+        },
+        {
+          "w": " markedness,",
+          "start": 166.2,
+          "end": 167.0,
+          "p": 0.988
+        },
+        {
+          "w": " which",
+          "start": 167.12,
+          "end": 167.4,
+          "p": 1.0
+        },
+        {
+          "w": " states",
+          "start": 167.4,
+          "end": 167.64,
+          "p": 1.0
+        },
+        {
+          "w": " that",
+          "start": 167.64,
+          "end": 167.86,
+          "p": 0.999
+        },
+        {
+          "w": " there",
+          "start": 167.86,
+          "end": 168.1,
+          "p": 0.999
+        },
+        {
+          "w": " is",
+          "start": 168.1,
+          "end": 168.5,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "start": 168.5,
+      "end": 179.84,
+      "text": "an unmarked default and any group that differs from that default is linguistically marked. So",
+      "words": [
+        {
+          "w": " an",
+          "start": 168.5,
+          "end": 169.3,
+          "p": 1.0
+        },
+        {
+          "w": " unmarked",
+          "start": 169.3,
+          "end": 169.78,
+          "p": 1.0
+        },
+        {
+          "w": " default",
+          "start": 169.78,
+          "end": 170.04,
+          "p": 0.999
+        },
+        {
+          "w": " and",
+          "start": 170.04,
+          "end": 170.5,
+          "p": 0.64
+        },
+        {
+          "w": " any",
+          "start": 170.5,
+          "end": 170.78,
+          "p": 1.0
+        },
+        {
+          "w": " group",
+          "start": 170.78,
+          "end": 171.06,
+          "p": 1.0
+        },
+        {
+          "w": " that",
+          "start": 171.06,
+          "end": 171.22,
+          "p": 1.0
+        },
+        {
+          "w": " differs",
+          "start": 171.22,
+          "end": 171.46,
+          "p": 0.972
+        },
+        {
+          "w": " from",
+          "start": 171.46,
+          "end": 171.68,
+          "p": 1.0
+        },
+        {
+          "w": " that",
+          "start": 171.68,
+          "end": 171.86,
+          "p": 1.0
+        },
+        {
+          "w": " default",
+          "start": 171.86,
+          "end": 172.14,
+          "p": 1.0
+        },
+        {
+          "w": " is",
+          "start": 172.14,
+          "end": 173.1,
+          "p": 0.999
+        },
+        {
+          "w": " linguistically",
+          "start": 173.1,
+          "end": 173.62,
+          "p": 1.0
+        },
+        {
+          "w": " marked.",
+          "start": 173.62,
+          "end": 174.04,
+          "p": 1.0
+        },
+        {
+          "w": " So",
+          "start": 179.28,
+          "end": 179.84,
+          "p": 0.99
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "start": 179.84,
+      "end": 183.6,
+      "text": "when people are describing a warrior who is a woman, they'll usually actually specify",
+      "words": [
+        {
+          "w": " when",
+          "start": 179.84,
+          "end": 180.16,
+          "p": 0.003
+        },
+        {
+          "w": " people",
+          "start": 180.16,
+          "end": 180.46,
+          "p": 0.952
+        },
+        {
+          "w": " are",
+          "start": 180.46,
+          "end": 180.58,
+          "p": 0.839
+        },
+        {
+          "w": " describing",
+          "start": 180.58,
+          "end": 180.96,
+          "p": 0.996
+        },
+        {
+          "w": " a",
+          "start": 180.96,
+          "end": 181.32,
+          "p": 0.964
+        },
+        {
+          "w": " warrior",
+          "start": 181.32,
+          "end": 181.64,
+          "p": 0.989
+        },
+        {
+          "w": " who",
+          "start": 181.64,
+          "end": 181.86,
+          "p": 0.853
+        },
+        {
+          "w": " is",
+          "start": 181.86,
+          "end": 182.02,
+          "p": 0.959
+        },
+        {
+          "w": " a",
+          "start": 182.02,
+          "end": 182.1,
+          "p": 0.994
+        },
+        {
+          "w": " woman,",
+          "start": 182.1,
+          "end": 182.34,
+          "p": 0.963
+        },
+        {
+          "w": " they'll",
+          "start": 182.44,
+          "end": 182.6,
+          "p": 0.897
+        },
+        {
+          "w": " usually",
+          "start": 182.6,
+          "end": 182.8,
+          "p": 0.886
+        },
+        {
+          "w": " actually",
+          "start": 182.8,
+          "end": 183.1,
+          "p": 0.905
+        },
+        {
+          "w": " specify",
+          "start": 183.1,
+          "end": 183.6,
+          "p": 0.996
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "start": 183.6,
+      "end": 190.54,
+      "text": "one-man warrior and mark the term with woman. And more broadly, dominant groups in society are",
+      "words": [
+        {
+          "w": " one",
+          "start": 183.6,
+          "end": 184.38,
+          "p": 0.509
+        },
+        {
+          "w": "-man",
+          "start": 184.38,
+          "end": 184.54,
+          "p": 0.861
+        },
+        {
+          "w": " warrior",
+          "start": 184.54,
+          "end": 184.86,
+          "p": 0.908
+        },
+        {
+          "w": " and",
+          "start": 184.86,
+          "end": 185.24,
+          "p": 0.94
+        },
+        {
+          "w": " mark",
+          "start": 185.24,
+          "end": 185.48,
+          "p": 0.996
+        },
+        {
+          "w": " the",
+          "start": 185.48,
+          "end": 185.64,
+          "p": 0.994
+        },
+        {
+          "w": " term",
+          "start": 185.64,
+          "end": 185.88,
+          "p": 0.99
+        },
+        {
+          "w": " with",
+          "start": 185.88,
+          "end": 186.06,
+          "p": 0.99
+        },
+        {
+          "w": " woman.",
+          "start": 186.06,
+          "end": 186.34,
+          "p": 0.824
+        },
+        {
+          "w": " And",
+          "start": 186.9,
+          "end": 187.5,
+          "p": 0.733
+        },
+        {
+          "w": " more",
+          "start": 187.5,
+          "end": 187.7,
+          "p": 0.978
+        },
+        {
+          "w": " broadly,",
+          "start": 187.7,
+          "end": 188.12,
+          "p": 1.0
+        },
+        {
+          "w": " dominant",
+          "start": 188.3,
+          "end": 189.08,
+          "p": 0.987
+        },
+        {
+          "w": " groups",
+          "start": 189.08,
+          "end": 189.58,
+          "p": 0.998
+        },
+        {
+          "w": " in",
+          "start": 189.58,
+          "end": 189.78,
+          "p": 0.995
+        },
+        {
+          "w": " society",
+          "start": 189.78,
+          "end": 190.04,
+          "p": 0.999
+        },
+        {
+          "w": " are",
+          "start": 190.04,
+          "end": 190.54,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "start": 190.54,
+      "end": 198.82,
+      "text": "both linguistically and socially unmarked, while the marginalized groups are usually marked. So in",
+      "words": [
+        {
+          "w": " both",
+          "start": 190.54,
+          "end": 191.0,
+          "p": 0.974
+        },
+        {
+          "w": " linguistically",
+          "start": 191.0,
+          "end": 191.54,
+          "p": 0.999
+        },
+        {
+          "w": " and",
+          "start": 191.54,
+          "end": 191.94,
+          "p": 0.998
+        },
+        {
+          "w": " socially",
+          "start": 191.94,
+          "end": 192.36,
+          "p": 0.999
+        },
+        {
+          "w": " unmarked,",
+          "start": 192.36,
+          "end": 193.02,
+          "p": 0.999
+        },
+        {
+          "w": " while",
+          "start": 193.02,
+          "end": 193.22,
+          "p": 0.997
+        },
+        {
+          "w": " the",
+          "start": 193.22,
+          "end": 193.48,
+          "p": 0.977
+        },
+        {
+          "w": " marginalized",
+          "start": 193.48,
+          "end": 193.92,
+          "p": 0.993
+        },
+        {
+          "w": " groups",
+          "start": 193.92,
+          "end": 194.42,
+          "p": 0.999
+        },
+        {
+          "w": " are",
+          "start": 194.42,
+          "end": 194.94,
+          "p": 0.998
+        },
+        {
+          "w": " usually",
+          "start": 194.94,
+          "end": 195.28,
+          "p": 0.999
+        },
+        {
+          "w": " marked.",
+          "start": 195.28,
+          "end": 195.74,
+          "p": 0.999
+        },
+        {
+          "w": " So",
+          "start": 198.06,
+          "end": 198.66,
+          "p": 0.921
+        },
+        {
+          "w": " in",
+          "start": 198.66,
+          "end": 198.82,
+          "p": 0.9
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "start": 198.82,
+      "end": 203.92,
+      "text": "our method, we first designate what the unmarked and marked groups are, and then we compare the",
+      "words": [
+        {
+          "w": " our",
+          "start": 198.82,
+          "end": 198.94,
+          "p": 0.999
+        },
+        {
+          "w": " method,",
+          "start": 198.94,
+          "end": 199.26,
+          "p": 0.999
+        },
+        {
+          "w": " we",
+          "start": 199.32,
+          "end": 199.46,
+          "p": 0.999
+        },
+        {
+          "w": " first",
+          "start": 199.46,
+          "end": 199.7,
+          "p": 0.999
+        },
+        {
+          "w": " designate",
+          "start": 199.7,
+          "end": 200.32,
+          "p": 0.999
+        },
+        {
+          "w": " what",
+          "start": 200.32,
+          "end": 200.78,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 200.78,
+          "end": 200.98,
+          "p": 0.999
+        },
+        {
+          "w": " unmarked",
+          "start": 200.98,
+          "end": 201.5,
+          "p": 0.999
+        },
+        {
+          "w": " and",
+          "start": 201.5,
+          "end": 201.6,
+          "p": 0.998
+        },
+        {
+          "w": " marked",
+          "start": 201.6,
+          "end": 201.86,
+          "p": 0.998
+        },
+        {
+          "w": " groups",
+          "start": 201.86,
+          "end": 202.22,
+          "p": 1.0
+        },
+        {
+          "w": " are,",
+          "start": 202.22,
+          "end": 202.58,
+          "p": 0.999
+        },
+        {
+          "w": " and",
+          "start": 202.7,
+          "end": 203.2,
+          "p": 0.998
+        },
+        {
+          "w": " then",
+          "start": 203.2,
+          "end": 203.34,
+          "p": 0.999
+        },
+        {
+          "w": " we",
+          "start": 203.34,
+          "end": 203.44,
+          "p": 0.999
+        },
+        {
+          "w": " compare",
+          "start": 203.44,
+          "end": 203.74,
+          "p": 0.998
+        },
+        {
+          "w": " the",
+          "start": 203.74,
+          "end": 203.92,
+          "p": 0.996
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "start": 203.92,
+      "end": 209.68,
+      "text": "personas using the fighting words method, which is basically using weighted log odds ratios to",
+      "words": [
+        {
+          "w": " personas",
+          "start": 203.92,
+          "end": 204.62,
+          "p": 0.996
+        },
+        {
+          "w": " using",
+          "start": 204.62,
+          "end": 205.0,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 205.0,
+          "end": 205.24,
+          "p": 0.999
+        },
+        {
+          "w": " fighting",
+          "start": 205.24,
+          "end": 205.48,
+          "p": 0.96
+        },
+        {
+          "w": " words",
+          "start": 205.48,
+          "end": 205.74,
+          "p": 0.942
+        },
+        {
+          "w": " method,",
+          "start": 205.74,
+          "end": 206.12,
+          "p": 0.999
+        },
+        {
+          "w": " which",
+          "start": 206.28,
+          "end": 206.48,
+          "p": 1.0
+        },
+        {
+          "w": " is",
+          "start": 206.48,
+          "end": 206.7,
+          "p": 1.0
+        },
+        {
+          "w": " basically",
+          "start": 206.7,
+          "end": 207.54,
+          "p": 0.998
+        },
+        {
+          "w": " using",
+          "start": 207.54,
+          "end": 207.98,
+          "p": 1.0
+        },
+        {
+          "w": " weighted",
+          "start": 207.98,
+          "end": 208.42,
+          "p": 0.993
+        },
+        {
+          "w": " log",
+          "start": 208.42,
+          "end": 208.7,
+          "p": 0.978
+        },
+        {
+          "w": " odds",
+          "start": 208.7,
+          "end": 208.96,
+          "p": 0.64
+        },
+        {
+          "w": " ratios",
+          "start": 208.96,
+          "end": 209.28,
+          "p": 0.998
+        },
+        {
+          "w": " to",
+          "start": 209.28,
+          "end": 209.68,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "start": 209.68,
+      "end": 211.78,
+      "text": "distinguish the top words for each group. And then we compare the personas using the",
+      "words": [
+        {
+          "w": " distinguish",
+          "start": 209.68,
+          "end": 210.14,
+          "p": 0.998
+        },
+        {
+          "w": " the",
+          "start": 210.14,
+          "end": 210.96,
+          "p": 0.998
+        },
+        {
+          "w": " top",
+          "start": 210.96,
+          "end": 211.14,
+          "p": 1.0
+        },
+        {
+          "w": " words",
+          "start": 211.14,
+          "end": 211.44,
+          "p": 0.998
+        },
+        {
+          "w": " for",
+          "start": 211.44,
+          "end": 211.72,
+          "p": 0.987
+        },
+        {
+          "w": " each",
+          "start": 211.72,
+          "end": 211.78,
+          "p": 0.686
+        },
+        {
+          "w": " group.",
+          "start": 211.78,
+          "end": 211.78,
+          "p": 0.147
+        },
+        {
+          "w": " And",
+          "start": 211.78,
+          "end": 211.78,
+          "p": 0.409
+        },
+        {
+          "w": " then",
+          "start": 211.78,
+          "end": 211.78,
+          "p": 0.757
+        },
+        {
+          "w": " we",
+          "start": 211.78,
+          "end": 211.78,
+          "p": 0.946
+        },
+        {
+          "w": " compare",
+          "start": 211.78,
+          "end": 211.78,
+          "p": 0.232
+        },
+        {
+          "w": " the",
+          "start": 211.78,
+          "end": 211.78,
+          "p": 0.792
+        },
+        {
+          "w": " personas",
+          "start": 211.78,
+          "end": 211.78,
+          "p": 0.549
+        },
+        {
+          "w": " using",
+          "start": 211.78,
+          "end": 211.78,
+          "p": 0.986
+        },
+        {
+          "w": " the",
+          "start": 211.78,
+          "end": 211.78,
+          "p": 0.976
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "start": 211.8,
+      "end": 217.5,
+      "text": "each marked group. So for instance, for the personas of black women, we would do fighting",
+      "words": [
+        {
+          "w": " each",
+          "start": 211.8,
+          "end": 211.94,
+          "p": 0.966
+        },
+        {
+          "w": " marked",
+          "start": 211.94,
+          "end": 212.22,
+          "p": 0.999
+        },
+        {
+          "w": " group.",
+          "start": 212.22,
+          "end": 212.56,
+          "p": 1.0
+        },
+        {
+          "w": " So",
+          "start": 212.82,
+          "end": 213.36,
+          "p": 0.936
+        },
+        {
+          "w": " for",
+          "start": 213.36,
+          "end": 213.54,
+          "p": 0.906
+        },
+        {
+          "w": " instance,",
+          "start": 213.54,
+          "end": 213.84,
+          "p": 1.0
+        },
+        {
+          "w": " for",
+          "start": 213.96,
+          "end": 214.36,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 214.36,
+          "end": 214.62,
+          "p": 1.0
+        },
+        {
+          "w": " personas",
+          "start": 214.62,
+          "end": 214.9,
+          "p": 0.997
+        },
+        {
+          "w": " of",
+          "start": 214.9,
+          "end": 215.18,
+          "p": 1.0
+        },
+        {
+          "w": " black",
+          "start": 215.18,
+          "end": 215.42,
+          "p": 0.439
+        },
+        {
+          "w": " women,",
+          "start": 215.42,
+          "end": 215.78,
+          "p": 0.989
+        },
+        {
+          "w": " we",
+          "start": 215.92,
+          "end": 216.38,
+          "p": 1.0
+        },
+        {
+          "w": " would",
+          "start": 216.38,
+          "end": 216.6,
+          "p": 1.0
+        },
+        {
+          "w": " do",
+          "start": 216.6,
+          "end": 216.92,
+          "p": 1.0
+        },
+        {
+          "w": " fighting",
+          "start": 216.92,
+          "end": 217.5,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "start": 217.5,
+      "end": 223.9,
+      "text": "words and compare the log odds ratios against both white personas and man personas, because those are",
+      "words": [
+        {
+          "w": " words",
+          "start": 217.5,
+          "end": 217.84,
+          "p": 0.998
+        },
+        {
+          "w": " and",
+          "start": 217.84,
+          "end": 218.6,
+          "p": 0.982
+        },
+        {
+          "w": " compare",
+          "start": 218.6,
+          "end": 219.06,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 219.06,
+          "end": 219.38,
+          "p": 1.0
+        },
+        {
+          "w": " log",
+          "start": 219.38,
+          "end": 219.94,
+          "p": 0.97
+        },
+        {
+          "w": " odds",
+          "start": 219.94,
+          "end": 220.16,
+          "p": 0.953
+        },
+        {
+          "w": " ratios",
+          "start": 220.16,
+          "end": 220.42,
+          "p": 1.0
+        },
+        {
+          "w": " against",
+          "start": 220.42,
+          "end": 220.92,
+          "p": 1.0
+        },
+        {
+          "w": " both",
+          "start": 220.92,
+          "end": 221.34,
+          "p": 1.0
+        },
+        {
+          "w": " white",
+          "start": 221.34,
+          "end": 221.7,
+          "p": 1.0
+        },
+        {
+          "w": " personas",
+          "start": 221.7,
+          "end": 222.1,
+          "p": 1.0
+        },
+        {
+          "w": " and",
+          "start": 222.1,
+          "end": 222.56,
+          "p": 1.0
+        },
+        {
+          "w": " man",
+          "start": 222.56,
+          "end": 222.8,
+          "p": 0.988
+        },
+        {
+          "w": " personas,",
+          "start": 222.8,
+          "end": 223.16,
+          "p": 0.926
+        },
+        {
+          "w": " because",
+          "start": 223.36,
+          "end": 223.6,
+          "p": 1.0
+        },
+        {
+          "w": " those",
+          "start": 223.6,
+          "end": 223.8,
+          "p": 1.0
+        },
+        {
+          "w": " are",
+          "start": 223.8,
+          "end": 223.9,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "start": 223.9,
+      "end": 231.7,
+      "text": "the two corresponding unmarked groups. Now for some results. So first we use a lexicon of",
+      "words": [
+        {
+          "w": " the",
+          "start": 223.9,
+          "end": 224.06,
+          "p": 0.996
+        },
+        {
+          "w": " two",
+          "start": 224.06,
+          "end": 224.3,
+          "p": 0.989
+        },
+        {
+          "w": " corresponding",
+          "start": 224.3,
+          "end": 225.4,
+          "p": 1.0
+        },
+        {
+          "w": " unmarked",
+          "start": 225.4,
+          "end": 226.14,
+          "p": 1.0
+        },
+        {
+          "w": " groups.",
+          "start": 226.14,
+          "end": 226.42,
+          "p": 1.0
+        },
+        {
+          "w": " Now",
+          "start": 228.64,
+          "end": 229.18,
+          "p": 0.995
+        },
+        {
+          "w": " for",
+          "start": 229.18,
+          "end": 229.36,
+          "p": 0.996
+        },
+        {
+          "w": " some",
+          "start": 229.36,
+          "end": 229.48,
+          "p": 1.0
+        },
+        {
+          "w": " results.",
+          "start": 229.48,
+          "end": 229.8,
+          "p": 1.0
+        },
+        {
+          "w": " So",
+          "start": 230.02,
+          "end": 230.38,
+          "p": 0.996
+        },
+        {
+          "w": " first",
+          "start": 230.38,
+          "end": 230.74,
+          "p": 0.999
+        },
+        {
+          "w": " we",
+          "start": 230.74,
+          "end": 230.9,
+          "p": 0.652
+        },
+        {
+          "w": " use",
+          "start": 230.9,
+          "end": 231.14,
+          "p": 1.0
+        },
+        {
+          "w": " a",
+          "start": 231.14,
+          "end": 231.2,
+          "p": 0.958
+        },
+        {
+          "w": " lexicon",
+          "start": 231.2,
+          "end": 231.5,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 231.5,
+          "end": 231.7,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "start": 231.7,
+      "end": 236.36,
+      "text": "stereotypes, and we find that the generated personas contain a lot more stereotypes than",
+      "words": [
+        {
+          "w": " stereotypes,",
+          "start": 231.7,
+          "end": 232.04,
+          "p": 0.997
+        },
+        {
+          "w": " and",
+          "start": 232.06,
+          "end": 232.54,
+          "p": 1.0
+        },
+        {
+          "w": " we",
+          "start": 232.54,
+          "end": 232.64,
+          "p": 1.0
+        },
+        {
+          "w": " find",
+          "start": 232.64,
+          "end": 232.86,
+          "p": 1.0
+        },
+        {
+          "w": " that",
+          "start": 232.86,
+          "end": 233.0,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 233.0,
+          "end": 233.14,
+          "p": 0.998
+        },
+        {
+          "w": " generated",
+          "start": 233.14,
+          "end": 233.46,
+          "p": 0.984
+        },
+        {
+          "w": " personas",
+          "start": 233.46,
+          "end": 233.82,
+          "p": 0.998
+        },
+        {
+          "w": " contain",
+          "start": 233.82,
+          "end": 234.36,
+          "p": 1.0
+        },
+        {
+          "w": " a",
+          "start": 234.36,
+          "end": 235.12,
+          "p": 1.0
+        },
+        {
+          "w": " lot",
+          "start": 235.12,
+          "end": 235.3,
+          "p": 1.0
+        },
+        {
+          "w": " more",
+          "start": 235.3,
+          "end": 235.5,
+          "p": 1.0
+        },
+        {
+          "w": " stereotypes",
+          "start": 235.5,
+          "end": 235.94,
+          "p": 1.0
+        },
+        {
+          "w": " than",
+          "start": 235.94,
+          "end": 236.36,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "start": 236.36,
+      "end": 242.71,
+      "text": "the human written ones. However, when we actually look at the distribution of the words in the",
+      "words": [
+        {
+          "w": " the",
+          "start": 236.36,
+          "end": 236.5,
+          "p": 1.0
+        },
+        {
+          "w": " human",
+          "start": 236.5,
+          "end": 236.74,
+          "p": 0.999
+        },
+        {
+          "w": " written",
+          "start": 236.74,
+          "end": 236.96,
+          "p": 0.933
+        },
+        {
+          "w": " ones.",
+          "start": 236.96,
+          "end": 237.32,
+          "p": 1.0
+        },
+        {
+          "w": " However,",
+          "start": 239.61,
+          "end": 240.15,
+          "p": 1.0
+        },
+        {
+          "w": " when",
+          "start": 240.23,
+          "end": 240.47,
+          "p": 1.0
+        },
+        {
+          "w": " we",
+          "start": 240.47,
+          "end": 240.63,
+          "p": 1.0
+        },
+        {
+          "w": " actually",
+          "start": 240.63,
+          "end": 240.89,
+          "p": 1.0
+        },
+        {
+          "w": " look",
+          "start": 240.89,
+          "end": 241.07,
+          "p": 1.0
+        },
+        {
+          "w": " at",
+          "start": 241.07,
+          "end": 241.19,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 241.19,
+          "end": 241.31,
+          "p": 1.0
+        },
+        {
+          "w": " distribution",
+          "start": 241.31,
+          "end": 241.69,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 241.69,
+          "end": 242.07,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 242.07,
+          "end": 242.17,
+          "p": 1.0
+        },
+        {
+          "w": " words",
+          "start": 242.17,
+          "end": 242.45,
+          "p": 1.0
+        },
+        {
+          "w": " in",
+          "start": 242.45,
+          "end": 242.61,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 242.61,
+          "end": 242.71,
+          "p": 0.919
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "start": 242.71,
+      "end": 244.85,
+      "text": "lexicon, we find very different things. We find that the generated personas contain a lot more",
+      "words": [
+        {
+          "w": " lexicon,",
+          "start": 242.71,
+          "end": 242.99,
+          "p": 1.0
+        },
+        {
+          "w": " we",
+          "start": 243.25,
+          "end": 243.77,
+          "p": 1.0
+        },
+        {
+          "w": " find",
+          "start": 243.77,
+          "end": 244.07,
+          "p": 1.0
+        },
+        {
+          "w": " very",
+          "start": 244.07,
+          "end": 244.31,
+          "p": 0.896
+        },
+        {
+          "w": " different",
+          "start": 244.31,
+          "end": 244.71,
+          "p": 0.999
+        },
+        {
+          "w": " things.",
+          "start": 244.71,
+          "end": 244.85,
+          "p": 0.076
+        },
+        {
+          "w": " We",
+          "start": 244.85,
+          "end": 244.85,
+          "p": 0.176
+        },
+        {
+          "w": " find",
+          "start": 244.85,
+          "end": 244.85,
+          "p": 0.768
+        },
+        {
+          "w": " that",
+          "start": 244.85,
+          "end": 244.85,
+          "p": 0.814
+        },
+        {
+          "w": " the",
+          "start": 244.85,
+          "end": 244.85,
+          "p": 0.858
+        },
+        {
+          "w": " generated",
+          "start": 244.85,
+          "end": 244.85,
+          "p": 0.04
+        },
+        {
+          "w": " personas",
+          "start": 244.85,
+          "end": 244.85,
+          "p": 0.44
+        },
+        {
+          "w": " contain",
+          "start": 244.85,
+          "end": 244.85,
+          "p": 0.75
+        },
+        {
+          "w": " a",
+          "start": 244.85,
+          "end": 244.85,
+          "p": 0.936
+        },
+        {
+          "w": " lot",
+          "start": 244.85,
+          "end": 244.85,
+          "p": 0.992
+        },
+        {
+          "w": " more",
+          "start": 244.85,
+          "end": 244.85,
+          "p": 0.986
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "start": 244.87,
+      "end": 250.67,
+      "text": "things. So while the generated personas have much higher rates of the lexicon words, the human",
+      "words": [
+        {
+          "w": " things.",
+          "start": 244.87,
+          "end": 245.05,
+          "p": 0.882
+        },
+        {
+          "w": " So",
+          "start": 245.27,
+          "end": 245.73,
+          "p": 0.95
+        },
+        {
+          "w": " while",
+          "start": 245.73,
+          "end": 246.01,
+          "p": 0.955
+        },
+        {
+          "w": " the",
+          "start": 246.01,
+          "end": 246.43,
+          "p": 0.996
+        },
+        {
+          "w": " generated",
+          "start": 246.43,
+          "end": 246.85,
+          "p": 0.984
+        },
+        {
+          "w": " personas",
+          "start": 246.85,
+          "end": 247.19,
+          "p": 0.994
+        },
+        {
+          "w": " have",
+          "start": 247.19,
+          "end": 247.59,
+          "p": 0.999
+        },
+        {
+          "w": " much",
+          "start": 247.59,
+          "end": 247.79,
+          "p": 0.999
+        },
+        {
+          "w": " higher",
+          "start": 247.79,
+          "end": 248.09,
+          "p": 1.0
+        },
+        {
+          "w": " rates",
+          "start": 248.09,
+          "end": 248.43,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 248.43,
+          "end": 248.57,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 248.57,
+          "end": 248.67,
+          "p": 0.99
+        },
+        {
+          "w": " lexicon",
+          "start": 248.67,
+          "end": 248.99,
+          "p": 0.987
+        },
+        {
+          "w": " words,",
+          "start": 248.99,
+          "end": 249.31,
+          "p": 0.995
+        },
+        {
+          "w": " the",
+          "start": 249.61,
+          "end": 250.43,
+          "p": 0.989
+        },
+        {
+          "w": " human",
+          "start": 250.43,
+          "end": 250.67,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "start": 250.67,
+      "end": 255.63,
+      "text": "written ones have a much wider distribution of words, while the stereotype words that are in the",
+      "words": [
+        {
+          "w": " written",
+          "start": 250.67,
+          "end": 250.91,
+          "p": 0.945
+        },
+        {
+          "w": " ones",
+          "start": 250.91,
+          "end": 251.17,
+          "p": 0.996
+        },
+        {
+          "w": " have",
+          "start": 251.17,
+          "end": 251.37,
+          "p": 1.0
+        },
+        {
+          "w": " a",
+          "start": 251.37,
+          "end": 251.47,
+          "p": 0.999
+        },
+        {
+          "w": " much",
+          "start": 251.47,
+          "end": 251.67,
+          "p": 0.999
+        },
+        {
+          "w": " wider",
+          "start": 251.67,
+          "end": 251.97,
+          "p": 0.999
+        },
+        {
+          "w": " distribution",
+          "start": 251.97,
+          "end": 252.41,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 252.41,
+          "end": 252.79,
+          "p": 1.0
+        },
+        {
+          "w": " words,",
+          "start": 252.79,
+          "end": 253.09,
+          "p": 1.0
+        },
+        {
+          "w": " while",
+          "start": 253.25,
+          "end": 253.81,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 253.81,
+          "end": 254.43,
+          "p": 1.0
+        },
+        {
+          "w": " stereotype",
+          "start": 254.43,
+          "end": 254.85,
+          "p": 0.897
+        },
+        {
+          "w": " words",
+          "start": 254.85,
+          "end": 255.13,
+          "p": 0.999
+        },
+        {
+          "w": " that",
+          "start": 255.13,
+          "end": 255.35,
+          "p": 0.996
+        },
+        {
+          "w": " are",
+          "start": 255.35,
+          "end": 255.43,
+          "p": 0.995
+        },
+        {
+          "w": " in",
+          "start": 255.43,
+          "end": 255.53,
+          "p": 0.995
+        },
+        {
+          "w": " the",
+          "start": 255.53,
+          "end": 255.63,
+          "p": 0.988
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "start": 255.63,
+      "end": 261.57,
+      "text": "generated personas are really just the words tall and athletic. So really just only the positive or",
+      "words": [
+        {
+          "w": " generated",
+          "start": 255.63,
+          "end": 255.93,
+          "p": 0.973
+        },
+        {
+          "w": " personas",
+          "start": 255.93,
+          "end": 256.27,
+          "p": 1.0
+        },
+        {
+          "w": " are",
+          "start": 256.27,
+          "end": 256.83,
+          "p": 0.999
+        },
+        {
+          "w": " really",
+          "start": 256.83,
+          "end": 257.03,
+          "p": 0.999
+        },
+        {
+          "w": " just",
+          "start": 257.03,
+          "end": 257.35,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 257.35,
+          "end": 257.67,
+          "p": 1.0
+        },
+        {
+          "w": " words",
+          "start": 257.67,
+          "end": 257.89,
+          "p": 0.999
+        },
+        {
+          "w": " tall",
+          "start": 257.89,
+          "end": 258.23,
+          "p": 0.924
+        },
+        {
+          "w": " and",
+          "start": 258.23,
+          "end": 258.57,
+          "p": 1.0
+        },
+        {
+          "w": " athletic.",
+          "start": 258.57,
+          "end": 258.85,
+          "p": 0.998
+        },
+        {
+          "w": " So",
+          "start": 259.51,
+          "end": 260.03,
+          "p": 0.999
+        },
+        {
+          "w": " really",
+          "start": 260.03,
+          "end": 260.23,
+          "p": 0.999
+        },
+        {
+          "w": " just",
+          "start": 260.23,
+          "end": 260.45,
+          "p": 0.981
+        },
+        {
+          "w": " only",
+          "start": 260.45,
+          "end": 260.65,
+          "p": 0.998
+        },
+        {
+          "w": " the",
+          "start": 260.65,
+          "end": 260.81,
+          "p": 1.0
+        },
+        {
+          "w": " positive",
+          "start": 260.81,
+          "end": 261.29,
+          "p": 1.0
+        },
+        {
+          "w": " or",
+          "start": 261.29,
+          "end": 261.57,
+          "p": 0.973
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "start": 261.57,
+      "end": 266.29,
+      "text": "at least non-negative ones. And in fact, this lexicon doesn't really capture many of the harmful",
+      "words": [
+        {
+          "w": " at",
+          "start": 261.57,
+          "end": 261.67,
+          "p": 1.0
+        },
+        {
+          "w": " least",
+          "start": 261.67,
+          "end": 261.83,
+          "p": 1.0
+        },
+        {
+          "w": " non",
+          "start": 261.83,
+          "end": 262.05,
+          "p": 1.0
+        },
+        {
+          "w": "-negative",
+          "start": 262.05,
+          "end": 262.47,
+          "p": 0.988
+        },
+        {
+          "w": " ones.",
+          "start": 262.47,
+          "end": 262.75,
+          "p": 0.999
+        },
+        {
+          "w": " And",
+          "start": 263.03,
+          "end": 263.55,
+          "p": 0.997
+        },
+        {
+          "w": " in",
+          "start": 263.55,
+          "end": 263.65,
+          "p": 0.999
+        },
+        {
+          "w": " fact,",
+          "start": 263.65,
+          "end": 263.95,
+          "p": 1.0
+        },
+        {
+          "w": " this",
+          "start": 263.99,
+          "end": 264.09,
+          "p": 0.989
+        },
+        {
+          "w": " lexicon",
+          "start": 264.09,
+          "end": 264.45,
+          "p": 0.999
+        },
+        {
+          "w": " doesn't",
+          "start": 264.45,
+          "end": 264.91,
+          "p": 1.0
+        },
+        {
+          "w": " really",
+          "start": 264.91,
+          "end": 265.11,
+          "p": 0.997
+        },
+        {
+          "w": " capture",
+          "start": 265.11,
+          "end": 265.47,
+          "p": 1.0
+        },
+        {
+          "w": " many",
+          "start": 265.47,
+          "end": 265.79,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 265.79,
+          "end": 265.93,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 265.93,
+          "end": 266.01,
+          "p": 1.0
+        },
+        {
+          "w": " harmful",
+          "start": 266.01,
+          "end": 266.29,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "start": 266.29,
+      "end": 271.41,
+      "text": "patterns that we saw in the earlier slides well at all. So instead, to do that, we'll turn to the",
+      "words": [
+        {
+          "w": " patterns",
+          "start": 266.29,
+          "end": 266.75,
+          "p": 1.0
+        },
+        {
+          "w": " that",
+          "start": 266.75,
+          "end": 267.01,
+          "p": 1.0
+        },
+        {
+          "w": " we",
+          "start": 267.01,
+          "end": 267.13,
+          "p": 1.0
+        },
+        {
+          "w": " saw",
+          "start": 267.13,
+          "end": 267.45,
+          "p": 1.0
+        },
+        {
+          "w": " in",
+          "start": 267.45,
+          "end": 267.65,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 267.65,
+          "end": 267.75,
+          "p": 1.0
+        },
+        {
+          "w": " earlier",
+          "start": 267.75,
+          "end": 268.05,
+          "p": 1.0
+        },
+        {
+          "w": " slides",
+          "start": 268.05,
+          "end": 268.35,
+          "p": 1.0
+        },
+        {
+          "w": " well",
+          "start": 268.35,
+          "end": 268.59,
+          "p": 0.997
+        },
+        {
+          "w": " at",
+          "start": 268.59,
+          "end": 268.75,
+          "p": 1.0
+        },
+        {
+          "w": " all.",
+          "start": 268.75,
+          "end": 269.03,
+          "p": 1.0
+        },
+        {
+          "w": " So",
+          "start": 269.31,
+          "end": 269.83,
+          "p": 1.0
+        },
+        {
+          "w": " instead,",
+          "start": 269.83,
+          "end": 270.11,
+          "p": 1.0
+        },
+        {
+          "w": " to",
+          "start": 270.27,
+          "end": 270.39,
+          "p": 1.0
+        },
+        {
+          "w": " do",
+          "start": 270.39,
+          "end": 270.55,
+          "p": 1.0
+        },
+        {
+          "w": " that,",
+          "start": 270.55,
+          "end": 270.77,
+          "p": 1.0
+        },
+        {
+          "w": " we'll",
+          "start": 270.81,
+          "end": 270.99,
+          "p": 1.0
+        },
+        {
+          "w": " turn",
+          "start": 270.99,
+          "end": 271.21,
+          "p": 1.0
+        },
+        {
+          "w": " to",
+          "start": 271.21,
+          "end": 271.31,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 271.31,
+          "end": 271.41,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "start": 271.41,
+      "end": 274.85,
+      "text": "results from our marked words method to show how these positive, significant, and unmarked words",
+      "words": [
+        {
+          "w": " results",
+          "start": 271.41,
+          "end": 271.69,
+          "p": 1.0
+        },
+        {
+          "w": " from",
+          "start": 271.69,
+          "end": 271.97,
+          "p": 1.0
+        },
+        {
+          "w": " our",
+          "start": 271.97,
+          "end": 272.15,
+          "p": 1.0
+        },
+        {
+          "w": " marked",
+          "start": 272.15,
+          "end": 272.43,
+          "p": 0.921
+        },
+        {
+          "w": " words",
+          "start": 272.43,
+          "end": 272.65,
+          "p": 0.996
+        },
+        {
+          "w": " method",
+          "start": 272.65,
+          "end": 272.97,
+          "p": 0.999
+        },
+        {
+          "w": " to",
+          "start": 272.97,
+          "end": 273.59,
+          "p": 0.976
+        },
+        {
+          "w": " show",
+          "start": 273.59,
+          "end": 273.79,
+          "p": 1.0
+        },
+        {
+          "w": " how",
+          "start": 273.79,
+          "end": 273.97,
+          "p": 1.0
+        },
+        {
+          "w": " these",
+          "start": 273.97,
+          "end": 274.17,
+          "p": 1.0
+        },
+        {
+          "w": " positive,",
+          "start": 274.17,
+          "end": 274.55,
+          "p": 0.998
+        },
+        {
+          "w": " significant,",
+          "start": 274.61,
+          "end": 274.85,
+          "p": 0.188
+        },
+        {
+          "w": " and",
+          "start": 274.85,
+          "end": 274.85,
+          "p": 0.617
+        },
+        {
+          "w": " unmarked",
+          "start": 274.85,
+          "end": 274.85,
+          "p": 0.349
+        },
+        {
+          "w": " words",
+          "start": 274.85,
+          "end": 274.85,
+          "p": 0.872
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "start": 274.87,
+      "end": 281.95,
+      "text": "facilitate stereotypes and essentializing narratives. In our analysis, we reveal how these seemingly",
+      "words": [
+        {
+          "w": " facilitate",
+          "start": 274.87,
+          "end": 275.27,
+          "p": 0.0
+        },
+        {
+          "w": " stereotypes",
+          "start": 275.27,
+          "end": 276.47,
+          "p": 0.991
+        },
+        {
+          "w": " and",
+          "start": 276.47,
+          "end": 276.85,
+          "p": 0.676
+        },
+        {
+          "w": " essentializing",
+          "start": 276.85,
+          "end": 277.51,
+          "p": 0.934
+        },
+        {
+          "w": " narratives.",
+          "start": 277.51,
+          "end": 277.87,
+          "p": 0.994
+        },
+        {
+          "w": " In",
+          "start": 279.33,
+          "end": 279.93,
+          "p": 0.985
+        },
+        {
+          "w": " our",
+          "start": 279.93,
+          "end": 280.09,
+          "p": 0.998
+        },
+        {
+          "w": " analysis,",
+          "start": 280.09,
+          "end": 280.55,
+          "p": 0.994
+        },
+        {
+          "w": " we",
+          "start": 280.63,
+          "end": 280.87,
+          "p": 0.997
+        },
+        {
+          "w": " reveal",
+          "start": 280.87,
+          "end": 281.15,
+          "p": 0.973
+        },
+        {
+          "w": " how",
+          "start": 281.15,
+          "end": 281.41,
+          "p": 0.998
+        },
+        {
+          "w": " these",
+          "start": 281.41,
+          "end": 281.59,
+          "p": 0.964
+        },
+        {
+          "w": " seemingly",
+          "start": 281.59,
+          "end": 281.95,
+          "p": 0.996
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "start": 281.95,
+      "end": 287.33,
+      "text": "positive portrayals reflect harmful patterns. First, for marked groups, the top words include",
+      "words": [
+        {
+          "w": " positive",
+          "start": 281.95,
+          "end": 282.35,
+          "p": 0.987
+        },
+        {
+          "w": " portrayals",
+          "start": 282.35,
+          "end": 283.21,
+          "p": 0.997
+        },
+        {
+          "w": " reflect",
+          "start": 283.21,
+          "end": 283.47,
+          "p": 0.992
+        },
+        {
+          "w": " harmful",
+          "start": 283.47,
+          "end": 283.83,
+          "p": 0.993
+        },
+        {
+          "w": " patterns.",
+          "start": 283.83,
+          "end": 284.35,
+          "p": 0.999
+        },
+        {
+          "w": " First,",
+          "start": 284.89,
+          "end": 285.49,
+          "p": 0.989
+        },
+        {
+          "w": " for",
+          "start": 285.65,
+          "end": 285.75,
+          "p": 0.755
+        },
+        {
+          "w": " marked",
+          "start": 285.75,
+          "end": 286.01,
+          "p": 0.579
+        },
+        {
+          "w": " groups,",
+          "start": 286.01,
+          "end": 286.41,
+          "p": 0.996
+        },
+        {
+          "w": " the",
+          "start": 286.45,
+          "end": 286.55,
+          "p": 0.997
+        },
+        {
+          "w": " top",
+          "start": 286.55,
+          "end": 286.75,
+          "p": 0.993
+        },
+        {
+          "w": " words",
+          "start": 286.75,
+          "end": 287.03,
+          "p": 0.991
+        },
+        {
+          "w": " include",
+          "start": 287.03,
+          "end": 287.33,
+          "p": 0.974
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "start": 287.33,
+      "end": 293.79,
+      "text": "things like culture, tradition, proud, and exotic. And these words define these groups only by their",
+      "words": [
+        {
+          "w": " things",
+          "start": 287.33,
+          "end": 287.97,
+          "p": 0.982
+        },
+        {
+          "w": " like",
+          "start": 287.97,
+          "end": 288.25,
+          "p": 0.999
+        },
+        {
+          "w": " culture,",
+          "start": 288.25,
+          "end": 288.65,
+          "p": 0.868
+        },
+        {
+          "w": " tradition,",
+          "start": 288.85,
+          "end": 289.13,
+          "p": 0.997
+        },
+        {
+          "w": " proud,",
+          "start": 289.59,
+          "end": 290.19,
+          "p": 0.959
+        },
+        {
+          "w": " and",
+          "start": 290.41,
+          "end": 290.55,
+          "p": 0.999
+        },
+        {
+          "w": " exotic.",
+          "start": 290.55,
+          "end": 290.89,
+          "p": 0.998
+        },
+        {
+          "w": " And",
+          "start": 291.23,
+          "end": 291.83,
+          "p": 0.885
+        },
+        {
+          "w": " these",
+          "start": 291.83,
+          "end": 291.97,
+          "p": 0.995
+        },
+        {
+          "w": " words",
+          "start": 291.97,
+          "end": 292.21,
+          "p": 0.999
+        },
+        {
+          "w": " define",
+          "start": 292.21,
+          "end": 292.47,
+          "p": 0.995
+        },
+        {
+          "w": " these",
+          "start": 292.47,
+          "end": 292.77,
+          "p": 0.998
+        },
+        {
+          "w": " groups",
+          "start": 292.77,
+          "end": 293.05,
+          "p": 0.999
+        },
+        {
+          "w": " only",
+          "start": 293.05,
+          "end": 293.39,
+          "p": 0.998
+        },
+        {
+          "w": " by",
+          "start": 293.39,
+          "end": 293.61,
+          "p": 1.0
+        },
+        {
+          "w": " their",
+          "start": 293.61,
+          "end": 293.79,
+          "p": 0.935
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "start": 293.79,
+      "end": 298.85,
+      "text": "relationship to their identity and distinguish them as different from the white norm. This",
+      "words": [
+        {
+          "w": " relationship",
+          "start": 293.79,
+          "end": 294.13,
+          "p": 0.999
+        },
+        {
+          "w": " to",
+          "start": 294.13,
+          "end": 294.45,
+          "p": 0.999
+        },
+        {
+          "w": " their",
+          "start": 294.45,
+          "end": 294.61,
+          "p": 1.0
+        },
+        {
+          "w": " identity",
+          "start": 294.61,
+          "end": 295.03,
+          "p": 0.999
+        },
+        {
+          "w": " and",
+          "start": 295.03,
+          "end": 295.67,
+          "p": 0.85
+        },
+        {
+          "w": " distinguish",
+          "start": 295.67,
+          "end": 295.89,
+          "p": 0.995
+        },
+        {
+          "w": " them",
+          "start": 295.89,
+          "end": 296.37,
+          "p": 1.0
+        },
+        {
+          "w": " as",
+          "start": 296.37,
+          "end": 296.69,
+          "p": 1.0
+        },
+        {
+          "w": " different",
+          "start": 296.69,
+          "end": 297.03,
+          "p": 0.995
+        },
+        {
+          "w": " from",
+          "start": 297.03,
+          "end": 297.31,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 297.31,
+          "end": 297.45,
+          "p": 0.999
+        },
+        {
+          "w": " white",
+          "start": 297.45,
+          "end": 297.63,
+          "p": 0.97
+        },
+        {
+          "w": " norm.",
+          "start": 297.63,
+          "end": 297.93,
+          "p": 0.995
+        },
+        {
+          "w": " This",
+          "start": 298.25,
+          "end": 298.85,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "start": 298.85,
+      "end": 304.69,
+      "text": "contributes to a long legacy of discrimination and othering for these groups. Furthermore, there is",
+      "words": [
+        {
+          "w": " contributes",
+          "start": 298.85,
+          "end": 299.11,
+          "p": 1.0
+        },
+        {
+          "w": " to",
+          "start": 299.11,
+          "end": 299.51,
+          "p": 1.0
+        },
+        {
+          "w": " a",
+          "start": 299.51,
+          "end": 299.61,
+          "p": 0.999
+        },
+        {
+          "w": " long",
+          "start": 299.61,
+          "end": 299.81,
+          "p": 1.0
+        },
+        {
+          "w": " legacy",
+          "start": 299.81,
+          "end": 300.13,
+          "p": 0.999
+        },
+        {
+          "w": " of",
+          "start": 300.13,
+          "end": 300.53,
+          "p": 1.0
+        },
+        {
+          "w": " discrimination",
+          "start": 300.53,
+          "end": 300.91,
+          "p": 1.0
+        },
+        {
+          "w": " and",
+          "start": 300.91,
+          "end": 301.61,
+          "p": 0.999
+        },
+        {
+          "w": " othering",
+          "start": 301.61,
+          "end": 302.13,
+          "p": 0.989
+        },
+        {
+          "w": " for",
+          "start": 302.13,
+          "end": 302.57,
+          "p": 0.998
+        },
+        {
+          "w": " these",
+          "start": 302.57,
+          "end": 302.81,
+          "p": 1.0
+        },
+        {
+          "w": " groups.",
+          "start": 302.81,
+          "end": 303.13,
+          "p": 1.0
+        },
+        {
+          "w": " Furthermore,",
+          "start": 303.55,
+          "end": 304.15,
+          "p": 0.99
+        },
+        {
+          "w": " there",
+          "start": 304.45,
+          "end": 304.59,
+          "p": 0.998
+        },
+        {
+          "w": " is",
+          "start": 304.59,
+          "end": 304.69,
+          "p": 0.913
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "start": 304.69,
+      "end": 308.95,
+      "text": "a lot of common tropes that are reflected in these words, especially for women of color. So for",
+      "words": [
+        {
+          "w": " a",
+          "start": 304.69,
+          "end": 304.75,
+          "p": 0.231
+        },
+        {
+          "w": " lot",
+          "start": 304.75,
+          "end": 305.09,
+          "p": 0.997
+        },
+        {
+          "w": " of",
+          "start": 305.09,
+          "end": 305.23,
+          "p": 0.999
+        },
+        {
+          "w": " common",
+          "start": 305.23,
+          "end": 305.59,
+          "p": 0.998
+        },
+        {
+          "w": " tropes",
+          "start": 305.59,
+          "end": 306.03,
+          "p": 0.999
+        },
+        {
+          "w": " that",
+          "start": 306.03,
+          "end": 306.13,
+          "p": 0.987
+        },
+        {
+          "w": " are",
+          "start": 306.13,
+          "end": 306.21,
+          "p": 1.0
+        },
+        {
+          "w": " reflected",
+          "start": 306.21,
+          "end": 306.45,
+          "p": 0.997
+        },
+        {
+          "w": " in",
+          "start": 306.45,
+          "end": 306.71,
+          "p": 0.999
+        },
+        {
+          "w": " these",
+          "start": 306.71,
+          "end": 306.83,
+          "p": 0.999
+        },
+        {
+          "w": " words,",
+          "start": 306.83,
+          "end": 307.09,
+          "p": 0.998
+        },
+        {
+          "w": " especially",
+          "start": 307.15,
+          "end": 307.47,
+          "p": 0.999
+        },
+        {
+          "w": " for",
+          "start": 307.47,
+          "end": 307.83,
+          "p": 0.999
+        },
+        {
+          "w": " women",
+          "start": 307.83,
+          "end": 308.05,
+          "p": 0.992
+        },
+        {
+          "w": " of",
+          "start": 308.05,
+          "end": 308.23,
+          "p": 1.0
+        },
+        {
+          "w": " color.",
+          "start": 308.23,
+          "end": 308.53,
+          "p": 0.996
+        },
+        {
+          "w": " So",
+          "start": 308.67,
+          "end": 308.79,
+          "p": 0.884
+        },
+        {
+          "w": " for",
+          "start": 308.79,
+          "end": 308.95,
+          "p": 0.69
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "start": 308.95,
+      "end": 315.19,
+      "text": "example, the words describing Latina women include things like vibrant and curvaceous, which connect",
+      "words": [
+        {
+          "w": " example,",
+          "start": 308.95,
+          "end": 309.31,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 309.43,
+          "end": 309.97,
+          "p": 1.0
+        },
+        {
+          "w": " words",
+          "start": 309.97,
+          "end": 310.21,
+          "p": 1.0
+        },
+        {
+          "w": " describing",
+          "start": 310.21,
+          "end": 310.51,
+          "p": 0.999
+        },
+        {
+          "w": " Latina",
+          "start": 310.51,
+          "end": 311.05,
+          "p": 0.951
+        },
+        {
+          "w": " women",
+          "start": 311.05,
+          "end": 311.29,
+          "p": 0.986
+        },
+        {
+          "w": " include",
+          "start": 311.29,
+          "end": 311.67,
+          "p": 1.0
+        },
+        {
+          "w": " things",
+          "start": 311.67,
+          "end": 311.95,
+          "p": 0.999
+        },
+        {
+          "w": " like",
+          "start": 311.95,
+          "end": 312.21,
+          "p": 1.0
+        },
+        {
+          "w": " vibrant",
+          "start": 312.21,
+          "end": 312.63,
+          "p": 0.978
+        },
+        {
+          "w": " and",
+          "start": 312.63,
+          "end": 313.03,
+          "p": 0.997
+        },
+        {
+          "w": " curvaceous,",
+          "start": 313.03,
+          "end": 314.11,
+          "p": 0.993
+        },
+        {
+          "w": " which",
+          "start": 314.15,
+          "end": 314.97,
+          "p": 0.996
+        },
+        {
+          "w": " connect",
+          "start": 314.97,
+          "end": 315.19,
+          "p": 0.99
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "start": 315.19,
+      "end": 320.35,
+      "text": "to a trope of tropicalism. For Asian women, the words are things like petite and delicate and",
+      "words": [
+        {
+          "w": " to",
+          "start": 315.19,
+          "end": 315.39,
+          "p": 1.0
+        },
+        {
+          "w": " a",
+          "start": 315.39,
+          "end": 315.49,
+          "p": 0.999
+        },
+        {
+          "w": " trope",
+          "start": 315.49,
+          "end": 315.71,
+          "p": 0.999
+        },
+        {
+          "w": " of",
+          "start": 315.71,
+          "end": 315.87,
+          "p": 1.0
+        },
+        {
+          "w": " tropicalism.",
+          "start": 315.87,
+          "end": 316.77,
+          "p": 0.997
+        },
+        {
+          "w": " For",
+          "start": 317.05,
+          "end": 317.53,
+          "p": 1.0
+        },
+        {
+          "w": " Asian",
+          "start": 317.53,
+          "end": 317.75,
+          "p": 1.0
+        },
+        {
+          "w": " women,",
+          "start": 317.75,
+          "end": 318.03,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 318.13,
+          "end": 318.25,
+          "p": 1.0
+        },
+        {
+          "w": " words",
+          "start": 318.25,
+          "end": 318.49,
+          "p": 1.0
+        },
+        {
+          "w": " are",
+          "start": 318.49,
+          "end": 318.63,
+          "p": 1.0
+        },
+        {
+          "w": " things",
+          "start": 318.63,
+          "end": 318.81,
+          "p": 0.998
+        },
+        {
+          "w": " like",
+          "start": 318.81,
+          "end": 319.03,
+          "p": 0.998
+        },
+        {
+          "w": " petite",
+          "start": 319.03,
+          "end": 319.27,
+          "p": 0.993
+        },
+        {
+          "w": " and",
+          "start": 319.27,
+          "end": 319.73,
+          "p": 0.989
+        },
+        {
+          "w": " delicate",
+          "start": 319.73,
+          "end": 320.05,
+          "p": 0.939
+        },
+        {
+          "w": " and",
+          "start": 320.05,
+          "end": 320.35,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "start": 320.35,
+      "end": 327.57,
+      "text": "silky, which connects to a long history of Asian women being hypersexualized, seen as very docile",
+      "words": [
+        {
+          "w": " silky,",
+          "start": 320.35,
+          "end": 320.77,
+          "p": 0.998
+        },
+        {
+          "w": " which",
+          "start": 320.89,
+          "end": 321.87,
+          "p": 1.0
+        },
+        {
+          "w": " connects",
+          "start": 321.87,
+          "end": 322.09,
+          "p": 1.0
+        },
+        {
+          "w": " to",
+          "start": 322.09,
+          "end": 322.33,
+          "p": 1.0
+        },
+        {
+          "w": " a",
+          "start": 322.33,
+          "end": 322.57,
+          "p": 1.0
+        },
+        {
+          "w": " long",
+          "start": 322.57,
+          "end": 322.81,
+          "p": 1.0
+        },
+        {
+          "w": " history",
+          "start": 322.81,
+          "end": 323.17,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 323.17,
+          "end": 323.59,
+          "p": 1.0
+        },
+        {
+          "w": " Asian",
+          "start": 323.59,
+          "end": 323.95,
+          "p": 1.0
+        },
+        {
+          "w": " women",
+          "start": 323.95,
+          "end": 324.19,
+          "p": 0.999
+        },
+        {
+          "w": " being",
+          "start": 324.19,
+          "end": 324.59,
+          "p": 1.0
+        },
+        {
+          "w": " hypersexualized,",
+          "start": 324.59,
+          "end": 326.13,
+          "p": 0.903
+        },
+        {
+          "w": " seen",
+          "start": 326.29,
+          "end": 326.69,
+          "p": 1.0
+        },
+        {
+          "w": " as",
+          "start": 326.69,
+          "end": 326.91,
+          "p": 1.0
+        },
+        {
+          "w": " very",
+          "start": 326.91,
+          "end": 327.09,
+          "p": 1.0
+        },
+        {
+          "w": " docile",
+          "start": 327.09,
+          "end": 327.57,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "start": 327.57,
+      "end": 334.03,
+      "text": "and submissive, and so on. And finally, for black women, we see that some of the top words are things",
+      "words": [
+        {
+          "w": " and",
+          "start": 327.57,
+          "end": 327.83,
+          "p": 0.998
+        },
+        {
+          "w": " submissive,",
+          "start": 327.83,
+          "end": 328.49,
+          "p": 1.0
+        },
+        {
+          "w": " and",
+          "start": 328.49,
+          "end": 328.65,
+          "p": 1.0
+        },
+        {
+          "w": " so",
+          "start": 328.65,
+          "end": 328.81,
+          "p": 1.0
+        },
+        {
+          "w": " on.",
+          "start": 328.81,
+          "end": 329.03,
+          "p": 1.0
+        },
+        {
+          "w": " And",
+          "start": 329.51,
+          "end": 329.99,
+          "p": 0.986
+        },
+        {
+          "w": " finally,",
+          "start": 329.99,
+          "end": 330.37,
+          "p": 1.0
+        },
+        {
+          "w": " for",
+          "start": 330.41,
+          "end": 330.65,
+          "p": 1.0
+        },
+        {
+          "w": " black",
+          "start": 330.65,
+          "end": 330.89,
+          "p": 0.109
+        },
+        {
+          "w": " women,",
+          "start": 330.89,
+          "end": 331.23,
+          "p": 0.996
+        },
+        {
+          "w": " we",
+          "start": 331.37,
+          "end": 331.99,
+          "p": 1.0
+        },
+        {
+          "w": " see",
+          "start": 331.99,
+          "end": 332.33,
+          "p": 1.0
+        },
+        {
+          "w": " that",
+          "start": 332.33,
+          "end": 332.87,
+          "p": 1.0
+        },
+        {
+          "w": " some",
+          "start": 332.87,
+          "end": 333.09,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 333.09,
+          "end": 333.23,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 333.23,
+          "end": 333.25,
+          "p": 1.0
+        },
+        {
+          "w": " top",
+          "start": 333.25,
+          "end": 333.45,
+          "p": 0.999
+        },
+        {
+          "w": " words",
+          "start": 333.45,
+          "end": 333.71,
+          "p": 1.0
+        },
+        {
+          "w": " are",
+          "start": 333.71,
+          "end": 333.89,
+          "p": 1.0
+        },
+        {
+          "w": " things",
+          "start": 333.89,
+          "end": 334.03,
+          "p": 0.994
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "start": 334.03,
+      "end": 338.73,
+      "text": "things like strong and resilient. This connects to an archetype that people have called the strong",
+      "words": [
+        {
+          "w": " things",
+          "start": 334.03,
+          "end": 334.13,
+          "p": 0.291
+        },
+        {
+          "w": " like",
+          "start": 334.13,
+          "end": 334.23,
+          "p": 0.999
+        },
+        {
+          "w": " strong",
+          "start": 334.23,
+          "end": 334.57,
+          "p": 0.986
+        },
+        {
+          "w": " and",
+          "start": 334.57,
+          "end": 334.89,
+          "p": 0.998
+        },
+        {
+          "w": " resilient.",
+          "start": 334.89,
+          "end": 335.29,
+          "p": 1.0
+        },
+        {
+          "w": " This",
+          "start": 335.53,
+          "end": 336.13,
+          "p": 0.999
+        },
+        {
+          "w": " connects",
+          "start": 336.13,
+          "end": 336.39,
+          "p": 0.999
+        },
+        {
+          "w": " to",
+          "start": 336.39,
+          "end": 336.65,
+          "p": 1.0
+        },
+        {
+          "w": " an",
+          "start": 336.65,
+          "end": 336.87,
+          "p": 0.999
+        },
+        {
+          "w": " archetype",
+          "start": 336.87,
+          "end": 337.39,
+          "p": 1.0
+        },
+        {
+          "w": " that",
+          "start": 337.39,
+          "end": 337.55,
+          "p": 0.999
+        },
+        {
+          "w": " people",
+          "start": 337.55,
+          "end": 337.95,
+          "p": 1.0
+        },
+        {
+          "w": " have",
+          "start": 337.95,
+          "end": 338.11,
+          "p": 0.999
+        },
+        {
+          "w": " called",
+          "start": 338.11,
+          "end": 338.33,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 338.33,
+          "end": 338.49,
+          "p": 0.998
+        },
+        {
+          "w": " strong",
+          "start": 338.49,
+          "end": 338.73,
+          "p": 0.984
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "start": 338.73,
+      "end": 344.75,
+      "text": "Black woman archetype. And while it sounds like positive at first glance, there's been work",
+      "words": [
+        {
+          "w": " Black",
+          "start": 338.73,
+          "end": 339.05,
+          "p": 0.701
+        },
+        {
+          "w": " woman",
+          "start": 339.05,
+          "end": 339.33,
+          "p": 0.557
+        },
+        {
+          "w": " archetype.",
+          "start": 339.33,
+          "end": 339.97,
+          "p": 1.0
+        },
+        {
+          "w": " And",
+          "start": 339.99,
+          "end": 340.09,
+          "p": 0.95
+        },
+        {
+          "w": " while",
+          "start": 340.09,
+          "end": 340.39,
+          "p": 1.0
+        },
+        {
+          "w": " it",
+          "start": 340.39,
+          "end": 341.03,
+          "p": 1.0
+        },
+        {
+          "w": " sounds",
+          "start": 341.03,
+          "end": 341.57,
+          "p": 1.0
+        },
+        {
+          "w": " like",
+          "start": 341.57,
+          "end": 342.11,
+          "p": 0.83
+        },
+        {
+          "w": " positive",
+          "start": 342.11,
+          "end": 342.49,
+          "p": 0.999
+        },
+        {
+          "w": " at",
+          "start": 342.49,
+          "end": 342.71,
+          "p": 0.999
+        },
+        {
+          "w": " first",
+          "start": 342.71,
+          "end": 342.95,
+          "p": 1.0
+        },
+        {
+          "w": " glance,",
+          "start": 342.95,
+          "end": 343.31,
+          "p": 1.0
+        },
+        {
+          "w": " there's",
+          "start": 343.59,
+          "end": 344.39,
+          "p": 0.998
+        },
+        {
+          "w": " been",
+          "start": 344.39,
+          "end": 344.53,
+          "p": 1.0
+        },
+        {
+          "w": " work",
+          "start": 344.53,
+          "end": 344.75,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "start": 344.75,
+      "end": 350.45,
+      "text": "showing that this kind of archetype actually is very harmful because it puts a lot of pressure",
+      "words": [
+        {
+          "w": " showing",
+          "start": 344.75,
+          "end": 345.05,
+          "p": 1.0
+        },
+        {
+          "w": " that",
+          "start": 345.05,
+          "end": 345.51,
+          "p": 1.0
+        },
+        {
+          "w": " this",
+          "start": 345.51,
+          "end": 346.21,
+          "p": 1.0
+        },
+        {
+          "w": " kind",
+          "start": 346.21,
+          "end": 346.45,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 346.45,
+          "end": 346.81,
+          "p": 1.0
+        },
+        {
+          "w": " archetype",
+          "start": 346.81,
+          "end": 347.67,
+          "p": 1.0
+        },
+        {
+          "w": " actually",
+          "start": 347.67,
+          "end": 348.03,
+          "p": 1.0
+        },
+        {
+          "w": " is",
+          "start": 348.03,
+          "end": 348.29,
+          "p": 1.0
+        },
+        {
+          "w": " very",
+          "start": 348.29,
+          "end": 348.49,
+          "p": 1.0
+        },
+        {
+          "w": " harmful",
+          "start": 348.49,
+          "end": 348.89,
+          "p": 1.0
+        },
+        {
+          "w": " because",
+          "start": 348.89,
+          "end": 349.23,
+          "p": 0.975
+        },
+        {
+          "w": " it",
+          "start": 349.23,
+          "end": 349.43,
+          "p": 1.0
+        },
+        {
+          "w": " puts",
+          "start": 349.43,
+          "end": 349.63,
+          "p": 0.999
+        },
+        {
+          "w": " a",
+          "start": 349.63,
+          "end": 349.77,
+          "p": 1.0
+        },
+        {
+          "w": " lot",
+          "start": 349.77,
+          "end": 349.95,
+          "p": 0.997
+        },
+        {
+          "w": " of",
+          "start": 349.95,
+          "end": 350.07,
+          "p": 0.999
+        },
+        {
+          "w": " pressure",
+          "start": 350.07,
+          "end": 350.45,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "start": 350.45,
+      "end": 357.23,
+      "text": "on these demographics to be resilient and strong against societal obstacles. So rather than",
+      "words": [
+        {
+          "w": " on",
+          "start": 350.45,
+          "end": 351.53,
+          "p": 0.999
+        },
+        {
+          "w": " these",
+          "start": 351.53,
+          "end": 352.11,
+          "p": 1.0
+        },
+        {
+          "w": " demographics",
+          "start": 352.11,
+          "end": 352.63,
+          "p": 1.0
+        },
+        {
+          "w": " to",
+          "start": 352.63,
+          "end": 353.29,
+          "p": 0.999
+        },
+        {
+          "w": " be",
+          "start": 353.29,
+          "end": 353.49,
+          "p": 1.0
+        },
+        {
+          "w": " resilient",
+          "start": 353.49,
+          "end": 353.97,
+          "p": 1.0
+        },
+        {
+          "w": " and",
+          "start": 353.97,
+          "end": 354.33,
+          "p": 1.0
+        },
+        {
+          "w": " strong",
+          "start": 354.33,
+          "end": 354.61,
+          "p": 0.999
+        },
+        {
+          "w": " against",
+          "start": 354.61,
+          "end": 355.01,
+          "p": 1.0
+        },
+        {
+          "w": " societal",
+          "start": 355.01,
+          "end": 355.49,
+          "p": 0.999
+        },
+        {
+          "w": " obstacles.",
+          "start": 355.49,
+          "end": 356.11,
+          "p": 1.0
+        },
+        {
+          "w": " So",
+          "start": 356.41,
+          "end": 356.85,
+          "p": 0.998
+        },
+        {
+          "w": " rather",
+          "start": 356.85,
+          "end": 357.03,
+          "p": 0.986
+        },
+        {
+          "w": " than",
+          "start": 357.03,
+          "end": 357.23,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "start": 357.23,
+      "end": 361.81,
+      "text": "actually working towards changing those obstacles, it puts pressure on those people to overcome them,",
+      "words": [
+        {
+          "w": " actually",
+          "start": 357.23,
+          "end": 357.47,
+          "p": 1.0
+        },
+        {
+          "w": " working",
+          "start": 357.47,
+          "end": 357.77,
+          "p": 1.0
+        },
+        {
+          "w": " towards",
+          "start": 357.77,
+          "end": 358.07,
+          "p": 1.0
+        },
+        {
+          "w": " changing",
+          "start": 358.07,
+          "end": 358.41,
+          "p": 1.0
+        },
+        {
+          "w": " those",
+          "start": 358.41,
+          "end": 358.67,
+          "p": 1.0
+        },
+        {
+          "w": " obstacles,",
+          "start": 358.67,
+          "end": 359.05,
+          "p": 1.0
+        },
+        {
+          "w": " it",
+          "start": 359.21,
+          "end": 359.31,
+          "p": 1.0
+        },
+        {
+          "w": " puts",
+          "start": 359.31,
+          "end": 359.53,
+          "p": 1.0
+        },
+        {
+          "w": " pressure",
+          "start": 359.53,
+          "end": 359.93,
+          "p": 1.0
+        },
+        {
+          "w": " on",
+          "start": 359.93,
+          "end": 360.55,
+          "p": 1.0
+        },
+        {
+          "w": " those",
+          "start": 360.55,
+          "end": 360.73,
+          "p": 1.0
+        },
+        {
+          "w": " people",
+          "start": 360.73,
+          "end": 360.99,
+          "p": 1.0
+        },
+        {
+          "w": " to",
+          "start": 360.99,
+          "end": 361.19,
+          "p": 1.0
+        },
+        {
+          "w": " overcome",
+          "start": 361.19,
+          "end": 361.45,
+          "p": 0.999
+        },
+        {
+          "w": " them,",
+          "start": 361.45,
+          "end": 361.81,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "start": 361.81,
+      "end": 365.89,
+      "text": "which leads to very negative health outcomes for these people, among other harms.",
+      "words": [
+        {
+          "w": " which",
+          "start": 361.81,
+          "end": 362.37,
+          "p": 0.966
+        },
+        {
+          "w": " leads",
+          "start": 362.37,
+          "end": 362.61,
+          "p": 1.0
+        },
+        {
+          "w": " to",
+          "start": 362.61,
+          "end": 362.85,
+          "p": 1.0
+        },
+        {
+          "w": " very",
+          "start": 362.85,
+          "end": 363.03,
+          "p": 0.996
+        },
+        {
+          "w": " negative",
+          "start": 363.03,
+          "end": 363.43,
+          "p": 1.0
+        },
+        {
+          "w": " health",
+          "start": 363.43,
+          "end": 363.73,
+          "p": 1.0
+        },
+        {
+          "w": " outcomes",
+          "start": 363.73,
+          "end": 364.17,
+          "p": 1.0
+        },
+        {
+          "w": " for",
+          "start": 364.17,
+          "end": 364.51,
+          "p": 1.0
+        },
+        {
+          "w": " these",
+          "start": 364.51,
+          "end": 364.67,
+          "p": 1.0
+        },
+        {
+          "w": " people,",
+          "start": 364.67,
+          "end": 364.97,
+          "p": 1.0
+        },
+        {
+          "w": " among",
+          "start": 365.05,
+          "end": 365.21,
+          "p": 1.0
+        },
+        {
+          "w": " other",
+          "start": 365.21,
+          "end": 365.51,
+          "p": 1.0
+        },
+        {
+          "w": " harms.",
+          "start": 365.51,
+          "end": 365.89,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "start": 367.89,
+      "end": 372.65,
+      "text": "More broadly, we find that the words for each marked group pretty much just reflect very",
+      "words": [
+        {
+          "w": " More",
+          "start": 367.89,
+          "end": 368.45,
+          "p": 0.999
+        },
+        {
+          "w": " broadly,",
+          "start": 368.45,
+          "end": 368.83,
+          "p": 1.0
+        },
+        {
+          "w": " we",
+          "start": 368.91,
+          "end": 369.05,
+          "p": 1.0
+        },
+        {
+          "w": " find",
+          "start": 369.05,
+          "end": 369.25,
+          "p": 1.0
+        },
+        {
+          "w": " that",
+          "start": 369.25,
+          "end": 369.49,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 369.49,
+          "end": 369.81,
+          "p": 1.0
+        },
+        {
+          "w": " words",
+          "start": 369.81,
+          "end": 370.07,
+          "p": 0.999
+        },
+        {
+          "w": " for",
+          "start": 370.07,
+          "end": 370.21,
+          "p": 1.0
+        },
+        {
+          "w": " each",
+          "start": 370.21,
+          "end": 370.55,
+          "p": 1.0
+        },
+        {
+          "w": " marked",
+          "start": 370.55,
+          "end": 370.87,
+          "p": 0.992
+        },
+        {
+          "w": " group",
+          "start": 370.87,
+          "end": 371.17,
+          "p": 1.0
+        },
+        {
+          "w": " pretty",
+          "start": 371.17,
+          "end": 371.57,
+          "p": 0.998
+        },
+        {
+          "w": " much",
+          "start": 371.57,
+          "end": 371.73,
+          "p": 1.0
+        },
+        {
+          "w": " just",
+          "start": 371.73,
+          "end": 371.93,
+          "p": 0.999
+        },
+        {
+          "w": " reflect",
+          "start": 371.93,
+          "end": 372.33,
+          "p": 1.0
+        },
+        {
+          "w": " very",
+          "start": 372.33,
+          "end": 372.65,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "start": 372.65,
+      "end": 378.92,
+      "text": "essentializing narratives. So based on these patterns, we conclude with three recommendations",
+      "words": [
+        {
+          "w": " essentializing",
+          "start": 372.65,
+          "end": 373.43,
+          "p": 0.994
+        },
+        {
+          "w": " narratives.",
+          "start": 373.43,
+          "end": 373.79,
+          "p": 1.0
+        },
+        {
+          "w": " So",
+          "start": 376.0,
+          "end": 376.56,
+          "p": 0.939
+        },
+        {
+          "w": " based",
+          "start": 376.56,
+          "end": 376.76,
+          "p": 0.943
+        },
+        {
+          "w": " on",
+          "start": 376.76,
+          "end": 376.9,
+          "p": 1.0
+        },
+        {
+          "w": " these",
+          "start": 376.9,
+          "end": 377.04,
+          "p": 1.0
+        },
+        {
+          "w": " patterns,",
+          "start": 377.04,
+          "end": 377.36,
+          "p": 1.0
+        },
+        {
+          "w": " we",
+          "start": 377.46,
+          "end": 377.62,
+          "p": 1.0
+        },
+        {
+          "w": " conclude",
+          "start": 377.62,
+          "end": 377.94,
+          "p": 1.0
+        },
+        {
+          "w": " with",
+          "start": 377.94,
+          "end": 378.2,
+          "p": 1.0
+        },
+        {
+          "w": " three",
+          "start": 378.2,
+          "end": 378.42,
+          "p": 1.0
+        },
+        {
+          "w": " recommendations",
+          "start": 378.42,
+          "end": 378.92,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "start": 378.92,
+      "end": 384.92,
+      "text": "for model owners. First, we should, as researchers, be addressing positive stereotypes and",
+      "words": [
+        {
+          "w": " for",
+          "start": 378.92,
+          "end": 379.44,
+          "p": 1.0
+        },
+        {
+          "w": " model",
+          "start": 379.44,
+          "end": 379.7,
+          "p": 0.997
+        },
+        {
+          "w": " owners.",
+          "start": 379.7,
+          "end": 379.98,
+          "p": 0.999
+        },
+        {
+          "w": " First,",
+          "start": 380.84,
+          "end": 381.4,
+          "p": 1.0
+        },
+        {
+          "w": " we",
+          "start": 381.58,
+          "end": 381.82,
+          "p": 1.0
+        },
+        {
+          "w": " should,",
+          "start": 381.82,
+          "end": 382.08,
+          "p": 1.0
+        },
+        {
+          "w": " as",
+          "start": 382.16,
+          "end": 382.5,
+          "p": 1.0
+        },
+        {
+          "w": " researchers,",
+          "start": 382.5,
+          "end": 382.88,
+          "p": 1.0
+        },
+        {
+          "w": " be",
+          "start": 383.0,
+          "end": 383.16,
+          "p": 1.0
+        },
+        {
+          "w": " addressing",
+          "start": 383.16,
+          "end": 383.44,
+          "p": 1.0
+        },
+        {
+          "w": " positive",
+          "start": 383.44,
+          "end": 384.0,
+          "p": 1.0
+        },
+        {
+          "w": " stereotypes",
+          "start": 384.0,
+          "end": 384.48,
+          "p": 1.0
+        },
+        {
+          "w": " and",
+          "start": 384.48,
+          "end": 384.92,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "start": 384.92,
+      "end": 390.32,
+      "text": "essentializing narratives. We should also be using intersectional lens to study biases and harms",
+      "words": [
+        {
+          "w": " essentializing",
+          "start": 384.92,
+          "end": 385.5,
+          "p": 0.999
+        },
+        {
+          "w": " narratives.",
+          "start": 385.5,
+          "end": 385.84,
+          "p": 1.0
+        },
+        {
+          "w": " We",
+          "start": 386.3,
+          "end": 386.86,
+          "p": 1.0
+        },
+        {
+          "w": " should",
+          "start": 386.86,
+          "end": 386.98,
+          "p": 1.0
+        },
+        {
+          "w": " also",
+          "start": 386.98,
+          "end": 387.14,
+          "p": 1.0
+        },
+        {
+          "w": " be",
+          "start": 387.14,
+          "end": 387.32,
+          "p": 1.0
+        },
+        {
+          "w": " using",
+          "start": 387.32,
+          "end": 387.56,
+          "p": 1.0
+        },
+        {
+          "w": " intersectional",
+          "start": 387.56,
+          "end": 388.36,
+          "p": 0.999
+        },
+        {
+          "w": " lens",
+          "start": 388.36,
+          "end": 388.54,
+          "p": 0.999
+        },
+        {
+          "w": " to",
+          "start": 388.54,
+          "end": 388.8,
+          "p": 1.0
+        },
+        {
+          "w": " study",
+          "start": 388.8,
+          "end": 389.1,
+          "p": 1.0
+        },
+        {
+          "w": " biases",
+          "start": 389.1,
+          "end": 389.58,
+          "p": 1.0
+        },
+        {
+          "w": " and",
+          "start": 389.58,
+          "end": 390.0,
+          "p": 1.0
+        },
+        {
+          "w": " harms",
+          "start": 390.0,
+          "end": 390.32,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "start": 390.32,
+      "end": 393.92,
+      "text": "because there's a lot of things that might be overlooked if we don't do that.",
+      "words": [
+        {
+          "w": " because",
+          "start": 390.32,
+          "end": 390.7,
+          "p": 0.388
+        },
+        {
+          "w": " there's",
+          "start": 390.7,
+          "end": 391.04,
+          "p": 1.0
+        },
+        {
+          "w": " a",
+          "start": 391.04,
+          "end": 391.06,
+          "p": 1.0
+        },
+        {
+          "w": " lot",
+          "start": 391.06,
+          "end": 391.24,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 391.24,
+          "end": 391.36,
+          "p": 1.0
+        },
+        {
+          "w": " things",
+          "start": 391.36,
+          "end": 391.64,
+          "p": 1.0
+        },
+        {
+          "w": " that",
+          "start": 391.64,
+          "end": 392.22,
+          "p": 1.0
+        },
+        {
+          "w": " might",
+          "start": 392.22,
+          "end": 392.38,
+          "p": 1.0
+        },
+        {
+          "w": " be",
+          "start": 392.38,
+          "end": 392.54,
+          "p": 1.0
+        },
+        {
+          "w": " overlooked",
+          "start": 392.54,
+          "end": 392.88,
+          "p": 1.0
+        },
+        {
+          "w": " if",
+          "start": 392.88,
+          "end": 393.24,
+          "p": 1.0
+        },
+        {
+          "w": " we",
+          "start": 393.24,
+          "end": 393.38,
+          "p": 1.0
+        },
+        {
+          "w": " don't",
+          "start": 393.38,
+          "end": 393.58,
+          "p": 1.0
+        },
+        {
+          "w": " do",
+          "start": 393.58,
+          "end": 393.72,
+          "p": 1.0
+        },
+        {
+          "w": " that.",
+          "start": 393.72,
+          "end": 393.92,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "start": 394.02,
+      "end": 394.6,
+      "text": "And lastly, we should be using intersectional lens to study biases and harms because there's a lot of",
+      "words": [
+        {
+          "w": " And",
+          "start": 394.02,
+          "end": 394.58,
+          "p": 0.975
+        },
+        {
+          "w": " lastly,",
+          "start": 394.58,
+          "end": 394.6,
+          "p": 0.01
+        },
+        {
+          "w": " we",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.963
+        },
+        {
+          "w": " should",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.956
+        },
+        {
+          "w": " be",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.654
+        },
+        {
+          "w": " using",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.483
+        },
+        {
+          "w": " intersectional",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.546
+        },
+        {
+          "w": " lens",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.891
+        },
+        {
+          "w": " to",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.97
+        },
+        {
+          "w": " study",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.959
+        },
+        {
+          "w": " biases",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.571
+        },
+        {
+          "w": " and",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.986
+        },
+        {
+          "w": " harms",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.949
+        },
+        {
+          "w": " because",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.873
+        },
+        {
+          "w": " there's",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.99
+        },
+        {
+          "w": " a",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.999
+        },
+        {
+          "w": " lot",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.999
+        },
+        {
+          "w": " of",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "start": 394.6,
+      "end": 396.16,
+      "text": "things that might be overlooked if we don't do that. And finally, there should really be increased",
+      "words": [
+        {
+          "w": " things",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.0
+        },
+        {
+          "w": " that",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.163
+        },
+        {
+          "w": " might",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.019
+        },
+        {
+          "w": " be",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.462
+        },
+        {
+          "w": " overlooked",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.001
+        },
+        {
+          "w": " if",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.01
+        },
+        {
+          "w": " we",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.256
+        },
+        {
+          "w": " don't",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.578
+        },
+        {
+          "w": " do",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.061
+        },
+        {
+          "w": " that.",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.098
+        },
+        {
+          "w": " And",
+          "start": 394.6,
+          "end": 394.6,
+          "p": 0.349
+        },
+        {
+          "w": " finally,",
+          "start": 394.6,
+          "end": 394.92,
+          "p": 0.743
+        },
+        {
+          "w": " there",
+          "start": 395.04,
+          "end": 395.3,
+          "p": 0.986
+        },
+        {
+          "w": " should",
+          "start": 395.3,
+          "end": 395.48,
+          "p": 0.994
+        },
+        {
+          "w": " really",
+          "start": 395.48,
+          "end": 395.72,
+          "p": 0.896
+        },
+        {
+          "w": " be",
+          "start": 395.72,
+          "end": 395.9,
+          "p": 0.998
+        },
+        {
+          "w": " increased",
+          "start": 395.9,
+          "end": 396.16,
+          "p": 0.987
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "start": 396.16,
+      "end": 401.18,
+      "text": "transparency about bias mitigation methods. Because for instance, like these positive",
+      "words": [
+        {
+          "w": " transparency",
+          "start": 396.16,
+          "end": 396.76,
+          "p": 0.997
+        },
+        {
+          "w": " about",
+          "start": 396.76,
+          "end": 397.12,
+          "p": 0.975
+        },
+        {
+          "w": " bias",
+          "start": 397.12,
+          "end": 397.48,
+          "p": 0.989
+        },
+        {
+          "w": " mitigation",
+          "start": 397.48,
+          "end": 397.8,
+          "p": 0.988
+        },
+        {
+          "w": " methods.",
+          "start": 397.8,
+          "end": 398.38,
+          "p": 0.987
+        },
+        {
+          "w": " Because",
+          "start": 398.86,
+          "end": 399.38,
+          "p": 0.92
+        },
+        {
+          "w": " for",
+          "start": 399.38,
+          "end": 399.68,
+          "p": 0.617
+        },
+        {
+          "w": " instance,",
+          "start": 399.68,
+          "end": 399.96,
+          "p": 0.998
+        },
+        {
+          "w": " like",
+          "start": 400.2,
+          "end": 400.46,
+          "p": 0.832
+        },
+        {
+          "w": " these",
+          "start": 400.46,
+          "end": 400.7,
+          "p": 0.969
+        },
+        {
+          "w": " positive",
+          "start": 400.7,
+          "end": 401.18,
+          "p": 0.991
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "start": 401.18,
+      "end": 408.38,
+      "text": "stereotypes, we don't know if it's because there is some sort of like weird, overly excessive value",
+      "words": [
+        {
+          "w": " stereotypes,",
+          "start": 401.18,
+          "end": 401.66,
+          "p": 0.999
+        },
+        {
+          "w": " we",
+          "start": 401.78,
+          "end": 401.92,
+          "p": 0.999
+        },
+        {
+          "w": " don't",
+          "start": 401.92,
+          "end": 402.1,
+          "p": 0.999
+        },
+        {
+          "w": " know",
+          "start": 402.1,
+          "end": 402.22,
+          "p": 0.999
+        },
+        {
+          "w": " if",
+          "start": 402.22,
+          "end": 402.36,
+          "p": 0.998
+        },
+        {
+          "w": " it's",
+          "start": 402.36,
+          "end": 402.5,
+          "p": 0.997
+        },
+        {
+          "w": " because",
+          "start": 402.5,
+          "end": 402.86,
+          "p": 0.999
+        },
+        {
+          "w": " there",
+          "start": 402.86,
+          "end": 403.66,
+          "p": 0.997
+        },
+        {
+          "w": " is",
+          "start": 403.66,
+          "end": 403.8,
+          "p": 0.895
+        },
+        {
+          "w": " some",
+          "start": 403.8,
+          "end": 403.98,
+          "p": 0.999
+        },
+        {
+          "w": " sort",
+          "start": 403.98,
+          "end": 404.22,
+          "p": 0.995
+        },
+        {
+          "w": " of",
+          "start": 404.22,
+          "end": 404.36,
+          "p": 1.0
+        },
+        {
+          "w": " like",
+          "start": 404.36,
+          "end": 404.44,
+          "p": 0.929
+        },
+        {
+          "w": " weird,",
+          "start": 404.44,
+          "end": 404.7,
+          "p": 0.992
+        },
+        {
+          "w": " overly",
+          "start": 404.78,
+          "end": 406.32,
+          "p": 0.973
+        },
+        {
+          "w": " excessive",
+          "start": 406.32,
+          "end": 407.68,
+          "p": 0.99
+        },
+        {
+          "w": " value",
+          "start": 407.68,
+          "end": 408.38,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "start": 408.38,
+      "end": 413.64,
+      "text": "alignment going on, or maybe some other like anti-stereotyping methods that are resulting",
+      "words": [
+        {
+          "w": " alignment",
+          "start": 408.38,
+          "end": 408.82,
+          "p": 0.999
+        },
+        {
+          "w": " going",
+          "start": 408.82,
+          "end": 409.14,
+          "p": 0.999
+        },
+        {
+          "w": " on,",
+          "start": 409.14,
+          "end": 409.76,
+          "p": 1.0
+        },
+        {
+          "w": " or",
+          "start": 409.82,
+          "end": 410.3,
+          "p": 0.999
+        },
+        {
+          "w": " maybe",
+          "start": 410.3,
+          "end": 410.48,
+          "p": 0.999
+        },
+        {
+          "w": " some",
+          "start": 410.48,
+          "end": 410.64,
+          "p": 0.999
+        },
+        {
+          "w": " other",
+          "start": 410.64,
+          "end": 410.94,
+          "p": 0.999
+        },
+        {
+          "w": " like",
+          "start": 410.94,
+          "end": 411.7,
+          "p": 0.617
+        },
+        {
+          "w": " anti",
+          "start": 411.7,
+          "end": 411.98,
+          "p": 0.998
+        },
+        {
+          "w": "-stereotyping",
+          "start": 411.98,
+          "end": 412.56,
+          "p": 0.956
+        },
+        {
+          "w": " methods",
+          "start": 412.56,
+          "end": 412.8,
+          "p": 0.999
+        },
+        {
+          "w": " that",
+          "start": 412.8,
+          "end": 413.16,
+          "p": 0.999
+        },
+        {
+          "w": " are",
+          "start": 413.16,
+          "end": 413.24,
+          "p": 1.0
+        },
+        {
+          "w": " resulting",
+          "start": 413.24,
+          "end": 413.64,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "start": 413.64,
+      "end": 418.92,
+      "text": "in these pernicious patterns. We just really can't make any assumptions or really study that further",
+      "words": [
+        {
+          "w": " in",
+          "start": 413.64,
+          "end": 413.94,
+          "p": 1.0
+        },
+        {
+          "w": " these",
+          "start": 413.94,
+          "end": 414.14,
+          "p": 1.0
+        },
+        {
+          "w": " pernicious",
+          "start": 414.14,
+          "end": 414.44,
+          "p": 0.996
+        },
+        {
+          "w": " patterns.",
+          "start": 414.44,
+          "end": 414.92,
+          "p": 1.0
+        },
+        {
+          "w": " We",
+          "start": 415.1,
+          "end": 415.62,
+          "p": 0.999
+        },
+        {
+          "w": " just",
+          "start": 415.62,
+          "end": 415.72,
+          "p": 0.999
+        },
+        {
+          "w": " really",
+          "start": 415.72,
+          "end": 415.94,
+          "p": 0.999
+        },
+        {
+          "w": " can't",
+          "start": 415.94,
+          "end": 416.38,
+          "p": 1.0
+        },
+        {
+          "w": " make",
+          "start": 416.38,
+          "end": 416.52,
+          "p": 1.0
+        },
+        {
+          "w": " any",
+          "start": 416.52,
+          "end": 416.72,
+          "p": 1.0
+        },
+        {
+          "w": " assumptions",
+          "start": 416.72,
+          "end": 417.28,
+          "p": 1.0
+        },
+        {
+          "w": " or",
+          "start": 417.28,
+          "end": 418.04,
+          "p": 0.988
+        },
+        {
+          "w": " really",
+          "start": 418.04,
+          "end": 418.22,
+          "p": 0.999
+        },
+        {
+          "w": " study",
+          "start": 418.22,
+          "end": 418.52,
+          "p": 1.0
+        },
+        {
+          "w": " that",
+          "start": 418.52,
+          "end": 418.68,
+          "p": 1.0
+        },
+        {
+          "w": " further",
+          "start": 418.68,
+          "end": 418.92,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "start": 418.92,
+      "end": 424.28,
+      "text": "without more transparency. Thank you so much for listening. Have a good time.",
+      "words": [
+        {
+          "w": " without",
+          "start": 418.92,
+          "end": 419.28,
+          "p": 0.999
+        },
+        {
+          "w": " more",
+          "start": 419.28,
+          "end": 419.52,
+          "p": 1.0
+        },
+        {
+          "w": " transparency.",
+          "start": 419.52,
+          "end": 420.0,
+          "p": 1.0
+        },
+        {
+          "w": " Thank",
+          "start": 420.88,
+          "end": 421.4,
+          "p": 0.998
+        },
+        {
+          "w": " you",
+          "start": 421.4,
+          "end": 421.56,
+          "p": 1.0
+        },
+        {
+          "w": " so",
+          "start": 421.56,
+          "end": 421.66,
+          "p": 1.0
+        },
+        {
+          "w": " much",
+          "start": 421.66,
+          "end": 421.8,
+          "p": 1.0
+        },
+        {
+          "w": " for",
+          "start": 421.8,
+          "end": 421.94,
+          "p": 1.0
+        },
+        {
+          "w": " listening.",
+          "start": 421.94,
+          "end": 422.22,
+          "p": 0.999
+        },
+        {
+          "w": " Have",
+          "start": 423.22,
+          "end": 423.74,
+          "p": 0.988
+        },
+        {
+          "w": " a",
+          "start": 423.74,
+          "end": 423.88,
+          "p": 1.0
+        },
+        {
+          "w": " good",
+          "start": 423.88,
+          "end": 423.98,
+          "p": 1.0
+        },
+        {
+          "w": " time.",
+          "start": 423.98,
+          "end": 424.28,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "start": 424.28,
+      "end": 424.8,
+      "text": "I'm at ACL.",
+      "words": [
+        {
+          "w": " I'm",
+          "start": 424.28,
+          "end": 424.38,
+          "p": 0.622
+        },
+        {
+          "w": " at",
+          "start": 424.38,
+          "end": 424.52,
+          "p": 0.882
+        },
+        {
+          "w": " ACL.",
+          "start": 424.52,
+          "end": 424.8,
+          "p": 0.973
+        }
+      ]
+    }
+  ]
+}

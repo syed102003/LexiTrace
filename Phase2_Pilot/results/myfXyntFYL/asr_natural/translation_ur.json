@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "stage": "translate",
+    "language": "Urdu",
+    "language_code": "urd_Arab",
+    "model": "facebook/nllb-200-distilled-600M",
+    "device": "cpu",
+    "config_hash": "e7c452e453",
+    "condition": "asr_natural",
+    "time": "2026-11-29 19:13:32"
+  },
+  "chunks": [
+    {
+      "index": 0,
+      "english_notes": "Machine translation.",
+      "translation": "مشینی ترجمہ۔"
+    },
+    {
+      "index": 1,
+      "english_notes": "We're using a five-shot prompting strategy.",
+      "translation": "ہم پانچ شاٹ کے لئے ایک حوصلہ افزائی کی حکمت عملی کا استعمال کر رہے ہیں."
+    },
+    {
+      "index": 2,
+      "english_notes": "omissions are not a problem.",
+      "translation": "کمی کا کوئی مسئلہ نہیں ہے."
+    },
+    {
+      "index": 3,
+      "english_notes": "The paper is a short overview of the main ideas of the paper.",
+      "translation": "یہ کاغذ کاغذ کے اہم خیالات کا مختصر جائزہ ہے۔"
+    }
+  ],
+  "notes": "مشینی ترجمہ۔\n\nہم پانچ شاٹ کے لئے ایک حوصلہ افزائی کی حکمت عملی کا استعمال کر رہے ہیں.\n\nکمی کا کوئی مسئلہ نہیں ہے.\n\nیہ کاغذ کاغذ کے اہم خیالات کا مختصر جائزہ ہے۔"
+}

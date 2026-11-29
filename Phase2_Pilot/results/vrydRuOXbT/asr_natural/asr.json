@@ -1,0 +1,5976 @@
+{
+  "meta": {
+    "stage": "asr",
+    "model": "large-v3",
+    "language": "en",
+    "condition": "asr_natural",
+    "time": "2026-11-29 20:21:23"
+  },
+  "text": "Hi, everyone. I'm Kostav Sinha, and I'm pleased to welcome you to our talk of our ACL 2023 paper, Language Model Acceptability Judgments Are Not Always Robust to Context. This is a joint work with John Gauthier, Aaron Muller, Kanishka Mishra, Karen Fuentes, Roger Levy, and Adina William. So in this work, we revisit the minimal pair paradigm. So the minimal pair paradigm basically evaluates language models on top of acceptability judgments, which can also include grammaticality, like blimp, syntax, gem, or acceptability in terms of stereotypes, such as Krauss pairs. And in this minimal pair paradigm, the typical way to evaluate language models is that you show like an acceptable sentence or a grammatical sentence, and then you show an unacceptable sentence or an ungrammatical sentence, and then the whole process of the model basically puts more probability to the acceptable sentence. The current MPP pipeline basically doesn't allow us to evaluate a model's acceptance towards longer sentences. These days, large language models are coming up with longer and longer context windows. So it's crucial that we evaluate the model's acceptability throughout the context window. And that is what we are trying to do here. We are trying to revisit the MPP pipeline by asking the model to evaluate acceptability on longer and longer sequences. Therefore, weSon of each, these two tables are considered more or less favorable meaning for ESPP, So that is the approach. So what we smoothly do is that, to simulate these longer sequences we visit the data sets themselves. And then we recreate sentences by choosing acceptable or unacceptable sentences from those data sets. For example, here, here we have chosen like a typical pair of grammaticality from the blimp data set from the adjunct island case and what we do is that to recreate like longer sequences and which are acceptable and which has the same matching of the grammatical structure, we extract grammatical sentences from adjunct island and then we add it as a prefix to both the acceptable query and the unacceptable query. So, we can do the same thing by choosing unacceptable sentences from the same matching and that could also like be used to test the model's acceptability and we can also do the same by choosing sentences from different subset or a different data sets. So, that is what we call as the mismatch scenario. So, here the sentences are still coming from relevant datasets, but it's not from the same data set that you are evaluating with and we can do the same for unacceptability case finally we can choose sentences from a completely unrelated domain such as wikipedia so this will tell us like whether the models uh acceptability judgments are actually impacted by any context like whether the context is coming from a different uh subset of the data set or whether it's like completely irrelevant to the current uh like to the sentence that we are looking at so how does the model do so first we look at the wikipedia sentences which are completely irrelevant to the current query pair and there we find that the mpp judgments are mostly robust for arbitrary context length we increase the context length toward up to 1024 for to max out opt and gpt2 models and we saw here in the orange dotted line the mpp judgments are relatively stable now what happens when we choose sentences from the same data set so here we are choosing or creating sentences from acceptable and unacceptable uh domains from the same blimp or syntax gym data set and there we see that the mpp judgments either increase or decrease significantly when you add either acceptable prefixes or unacceptable prefixes but when we match the structure that is when we choose the sentences from the same phenomena in blame per syntax gym we see a massive increase or a massive decrease in of the mpp uh judgment for the model depending on whether the chosen prefix is acceptable or unacceptable now this and this is very large like this effect increases throughout the context length and this would probably affect like newer language models which has large context window so why does the match prefix affect the language model judgment so much so we did a series of analysis where we tried to like perturb the input sentence by trying to preserve the relevant structure but adding uh like noise to the input and after doing like several of these perturbations we find that none of these noises are actually making the model uh like change it course in terms of how it shows us the mpp judgment trend basically we find that the models are sensitive to the perturbs and sentences in similar ways that is when we put up the sentences in the acceptable domain we see similar increase in all the perturbations and when we put up the sentences in the unacceptable domain we see decrease in mpp judgments in similar fashion so the key takeaways of our work is that language models are sensitive to latent syntactic and semantic features which are shared across the sentences and the mpp evaluation that the way that we do it currently with short and single sentence input may not fully capture the language model's abstract knowledge throughout the context window please read our paper for more details of our experiments thank you for listening",
+  "segments": [
+    {
+      "id": 1,
+      "start": 0.72,
+      "end": 6.68,
+      "text": "Hi, everyone. I'm Kostav Sinha, and I'm pleased to welcome you to our talk of our ACL 2023 paper,",
+      "words": [
+        {
+          "w": " Hi,",
+          "start": 0.72,
+          "end": 1.12,
+          "p": 0.689
+        },
+        {
+          "w": " everyone.",
+          "start": 1.18,
+          "end": 1.42,
+          "p": 0.975
+        },
+        {
+          "w": " I'm",
+          "start": 1.6,
+          "end": 2.16,
+          "p": 0.869
+        },
+        {
+          "w": " Kostav",
+          "start": 2.16,
+          "end": 2.54,
+          "p": 0.658
+        },
+        {
+          "w": " Sinha,",
+          "start": 2.54,
+          "end": 2.76,
+          "p": 0.922
+        },
+        {
+          "w": " and",
+          "start": 2.9,
+          "end": 3.06,
+          "p": 0.988
+        },
+        {
+          "w": " I'm",
+          "start": 3.06,
+          "end": 3.2,
+          "p": 0.988
+        },
+        {
+          "w": " pleased",
+          "start": 3.2,
+          "end": 3.38,
+          "p": 0.997
+        },
+        {
+          "w": " to",
+          "start": 3.38,
+          "end": 3.58,
+          "p": 0.999
+        },
+        {
+          "w": " welcome",
+          "start": 3.58,
+          "end": 3.78,
+          "p": 0.999
+        },
+        {
+          "w": " you",
+          "start": 3.78,
+          "end": 4.02,
+          "p": 0.997
+        },
+        {
+          "w": " to",
+          "start": 4.02,
+          "end": 4.14,
+          "p": 0.998
+        },
+        {
+          "w": " our",
+          "start": 4.14,
+          "end": 4.3,
+          "p": 0.985
+        },
+        {
+          "w": " talk",
+          "start": 4.3,
+          "end": 4.7,
+          "p": 0.992
+        },
+        {
+          "w": " of",
+          "start": 4.7,
+          "end": 5.14,
+          "p": 0.965
+        },
+        {
+          "w": " our",
+          "start": 5.14,
+          "end": 5.36,
+          "p": 0.98
+        },
+        {
+          "w": " ACL",
+          "start": 5.36,
+          "end": 5.72,
+          "p": 0.795
+        },
+        {
+          "w": " 2023",
+          "start": 5.72,
+          "end": 6.12,
+          "p": 0.858
+        },
+        {
+          "w": " paper,",
+          "start": 6.12,
+          "end": 6.68,
+          "p": 0.91
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 6.96,
+      "end": 11.24,
+      "text": "Language Model Acceptability Judgments Are Not Always Robust to Context.",
+      "words": [
+        {
+          "w": " Language",
+          "start": 6.96,
+          "end": 7.52,
+          "p": 0.643
+        },
+        {
+          "w": " Model",
+          "start": 7.52,
+          "end": 7.84,
+          "p": 0.925
+        },
+        {
+          "w": " Acceptability",
+          "start": 7.84,
+          "end": 8.58,
+          "p": 0.984
+        },
+        {
+          "w": " Judgments",
+          "start": 8.58,
+          "end": 9.08,
+          "p": 0.656
+        },
+        {
+          "w": " Are",
+          "start": 9.08,
+          "end": 9.42,
+          "p": 0.537
+        },
+        {
+          "w": " Not",
+          "start": 9.42,
+          "end": 9.68,
+          "p": 0.94
+        },
+        {
+          "w": " Always",
+          "start": 9.68,
+          "end": 10.02,
+          "p": 0.987
+        },
+        {
+          "w": " Robust",
+          "start": 10.02,
+          "end": 10.54,
+          "p": 0.995
+        },
+        {
+          "w": " to",
+          "start": 10.54,
+          "end": 10.74,
+          "p": 0.97
+        },
+        {
+          "w": " Context.",
+          "start": 10.74,
+          "end": 11.24,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start": 11.36,
+      "end": 15.24,
+      "text": "This is a joint work with John Gauthier, Aaron Muller, Kanishka Mishra,",
+      "words": [
+        {
+          "w": " This",
+          "start": 11.36,
+          "end": 11.84,
+          "p": 0.943
+        },
+        {
+          "w": " is",
+          "start": 11.84,
+          "end": 11.98,
+          "p": 0.997
+        },
+        {
+          "w": " a",
+          "start": 11.98,
+          "end": 12.04,
+          "p": 0.959
+        },
+        {
+          "w": " joint",
+          "start": 12.04,
+          "end": 12.2,
+          "p": 0.999
+        },
+        {
+          "w": " work",
+          "start": 12.2,
+          "end": 12.44,
+          "p": 0.999
+        },
+        {
+          "w": " with",
+          "start": 12.44,
+          "end": 12.7,
+          "p": 0.998
+        },
+        {
+          "w": " John",
+          "start": 12.7,
+          "end": 12.9,
+          "p": 0.901
+        },
+        {
+          "w": " Gauthier,",
+          "start": 12.9,
+          "end": 13.3,
+          "p": 0.757
+        },
+        {
+          "w": " Aaron",
+          "start": 13.52,
+          "end": 13.82,
+          "p": 0.976
+        },
+        {
+          "w": " Muller,",
+          "start": 13.82,
+          "end": 14.28,
+          "p": 0.742
+        },
+        {
+          "w": " Kanishka",
+          "start": 14.36,
+          "end": 14.9,
+          "p": 0.968
+        },
+        {
+          "w": " Mishra,",
+          "start": 14.9,
+          "end": 15.24,
+          "p": 0.982
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "start": 15.42,
+      "end": 17.92,
+      "text": "Karen Fuentes, Roger Levy, and Adina William.",
+      "words": [
+        {
+          "w": " Karen",
+          "start": 15.42,
+          "end": 15.7,
+          "p": 0.498
+        },
+        {
+          "w": " Fuentes,",
+          "start": 15.7,
+          "end": 16.02,
+          "p": 0.974
+        },
+        {
+          "w": " Roger",
+          "start": 16.38,
+          "end": 16.64,
+          "p": 0.992
+        },
+        {
+          "w": " Levy,",
+          "start": 16.64,
+          "end": 17.06,
+          "p": 0.948
+        },
+        {
+          "w": " and",
+          "start": 17.12,
+          "end": 17.36,
+          "p": 0.999
+        },
+        {
+          "w": " Adina",
+          "start": 17.36,
+          "end": 17.66,
+          "p": 0.88
+        },
+        {
+          "w": " William.",
+          "start": 17.66,
+          "end": 17.92,
+          "p": 0.347
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "start": 19.48,
+      "end": 22.64,
+      "text": "So in this work, we revisit the minimal pair paradigm.",
+      "words": [
+        {
+          "w": " So",
+          "start": 19.48,
+          "end": 20.04,
+          "p": 0.944
+        },
+        {
+          "w": " in",
+          "start": 20.04,
+          "end": 20.28,
+          "p": 0.731
+        },
+        {
+          "w": " this",
+          "start": 20.28,
+          "end": 20.44,
+          "p": 1.0
+        },
+        {
+          "w": " work,",
+          "start": 20.44,
+          "end": 20.72,
+          "p": 1.0
+        },
+        {
+          "w": " we",
+          "start": 20.8,
+          "end": 20.94,
+          "p": 1.0
+        },
+        {
+          "w": " revisit",
+          "start": 20.94,
+          "end": 21.36,
+          "p": 0.992
+        },
+        {
+          "w": " the",
+          "start": 21.36,
+          "end": 21.68,
+          "p": 1.0
+        },
+        {
+          "w": " minimal",
+          "start": 21.68,
+          "end": 21.96,
+          "p": 0.978
+        },
+        {
+          "w": " pair",
+          "start": 21.96,
+          "end": 22.28,
+          "p": 0.866
+        },
+        {
+          "w": " paradigm.",
+          "start": 22.28,
+          "end": 22.64,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "start": 22.94,
+      "end": 29.5,
+      "text": "So the minimal pair paradigm basically evaluates language models on top of acceptability judgments,",
+      "words": [
+        {
+          "w": " So",
+          "start": 22.94,
+          "end": 23.44,
+          "p": 0.991
+        },
+        {
+          "w": " the",
+          "start": 23.44,
+          "end": 23.56,
+          "p": 0.995
+        },
+        {
+          "w": " minimal",
+          "start": 23.56,
+          "end": 23.88,
+          "p": 0.974
+        },
+        {
+          "w": " pair",
+          "start": 23.88,
+          "end": 24.14,
+          "p": 0.962
+        },
+        {
+          "w": " paradigm",
+          "start": 24.14,
+          "end": 24.42,
+          "p": 0.989
+        },
+        {
+          "w": " basically",
+          "start": 24.42,
+          "end": 25.42,
+          "p": 0.996
+        },
+        {
+          "w": " evaluates",
+          "start": 25.42,
+          "end": 26.18,
+          "p": 0.999
+        },
+        {
+          "w": " language",
+          "start": 26.18,
+          "end": 26.44,
+          "p": 1.0
+        },
+        {
+          "w": " models",
+          "start": 26.44,
+          "end": 26.88,
+          "p": 0.999
+        },
+        {
+          "w": " on",
+          "start": 26.88,
+          "end": 27.66,
+          "p": 0.998
+        },
+        {
+          "w": " top",
+          "start": 27.66,
+          "end": 28.08,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 28.08,
+          "end": 28.4,
+          "p": 1.0
+        },
+        {
+          "w": " acceptability",
+          "start": 28.4,
+          "end": 29.12,
+          "p": 0.999
+        },
+        {
+          "w": " judgments,",
+          "start": 29.12,
+          "end": 29.5,
+          "p": 0.988
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "start": 29.5,
+      "end": 33.52,
+      "text": "which can also include grammaticality, like blimp, syntax, gem,",
+      "words": [
+        {
+          "w": " which",
+          "start": 29.5,
+          "end": 29.94,
+          "p": 0.511
+        },
+        {
+          "w": " can",
+          "start": 29.94,
+          "end": 30.48,
+          "p": 0.994
+        },
+        {
+          "w": " also",
+          "start": 30.48,
+          "end": 30.74,
+          "p": 0.982
+        },
+        {
+          "w": " include",
+          "start": 30.74,
+          "end": 31.04,
+          "p": 0.997
+        },
+        {
+          "w": " grammaticality,",
+          "start": 31.04,
+          "end": 32.04,
+          "p": 0.977
+        },
+        {
+          "w": " like",
+          "start": 32.1,
+          "end": 32.38,
+          "p": 0.973
+        },
+        {
+          "w": " blimp,",
+          "start": 32.38,
+          "end": 32.76,
+          "p": 0.649
+        },
+        {
+          "w": " syntax,",
+          "start": 32.84,
+          "end": 33.12,
+          "p": 0.99
+        },
+        {
+          "w": " gem,",
+          "start": 33.22,
+          "end": 33.52,
+          "p": 0.299
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "start": 33.66,
+      "end": 37.6,
+      "text": "or acceptability in terms of stereotypes, such as Krauss pairs.",
+      "words": [
+        {
+          "w": " or",
+          "start": 33.66,
+          "end": 34.16,
+          "p": 0.988
+        },
+        {
+          "w": " acceptability",
+          "start": 34.16,
+          "end": 34.84,
+          "p": 0.998
+        },
+        {
+          "w": " in",
+          "start": 34.84,
+          "end": 35.18,
+          "p": 0.978
+        },
+        {
+          "w": " terms",
+          "start": 35.18,
+          "end": 35.4,
+          "p": 0.999
+        },
+        {
+          "w": " of",
+          "start": 35.4,
+          "end": 35.66,
+          "p": 0.999
+        },
+        {
+          "w": " stereotypes,",
+          "start": 35.66,
+          "end": 36.3,
+          "p": 0.974
+        },
+        {
+          "w": " such",
+          "start": 36.64,
+          "end": 36.84,
+          "p": 0.996
+        },
+        {
+          "w": " as",
+          "start": 36.84,
+          "end": 37.06,
+          "p": 0.998
+        },
+        {
+          "w": " Krauss",
+          "start": 37.06,
+          "end": 37.32,
+          "p": 0.392
+        },
+        {
+          "w": " pairs.",
+          "start": 37.32,
+          "end": 37.6,
+          "p": 0.796
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "start": 38.24,
+      "end": 44.14,
+      "text": "And in this minimal pair paradigm, the typical way to evaluate language models is that you show",
+      "words": [
+        {
+          "w": " And",
+          "start": 38.24,
+          "end": 38.54,
+          "p": 0.923
+        },
+        {
+          "w": " in",
+          "start": 38.54,
+          "end": 38.82,
+          "p": 0.968
+        },
+        {
+          "w": " this",
+          "start": 38.82,
+          "end": 39.12,
+          "p": 0.997
+        },
+        {
+          "w": " minimal",
+          "start": 39.12,
+          "end": 39.76,
+          "p": 0.835
+        },
+        {
+          "w": " pair",
+          "start": 39.76,
+          "end": 40.08,
+          "p": 0.894
+        },
+        {
+          "w": " paradigm,",
+          "start": 40.08,
+          "end": 40.46,
+          "p": 0.996
+        },
+        {
+          "w": " the",
+          "start": 40.68,
+          "end": 40.82,
+          "p": 0.993
+        },
+        {
+          "w": " typical",
+          "start": 40.82,
+          "end": 41.36,
+          "p": 0.998
+        },
+        {
+          "w": " way",
+          "start": 41.36,
+          "end": 41.88,
+          "p": 0.997
+        },
+        {
+          "w": " to",
+          "start": 41.88,
+          "end": 42.14,
+          "p": 0.998
+        },
+        {
+          "w": " evaluate",
+          "start": 42.14,
+          "end": 42.46,
+          "p": 0.998
+        },
+        {
+          "w": " language",
+          "start": 42.46,
+          "end": 42.88,
+          "p": 0.997
+        },
+        {
+          "w": " models",
+          "start": 42.88,
+          "end": 43.22,
+          "p": 0.992
+        },
+        {
+          "w": " is",
+          "start": 43.22,
+          "end": 43.46,
+          "p": 0.989
+        },
+        {
+          "w": " that",
+          "start": 43.46,
+          "end": 43.66,
+          "p": 0.997
+        },
+        {
+          "w": " you",
+          "start": 43.66,
+          "end": 43.84,
+          "p": 0.996
+        },
+        {
+          "w": " show",
+          "start": 43.84,
+          "end": 44.14,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "start": 44.14,
+      "end": 47.52,
+      "text": "like an acceptable sentence or a grammatical sentence,",
+      "words": [
+        {
+          "w": " like",
+          "start": 44.14,
+          "end": 45.24,
+          "p": 0.545
+        },
+        {
+          "w": " an",
+          "start": 45.24,
+          "end": 45.38,
+          "p": 0.816
+        },
+        {
+          "w": " acceptable",
+          "start": 45.38,
+          "end": 46.12,
+          "p": 0.998
+        },
+        {
+          "w": " sentence",
+          "start": 46.12,
+          "end": 46.56,
+          "p": 0.998
+        },
+        {
+          "w": " or",
+          "start": 46.56,
+          "end": 46.8,
+          "p": 0.93
+        },
+        {
+          "w": " a",
+          "start": 46.8,
+          "end": 46.88,
+          "p": 0.948
+        },
+        {
+          "w": " grammatical",
+          "start": 46.88,
+          "end": 47.26,
+          "p": 0.999
+        },
+        {
+          "w": " sentence,",
+          "start": 47.26,
+          "end": 47.52,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "start": 47.88,
+      "end": 51.56,
+      "text": "and then you show an unacceptable sentence or an ungrammatical sentence,",
+      "words": [
+        {
+          "w": " and",
+          "start": 47.88,
+          "end": 48.1,
+          "p": 0.996
+        },
+        {
+          "w": " then",
+          "start": 48.1,
+          "end": 48.32,
+          "p": 0.999
+        },
+        {
+          "w": " you",
+          "start": 48.32,
+          "end": 48.46,
+          "p": 0.994
+        },
+        {
+          "w": " show",
+          "start": 48.46,
+          "end": 48.68,
+          "p": 0.999
+        },
+        {
+          "w": " an",
+          "start": 48.68,
+          "end": 48.9,
+          "p": 0.982
+        },
+        {
+          "w": " unacceptable",
+          "start": 48.9,
+          "end": 49.22,
+          "p": 0.598
+        },
+        {
+          "w": " sentence",
+          "start": 49.22,
+          "end": 49.86,
+          "p": 0.999
+        },
+        {
+          "w": " or",
+          "start": 49.86,
+          "end": 50.5,
+          "p": 0.892
+        },
+        {
+          "w": " an",
+          "start": 50.5,
+          "end": 50.68,
+          "p": 0.983
+        },
+        {
+          "w": " ungrammatical",
+          "start": 50.68,
+          "end": 51.28,
+          "p": 0.983
+        },
+        {
+          "w": " sentence,",
+          "start": 51.28,
+          "end": 51.56,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "start": 51.88,
+      "end": 57.84,
+      "text": "and then the whole process of the model basically puts more probability to the acceptable sentence.",
+      "words": [
+        {
+          "w": " and",
+          "start": 51.88,
+          "end": 52.28,
+          "p": 0.996
+        },
+        {
+          "w": " then",
+          "start": 52.28,
+          "end": 52.44,
+          "p": 0.994
+        },
+        {
+          "w": " the",
+          "start": 52.44,
+          "end": 52.58,
+          "p": 0.995
+        },
+        {
+          "w": " whole",
+          "start": 52.58,
+          "end": 52.76,
+          "p": 0.817
+        },
+        {
+          "w": " process",
+          "start": 52.76,
+          "end": 52.96,
+          "p": 0.352
+        },
+        {
+          "w": " of",
+          "start": 52.96,
+          "end": 53.1,
+          "p": 0.998
+        },
+        {
+          "w": " the",
+          "start": 53.1,
+          "end": 53.18,
+          "p": 0.999
+        },
+        {
+          "w": " model",
+          "start": 53.18,
+          "end": 53.54,
+          "p": 0.994
+        },
+        {
+          "w": " basically",
+          "start": 53.54,
+          "end": 54.26,
+          "p": 0.968
+        },
+        {
+          "w": " puts",
+          "start": 54.26,
+          "end": 55.5,
+          "p": 0.996
+        },
+        {
+          "w": " more",
+          "start": 55.5,
+          "end": 55.9,
+          "p": 0.999
+        },
+        {
+          "w": " probability",
+          "start": 55.9,
+          "end": 56.4,
+          "p": 0.998
+        },
+        {
+          "w": " to",
+          "start": 56.4,
+          "end": 56.9,
+          "p": 0.983
+        },
+        {
+          "w": " the",
+          "start": 56.9,
+          "end": 56.98,
+          "p": 0.999
+        },
+        {
+          "w": " acceptable",
+          "start": 56.98,
+          "end": 57.38,
+          "p": 0.999
+        },
+        {
+          "w": " sentence.",
+          "start": 57.38,
+          "end": 57.84,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "start": 60.34,
+      "end": 61.26,
+      "text": "The current",
+      "words": [
+        {
+          "w": " The",
+          "start": 60.34,
+          "end": 60.94,
+          "p": 0.996
+        },
+        {
+          "w": " current",
+          "start": 60.94,
+          "end": 61.26,
+          "p": 0.995
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "start": 61.26,
+      "end": 68.84,
+      "text": "MPP pipeline basically doesn't allow us to evaluate a model's acceptance towards longer sentences.",
+      "words": [
+        {
+          "w": " MPP",
+          "start": 61.26,
+          "end": 61.76,
+          "p": 0.679
+        },
+        {
+          "w": " pipeline",
+          "start": 61.76,
+          "end": 62.06,
+          "p": 0.966
+        },
+        {
+          "w": " basically",
+          "start": 62.06,
+          "end": 63.12,
+          "p": 0.912
+        },
+        {
+          "w": " doesn't",
+          "start": 63.12,
+          "end": 63.7,
+          "p": 0.976
+        },
+        {
+          "w": " allow",
+          "start": 63.7,
+          "end": 64.06,
+          "p": 0.999
+        },
+        {
+          "w": " us",
+          "start": 64.06,
+          "end": 64.38,
+          "p": 1.0
+        },
+        {
+          "w": " to",
+          "start": 64.38,
+          "end": 64.56,
+          "p": 0.999
+        },
+        {
+          "w": " evaluate",
+          "start": 64.56,
+          "end": 64.98,
+          "p": 0.999
+        },
+        {
+          "w": " a",
+          "start": 64.98,
+          "end": 65.4,
+          "p": 0.474
+        },
+        {
+          "w": " model's",
+          "start": 65.4,
+          "end": 66.18,
+          "p": 0.881
+        },
+        {
+          "w": " acceptance",
+          "start": 66.18,
+          "end": 67.02,
+          "p": 0.986
+        },
+        {
+          "w": " towards",
+          "start": 67.02,
+          "end": 67.74,
+          "p": 0.978
+        },
+        {
+          "w": " longer",
+          "start": 67.74,
+          "end": 68.4,
+          "p": 0.998
+        },
+        {
+          "w": " sentences.",
+          "start": 68.4,
+          "end": 68.84,
+          "p": 0.996
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "start": 69.8,
+      "end": 73.6,
+      "text": "These days, large language models are coming up with longer and longer context windows.",
+      "words": [
+        {
+          "w": " These",
+          "start": 69.8,
+          "end": 70.12,
+          "p": 0.988
+        },
+        {
+          "w": " days,",
+          "start": 70.12,
+          "end": 70.4,
+          "p": 0.995
+        },
+        {
+          "w": " large",
+          "start": 70.46,
+          "end": 70.72,
+          "p": 0.993
+        },
+        {
+          "w": " language",
+          "start": 70.72,
+          "end": 71.04,
+          "p": 0.982
+        },
+        {
+          "w": " models",
+          "start": 71.04,
+          "end": 71.34,
+          "p": 0.981
+        },
+        {
+          "w": " are",
+          "start": 71.34,
+          "end": 71.62,
+          "p": 0.997
+        },
+        {
+          "w": " coming",
+          "start": 71.62,
+          "end": 71.84,
+          "p": 0.999
+        },
+        {
+          "w": " up",
+          "start": 71.84,
+          "end": 72.04,
+          "p": 0.869
+        },
+        {
+          "w": " with",
+          "start": 72.04,
+          "end": 72.2,
+          "p": 0.995
+        },
+        {
+          "w": " longer",
+          "start": 72.2,
+          "end": 72.56,
+          "p": 0.999
+        },
+        {
+          "w": " and",
+          "start": 72.56,
+          "end": 72.7,
+          "p": 0.967
+        },
+        {
+          "w": " longer",
+          "start": 72.7,
+          "end": 72.98,
+          "p": 0.998
+        },
+        {
+          "w": " context",
+          "start": 72.98,
+          "end": 73.34,
+          "p": 0.986
+        },
+        {
+          "w": " windows.",
+          "start": 73.34,
+          "end": 73.6,
+          "p": 0.961
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "start": 73.92,
+      "end": 79.94,
+      "text": "So it's crucial that we evaluate the model's acceptability throughout the context window.",
+      "words": [
+        {
+          "w": " So",
+          "start": 73.92,
+          "end": 74.36,
+          "p": 0.983
+        },
+        {
+          "w": " it's",
+          "start": 74.36,
+          "end": 74.58,
+          "p": 0.936
+        },
+        {
+          "w": " crucial",
+          "start": 74.58,
+          "end": 75.36,
+          "p": 0.954
+        },
+        {
+          "w": " that",
+          "start": 75.36,
+          "end": 75.8,
+          "p": 0.999
+        },
+        {
+          "w": " we",
+          "start": 75.8,
+          "end": 75.94,
+          "p": 0.999
+        },
+        {
+          "w": " evaluate",
+          "start": 75.94,
+          "end": 76.3,
+          "p": 0.983
+        },
+        {
+          "w": " the",
+          "start": 76.3,
+          "end": 76.6,
+          "p": 0.999
+        },
+        {
+          "w": " model's",
+          "start": 76.6,
+          "end": 77.06,
+          "p": 0.892
+        },
+        {
+          "w": " acceptability",
+          "start": 77.06,
+          "end": 78.2,
+          "p": 0.982
+        },
+        {
+          "w": " throughout",
+          "start": 78.2,
+          "end": 78.8,
+          "p": 0.769
+        },
+        {
+          "w": " the",
+          "start": 78.8,
+          "end": 79.42,
+          "p": 0.999
+        },
+        {
+          "w": " context",
+          "start": 79.42,
+          "end": 79.68,
+          "p": 0.998
+        },
+        {
+          "w": " window.",
+          "start": 79.68,
+          "end": 79.94,
+          "p": 0.993
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "start": 80.2,
+      "end": 82.68,
+      "text": "And that is what we are trying to do here.",
+      "words": [
+        {
+          "w": " And",
+          "start": 80.2,
+          "end": 80.76,
+          "p": 0.985
+        },
+        {
+          "w": " that",
+          "start": 80.76,
+          "end": 81.16,
+          "p": 0.997
+        },
+        {
+          "w": " is",
+          "start": 81.16,
+          "end": 81.34,
+          "p": 0.999
+        },
+        {
+          "w": " what",
+          "start": 81.34,
+          "end": 81.54,
+          "p": 1.0
+        },
+        {
+          "w": " we",
+          "start": 81.54,
+          "end": 81.74,
+          "p": 1.0
+        },
+        {
+          "w": " are",
+          "start": 81.74,
+          "end": 81.86,
+          "p": 0.992
+        },
+        {
+          "w": " trying",
+          "start": 81.86,
+          "end": 82.08,
+          "p": 1.0
+        },
+        {
+          "w": " to",
+          "start": 82.08,
+          "end": 82.26,
+          "p": 1.0
+        },
+        {
+          "w": " do",
+          "start": 82.26,
+          "end": 82.42,
+          "p": 1.0
+        },
+        {
+          "w": " here.",
+          "start": 82.42,
+          "end": 82.68,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "start": 82.8,
+      "end": 90.94,
+      "text": "We are trying to revisit the MPP pipeline by asking the model to evaluate acceptability on longer and longer sequences.",
+      "words": [
+        {
+          "w": " We",
+          "start": 82.8,
+          "end": 82.96,
+          "p": 0.998
+        },
+        {
+          "w": " are",
+          "start": 82.96,
+          "end": 82.98,
+          "p": 0.61
+        },
+        {
+          "w": " trying",
+          "start": 82.98,
+          "end": 83.2,
+          "p": 0.999
+        },
+        {
+          "w": " to",
+          "start": 83.2,
+          "end": 83.42,
+          "p": 1.0
+        },
+        {
+          "w": " revisit",
+          "start": 83.42,
+          "end": 84.62,
+          "p": 0.992
+        },
+        {
+          "w": " the",
+          "start": 84.62,
+          "end": 84.94,
+          "p": 0.944
+        },
+        {
+          "w": " MPP",
+          "start": 84.94,
+          "end": 85.28,
+          "p": 0.998
+        },
+        {
+          "w": " pipeline",
+          "start": 85.28,
+          "end": 85.6,
+          "p": 0.997
+        },
+        {
+          "w": " by",
+          "start": 85.6,
+          "end": 86.4,
+          "p": 0.996
+        },
+        {
+          "w": " asking",
+          "start": 86.4,
+          "end": 87.2,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 87.2,
+          "end": 87.4,
+          "p": 1.0
+        },
+        {
+          "w": " model",
+          "start": 87.4,
+          "end": 87.6,
+          "p": 0.999
+        },
+        {
+          "w": " to",
+          "start": 87.6,
+          "end": 87.88,
+          "p": 1.0
+        },
+        {
+          "w": " evaluate",
+          "start": 87.88,
+          "end": 88.28,
+          "p": 0.999
+        },
+        {
+          "w": " acceptability",
+          "start": 88.28,
+          "end": 89.0,
+          "p": 0.998
+        },
+        {
+          "w": " on",
+          "start": 89.0,
+          "end": 89.64,
+          "p": 0.999
+        },
+        {
+          "w": " longer",
+          "start": 89.64,
+          "end": 90.08,
+          "p": 1.0
+        },
+        {
+          "w": " and",
+          "start": 90.08,
+          "end": 90.28,
+          "p": 0.997
+        },
+        {
+          "w": " longer",
+          "start": 90.28,
+          "end": 90.44,
+          "p": 1.0
+        },
+        {
+          "w": " sequences.",
+          "start": 90.44,
+          "end": 90.94,
+          "p": 0.987
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "start": 92.62,
+      "end": 93.72,
+      "text": "Therefore, weSon of each, these two tables are considered more or less favorable meaning for ESPP,",
+      "words": [
+        {
+          "w": " Therefore,",
+          "start": 92.62,
+          "end": 93.28,
+          "p": 0.0
+        },
+        {
+          "w": " weSon",
+          "start": 93.34,
+          "end": 93.72,
+          "p": 0.184
+        },
+        {
+          "w": " of",
+          "start": 93.72,
+          "end": 93.72,
+          "p": 0.022
+        },
+        {
+          "w": " each,",
+          "start": 93.72,
+          "end": 93.72,
+          "p": 0.003
+        },
+        {
+          "w": " these",
+          "start": 93.72,
+          "end": 93.72,
+          "p": 0.004
+        },
+        {
+          "w": " two",
+          "start": 93.72,
+          "end": 93.72,
+          "p": 0.041
+        },
+        {
+          "w": " tables",
+          "start": 93.72,
+          "end": 93.72,
+          "p": 0.002
+        },
+        {
+          "w": " are",
+          "start": 93.72,
+          "end": 93.72,
+          "p": 0.184
+        },
+        {
+          "w": " considered",
+          "start": 93.72,
+          "end": 93.72,
+          "p": 0.005
+        },
+        {
+          "w": " more",
+          "start": 93.72,
+          "end": 93.72,
+          "p": 0.004
+        },
+        {
+          "w": " or",
+          "start": 93.72,
+          "end": 93.72,
+          "p": 0.114
+        },
+        {
+          "w": " less",
+          "start": 93.72,
+          "end": 93.72,
+          "p": 0.978
+        },
+        {
+          "w": " favorable",
+          "start": 93.72,
+          "end": 93.72,
+          "p": 0.0
+        },
+        {
+          "w": " meaning",
+          "start": 93.72,
+          "end": 93.72,
+          "p": 0.0
+        },
+        {
+          "w": " for",
+          "start": 93.72,
+          "end": 93.72,
+          "p": 0.025
+        },
+        {
+          "w": " ESPP,",
+          "start": 93.72,
+          "end": 93.72,
+          "p": 0.0
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "start": 93.72,
+      "end": 94.86,
+      "text": "So that is the approach.",
+      "words": [
+        {
+          "w": " So",
+          "start": 93.72,
+          "end": 93.72,
+          "p": 0.3
+        },
+        {
+          "w": " that",
+          "start": 93.72,
+          "end": 93.72,
+          "p": 0.177
+        },
+        {
+          "w": " is",
+          "start": 93.72,
+          "end": 93.92,
+          "p": 0.788
+        },
+        {
+          "w": " the",
+          "start": 93.92,
+          "end": 94.46,
+          "p": 0.874
+        },
+        {
+          "w": " approach.",
+          "start": 94.46,
+          "end": 94.86,
+          "p": 0.968
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "start": 95.0,
+      "end": 97.68,
+      "text": "So what we smoothly do is that, to simulate these longer sequences",
+      "words": [
+        {
+          "w": " So",
+          "start": 95.0,
+          "end": 95.08,
+          "p": 0.89
+        },
+        {
+          "w": " what",
+          "start": 95.08,
+          "end": 95.22,
+          "p": 0.972
+        },
+        {
+          "w": " we",
+          "start": 95.22,
+          "end": 95.36,
+          "p": 0.996
+        },
+        {
+          "w": " smoothly",
+          "start": 95.36,
+          "end": 95.52,
+          "p": 0.0
+        },
+        {
+          "w": " do",
+          "start": 95.52,
+          "end": 95.52,
+          "p": 0.651
+        },
+        {
+          "w": " is",
+          "start": 95.52,
+          "end": 95.64,
+          "p": 0.892
+        },
+        {
+          "w": " that,",
+          "start": 95.64,
+          "end": 95.84,
+          "p": 0.604
+        },
+        {
+          "w": " to",
+          "start": 95.88,
+          "end": 96.08,
+          "p": 0.82
+        },
+        {
+          "w": " simulate",
+          "start": 96.08,
+          "end": 96.56,
+          "p": 0.976
+        },
+        {
+          "w": " these",
+          "start": 96.56,
+          "end": 96.94,
+          "p": 0.959
+        },
+        {
+          "w": " longer",
+          "start": 96.94,
+          "end": 97.22,
+          "p": 0.807
+        },
+        {
+          "w": " sequences",
+          "start": 97.22,
+          "end": 97.68,
+          "p": 0.973
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "start": 97.68,
+      "end": 100.06,
+      "text": "we visit the data sets themselves.",
+      "words": [
+        {
+          "w": " we",
+          "start": 97.68,
+          "end": 98.5,
+          "p": 0.069
+        },
+        {
+          "w": " visit",
+          "start": 98.5,
+          "end": 98.82,
+          "p": 0.017
+        },
+        {
+          "w": " the",
+          "start": 98.82,
+          "end": 99.16,
+          "p": 0.96
+        },
+        {
+          "w": " data",
+          "start": 99.16,
+          "end": 99.42,
+          "p": 0.533
+        },
+        {
+          "w": " sets",
+          "start": 99.42,
+          "end": 99.64,
+          "p": 0.728
+        },
+        {
+          "w": " themselves.",
+          "start": 99.64,
+          "end": 100.06,
+          "p": 0.972
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "start": 100.3,
+      "end": 102.8,
+      "text": "And then we recreate sentences by choosing",
+      "words": [
+        {
+          "w": " And",
+          "start": 100.3,
+          "end": 100.8,
+          "p": 0.884
+        },
+        {
+          "w": " then",
+          "start": 100.8,
+          "end": 101.02,
+          "p": 0.978
+        },
+        {
+          "w": " we",
+          "start": 101.02,
+          "end": 101.16,
+          "p": 0.872
+        },
+        {
+          "w": " recreate",
+          "start": 101.16,
+          "end": 101.5,
+          "p": 0.797
+        },
+        {
+          "w": " sentences",
+          "start": 101.5,
+          "end": 101.92,
+          "p": 0.85
+        },
+        {
+          "w": " by",
+          "start": 101.92,
+          "end": 102.42,
+          "p": 0.963
+        },
+        {
+          "w": " choosing",
+          "start": 102.42,
+          "end": 102.8,
+          "p": 0.987
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "start": 102.8,
+      "end": 107.4,
+      "text": "acceptable or unacceptable sentences from those data sets.",
+      "words": [
+        {
+          "w": " acceptable",
+          "start": 102.8,
+          "end": 104.06,
+          "p": 0.362
+        },
+        {
+          "w": " or",
+          "start": 104.06,
+          "end": 105.22,
+          "p": 0.97
+        },
+        {
+          "w": " unacceptable",
+          "start": 105.22,
+          "end": 105.6,
+          "p": 0.985
+        },
+        {
+          "w": " sentences",
+          "start": 105.6,
+          "end": 106.3,
+          "p": 0.974
+        },
+        {
+          "w": " from",
+          "start": 106.3,
+          "end": 106.7,
+          "p": 0.973
+        },
+        {
+          "w": " those",
+          "start": 106.7,
+          "end": 106.94,
+          "p": 0.968
+        },
+        {
+          "w": " data",
+          "start": 106.94,
+          "end": 107.14,
+          "p": 0.75
+        },
+        {
+          "w": " sets.",
+          "start": 107.14,
+          "end": 107.4,
+          "p": 0.945
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "start": 107.58,
+      "end": 109.04,
+      "text": "For example, here,",
+      "words": [
+        {
+          "w": " For",
+          "start": 107.58,
+          "end": 108.18,
+          "p": 0.128
+        },
+        {
+          "w": " example,",
+          "start": 108.18,
+          "end": 108.56,
+          "p": 0.968
+        },
+        {
+          "w": " here,",
+          "start": 108.56,
+          "end": 109.04,
+          "p": 0.905
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "start": 109.04,
+      "end": 116.58,
+      "text": "here we have chosen like a typical pair of grammaticality from the blimp data set from",
+      "words": [
+        {
+          "w": " here",
+          "start": 109.04,
+          "end": 109.14,
+          "p": 0.199
+        },
+        {
+          "w": " we",
+          "start": 109.14,
+          "end": 109.56,
+          "p": 0.722
+        },
+        {
+          "w": " have",
+          "start": 109.56,
+          "end": 109.92,
+          "p": 0.995
+        },
+        {
+          "w": " chosen",
+          "start": 109.92,
+          "end": 110.28,
+          "p": 0.986
+        },
+        {
+          "w": " like",
+          "start": 110.28,
+          "end": 110.76,
+          "p": 0.645
+        },
+        {
+          "w": " a",
+          "start": 110.76,
+          "end": 110.94,
+          "p": 0.882
+        },
+        {
+          "w": " typical",
+          "start": 110.94,
+          "end": 111.94,
+          "p": 0.992
+        },
+        {
+          "w": " pair",
+          "start": 111.94,
+          "end": 112.92,
+          "p": 0.963
+        },
+        {
+          "w": " of",
+          "start": 112.92,
+          "end": 113.24,
+          "p": 0.998
+        },
+        {
+          "w": " grammaticality",
+          "start": 113.24,
+          "end": 113.84,
+          "p": 0.964
+        },
+        {
+          "w": " from",
+          "start": 113.84,
+          "end": 114.62,
+          "p": 0.966
+        },
+        {
+          "w": " the",
+          "start": 114.62,
+          "end": 115.42,
+          "p": 0.938
+        },
+        {
+          "w": " blimp",
+          "start": 115.42,
+          "end": 115.78,
+          "p": 0.714
+        },
+        {
+          "w": " data",
+          "start": 115.78,
+          "end": 115.98,
+          "p": 0.428
+        },
+        {
+          "w": " set",
+          "start": 115.98,
+          "end": 116.22,
+          "p": 0.985
+        },
+        {
+          "w": " from",
+          "start": 116.22,
+          "end": 116.58,
+          "p": 0.879
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "start": 116.58,
+      "end": 122.88,
+      "text": "the adjunct island case and what we do is that to recreate like longer sequences and",
+      "words": [
+        {
+          "w": " the",
+          "start": 116.58,
+          "end": 116.74,
+          "p": 0.989
+        },
+        {
+          "w": " adjunct",
+          "start": 116.74,
+          "end": 117.2,
+          "p": 0.852
+        },
+        {
+          "w": " island",
+          "start": 117.2,
+          "end": 117.42,
+          "p": 0.772
+        },
+        {
+          "w": " case",
+          "start": 117.42,
+          "end": 118.32,
+          "p": 0.947
+        },
+        {
+          "w": " and",
+          "start": 118.32,
+          "end": 119.12,
+          "p": 0.284
+        },
+        {
+          "w": " what",
+          "start": 119.12,
+          "end": 119.36,
+          "p": 0.997
+        },
+        {
+          "w": " we",
+          "start": 119.36,
+          "end": 119.52,
+          "p": 0.999
+        },
+        {
+          "w": " do",
+          "start": 119.52,
+          "end": 119.66,
+          "p": 0.999
+        },
+        {
+          "w": " is",
+          "start": 119.66,
+          "end": 119.84,
+          "p": 0.997
+        },
+        {
+          "w": " that",
+          "start": 119.84,
+          "end": 120.04,
+          "p": 0.972
+        },
+        {
+          "w": " to",
+          "start": 120.04,
+          "end": 120.42,
+          "p": 0.949
+        },
+        {
+          "w": " recreate",
+          "start": 120.42,
+          "end": 120.92,
+          "p": 0.955
+        },
+        {
+          "w": " like",
+          "start": 120.92,
+          "end": 121.32,
+          "p": 0.916
+        },
+        {
+          "w": " longer",
+          "start": 121.32,
+          "end": 121.62,
+          "p": 0.997
+        },
+        {
+          "w": " sequences",
+          "start": 121.62,
+          "end": 122.14,
+          "p": 0.998
+        },
+        {
+          "w": " and",
+          "start": 122.14,
+          "end": 122.88,
+          "p": 0.862
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "start": 122.88,
+      "end": 127.52,
+      "text": "which are acceptable and which has the same matching of the grammatical structure, we",
+      "words": [
+        {
+          "w": " which",
+          "start": 122.88,
+          "end": 123.12,
+          "p": 0.995
+        },
+        {
+          "w": " are",
+          "start": 123.12,
+          "end": 123.28,
+          "p": 0.999
+        },
+        {
+          "w": " acceptable",
+          "start": 123.28,
+          "end": 123.82,
+          "p": 0.999
+        },
+        {
+          "w": " and",
+          "start": 123.82,
+          "end": 124.18,
+          "p": 0.983
+        },
+        {
+          "w": " which",
+          "start": 124.18,
+          "end": 124.38,
+          "p": 0.998
+        },
+        {
+          "w": " has",
+          "start": 124.38,
+          "end": 124.54,
+          "p": 0.992
+        },
+        {
+          "w": " the",
+          "start": 124.54,
+          "end": 124.72,
+          "p": 0.999
+        },
+        {
+          "w": " same",
+          "start": 124.72,
+          "end": 124.98,
+          "p": 0.997
+        },
+        {
+          "w": " matching",
+          "start": 124.98,
+          "end": 125.48,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 125.48,
+          "end": 125.82,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 125.82,
+          "end": 125.96,
+          "p": 0.999
+        },
+        {
+          "w": " grammatical",
+          "start": 125.96,
+          "end": 126.36,
+          "p": 0.999
+        },
+        {
+          "w": " structure,",
+          "start": 126.36,
+          "end": 126.68,
+          "p": 0.997
+        },
+        {
+          "w": " we",
+          "start": 127.0,
+          "end": 127.52,
+          "p": 0.993
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "start": 127.52,
+      "end": 133.58,
+      "text": "extract grammatical sentences from adjunct island and then we add it as a prefix to both",
+      "words": [
+        {
+          "w": " extract",
+          "start": 127.52,
+          "end": 128.14,
+          "p": 0.999
+        },
+        {
+          "w": " grammatical",
+          "start": 128.14,
+          "end": 129.32,
+          "p": 0.999
+        },
+        {
+          "w": " sentences",
+          "start": 129.32,
+          "end": 129.92,
+          "p": 0.996
+        },
+        {
+          "w": " from",
+          "start": 129.92,
+          "end": 130.58,
+          "p": 0.999
+        },
+        {
+          "w": " adjunct",
+          "start": 130.58,
+          "end": 131.0,
+          "p": 0.965
+        },
+        {
+          "w": " island",
+          "start": 131.0,
+          "end": 131.2,
+          "p": 0.969
+        },
+        {
+          "w": " and",
+          "start": 131.2,
+          "end": 131.58,
+          "p": 0.925
+        },
+        {
+          "w": " then",
+          "start": 131.58,
+          "end": 131.78,
+          "p": 0.998
+        },
+        {
+          "w": " we",
+          "start": 131.78,
+          "end": 131.92,
+          "p": 0.993
+        },
+        {
+          "w": " add",
+          "start": 131.92,
+          "end": 132.16,
+          "p": 0.919
+        },
+        {
+          "w": " it",
+          "start": 132.16,
+          "end": 132.28,
+          "p": 0.996
+        },
+        {
+          "w": " as",
+          "start": 132.28,
+          "end": 132.44,
+          "p": 0.999
+        },
+        {
+          "w": " a",
+          "start": 132.44,
+          "end": 132.5,
+          "p": 0.842
+        },
+        {
+          "w": " prefix",
+          "start": 132.5,
+          "end": 132.82,
+          "p": 0.997
+        },
+        {
+          "w": " to",
+          "start": 132.82,
+          "end": 133.26,
+          "p": 0.998
+        },
+        {
+          "w": " both",
+          "start": 133.26,
+          "end": 133.58,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "start": 133.58,
+      "end": 139.44,
+      "text": "the acceptable query and the unacceptable query. So, we can do the same thing by choosing",
+      "words": [
+        {
+          "w": " the",
+          "start": 133.58,
+          "end": 133.86,
+          "p": 0.179
+        },
+        {
+          "w": " acceptable",
+          "start": 133.86,
+          "end": 134.86,
+          "p": 0.973
+        },
+        {
+          "w": " query",
+          "start": 134.86,
+          "end": 135.22,
+          "p": 0.995
+        },
+        {
+          "w": " and",
+          "start": 135.22,
+          "end": 135.56,
+          "p": 0.985
+        },
+        {
+          "w": " the",
+          "start": 135.56,
+          "end": 135.68,
+          "p": 0.936
+        },
+        {
+          "w": " unacceptable",
+          "start": 135.68,
+          "end": 136.0,
+          "p": 0.997
+        },
+        {
+          "w": " query.",
+          "start": 136.0,
+          "end": 136.54,
+          "p": 0.993
+        },
+        {
+          "w": " So,",
+          "start": 137.06,
+          "end": 137.62,
+          "p": 0.902
+        },
+        {
+          "w": " we",
+          "start": 137.66,
+          "end": 137.72,
+          "p": 0.998
+        },
+        {
+          "w": " can",
+          "start": 137.72,
+          "end": 137.88,
+          "p": 0.999
+        },
+        {
+          "w": " do",
+          "start": 137.88,
+          "end": 138.04,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 138.04,
+          "end": 138.14,
+          "p": 0.999
+        },
+        {
+          "w": " same",
+          "start": 138.14,
+          "end": 138.38,
+          "p": 1.0
+        },
+        {
+          "w": " thing",
+          "start": 138.38,
+          "end": 138.62,
+          "p": 0.997
+        },
+        {
+          "w": " by",
+          "start": 138.62,
+          "end": 139.02,
+          "p": 0.983
+        },
+        {
+          "w": " choosing",
+          "start": 139.02,
+          "end": 139.44,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "start": 139.44,
+      "end": 146.4,
+      "text": "unacceptable sentences from the same matching and that could also like be used to test the",
+      "words": [
+        {
+          "w": " unacceptable",
+          "start": 139.44,
+          "end": 139.9,
+          "p": 0.991
+        },
+        {
+          "w": " sentences",
+          "start": 139.9,
+          "end": 140.72,
+          "p": 0.997
+        },
+        {
+          "w": " from",
+          "start": 140.72,
+          "end": 141.34,
+          "p": 0.996
+        },
+        {
+          "w": " the",
+          "start": 141.34,
+          "end": 141.58,
+          "p": 0.998
+        },
+        {
+          "w": " same",
+          "start": 141.58,
+          "end": 141.84,
+          "p": 0.983
+        },
+        {
+          "w": " matching",
+          "start": 141.84,
+          "end": 142.64,
+          "p": 0.978
+        },
+        {
+          "w": " and",
+          "start": 142.64,
+          "end": 143.46,
+          "p": 0.437
+        },
+        {
+          "w": " that",
+          "start": 143.46,
+          "end": 144.02,
+          "p": 0.997
+        },
+        {
+          "w": " could",
+          "start": 144.02,
+          "end": 144.24,
+          "p": 0.997
+        },
+        {
+          "w": " also",
+          "start": 144.24,
+          "end": 144.52,
+          "p": 0.996
+        },
+        {
+          "w": " like",
+          "start": 144.52,
+          "end": 144.98,
+          "p": 0.367
+        },
+        {
+          "w": " be",
+          "start": 144.98,
+          "end": 145.14,
+          "p": 0.969
+        },
+        {
+          "w": " used",
+          "start": 145.14,
+          "end": 145.44,
+          "p": 0.999
+        },
+        {
+          "w": " to",
+          "start": 145.44,
+          "end": 145.72,
+          "p": 0.999
+        },
+        {
+          "w": " test",
+          "start": 145.72,
+          "end": 146.18,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 146.18,
+          "end": 146.4,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "start": 146.4,
+      "end": 152.48,
+      "text": "model's acceptability and we can also do the same by choosing sentences from different",
+      "words": [
+        {
+          "w": " model's",
+          "start": 146.4,
+          "end": 146.74,
+          "p": 0.922
+        },
+        {
+          "w": " acceptability",
+          "start": 146.74,
+          "end": 147.38,
+          "p": 0.995
+        },
+        {
+          "w": " and",
+          "start": 147.38,
+          "end": 148.7,
+          "p": 0.297
+        },
+        {
+          "w": " we",
+          "start": 148.7,
+          "end": 149.02,
+          "p": 0.998
+        },
+        {
+          "w": " can",
+          "start": 149.02,
+          "end": 149.14,
+          "p": 0.992
+        },
+        {
+          "w": " also",
+          "start": 149.14,
+          "end": 149.44,
+          "p": 0.999
+        },
+        {
+          "w": " do",
+          "start": 149.44,
+          "end": 149.66,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 149.66,
+          "end": 149.78,
+          "p": 1.0
+        },
+        {
+          "w": " same",
+          "start": 149.78,
+          "end": 150.06,
+          "p": 1.0
+        },
+        {
+          "w": " by",
+          "start": 150.06,
+          "end": 150.78,
+          "p": 0.997
+        },
+        {
+          "w": " choosing",
+          "start": 150.78,
+          "end": 151.36,
+          "p": 0.999
+        },
+        {
+          "w": " sentences",
+          "start": 151.36,
+          "end": 151.9,
+          "p": 0.998
+        },
+        {
+          "w": " from",
+          "start": 151.9,
+          "end": 152.26,
+          "p": 0.999
+        },
+        {
+          "w": " different",
+          "start": 152.26,
+          "end": 152.48,
+          "p": 0.001
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "start": 152.48,
+      "end": 157.68,
+      "text": "subset or a different data sets. So, that is what we call as the mismatch scenario. So,",
+      "words": [
+        {
+          "w": " subset",
+          "start": 152.48,
+          "end": 153.04,
+          "p": 0.861
+        },
+        {
+          "w": " or",
+          "start": 153.04,
+          "end": 153.42,
+          "p": 0.974
+        },
+        {
+          "w": " a",
+          "start": 153.42,
+          "end": 153.54,
+          "p": 0.932
+        },
+        {
+          "w": " different",
+          "start": 153.54,
+          "end": 153.76,
+          "p": 0.998
+        },
+        {
+          "w": " data",
+          "start": 153.76,
+          "end": 154.06,
+          "p": 0.583
+        },
+        {
+          "w": " sets.",
+          "start": 154.06,
+          "end": 154.32,
+          "p": 0.001
+        },
+        {
+          "w": " So,",
+          "start": 154.46,
+          "end": 154.86,
+          "p": 0.951
+        },
+        {
+          "w": " that",
+          "start": 154.88,
+          "end": 154.98,
+          "p": 0.996
+        },
+        {
+          "w": " is",
+          "start": 154.98,
+          "end": 155.12,
+          "p": 0.992
+        },
+        {
+          "w": " what",
+          "start": 155.12,
+          "end": 155.3,
+          "p": 0.996
+        },
+        {
+          "w": " we",
+          "start": 155.3,
+          "end": 155.62,
+          "p": 0.994
+        },
+        {
+          "w": " call",
+          "start": 155.62,
+          "end": 155.86,
+          "p": 0.993
+        },
+        {
+          "w": " as",
+          "start": 155.86,
+          "end": 156.06,
+          "p": 0.92
+        },
+        {
+          "w": " the",
+          "start": 156.06,
+          "end": 156.22,
+          "p": 0.948
+        },
+        {
+          "w": " mismatch",
+          "start": 156.22,
+          "end": 156.64,
+          "p": 0.876
+        },
+        {
+          "w": " scenario.",
+          "start": 156.64,
+          "end": 156.96,
+          "p": 0.98
+        },
+        {
+          "w": " So,",
+          "start": 157.24,
+          "end": 157.68,
+          "p": 0.98
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "start": 157.72,
+      "end": 163.38,
+      "text": "here the sentences are still coming from relevant datasets, but it's not from the same",
+      "words": [
+        {
+          "w": " here",
+          "start": 157.72,
+          "end": 158.04,
+          "p": 0.997
+        },
+        {
+          "w": " the",
+          "start": 158.04,
+          "end": 158.4,
+          "p": 0.848
+        },
+        {
+          "w": " sentences",
+          "start": 158.4,
+          "end": 158.8,
+          "p": 0.991
+        },
+        {
+          "w": " are",
+          "start": 158.8,
+          "end": 159.08,
+          "p": 0.997
+        },
+        {
+          "w": " still",
+          "start": 159.08,
+          "end": 159.32,
+          "p": 0.999
+        },
+        {
+          "w": " coming",
+          "start": 159.32,
+          "end": 159.62,
+          "p": 0.999
+        },
+        {
+          "w": " from",
+          "start": 159.62,
+          "end": 160.12,
+          "p": 0.999
+        },
+        {
+          "w": " relevant",
+          "start": 160.12,
+          "end": 160.92,
+          "p": 0.719
+        },
+        {
+          "w": " datasets,",
+          "start": 160.92,
+          "end": 161.72,
+          "p": 0.172
+        },
+        {
+          "w": " but",
+          "start": 161.94,
+          "end": 162.36,
+          "p": 0.999
+        },
+        {
+          "w": " it's",
+          "start": 162.36,
+          "end": 162.62,
+          "p": 0.983
+        },
+        {
+          "w": " not",
+          "start": 162.62,
+          "end": 162.74,
+          "p": 1.0
+        },
+        {
+          "w": " from",
+          "start": 162.74,
+          "end": 162.98,
+          "p": 0.997
+        },
+        {
+          "w": " the",
+          "start": 162.98,
+          "end": 163.12,
+          "p": 0.997
+        },
+        {
+          "w": " same",
+          "start": 163.12,
+          "end": 163.38,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "start": 163.38,
+      "end": 168.4,
+      "text": "data set that you are evaluating with and we can do the same for unacceptability case",
+      "words": [
+        {
+          "w": " data",
+          "start": 163.38,
+          "end": 163.6,
+          "p": 0.438
+        },
+        {
+          "w": " set",
+          "start": 163.6,
+          "end": 163.84,
+          "p": 0.972
+        },
+        {
+          "w": " that",
+          "start": 163.84,
+          "end": 164.06,
+          "p": 0.988
+        },
+        {
+          "w": " you",
+          "start": 164.06,
+          "end": 164.18,
+          "p": 0.976
+        },
+        {
+          "w": " are",
+          "start": 164.18,
+          "end": 164.26,
+          "p": 0.814
+        },
+        {
+          "w": " evaluating",
+          "start": 164.26,
+          "end": 164.6,
+          "p": 0.935
+        },
+        {
+          "w": " with",
+          "start": 164.6,
+          "end": 164.96,
+          "p": 0.973
+        },
+        {
+          "w": " and",
+          "start": 164.96,
+          "end": 166.06,
+          "p": 0.443
+        },
+        {
+          "w": " we",
+          "start": 166.06,
+          "end": 166.36,
+          "p": 0.999
+        },
+        {
+          "w": " can",
+          "start": 166.36,
+          "end": 166.5,
+          "p": 1.0
+        },
+        {
+          "w": " do",
+          "start": 166.5,
+          "end": 166.64,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 166.64,
+          "end": 166.78,
+          "p": 1.0
+        },
+        {
+          "w": " same",
+          "start": 166.78,
+          "end": 167.02,
+          "p": 1.0
+        },
+        {
+          "w": " for",
+          "start": 167.02,
+          "end": 167.22,
+          "p": 0.999
+        },
+        {
+          "w": " unacceptability",
+          "start": 167.22,
+          "end": 168.02,
+          "p": 0.894
+        },
+        {
+          "w": " case",
+          "start": 168.02,
+          "end": 168.4,
+          "p": 0.965
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "start": 169.4,
+      "end": 174.9,
+      "text": "finally we can choose sentences from a completely unrelated domain such as wikipedia",
+      "words": [
+        {
+          "w": " finally",
+          "start": 169.4,
+          "end": 170.0,
+          "p": 0.683
+        },
+        {
+          "w": " we",
+          "start": 170.0,
+          "end": 170.52,
+          "p": 0.991
+        },
+        {
+          "w": " can",
+          "start": 170.52,
+          "end": 170.72,
+          "p": 1.0
+        },
+        {
+          "w": " choose",
+          "start": 170.72,
+          "end": 171.5,
+          "p": 0.893
+        },
+        {
+          "w": " sentences",
+          "start": 171.5,
+          "end": 172.04,
+          "p": 1.0
+        },
+        {
+          "w": " from",
+          "start": 172.04,
+          "end": 172.42,
+          "p": 1.0
+        },
+        {
+          "w": " a",
+          "start": 172.42,
+          "end": 172.56,
+          "p": 0.999
+        },
+        {
+          "w": " completely",
+          "start": 172.56,
+          "end": 172.98,
+          "p": 1.0
+        },
+        {
+          "w": " unrelated",
+          "start": 172.98,
+          "end": 173.36,
+          "p": 1.0
+        },
+        {
+          "w": " domain",
+          "start": 173.36,
+          "end": 173.98,
+          "p": 0.998
+        },
+        {
+          "w": " such",
+          "start": 173.98,
+          "end": 174.28,
+          "p": 0.999
+        },
+        {
+          "w": " as",
+          "start": 174.28,
+          "end": 174.44,
+          "p": 1.0
+        },
+        {
+          "w": " wikipedia",
+          "start": 174.44,
+          "end": 174.9,
+          "p": 0.981
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "start": 175.44,
+      "end": 181.5,
+      "text": "so this will tell us like whether the models uh acceptability judgments are actually impacted by",
+      "words": [
+        {
+          "w": " so",
+          "start": 175.44,
+          "end": 175.74,
+          "p": 0.994
+        },
+        {
+          "w": " this",
+          "start": 175.74,
+          "end": 176.26,
+          "p": 1.0
+        },
+        {
+          "w": " will",
+          "start": 176.26,
+          "end": 176.46,
+          "p": 1.0
+        },
+        {
+          "w": " tell",
+          "start": 176.46,
+          "end": 177.32,
+          "p": 1.0
+        },
+        {
+          "w": " us",
+          "start": 177.32,
+          "end": 177.54,
+          "p": 1.0
+        },
+        {
+          "w": " like",
+          "start": 177.54,
+          "end": 177.7,
+          "p": 0.991
+        },
+        {
+          "w": " whether",
+          "start": 177.7,
+          "end": 177.92,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 177.92,
+          "end": 178.14,
+          "p": 1.0
+        },
+        {
+          "w": " models",
+          "start": 178.14,
+          "end": 178.52,
+          "p": 0.74
+        },
+        {
+          "w": " uh",
+          "start": 178.52,
+          "end": 178.94,
+          "p": 0.757
+        },
+        {
+          "w": " acceptability",
+          "start": 178.94,
+          "end": 179.66,
+          "p": 0.998
+        },
+        {
+          "w": " judgments",
+          "start": 179.66,
+          "end": 180.04,
+          "p": 0.99
+        },
+        {
+          "w": " are",
+          "start": 180.04,
+          "end": 180.42,
+          "p": 1.0
+        },
+        {
+          "w": " actually",
+          "start": 180.42,
+          "end": 180.74,
+          "p": 1.0
+        },
+        {
+          "w": " impacted",
+          "start": 180.74,
+          "end": 181.02,
+          "p": 1.0
+        },
+        {
+          "w": " by",
+          "start": 181.02,
+          "end": 181.5,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "start": 181.5,
+      "end": 187.56,
+      "text": "any context like whether the context is coming from a different uh subset of the data set or",
+      "words": [
+        {
+          "w": " any",
+          "start": 181.5,
+          "end": 181.8,
+          "p": 1.0
+        },
+        {
+          "w": " context",
+          "start": 181.8,
+          "end": 182.22,
+          "p": 1.0
+        },
+        {
+          "w": " like",
+          "start": 182.22,
+          "end": 182.86,
+          "p": 1.0
+        },
+        {
+          "w": " whether",
+          "start": 182.86,
+          "end": 183.06,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 183.06,
+          "end": 183.24,
+          "p": 1.0
+        },
+        {
+          "w": " context",
+          "start": 183.24,
+          "end": 183.52,
+          "p": 1.0
+        },
+        {
+          "w": " is",
+          "start": 183.52,
+          "end": 183.76,
+          "p": 1.0
+        },
+        {
+          "w": " coming",
+          "start": 183.76,
+          "end": 183.96,
+          "p": 1.0
+        },
+        {
+          "w": " from",
+          "start": 183.96,
+          "end": 184.28,
+          "p": 1.0
+        },
+        {
+          "w": " a",
+          "start": 184.28,
+          "end": 184.48,
+          "p": 1.0
+        },
+        {
+          "w": " different",
+          "start": 184.48,
+          "end": 184.76,
+          "p": 1.0
+        },
+        {
+          "w": " uh",
+          "start": 184.76,
+          "end": 185.44,
+          "p": 0.967
+        },
+        {
+          "w": " subset",
+          "start": 185.44,
+          "end": 185.96,
+          "p": 0.999
+        },
+        {
+          "w": " of",
+          "start": 185.96,
+          "end": 186.44,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 186.44,
+          "end": 186.68,
+          "p": 1.0
+        },
+        {
+          "w": " data",
+          "start": 186.68,
+          "end": 186.9,
+          "p": 0.967
+        },
+        {
+          "w": " set",
+          "start": 186.9,
+          "end": 187.14,
+          "p": 1.0
+        },
+        {
+          "w": " or",
+          "start": 187.14,
+          "end": 187.56,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "start": 187.56,
+      "end": 192.5,
+      "text": "whether it's like completely irrelevant to the current uh like to the sentence that we are",
+      "words": [
+        {
+          "w": " whether",
+          "start": 187.56,
+          "end": 187.98,
+          "p": 1.0
+        },
+        {
+          "w": " it's",
+          "start": 187.98,
+          "end": 188.24,
+          "p": 1.0
+        },
+        {
+          "w": " like",
+          "start": 188.24,
+          "end": 188.4,
+          "p": 1.0
+        },
+        {
+          "w": " completely",
+          "start": 188.4,
+          "end": 188.84,
+          "p": 1.0
+        },
+        {
+          "w": " irrelevant",
+          "start": 188.84,
+          "end": 189.48,
+          "p": 1.0
+        },
+        {
+          "w": " to",
+          "start": 189.48,
+          "end": 190.1,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 190.1,
+          "end": 190.16,
+          "p": 1.0
+        },
+        {
+          "w": " current",
+          "start": 190.16,
+          "end": 190.48,
+          "p": 1.0
+        },
+        {
+          "w": " uh",
+          "start": 190.48,
+          "end": 190.94,
+          "p": 0.983
+        },
+        {
+          "w": " like",
+          "start": 190.94,
+          "end": 191.58,
+          "p": 0.226
+        },
+        {
+          "w": " to",
+          "start": 191.58,
+          "end": 191.72,
+          "p": 0.966
+        },
+        {
+          "w": " the",
+          "start": 191.72,
+          "end": 191.82,
+          "p": 1.0
+        },
+        {
+          "w": " sentence",
+          "start": 191.82,
+          "end": 192.04,
+          "p": 0.994
+        },
+        {
+          "w": " that",
+          "start": 192.04,
+          "end": 192.3,
+          "p": 1.0
+        },
+        {
+          "w": " we",
+          "start": 192.3,
+          "end": 192.44,
+          "p": 1.0
+        },
+        {
+          "w": " are",
+          "start": 192.44,
+          "end": 192.5,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "start": 192.5,
+      "end": 199.35,
+      "text": "looking at so how does the model do so first we look at the wikipedia sentences which are",
+      "words": [
+        {
+          "w": " looking",
+          "start": 192.5,
+          "end": 192.68,
+          "p": 0.584
+        },
+        {
+          "w": " at",
+          "start": 192.68,
+          "end": 192.92,
+          "p": 0.998
+        },
+        {
+          "w": " so",
+          "start": 192.92,
+          "end": 193.74,
+          "p": 0.286
+        },
+        {
+          "w": " how",
+          "start": 195.05,
+          "end": 195.27,
+          "p": 0.997
+        },
+        {
+          "w": " does",
+          "start": 195.27,
+          "end": 195.47,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 195.47,
+          "end": 195.63,
+          "p": 1.0
+        },
+        {
+          "w": " model",
+          "start": 195.63,
+          "end": 195.83,
+          "p": 0.978
+        },
+        {
+          "w": " do",
+          "start": 195.83,
+          "end": 196.15,
+          "p": 0.999
+        },
+        {
+          "w": " so",
+          "start": 196.15,
+          "end": 196.89,
+          "p": 0.895
+        },
+        {
+          "w": " first",
+          "start": 196.89,
+          "end": 197.15,
+          "p": 0.998
+        },
+        {
+          "w": " we",
+          "start": 197.15,
+          "end": 197.35,
+          "p": 0.999
+        },
+        {
+          "w": " look",
+          "start": 197.35,
+          "end": 197.55,
+          "p": 1.0
+        },
+        {
+          "w": " at",
+          "start": 197.55,
+          "end": 197.73,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 197.73,
+          "end": 197.91,
+          "p": 1.0
+        },
+        {
+          "w": " wikipedia",
+          "start": 197.91,
+          "end": 198.35,
+          "p": 0.989
+        },
+        {
+          "w": " sentences",
+          "start": 198.35,
+          "end": 198.77,
+          "p": 0.999
+        },
+        {
+          "w": " which",
+          "start": 198.77,
+          "end": 199.23,
+          "p": 1.0
+        },
+        {
+          "w": " are",
+          "start": 199.23,
+          "end": 199.35,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "start": 199.35,
+      "end": 204.81,
+      "text": "completely irrelevant to the current query pair and there we find that the mpp judgments are",
+      "words": [
+        {
+          "w": " completely",
+          "start": 199.35,
+          "end": 199.71,
+          "p": 1.0
+        },
+        {
+          "w": " irrelevant",
+          "start": 199.71,
+          "end": 200.43,
+          "p": 0.999
+        },
+        {
+          "w": " to",
+          "start": 200.43,
+          "end": 200.95,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 200.95,
+          "end": 201.05,
+          "p": 1.0
+        },
+        {
+          "w": " current",
+          "start": 201.05,
+          "end": 201.33,
+          "p": 0.999
+        },
+        {
+          "w": " query",
+          "start": 201.33,
+          "end": 201.65,
+          "p": 1.0
+        },
+        {
+          "w": " pair",
+          "start": 201.65,
+          "end": 201.93,
+          "p": 0.997
+        },
+        {
+          "w": " and",
+          "start": 201.93,
+          "end": 202.73,
+          "p": 1.0
+        },
+        {
+          "w": " there",
+          "start": 202.73,
+          "end": 202.97,
+          "p": 0.965
+        },
+        {
+          "w": " we",
+          "start": 202.97,
+          "end": 203.15,
+          "p": 1.0
+        },
+        {
+          "w": " find",
+          "start": 203.15,
+          "end": 203.39,
+          "p": 1.0
+        },
+        {
+          "w": " that",
+          "start": 203.39,
+          "end": 203.59,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 203.59,
+          "end": 203.75,
+          "p": 1.0
+        },
+        {
+          "w": " mpp",
+          "start": 203.75,
+          "end": 204.03,
+          "p": 0.959
+        },
+        {
+          "w": " judgments",
+          "start": 204.03,
+          "end": 204.33,
+          "p": 0.991
+        },
+        {
+          "w": " are",
+          "start": 204.33,
+          "end": 204.81,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "start": 204.81,
+      "end": 211.19,
+      "text": "mostly robust for arbitrary context length we increase the context length toward up to 1024",
+      "words": [
+        {
+          "w": " mostly",
+          "start": 204.81,
+          "end": 205.39,
+          "p": 1.0
+        },
+        {
+          "w": " robust",
+          "start": 205.39,
+          "end": 205.81,
+          "p": 1.0
+        },
+        {
+          "w": " for",
+          "start": 205.81,
+          "end": 206.17,
+          "p": 1.0
+        },
+        {
+          "w": " arbitrary",
+          "start": 206.17,
+          "end": 206.63,
+          "p": 1.0
+        },
+        {
+          "w": " context",
+          "start": 206.63,
+          "end": 207.07,
+          "p": 0.991
+        },
+        {
+          "w": " length",
+          "start": 207.07,
+          "end": 207.39,
+          "p": 0.976
+        },
+        {
+          "w": " we",
+          "start": 207.39,
+          "end": 207.97,
+          "p": 0.996
+        },
+        {
+          "w": " increase",
+          "start": 207.97,
+          "end": 208.23,
+          "p": 0.993
+        },
+        {
+          "w": " the",
+          "start": 208.23,
+          "end": 208.45,
+          "p": 1.0
+        },
+        {
+          "w": " context",
+          "start": 208.45,
+          "end": 208.73,
+          "p": 0.982
+        },
+        {
+          "w": " length",
+          "start": 208.73,
+          "end": 209.01,
+          "p": 0.993
+        },
+        {
+          "w": " toward",
+          "start": 209.01,
+          "end": 209.37,
+          "p": 0.986
+        },
+        {
+          "w": " up",
+          "start": 209.37,
+          "end": 210.07,
+          "p": 1.0
+        },
+        {
+          "w": " to",
+          "start": 210.07,
+          "end": 210.25,
+          "p": 0.996
+        },
+        {
+          "w": " 1024",
+          "start": 210.25,
+          "end": 211.19,
+          "p": 0.971
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "start": 211.69,
+      "end": 218.13,
+      "text": "for to max out opt and gpt2 models and we saw here in the orange dotted line",
+      "words": [
+        {
+          "w": " for",
+          "start": 211.69,
+          "end": 212.01,
+          "p": 0.988
+        },
+        {
+          "w": " to",
+          "start": 212.01,
+          "end": 212.45,
+          "p": 1.0
+        },
+        {
+          "w": " max",
+          "start": 212.45,
+          "end": 212.77,
+          "p": 1.0
+        },
+        {
+          "w": " out",
+          "start": 212.77,
+          "end": 213.07,
+          "p": 1.0
+        },
+        {
+          "w": " opt",
+          "start": 213.07,
+          "end": 213.53,
+          "p": 0.993
+        },
+        {
+          "w": " and",
+          "start": 213.53,
+          "end": 213.93,
+          "p": 0.994
+        },
+        {
+          "w": " gpt2",
+          "start": 213.93,
+          "end": 214.51,
+          "p": 0.883
+        },
+        {
+          "w": " models",
+          "start": 214.51,
+          "end": 214.85,
+          "p": 0.996
+        },
+        {
+          "w": " and",
+          "start": 214.85,
+          "end": 215.53,
+          "p": 1.0
+        },
+        {
+          "w": " we",
+          "start": 215.53,
+          "end": 215.69,
+          "p": 1.0
+        },
+        {
+          "w": " saw",
+          "start": 215.69,
+          "end": 215.95,
+          "p": 1.0
+        },
+        {
+          "w": " here",
+          "start": 215.95,
+          "end": 216.47,
+          "p": 1.0
+        },
+        {
+          "w": " in",
+          "start": 216.47,
+          "end": 216.77,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 216.77,
+          "end": 216.91,
+          "p": 1.0
+        },
+        {
+          "w": " orange",
+          "start": 216.91,
+          "end": 217.25,
+          "p": 0.996
+        },
+        {
+          "w": " dotted",
+          "start": 217.25,
+          "end": 217.71,
+          "p": 0.538
+        },
+        {
+          "w": " line",
+          "start": 217.71,
+          "end": 218.13,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "start": 218.13,
+      "end": 223.73,
+      "text": "the mpp judgments are relatively stable now what happens when we choose",
+      "words": [
+        {
+          "w": " the",
+          "start": 218.13,
+          "end": 218.79,
+          "p": 0.999
+        },
+        {
+          "w": " mpp",
+          "start": 218.79,
+          "end": 219.15,
+          "p": 0.998
+        },
+        {
+          "w": " judgments",
+          "start": 219.15,
+          "end": 219.45,
+          "p": 0.979
+        },
+        {
+          "w": " are",
+          "start": 219.45,
+          "end": 219.81,
+          "p": 1.0
+        },
+        {
+          "w": " relatively",
+          "start": 219.81,
+          "end": 220.09,
+          "p": 0.998
+        },
+        {
+          "w": " stable",
+          "start": 220.09,
+          "end": 220.61,
+          "p": 0.991
+        },
+        {
+          "w": " now",
+          "start": 220.61,
+          "end": 222.57,
+          "p": 0.982
+        },
+        {
+          "w": " what",
+          "start": 222.57,
+          "end": 222.83,
+          "p": 1.0
+        },
+        {
+          "w": " happens",
+          "start": 222.83,
+          "end": 223.15,
+          "p": 0.999
+        },
+        {
+          "w": " when",
+          "start": 223.15,
+          "end": 223.37,
+          "p": 0.999
+        },
+        {
+          "w": " we",
+          "start": 223.37,
+          "end": 223.47,
+          "p": 1.0
+        },
+        {
+          "w": " choose",
+          "start": 223.47,
+          "end": 223.73,
+          "p": 0.995
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "start": 223.81,
+      "end": 229.81,
+      "text": "sentences from the same data set so here we are choosing or creating sentences from acceptable",
+      "words": [
+        {
+          "w": " sentences",
+          "start": 223.81,
+          "end": 224.19,
+          "p": 0.959
+        },
+        {
+          "w": " from",
+          "start": 224.19,
+          "end": 224.65,
+          "p": 0.997
+        },
+        {
+          "w": " the",
+          "start": 224.65,
+          "end": 224.81,
+          "p": 0.998
+        },
+        {
+          "w": " same",
+          "start": 224.81,
+          "end": 225.05,
+          "p": 0.999
+        },
+        {
+          "w": " data",
+          "start": 225.05,
+          "end": 225.27,
+          "p": 0.346
+        },
+        {
+          "w": " set",
+          "start": 225.27,
+          "end": 225.53,
+          "p": 0.996
+        },
+        {
+          "w": " so",
+          "start": 225.53,
+          "end": 225.81,
+          "p": 0.351
+        },
+        {
+          "w": " here",
+          "start": 225.81,
+          "end": 226.59,
+          "p": 0.998
+        },
+        {
+          "w": " we",
+          "start": 226.59,
+          "end": 226.93,
+          "p": 0.997
+        },
+        {
+          "w": " are",
+          "start": 226.93,
+          "end": 227.03,
+          "p": 0.997
+        },
+        {
+          "w": " choosing",
+          "start": 227.03,
+          "end": 227.33,
+          "p": 0.997
+        },
+        {
+          "w": " or",
+          "start": 227.33,
+          "end": 227.77,
+          "p": 0.977
+        },
+        {
+          "w": " creating",
+          "start": 227.77,
+          "end": 228.11,
+          "p": 1.0
+        },
+        {
+          "w": " sentences",
+          "start": 228.11,
+          "end": 228.75,
+          "p": 1.0
+        },
+        {
+          "w": " from",
+          "start": 228.75,
+          "end": 229.23,
+          "p": 1.0
+        },
+        {
+          "w": " acceptable",
+          "start": 229.23,
+          "end": 229.81,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "start": 229.81,
+      "end": 235.99,
+      "text": "and unacceptable uh domains from the same blimp or syntax gym data set and there we see that the",
+      "words": [
+        {
+          "w": " and",
+          "start": 229.81,
+          "end": 230.25,
+          "p": 1.0
+        },
+        {
+          "w": " unacceptable",
+          "start": 230.25,
+          "end": 230.61,
+          "p": 1.0
+        },
+        {
+          "w": " uh",
+          "start": 230.61,
+          "end": 231.33,
+          "p": 0.236
+        },
+        {
+          "w": " domains",
+          "start": 231.33,
+          "end": 231.95,
+          "p": 0.999
+        },
+        {
+          "w": " from",
+          "start": 231.95,
+          "end": 232.39,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 232.39,
+          "end": 232.55,
+          "p": 1.0
+        },
+        {
+          "w": " same",
+          "start": 232.55,
+          "end": 232.79,
+          "p": 0.999
+        },
+        {
+          "w": " blimp",
+          "start": 232.79,
+          "end": 233.15,
+          "p": 0.894
+        },
+        {
+          "w": " or",
+          "start": 233.15,
+          "end": 233.31,
+          "p": 0.984
+        },
+        {
+          "w": " syntax",
+          "start": 233.31,
+          "end": 233.61,
+          "p": 0.987
+        },
+        {
+          "w": " gym",
+          "start": 233.61,
+          "end": 233.87,
+          "p": 0.351
+        },
+        {
+          "w": " data",
+          "start": 233.87,
+          "end": 234.07,
+          "p": 0.906
+        },
+        {
+          "w": " set",
+          "start": 234.07,
+          "end": 234.35,
+          "p": 1.0
+        },
+        {
+          "w": " and",
+          "start": 234.35,
+          "end": 234.89,
+          "p": 0.999
+        },
+        {
+          "w": " there",
+          "start": 234.89,
+          "end": 235.13,
+          "p": 0.861
+        },
+        {
+          "w": " we",
+          "start": 235.13,
+          "end": 235.31,
+          "p": 1.0
+        },
+        {
+          "w": " see",
+          "start": 235.31,
+          "end": 235.55,
+          "p": 1.0
+        },
+        {
+          "w": " that",
+          "start": 235.55,
+          "end": 235.77,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 235.77,
+          "end": 235.99,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "start": 235.99,
+      "end": 242.47,
+      "text": "mpp judgments either increase or decrease significantly when you add either acceptable",
+      "words": [
+        {
+          "w": " mpp",
+          "start": 235.99,
+          "end": 236.59,
+          "p": 0.949
+        },
+        {
+          "w": " judgments",
+          "start": 236.59,
+          "end": 236.91,
+          "p": 0.992
+        },
+        {
+          "w": " either",
+          "start": 236.91,
+          "end": 237.49,
+          "p": 1.0
+        },
+        {
+          "w": " increase",
+          "start": 237.49,
+          "end": 238.01,
+          "p": 0.999
+        },
+        {
+          "w": " or",
+          "start": 238.01,
+          "end": 238.59,
+          "p": 1.0
+        },
+        {
+          "w": " decrease",
+          "start": 238.59,
+          "end": 238.93,
+          "p": 0.999
+        },
+        {
+          "w": " significantly",
+          "start": 238.93,
+          "end": 239.47,
+          "p": 1.0
+        },
+        {
+          "w": " when",
+          "start": 239.47,
+          "end": 240.31,
+          "p": 1.0
+        },
+        {
+          "w": " you",
+          "start": 240.31,
+          "end": 240.49,
+          "p": 1.0
+        },
+        {
+          "w": " add",
+          "start": 240.49,
+          "end": 240.93,
+          "p": 1.0
+        },
+        {
+          "w": " either",
+          "start": 240.93,
+          "end": 241.71,
+          "p": 0.658
+        },
+        {
+          "w": " acceptable",
+          "start": 241.71,
+          "end": 242.47,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "start": 242.47,
+      "end": 250.63,
+      "text": "prefixes or unacceptable prefixes but when we match the structure that is when we choose the",
+      "words": [
+        {
+          "w": " prefixes",
+          "start": 242.47,
+          "end": 243.07,
+          "p": 0.999
+        },
+        {
+          "w": " or",
+          "start": 243.07,
+          "end": 243.51,
+          "p": 1.0
+        },
+        {
+          "w": " unacceptable",
+          "start": 243.51,
+          "end": 243.91,
+          "p": 0.999
+        },
+        {
+          "w": " prefixes",
+          "start": 243.91,
+          "end": 244.69,
+          "p": 0.997
+        },
+        {
+          "w": " but",
+          "start": 244.69,
+          "end": 245.61,
+          "p": 0.99
+        },
+        {
+          "w": " when",
+          "start": 247.21,
+          "end": 247.77,
+          "p": 1.0
+        },
+        {
+          "w": " we",
+          "start": 247.77,
+          "end": 248.01,
+          "p": 1.0
+        },
+        {
+          "w": " match",
+          "start": 248.01,
+          "end": 248.41,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 248.41,
+          "end": 248.65,
+          "p": 1.0
+        },
+        {
+          "w": " structure",
+          "start": 248.65,
+          "end": 249.05,
+          "p": 1.0
+        },
+        {
+          "w": " that",
+          "start": 249.05,
+          "end": 249.43,
+          "p": 0.997
+        },
+        {
+          "w": " is",
+          "start": 249.43,
+          "end": 249.59,
+          "p": 1.0
+        },
+        {
+          "w": " when",
+          "start": 249.59,
+          "end": 249.73,
+          "p": 1.0
+        },
+        {
+          "w": " we",
+          "start": 249.73,
+          "end": 249.95,
+          "p": 1.0
+        },
+        {
+          "w": " choose",
+          "start": 249.95,
+          "end": 250.31,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 250.31,
+          "end": 250.63,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "start": 250.63,
+      "end": 255.25,
+      "text": "sentences from the same phenomena in blame per syntax gym we see",
+      "words": [
+        {
+          "w": " sentences",
+          "start": 250.63,
+          "end": 251.05,
+          "p": 0.997
+        },
+        {
+          "w": " from",
+          "start": 251.05,
+          "end": 251.83,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 251.83,
+          "end": 251.97,
+          "p": 1.0
+        },
+        {
+          "w": " same",
+          "start": 251.97,
+          "end": 252.25,
+          "p": 1.0
+        },
+        {
+          "w": " phenomena",
+          "start": 252.25,
+          "end": 252.75,
+          "p": 0.907
+        },
+        {
+          "w": " in",
+          "start": 252.75,
+          "end": 253.23,
+          "p": 0.999
+        },
+        {
+          "w": " blame",
+          "start": 253.23,
+          "end": 253.53,
+          "p": 0.777
+        },
+        {
+          "w": " per",
+          "start": 253.53,
+          "end": 253.71,
+          "p": 0.335
+        },
+        {
+          "w": " syntax",
+          "start": 253.71,
+          "end": 253.99,
+          "p": 0.967
+        },
+        {
+          "w": " gym",
+          "start": 253.99,
+          "end": 254.39,
+          "p": 0.907
+        },
+        {
+          "w": " we",
+          "start": 254.39,
+          "end": 254.99,
+          "p": 0.999
+        },
+        {
+          "w": " see",
+          "start": 254.99,
+          "end": 255.25,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "start": 255.41,
+      "end": 261.57,
+      "text": "a massive increase or a massive decrease in of the mpp uh judgment for the model",
+      "words": [
+        {
+          "w": " a",
+          "start": 255.41,
+          "end": 255.51,
+          "p": 0.789
+        },
+        {
+          "w": " massive",
+          "start": 255.51,
+          "end": 256.05,
+          "p": 0.998
+        },
+        {
+          "w": " increase",
+          "start": 256.05,
+          "end": 256.65,
+          "p": 0.951
+        },
+        {
+          "w": " or",
+          "start": 256.65,
+          "end": 257.07,
+          "p": 0.965
+        },
+        {
+          "w": " a",
+          "start": 257.07,
+          "end": 257.19,
+          "p": 0.994
+        },
+        {
+          "w": " massive",
+          "start": 257.19,
+          "end": 257.55,
+          "p": 1.0
+        },
+        {
+          "w": " decrease",
+          "start": 257.55,
+          "end": 257.97,
+          "p": 0.998
+        },
+        {
+          "w": " in",
+          "start": 257.97,
+          "end": 258.65,
+          "p": 0.696
+        },
+        {
+          "w": " of",
+          "start": 258.65,
+          "end": 259.07,
+          "p": 0.856
+        },
+        {
+          "w": " the",
+          "start": 259.07,
+          "end": 259.27,
+          "p": 0.999
+        },
+        {
+          "w": " mpp",
+          "start": 259.27,
+          "end": 259.63,
+          "p": 0.565
+        },
+        {
+          "w": " uh",
+          "start": 259.63,
+          "end": 260.19,
+          "p": 0.232
+        },
+        {
+          "w": " judgment",
+          "start": 260.19,
+          "end": 260.81,
+          "p": 0.998
+        },
+        {
+          "w": " for",
+          "start": 260.81,
+          "end": 261.15,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 261.15,
+          "end": 261.33,
+          "p": 1.0
+        },
+        {
+          "w": " model",
+          "start": 261.33,
+          "end": 261.57,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "start": 262.07,
+      "end": 269.35,
+      "text": "depending on whether the chosen prefix is acceptable or unacceptable now this and this is",
+      "words": [
+        {
+          "w": " depending",
+          "start": 262.07,
+          "end": 262.41,
+          "p": 0.995
+        },
+        {
+          "w": " on",
+          "start": 262.41,
+          "end": 262.83,
+          "p": 1.0
+        },
+        {
+          "w": " whether",
+          "start": 262.83,
+          "end": 263.31,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 263.31,
+          "end": 263.65,
+          "p": 1.0
+        },
+        {
+          "w": " chosen",
+          "start": 263.65,
+          "end": 263.91,
+          "p": 1.0
+        },
+        {
+          "w": " prefix",
+          "start": 263.91,
+          "end": 264.33,
+          "p": 1.0
+        },
+        {
+          "w": " is",
+          "start": 264.33,
+          "end": 264.63,
+          "p": 1.0
+        },
+        {
+          "w": " acceptable",
+          "start": 264.63,
+          "end": 265.05,
+          "p": 1.0
+        },
+        {
+          "w": " or",
+          "start": 265.05,
+          "end": 265.57,
+          "p": 1.0
+        },
+        {
+          "w": " unacceptable",
+          "start": 265.57,
+          "end": 265.97,
+          "p": 0.999
+        },
+        {
+          "w": " now",
+          "start": 265.97,
+          "end": 266.99,
+          "p": 0.968
+        },
+        {
+          "w": " this",
+          "start": 266.99,
+          "end": 267.53,
+          "p": 0.999
+        },
+        {
+          "w": " and",
+          "start": 267.53,
+          "end": 268.65,
+          "p": 0.806
+        },
+        {
+          "w": " this",
+          "start": 268.65,
+          "end": 269.11,
+          "p": 1.0
+        },
+        {
+          "w": " is",
+          "start": 269.11,
+          "end": 269.35,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "start": 269.35,
+      "end": 275.27,
+      "text": "very large like this effect increases throughout the context length and this would probably affect",
+      "words": [
+        {
+          "w": " very",
+          "start": 269.35,
+          "end": 269.77,
+          "p": 1.0
+        },
+        {
+          "w": " large",
+          "start": 269.77,
+          "end": 270.13,
+          "p": 1.0
+        },
+        {
+          "w": " like",
+          "start": 270.13,
+          "end": 270.41,
+          "p": 0.999
+        },
+        {
+          "w": " this",
+          "start": 270.41,
+          "end": 270.61,
+          "p": 1.0
+        },
+        {
+          "w": " effect",
+          "start": 270.61,
+          "end": 270.85,
+          "p": 0.998
+        },
+        {
+          "w": " increases",
+          "start": 270.85,
+          "end": 271.87,
+          "p": 1.0
+        },
+        {
+          "w": " throughout",
+          "start": 271.87,
+          "end": 272.43,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 272.43,
+          "end": 272.73,
+          "p": 1.0
+        },
+        {
+          "w": " context",
+          "start": 272.73,
+          "end": 272.99,
+          "p": 0.959
+        },
+        {
+          "w": " length",
+          "start": 272.99,
+          "end": 273.29,
+          "p": 0.712
+        },
+        {
+          "w": " and",
+          "start": 273.29,
+          "end": 273.87,
+          "p": 1.0
+        },
+        {
+          "w": " this",
+          "start": 273.87,
+          "end": 274.09,
+          "p": 1.0
+        },
+        {
+          "w": " would",
+          "start": 274.09,
+          "end": 274.27,
+          "p": 1.0
+        },
+        {
+          "w": " probably",
+          "start": 274.27,
+          "end": 274.75,
+          "p": 1.0
+        },
+        {
+          "w": " affect",
+          "start": 274.75,
+          "end": 275.27,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "start": 275.27,
+      "end": 282.57,
+      "text": "like newer language models which has large context window so why does the match prefix",
+      "words": [
+        {
+          "w": " like",
+          "start": 275.27,
+          "end": 275.93,
+          "p": 1.0
+        },
+        {
+          "w": " newer",
+          "start": 275.93,
+          "end": 276.21,
+          "p": 0.999
+        },
+        {
+          "w": " language",
+          "start": 276.21,
+          "end": 276.53,
+          "p": 1.0
+        },
+        {
+          "w": " models",
+          "start": 276.53,
+          "end": 276.93,
+          "p": 0.999
+        },
+        {
+          "w": " which",
+          "start": 276.93,
+          "end": 277.31,
+          "p": 1.0
+        },
+        {
+          "w": " has",
+          "start": 277.31,
+          "end": 277.55,
+          "p": 1.0
+        },
+        {
+          "w": " large",
+          "start": 277.55,
+          "end": 278.23,
+          "p": 0.998
+        },
+        {
+          "w": " context",
+          "start": 278.23,
+          "end": 278.59,
+          "p": 0.997
+        },
+        {
+          "w": " window",
+          "start": 278.59,
+          "end": 278.93,
+          "p": 0.991
+        },
+        {
+          "w": " so",
+          "start": 278.93,
+          "end": 279.95,
+          "p": 0.996
+        },
+        {
+          "w": " why",
+          "start": 281.23,
+          "end": 281.63,
+          "p": 1.0
+        },
+        {
+          "w": " does",
+          "start": 281.63,
+          "end": 281.83,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 281.83,
+          "end": 282.03,
+          "p": 1.0
+        },
+        {
+          "w": " match",
+          "start": 282.03,
+          "end": 282.23,
+          "p": 0.96
+        },
+        {
+          "w": " prefix",
+          "start": 282.23,
+          "end": 282.57,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "start": 282.57,
+      "end": 286.37,
+      "text": "affect the language model judgment so much so we did a series of analysis",
+      "words": [
+        {
+          "w": " affect",
+          "start": 282.57,
+          "end": 283.05,
+          "p": 0.997
+        },
+        {
+          "w": " the",
+          "start": 283.05,
+          "end": 283.33,
+          "p": 1.0
+        },
+        {
+          "w": " language",
+          "start": 283.33,
+          "end": 283.59,
+          "p": 1.0
+        },
+        {
+          "w": " model",
+          "start": 283.59,
+          "end": 283.83,
+          "p": 0.997
+        },
+        {
+          "w": " judgment",
+          "start": 283.83,
+          "end": 284.13,
+          "p": 0.986
+        },
+        {
+          "w": " so",
+          "start": 284.13,
+          "end": 284.45,
+          "p": 1.0
+        },
+        {
+          "w": " much",
+          "start": 284.45,
+          "end": 284.73,
+          "p": 1.0
+        },
+        {
+          "w": " so",
+          "start": 284.73,
+          "end": 285.27,
+          "p": 0.994
+        },
+        {
+          "w": " we",
+          "start": 285.27,
+          "end": 285.35,
+          "p": 0.976
+        },
+        {
+          "w": " did",
+          "start": 285.35,
+          "end": 285.47,
+          "p": 0.998
+        },
+        {
+          "w": " a",
+          "start": 285.47,
+          "end": 285.65,
+          "p": 1.0
+        },
+        {
+          "w": " series",
+          "start": 285.65,
+          "end": 285.85,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 285.85,
+          "end": 286.07,
+          "p": 1.0
+        },
+        {
+          "w": " analysis",
+          "start": 286.07,
+          "end": 286.37,
+          "p": 0.933
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "start": 286.69,
+      "end": 292.25,
+      "text": "where we tried to like perturb the input sentence by trying to preserve the relevant structure",
+      "words": [
+        {
+          "w": " where",
+          "start": 286.69,
+          "end": 286.91,
+          "p": 0.982
+        },
+        {
+          "w": " we",
+          "start": 286.91,
+          "end": 287.05,
+          "p": 0.998
+        },
+        {
+          "w": " tried",
+          "start": 287.05,
+          "end": 287.33,
+          "p": 0.712
+        },
+        {
+          "w": " to",
+          "start": 287.33,
+          "end": 287.51,
+          "p": 0.998
+        },
+        {
+          "w": " like",
+          "start": 287.51,
+          "end": 287.65,
+          "p": 0.581
+        },
+        {
+          "w": " perturb",
+          "start": 287.65,
+          "end": 287.95,
+          "p": 0.381
+        },
+        {
+          "w": " the",
+          "start": 287.95,
+          "end": 288.31,
+          "p": 0.996
+        },
+        {
+          "w": " input",
+          "start": 288.31,
+          "end": 289.09,
+          "p": 0.995
+        },
+        {
+          "w": " sentence",
+          "start": 289.09,
+          "end": 289.49,
+          "p": 0.997
+        },
+        {
+          "w": " by",
+          "start": 289.49,
+          "end": 289.97,
+          "p": 0.985
+        },
+        {
+          "w": " trying",
+          "start": 289.97,
+          "end": 290.75,
+          "p": 0.993
+        },
+        {
+          "w": " to",
+          "start": 290.75,
+          "end": 291.01,
+          "p": 0.999
+        },
+        {
+          "w": " preserve",
+          "start": 291.01,
+          "end": 291.31,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 291.31,
+          "end": 291.63,
+          "p": 0.999
+        },
+        {
+          "w": " relevant",
+          "start": 291.63,
+          "end": 291.81,
+          "p": 0.994
+        },
+        {
+          "w": " structure",
+          "start": 291.81,
+          "end": 292.25,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "start": 292.73,
+      "end": 299.29,
+      "text": "but adding uh like noise to the input and after doing like several of these perturbations",
+      "words": [
+        {
+          "w": " but",
+          "start": 292.73,
+          "end": 293.05,
+          "p": 0.359
+        },
+        {
+          "w": " adding",
+          "start": 293.05,
+          "end": 293.55,
+          "p": 0.996
+        },
+        {
+          "w": " uh",
+          "start": 293.55,
+          "end": 294.27,
+          "p": 0.127
+        },
+        {
+          "w": " like",
+          "start": 294.27,
+          "end": 295.03,
+          "p": 0.994
+        },
+        {
+          "w": " noise",
+          "start": 295.03,
+          "end": 295.43,
+          "p": 0.999
+        },
+        {
+          "w": " to",
+          "start": 295.43,
+          "end": 295.71,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 295.71,
+          "end": 295.81,
+          "p": 0.999
+        },
+        {
+          "w": " input",
+          "start": 295.81,
+          "end": 296.21,
+          "p": 1.0
+        },
+        {
+          "w": " and",
+          "start": 296.21,
+          "end": 296.91,
+          "p": 0.947
+        },
+        {
+          "w": " after",
+          "start": 296.91,
+          "end": 297.49,
+          "p": 0.999
+        },
+        {
+          "w": " doing",
+          "start": 297.49,
+          "end": 297.83,
+          "p": 1.0
+        },
+        {
+          "w": " like",
+          "start": 297.83,
+          "end": 298.03,
+          "p": 0.998
+        },
+        {
+          "w": " several",
+          "start": 298.03,
+          "end": 298.33,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 298.33,
+          "end": 298.51,
+          "p": 1.0
+        },
+        {
+          "w": " these",
+          "start": 298.51,
+          "end": 298.71,
+          "p": 0.999
+        },
+        {
+          "w": " perturbations",
+          "start": 298.71,
+          "end": 299.29,
+          "p": 0.997
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "start": 299.61,
+      "end": 306.55,
+      "text": "we find that none of these noises are actually making the model uh like change it course",
+      "words": [
+        {
+          "w": " we",
+          "start": 299.61,
+          "end": 299.93,
+          "p": 0.967
+        },
+        {
+          "w": " find",
+          "start": 299.93,
+          "end": 300.23,
+          "p": 1.0
+        },
+        {
+          "w": " that",
+          "start": 300.23,
+          "end": 300.57,
+          "p": 1.0
+        },
+        {
+          "w": " none",
+          "start": 300.57,
+          "end": 301.05,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 301.05,
+          "end": 301.21,
+          "p": 1.0
+        },
+        {
+          "w": " these",
+          "start": 301.21,
+          "end": 301.49,
+          "p": 1.0
+        },
+        {
+          "w": " noises",
+          "start": 301.49,
+          "end": 302.17,
+          "p": 0.999
+        },
+        {
+          "w": " are",
+          "start": 302.17,
+          "end": 302.55,
+          "p": 1.0
+        },
+        {
+          "w": " actually",
+          "start": 302.55,
+          "end": 302.91,
+          "p": 1.0
+        },
+        {
+          "w": " making",
+          "start": 302.91,
+          "end": 303.65,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 303.65,
+          "end": 303.91,
+          "p": 1.0
+        },
+        {
+          "w": " model",
+          "start": 303.91,
+          "end": 304.21,
+          "p": 0.999
+        },
+        {
+          "w": " uh",
+          "start": 304.21,
+          "end": 305.03,
+          "p": 0.937
+        },
+        {
+          "w": " like",
+          "start": 305.03,
+          "end": 305.69,
+          "p": 0.999
+        },
+        {
+          "w": " change",
+          "start": 305.69,
+          "end": 306.03,
+          "p": 0.997
+        },
+        {
+          "w": " it",
+          "start": 306.03,
+          "end": 306.23,
+          "p": 0.693
+        },
+        {
+          "w": " course",
+          "start": 306.23,
+          "end": 306.55,
+          "p": 0.974
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "start": 306.55,
+      "end": 309.67,
+      "text": "in terms of how it shows us the mpp judgment trend",
+      "words": [
+        {
+          "w": " in",
+          "start": 306.55,
+          "end": 307.21,
+          "p": 0.999
+        },
+        {
+          "w": " terms",
+          "start": 307.21,
+          "end": 307.39,
+          "p": 1.0
+        },
+        {
+          "w": " of",
+          "start": 307.39,
+          "end": 307.57,
+          "p": 1.0
+        },
+        {
+          "w": " how",
+          "start": 307.57,
+          "end": 307.79,
+          "p": 1.0
+        },
+        {
+          "w": " it",
+          "start": 307.79,
+          "end": 308.03,
+          "p": 1.0
+        },
+        {
+          "w": " shows",
+          "start": 308.03,
+          "end": 308.29,
+          "p": 1.0
+        },
+        {
+          "w": " us",
+          "start": 308.29,
+          "end": 308.55,
+          "p": 0.996
+        },
+        {
+          "w": " the",
+          "start": 308.55,
+          "end": 308.71,
+          "p": 0.987
+        },
+        {
+          "w": " mpp",
+          "start": 308.71,
+          "end": 308.95,
+          "p": 0.832
+        },
+        {
+          "w": " judgment",
+          "start": 308.95,
+          "end": 309.29,
+          "p": 0.761
+        },
+        {
+          "w": " trend",
+          "start": 309.29,
+          "end": 309.67,
+          "p": 0.9
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "start": 310.59,
+      "end": 316.27,
+      "text": "basically we find that the models are sensitive to the perturbs and sentences in similar ways",
+      "words": [
+        {
+          "w": " basically",
+          "start": 310.59,
+          "end": 311.23,
+          "p": 0.98
+        },
+        {
+          "w": " we",
+          "start": 311.23,
+          "end": 311.59,
+          "p": 0.999
+        },
+        {
+          "w": " find",
+          "start": 311.59,
+          "end": 311.87,
+          "p": 1.0
+        },
+        {
+          "w": " that",
+          "start": 311.87,
+          "end": 312.01,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 312.01,
+          "end": 312.13,
+          "p": 1.0
+        },
+        {
+          "w": " models",
+          "start": 312.13,
+          "end": 312.45,
+          "p": 0.997
+        },
+        {
+          "w": " are",
+          "start": 312.45,
+          "end": 312.77,
+          "p": 1.0
+        },
+        {
+          "w": " sensitive",
+          "start": 312.77,
+          "end": 313.53,
+          "p": 1.0
+        },
+        {
+          "w": " to",
+          "start": 313.53,
+          "end": 313.87,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 313.87,
+          "end": 314.13,
+          "p": 1.0
+        },
+        {
+          "w": " perturbs",
+          "start": 314.13,
+          "end": 314.47,
+          "p": 0.801
+        },
+        {
+          "w": " and",
+          "start": 314.47,
+          "end": 314.65,
+          "p": 0.981
+        },
+        {
+          "w": " sentences",
+          "start": 314.65,
+          "end": 315.27,
+          "p": 0.997
+        },
+        {
+          "w": " in",
+          "start": 315.27,
+          "end": 315.63,
+          "p": 0.919
+        },
+        {
+          "w": " similar",
+          "start": 315.63,
+          "end": 315.97,
+          "p": 1.0
+        },
+        {
+          "w": " ways",
+          "start": 315.97,
+          "end": 316.27,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "start": 316.69,
+      "end": 322.33,
+      "text": "that is when we put up the sentences in the acceptable domain we see similar increase in",
+      "words": [
+        {
+          "w": " that",
+          "start": 316.69,
+          "end": 316.83,
+          "p": 0.15
+        },
+        {
+          "w": " is",
+          "start": 316.83,
+          "end": 316.99,
+          "p": 0.993
+        },
+        {
+          "w": " when",
+          "start": 316.99,
+          "end": 317.25,
+          "p": 0.525
+        },
+        {
+          "w": " we",
+          "start": 317.25,
+          "end": 317.45,
+          "p": 0.982
+        },
+        {
+          "w": " put",
+          "start": 317.45,
+          "end": 317.61,
+          "p": 0.742
+        },
+        {
+          "w": " up",
+          "start": 317.61,
+          "end": 317.79,
+          "p": 0.967
+        },
+        {
+          "w": " the",
+          "start": 317.79,
+          "end": 317.93,
+          "p": 0.992
+        },
+        {
+          "w": " sentences",
+          "start": 317.93,
+          "end": 318.29,
+          "p": 0.979
+        },
+        {
+          "w": " in",
+          "start": 318.29,
+          "end": 318.93,
+          "p": 0.994
+        },
+        {
+          "w": " the",
+          "start": 318.93,
+          "end": 319.05,
+          "p": 0.998
+        },
+        {
+          "w": " acceptable",
+          "start": 319.05,
+          "end": 319.45,
+          "p": 0.987
+        },
+        {
+          "w": " domain",
+          "start": 319.45,
+          "end": 319.91,
+          "p": 0.998
+        },
+        {
+          "w": " we",
+          "start": 319.91,
+          "end": 320.51,
+          "p": 0.11
+        },
+        {
+          "w": " see",
+          "start": 320.51,
+          "end": 320.79,
+          "p": 0.996
+        },
+        {
+          "w": " similar",
+          "start": 320.79,
+          "end": 321.47,
+          "p": 0.945
+        },
+        {
+          "w": " increase",
+          "start": 321.47,
+          "end": 321.89,
+          "p": 0.993
+        },
+        {
+          "w": " in",
+          "start": 321.89,
+          "end": 322.33,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "start": 322.33,
+      "end": 328.01,
+      "text": "all the perturbations and when we put up the sentences in the unacceptable domain we see",
+      "words": [
+        {
+          "w": " all",
+          "start": 322.33,
+          "end": 322.53,
+          "p": 0.998
+        },
+        {
+          "w": " the",
+          "start": 322.53,
+          "end": 322.71,
+          "p": 0.996
+        },
+        {
+          "w": " perturbations",
+          "start": 322.71,
+          "end": 323.27,
+          "p": 0.989
+        },
+        {
+          "w": " and",
+          "start": 323.27,
+          "end": 323.89,
+          "p": 0.594
+        },
+        {
+          "w": " when",
+          "start": 323.89,
+          "end": 324.09,
+          "p": 0.992
+        },
+        {
+          "w": " we",
+          "start": 324.09,
+          "end": 324.37,
+          "p": 0.998
+        },
+        {
+          "w": " put",
+          "start": 324.37,
+          "end": 324.85,
+          "p": 0.98
+        },
+        {
+          "w": " up",
+          "start": 324.85,
+          "end": 325.07,
+          "p": 0.984
+        },
+        {
+          "w": " the",
+          "start": 325.07,
+          "end": 325.39,
+          "p": 0.993
+        },
+        {
+          "w": " sentences",
+          "start": 325.39,
+          "end": 325.77,
+          "p": 0.993
+        },
+        {
+          "w": " in",
+          "start": 325.77,
+          "end": 326.13,
+          "p": 0.995
+        },
+        {
+          "w": " the",
+          "start": 326.13,
+          "end": 326.25,
+          "p": 0.977
+        },
+        {
+          "w": " unacceptable",
+          "start": 326.25,
+          "end": 326.59,
+          "p": 0.903
+        },
+        {
+          "w": " domain",
+          "start": 326.59,
+          "end": 327.07,
+          "p": 0.992
+        },
+        {
+          "w": " we",
+          "start": 327.07,
+          "end": 327.79,
+          "p": 0.744
+        },
+        {
+          "w": " see",
+          "start": 327.79,
+          "end": 328.01,
+          "p": 0.998
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "start": 328.01,
+      "end": 334.87,
+      "text": "decrease in mpp judgments in similar fashion so the key takeaways of our work is that language",
+      "words": [
+        {
+          "w": " decrease",
+          "start": 328.01,
+          "end": 328.39,
+          "p": 0.95
+        },
+        {
+          "w": " in",
+          "start": 328.39,
+          "end": 328.65,
+          "p": 0.995
+        },
+        {
+          "w": " mpp",
+          "start": 328.65,
+          "end": 328.99,
+          "p": 0.506
+        },
+        {
+          "w": " judgments",
+          "start": 328.99,
+          "end": 329.29,
+          "p": 0.909
+        },
+        {
+          "w": " in",
+          "start": 329.29,
+          "end": 329.85,
+          "p": 0.998
+        },
+        {
+          "w": " similar",
+          "start": 329.85,
+          "end": 330.17,
+          "p": 0.996
+        },
+        {
+          "w": " fashion",
+          "start": 330.17,
+          "end": 330.57,
+          "p": 0.998
+        },
+        {
+          "w": " so",
+          "start": 330.57,
+          "end": 332.07,
+          "p": 0.853
+        },
+        {
+          "w": " the",
+          "start": 332.07,
+          "end": 332.71,
+          "p": 0.996
+        },
+        {
+          "w": " key",
+          "start": 332.71,
+          "end": 332.95,
+          "p": 1.0
+        },
+        {
+          "w": " takeaways",
+          "start": 332.95,
+          "end": 333.37,
+          "p": 0.999
+        },
+        {
+          "w": " of",
+          "start": 333.37,
+          "end": 333.61,
+          "p": 1.0
+        },
+        {
+          "w": " our",
+          "start": 333.61,
+          "end": 333.75,
+          "p": 1.0
+        },
+        {
+          "w": " work",
+          "start": 333.75,
+          "end": 334.09,
+          "p": 1.0
+        },
+        {
+          "w": " is",
+          "start": 334.09,
+          "end": 334.35,
+          "p": 0.999
+        },
+        {
+          "w": " that",
+          "start": 334.35,
+          "end": 334.53,
+          "p": 1.0
+        },
+        {
+          "w": " language",
+          "start": 334.53,
+          "end": 334.87,
+          "p": 0.999
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "start": 334.87,
+      "end": 340.17,
+      "text": "models are sensitive to latent syntactic and semantic features which are shared across the",
+      "words": [
+        {
+          "w": " models",
+          "start": 334.87,
+          "end": 335.17,
+          "p": 0.993
+        },
+        {
+          "w": " are",
+          "start": 335.17,
+          "end": 335.51,
+          "p": 1.0
+        },
+        {
+          "w": " sensitive",
+          "start": 335.51,
+          "end": 335.91,
+          "p": 1.0
+        },
+        {
+          "w": " to",
+          "start": 335.91,
+          "end": 336.37,
+          "p": 1.0
+        },
+        {
+          "w": " latent",
+          "start": 336.37,
+          "end": 337.11,
+          "p": 0.997
+        },
+        {
+          "w": " syntactic",
+          "start": 337.11,
+          "end": 337.87,
+          "p": 0.995
+        },
+        {
+          "w": " and",
+          "start": 337.87,
+          "end": 338.13,
+          "p": 1.0
+        },
+        {
+          "w": " semantic",
+          "start": 338.13,
+          "end": 338.43,
+          "p": 0.997
+        },
+        {
+          "w": " features",
+          "start": 338.43,
+          "end": 338.93,
+          "p": 1.0
+        },
+        {
+          "w": " which",
+          "start": 338.93,
+          "end": 339.21,
+          "p": 0.999
+        },
+        {
+          "w": " are",
+          "start": 339.21,
+          "end": 339.31,
+          "p": 1.0
+        },
+        {
+          "w": " shared",
+          "start": 339.31,
+          "end": 339.65,
+          "p": 1.0
+        },
+        {
+          "w": " across",
+          "start": 339.65,
+          "end": 339.91,
+          "p": 1.0
+        },
+        {
+          "w": " the",
+          "start": 339.91,
+          "end": 340.17,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "start": 340.17,
+      "end": 346.47,
+      "text": "sentences and the mpp evaluation that the way that we do it currently with short and single",
+      "words": [
+        {
+          "w": " sentences",
+          "start": 340.17,
+          "end": 340.49,
+          "p": 0.999
+        },
+        {
+          "w": " and",
+          "start": 340.49,
+          "end": 341.41,
+          "p": 0.999
+        },
+        {
+          "w": " the",
+          "start": 341.41,
+          "end": 341.89,
+          "p": 1.0
+        },
+        {
+          "w": " mpp",
+          "start": 341.89,
+          "end": 342.37,
+          "p": 0.989
+        },
+        {
+          "w": " evaluation",
+          "start": 342.37,
+          "end": 342.83,
+          "p": 0.998
+        },
+        {
+          "w": " that",
+          "start": 342.83,
+          "end": 343.59,
+          "p": 0.435
+        },
+        {
+          "w": " the",
+          "start": 343.59,
+          "end": 343.81,
+          "p": 1.0
+        },
+        {
+          "w": " way",
+          "start": 343.81,
+          "end": 344.01,
+          "p": 1.0
+        },
+        {
+          "w": " that",
+          "start": 344.01,
+          "end": 344.19,
+          "p": 1.0
+        },
+        {
+          "w": " we",
+          "start": 344.19,
+          "end": 344.37,
+          "p": 1.0
+        },
+        {
+          "w": " do",
+          "start": 344.37,
+          "end": 344.63,
+          "p": 1.0
+        },
+        {
+          "w": " it",
+          "start": 344.63,
+          "end": 344.81,
+          "p": 1.0
+        },
+        {
+          "w": " currently",
+          "start": 344.81,
+          "end": 345.19,
+          "p": 0.997
+        },
+        {
+          "w": " with",
+          "start": 345.19,
+          "end": 345.63,
+          "p": 0.999
+        },
+        {
+          "w": " short",
+          "start": 345.63,
+          "end": 345.97,
+          "p": 0.992
+        },
+        {
+          "w": " and",
+          "start": 345.97,
+          "end": 346.19,
+          "p": 0.999
+        },
+        {
+          "w": " single",
+          "start": 346.19,
+          "end": 346.47,
+          "p": 0.993
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "start": 346.69,
+      "end": 351.69,
+      "text": "sentence input may not fully capture the language model's abstract knowledge throughout the context",
+      "words": [
+        {
+          "w": " sentence",
+          "start": 346.69,
+          "end": 346.85,
+          "p": 0.065
+        },
+        {
+          "w": " input",
+          "start": 346.85,
+          "end": 347.15,
+          "p": 0.981
+        },
+        {
+          "w": " may",
+          "start": 347.15,
+          "end": 347.77,
+          "p": 0.859
+        },
+        {
+          "w": " not",
+          "start": 347.77,
+          "end": 347.95,
+          "p": 0.999
+        },
+        {
+          "w": " fully",
+          "start": 347.95,
+          "end": 348.21,
+          "p": 0.994
+        },
+        {
+          "w": " capture",
+          "start": 348.21,
+          "end": 348.73,
+          "p": 0.998
+        },
+        {
+          "w": " the",
+          "start": 348.73,
+          "end": 348.97,
+          "p": 0.989
+        },
+        {
+          "w": " language",
+          "start": 348.97,
+          "end": 349.25,
+          "p": 0.928
+        },
+        {
+          "w": " model's",
+          "start": 349.25,
+          "end": 349.75,
+          "p": 0.95
+        },
+        {
+          "w": " abstract",
+          "start": 349.75,
+          "end": 350.03,
+          "p": 0.998
+        },
+        {
+          "w": " knowledge",
+          "start": 350.03,
+          "end": 350.51,
+          "p": 0.999
+        },
+        {
+          "w": " throughout",
+          "start": 350.51,
+          "end": 351.13,
+          "p": 0.949
+        },
+        {
+          "w": " the",
+          "start": 351.13,
+          "end": 351.39,
+          "p": 0.991
+        },
+        {
+          "w": " context",
+          "start": 351.39,
+          "end": 351.69,
+          "p": 0.987
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "start": 351.69,
+      "end": 356.59,
+      "text": "window please read our paper for more details of our experiments thank you for listening",
+      "words": [
+        {
+          "w": " window",
+          "start": 351.69,
+          "end": 351.97,
+          "p": 0.994
+        },
+        {
+          "w": " please",
+          "start": 351.97,
+          "end": 352.93,
+          "p": 0.007
+        },
+        {
+          "w": " read",
+          "start": 352.93,
+          "end": 353.27,
+          "p": 0.995
+        },
+        {
+          "w": " our",
+          "start": 353.27,
+          "end": 353.43,
+          "p": 0.984
+        },
+        {
+          "w": " paper",
+          "start": 353.43,
+          "end": 353.77,
+          "p": 0.994
+        },
+        {
+          "w": " for",
+          "start": 353.77,
+          "end": 354.05,
+          "p": 0.996
+        },
+        {
+          "w": " more",
+          "start": 354.05,
+          "end": 354.25,
+          "p": 0.993
+        },
+        {
+          "w": " details",
+          "start": 354.25,
+          "end": 354.59,
+          "p": 0.992
+        },
+        {
+          "w": " of",
+          "start": 354.59,
+          "end": 354.83,
+          "p": 0.974
+        },
+        {
+          "w": " our",
+          "start": 354.83,
+          "end": 354.91,
+          "p": 0.986
+        },
+        {
+          "w": " experiments",
+          "start": 354.91,
+          "end": 355.43,
+          "p": 0.985
+        },
+        {
+          "w": " thank",
+          "start": 355.43,
+          "end": 356.07,
+          "p": 0.81
+        },
+        {
+          "w": " you",
+          "start": 356.07,
+          "end": 356.19,
+          "p": 0.999
+        },
+        {
+          "w": " for",
+          "start": 356.19,
+          "end": 356.31,
+          "p": 0.998
+        },
+        {
+          "w": " listening",
+          "start": 356.31,
+          "end": 356.59,
+          "p": 0.997
+        }
+      ]
+    }
+  ]
+}

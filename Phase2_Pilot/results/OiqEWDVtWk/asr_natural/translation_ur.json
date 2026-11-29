@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "stage": "translate",
+    "language": "Urdu",
+    "language_code": "urd_Arab",
+    "model": "facebook/nllb-200-distilled-600M",
+    "device": "cpu",
+    "config_hash": "e7c452e453",
+    "condition": "asr_natural",
+    "time": "2026-11-29 20:55:56"
+  },
+  "chunks": [
+    {
+      "index": 0,
+      "english_notes": "The paper is a joint work with Matteo Negri and Marco Turchi. The paper is a joint work with Matteo Negri and Marco Turchi.",
+      "translation": "یہ کاغذ میٹیو نیگری اور مارکو ٹورچی کے ساتھ مشترکہ کام ہے۔"
+    },
+    {
+      "index": 1,
+      "english_notes": "emitted if the attention is not concentrated, that is, its sum is below a certain threshold alpha towards the last lambda-space. And if the attention points to the speech frames, meaning that the received information is enough stable. For example, if we receive a speech chunk containing I'm going to talk about, and our model predicts the translation in German, and we will look at the cross-attention weights, we will see that the first two words points to the earliest received speech frames, while the last words points to the last received speech frames as lambda speech frames. This means that the first two words will emitted if the attention is not concentrated, that is, its sum is below a certain threshold alpha towards the last lambda-space.",
+      "translation": "اگر توجہ مرکوز نہیں ہے تو، یعنی اس کا مجموعہ آخری لامبا کی جگہ کی طرف ایک خاص حد الفا سے نیچے ہے. اور اگر توجہ تقریر کے فریم کی طرف اشارہ کرتی ہے تو، اس کا مطلب یہ ہے کہ موصول ہوئی معلومات کافی مستحکم ہے. مثال کے طور پر، اگر ہم ایک تقریر کا ٹکڑا حاصل کرتے ہیں جس میں میں بات کرنے جا رہا ہوں، اور ہمارے ماڈل نے جرمن میں ترجمہ کی پیش گوئی کی ہے، اور ہم کراس توجہ کے وزن کو دیکھیں گے، ہم دیکھیں گے کہ پہلے دو الفاظ سب سے پہلے موصول ہونے والے تقریر کے فریم کی طرف اشارہ کرتے ہیں، جبکہ آخری الفاظ آخری موصول ہونے والے تقریر کے فریم کی طرف اشارہ کرتے ہیں. اس کا مطلب یہ ہے کہ پہلے دو الفاظ اگر توجہ مرکوز نہیں ہے تو، اس کا مجموعہ آخری لامبا کی جگہ کی طرف اشارہ کرے گا."
+    },
+    {
+      "index": 2,
+      "english_notes": "We want our curves to be as high as possible on this plot, but also we want them to be shifted on the left. We compare with proper strategies that are also applied to offline models that are the weight-key strategy and the local agreement.",
+      "translation": "ہم چاہتے ہیں کہ ہمارے منحنی خطوط اس پلاٹ پر زیادہ سے زیادہ ممکن ہو، لیکن ہم بھی چاہتے ہیں کہ وہ بائیں طرف منتقل کیا جائے. ہم مناسب حکمت عملی کے ساتھ موازنہ کرتے ہیں جو بھی آف لائن ماڈل پر لاگو ہوتے ہیں جو وزن کی کلید کی حکمت عملی اور مقامی معاہدے ہیں."
+    },
+    {
+      "index": 3,
+      "english_notes": "We compare with the state-of-the-art architecture specifically tailored for simultaneous speech translation. These are all the results of the simultaneous speech translation strategy on German. And we see that it outperforms all the strategies applied to all three models. Since the curves are shifted over the left. And we also see that if we consider the actual elapsed time or the computational-aware time, that is the fastest strategy. If you want to discover more results, read our paper. And we also released open source, the code and models and simultaneous output to facilitate the reproducibility of our work.",
+      "translation": "ہم اس جدید ترین فن تعمیر کے ساتھ موازنہ کرتے ہیں جو خاص طور پر بیک وقت تقریر کے ترجمہ کے لئے موزوں ہے۔ یہ سب جرمن زبان پر بیک وقت تقریر کے ترجمہ کی حکمت عملی کے نتائج ہیں۔ اور ہم دیکھتے ہیں کہ یہ تینوں ماڈلز پر لاگو ہونے والی تمام حکمت عملیوں سے بہتر ہے۔ چونکہ منحنی خطوط بائیں طرف منتقل ہوتے ہیں۔ اور ہم یہ بھی دیکھتے ہیں کہ اگر ہم اصل گزرنے والے وقت یا کمپیوٹیشنل ذہین وقت کو مدنظر رکھتے ہیں تو ، یہ سب سے تیز ترین حکمت عملی ہے۔ اگر آپ مزید نتائج دریافت کرنا چاہتے ہیں تو ، ہمارے مضمون کو پڑھیں۔ اور ہم نے اپنے کام کی بازیافت کو آسان بنانے کے لئے اوپن سورس ، کوڈ اور ماڈل اور بیک وقت آؤٹ پٹ بھی جاری کیا۔"
+    }
+  ],
+  "notes": "یہ کاغذ میٹیو نیگری اور مارکو ٹورچی کے ساتھ مشترکہ کام ہے۔\n\nاگر توجہ مرکوز نہیں ہے تو، یعنی اس کا مجموعہ آخری لامبا کی جگہ کی طرف ایک خاص حد الفا سے نیچے ہے. اور اگر توجہ تقریر کے فریم کی طرف اشارہ کرتی ہے تو، اس کا مطلب یہ ہے کہ موصول ہوئی معلومات کافی مستحکم ہے. مثال کے طور پر، اگر ہم ایک تقریر کا ٹکڑا حاصل کرتے ہیں جس میں میں بات کرنے جا رہا ہوں، اور ہمارے ماڈل نے جرمن میں ترجمہ کی پیش گوئی کی ہے، اور ہم کراس توجہ کے وزن کو دیکھیں گے، ہم دیکھیں گے کہ پہلے دو الفاظ سب سے پہلے موصول ہونے والے تقریر کے فریم کی طرف اشارہ کرتے ہیں، جبکہ آخری الفاظ آخری موصول ہونے والے تقریر کے فریم کی طرف اشارہ کرتے ہیں. اس کا مطلب یہ ہے کہ پہلے دو الفاظ اگر توجہ مرکوز نہیں ہے تو، اس کا مجموعہ آخری لامبا کی جگہ کی طرف اشارہ کرے گا.\n\nہم چاہتے ہیں کہ ہمارے منحنی خطوط اس پلاٹ پر زیادہ سے زیادہ ممکن ہو، لیکن ہم بھی چاہتے ہیں کہ وہ بائیں طرف منتقل کیا جائے. ہم مناسب حکمت عملی کے ساتھ موازنہ کرتے ہیں جو بھی آف لائن ماڈل پر لاگو ہوتے ہیں جو وزن کی کلید کی حکمت عملی اور مقامی معاہدے ہیں.\n\nہم اس جدید ترین فن تعمیر کے ساتھ موازنہ کرتے ہیں جو خاص طور پر بیک وقت تقریر کے ترجمہ کے لئے موزوں ہے۔ یہ سب جرمن زبان پر بیک وقت تقریر کے ترجمہ کی حکمت عملی کے نتائج ہیں۔ اور ہم دیکھتے ہیں کہ یہ تینوں ماڈلز پر لاگو ہونے والی تمام حکمت عملیوں سے بہتر ہے۔ چونکہ منحنی خطوط بائیں طرف منتقل ہوتے ہیں۔ اور ہم یہ بھی دیکھتے ہیں کہ اگر ہم اصل گزرنے والے وقت یا کمپیوٹیشنل ذہین وقت کو مدنظر رکھتے ہیں تو ، یہ سب سے تیز ترین حکمت عملی ہے۔ اگر آپ مزید نتائج دریافت کرنا چاہتے ہیں تو ، ہمارے مضمون کو پڑھیں۔ اور ہم نے اپنے کام کی بازیافت کو آسان بنانے کے لئے اوپن سورس ، کوڈ اور ماڈل اور بیک وقت آؤٹ پٹ بھی جاری کیا۔"
+}

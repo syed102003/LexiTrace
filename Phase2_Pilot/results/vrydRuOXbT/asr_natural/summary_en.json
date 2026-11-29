@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "stage": "summarise",
+    "model": "google/flan-t5-base",
+    "device": "cpu",
+    "max_input_tokens": 512,
+    "max_new_tokens": 256,
+    "chunk_words": 180,
+    "prompt_hash": "d5996e0c97",
+    "condition": "asr_natural",
+    "time": "2026-11-29 20:21:35"
+  },
+  "chunks": [
+    {
+      "index": 0,
+      "source_text": "Hi, everyone. I'm Kostav Sinha, and I'm pleased to welcome you to our talk of our ACL 2023 paper, Language Model Acceptability Judgments Are Not Always Robust to Context. This is a joint work with John Gauthier, Aaron Muller, Kanishka Mishra, Karen Fuentes, Roger Levy, and Adina William. So in this work, we revisit the minimal pair paradigm. So the minimal pair paradigm basically evaluates language models on top of acceptability judgments, which can also include grammaticality, like blimp, syntax, gem, or acceptability in terms of stereotypes, such as Krauss pairs. And in this minimal pair paradigm, the typical way to evaluate language models is that you show like an acceptable sentence or a grammatical sentence, and then you show an unacceptable sentence or an ungrammatical sentence, and then the whole process of the model basically puts more probability to the acceptable sentence. The current MPP pipeline basically doesn't allow us to evaluate a model's acceptance towards longer sentences. These days, large language models are coming up with longer and longer context windows. So it's crucial that we evaluate the",
+      "notes": "Language Model Acceptability Judgments Are Not Always Robust to Context."
+    },
+    {
+      "index": 1,
+      "source_text": "model's acceptability throughout the context window. And that is what we are trying to do here. We are trying to revisit the MPP pipeline by asking the model to evaluate acceptability on longer and longer sequences. Therefore, weSon of each, these two tables are considered more or less favorable meaning for ESPP, So that is the approach. So what we smoothly do is that, to simulate these longer sequences we visit the data sets themselves. And then we recreate sentences by choosing acceptable or unacceptable sentences from those data sets. For example, here, here we have chosen like a typical pair of grammaticality from the blimp data set from the adjunct island case and what we do is that to recreate like longer sequences and which are acceptable and which has the same matching of the grammatical structure, we extract grammatical sentences from adjunct island and then we add it as a prefix to both the acceptable query and the unacceptable query. So, we can do the same thing by choosing unacceptable sentences from the same matching and that could",
+      "notes": "We can use the same approach to evaluate acceptability on longer sequences."
+    },
+    {
+      "index": 2,
+      "source_text": "also like be used to test the model's acceptability and we can also do the same by choosing sentences from different subset or a different data sets. So, that is what we call as the mismatch scenario. So, here the sentences are still coming from relevant datasets, but it's not from the same data set that you are evaluating with and we can do the same for unacceptability case finally we can choose sentences from a completely unrelated domain such as wikipedia so this will tell us like whether the models uh acceptability judgments are actually impacted by any context like whether the context is coming from a different uh subset of the data set or whether it's like completely irrelevant to the current uh like to the sentence that we are looking at so how does the model do so first we look at the wikipedia sentences which are completely irrelevant to the current query pair and there we find that the mpp judgments are mostly robust for arbitrary context length we increase the context length toward up to",
+      "notes": "We find that the mpp judgments are mostly robust for arbitrary context length"
+    },
+    {
+      "index": 3,
+      "source_text": "1024 for to max out opt and gpt2 models and we saw here in the orange dotted line the mpp judgments are relatively stable now what happens when we choose sentences from the same data set so here we are choosing or creating sentences from acceptable and unacceptable uh domains from the same blimp or syntax gym data set and there we see that the mpp judgments either increase or decrease significantly when you add either acceptable prefixes or unacceptable prefixes but when we match the structure that is when we choose the sentences from the same phenomena in blame per syntax gym we see a massive increase or a massive decrease in of the mpp uh judgment for the model depending on whether the chosen prefix is acceptable or unacceptable now this and this is very large like this effect increases throughout the context length and this would probably affect like newer language models which has large context window so why does the match prefix affect the language model judgment so much so we did a series of analysis",
+      "notes": "We found that when we match the structure of the sentence with the prefix of acceptable or unacceptable, the mpp judgments increase or decrease significantly."
+    },
+    {
+      "index": 4,
+      "source_text": "where we tried to like perturb the input sentence by trying to preserve the relevant structure but adding uh like noise to the input and after doing like several of these perturbations we find that none of these noises are actually making the model uh like change it course in terms of how it shows us the mpp judgment trend basically we find that the models are sensitive to the perturbs and sentences in similar ways that is when we put up the sentences in the acceptable domain we see similar increase in all the perturbations and when we put up the sentences in the unacceptable domain we see decrease in mpp judgments in similar fashion so the key takeaways of our work is that language models are sensitive to latent syntactic and semantic features which are shared across the sentences and the mpp evaluation that the way that we do it currently with short and single sentence input may not fully capture the language model's abstract knowledge throughout the context window please read our paper for more details of",
+      "notes": "language models are sensitive to latent syntactic and semantic features which are shared across the sentences and the mpp evaluation"
+    },
+    {
+      "index": 5,
+      "source_text": "our experiments thank you for listening",
+      "notes": "- Our experiments thank you for listening"
+    }
+  ],
+  "notes": "Language Model Acceptability Judgments Are Not Always Robust to Context.\n\nWe can use the same approach to evaluate acceptability on longer sequences.\n\nWe find that the mpp judgments are mostly robust for arbitrary context length\n\nWe found that when we match the structure of the sentence with the prefix of acceptable or unacceptable, the mpp judgments increase or decrease significantly.\n\nlanguage models are sensitive to latent syntactic and semantic features which are shared across the sentences and the mpp evaluation\n\n- Our experiments thank you for listening"
+}

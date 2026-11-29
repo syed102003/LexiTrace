@@ -1,0 +1,494 @@
+[
+  {
+    "seg_idx": 0,
+    "id": "vrydRuOXbT_0000",
+    "offset": 1.077,
+    "duration": 0.5529999999999999,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "Hi, everyone.",
+    "normalized_text": "Hi, everyone.",
+    "flags": []
+  },
+  {
+    "seg_idx": 1,
+    "id": "vrydRuOXbT_0001",
+    "offset": 2.121,
+    "duration": 4.859999999999999,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "I'm Koustav Sinha, and I'm pleased to welcome you to our talk of our ACL 2023 paper.",
+    "normalized_text": "I'm Koustav Sinha, and I'm pleased to welcome you to our talk of our ACL 2023 paper.",
+    "flags": []
+  },
+  {
+    "seg_idx": 2,
+    "id": "vrydRuOXbT_0002",
+    "offset": 7.431,
+    "duration": 3.9189999999999996,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "Language model acceptability judgments are not always robust to context.",
+    "normalized_text": "Language model acceptability judgments are not always robust to context.",
+    "flags": []
+  },
+  {
+    "seg_idx": 3,
+    "id": "vrydRuOXbT_0003",
+    "offset": 11.835,
+    "duration": 6.422000000000001,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "This is a joint work with John Gauthier, Aaron Mueller, Kanishka Misra, Karen Fences, Roger Levy, and Adina Williams.",
+    "normalized_text": "This is a joint work with John Gauthier, Aaron Mueller, Kanishka Misra, Karen Fences, Roger Levy, and Adina Williams.",
+    "flags": [
+      "Suspected co-author spelling error - verify audio/PDF"
+    ]
+  },
+  {
+    "seg_idx": 4,
+    "id": "vrydRuOXbT_0004",
+    "offset": 20.034,
+    "duration": 3.399000000000001,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "So in this work, we revisit the minimal pair paradigms.",
+    "normalized_text": "So in this work, we revisit the minimal pair paradigms.",
+    "flags": []
+  },
+  {
+    "seg_idx": 5,
+    "id": "vrydRuOXbT_0005",
+    "offset": 23.434,
+    "duration": 6.449999999999999,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "So the minimal pair paradigm basically evaluates language models on top of acceptability judgments.",
+    "normalized_text": "So the minimal pair paradigm basically evaluates language models on top of acceptability judgments.",
+    "flags": []
+  },
+  {
+    "seg_idx": 6,
+    "id": "vrydRuOXbT_0006",
+    "offset": 30.291,
+    "duration": 7.607000000000003,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "Which can also include grammaticality like BLiMP, SyntaxGym, or acceptability in terms of stereotypes such as CrowS pairs.",
+    "normalized_text": "Which can also include grammaticality like BLiMP, SyntaxGym, or acceptability in terms of stereotypes such as CrowS pairs.",
+    "flags": [
+      "Technical benchmark/phenomenon/model term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 7,
+    "id": "vrydRuOXbT_0007",
+    "offset": 38.584,
+    "duration": 13.716999999999999,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "And in this, minimal pair paradigm, the typical way to evaluate language models is that you show like an acceptable sentence or a grammatical sentence and then you show an acceptable sentence or an ungrammatical sentence.",
+    "normalized_text": "And in this, minimal pair paradigm, the typical way to evaluate language models is that you show like an acceptable sentence or a grammatical sentence and then you show an acceptable sentence or an ungrammatical sentence.",
+    "flags": [
+      "Repeated 'acceptable' instead of 'unacceptable' - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 8,
+    "id": "vrydRuOXbT_0008",
+    "offset": 52.285,
+    "duration": 5.856000000000002,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "And then the hope is that the model, basically, puts more probability to the acceptable sentence.",
+    "normalized_text": "And then the hope is that the model, basically, puts more probability to the acceptable sentence.",
+    "flags": []
+  },
+  {
+    "seg_idx": 9,
+    "id": "vrydRuOXbT_0009",
+    "offset": 60.978,
+    "duration": 8.226999999999997,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "The current MPP pipeline basically doesn't allow us to evaluate a model's acceptance towards longer sentences.",
+    "normalized_text": "The current MPP pipeline basically doesn't allow us to evaluate a model's acceptance towards longer sentences.",
+    "flags": []
+  },
+  {
+    "seg_idx": 10,
+    "id": "vrydRuOXbT_0010",
+    "offset": 70.13,
+    "duration": 3.8190000000000026,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "These days large language models are coming up with longer and longer context windows.",
+    "normalized_text": "These days large language models are coming up with longer and longer context windows.",
+    "flags": []
+  },
+  {
+    "seg_idx": 11,
+    "id": "vrydRuOXbT_0011",
+    "offset": 74.338,
+    "duration": 8.491,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "So it's crucial that we evaluate the models' acceptability throughout the context window and that is what we are trying to do here.",
+    "normalized_text": "So it's crucial that we evaluate the models' acceptability throughout the context window and that is what we are trying to do here.",
+    "flags": []
+  },
+  {
+    "seg_idx": 12,
+    "id": "vrydRuOXbT_0012",
+    "offset": 82.852,
+    "duration": 8.468999999999994,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "We're trying to revisit the MPP pipeline by asking the model to evaluate acceptability on longer and longer sequences.",
+    "normalized_text": "We're trying to revisit the MPP pipeline by asking the model to evaluate acceptability on longer and longer sequences.",
+    "flags": []
+  },
+  {
+    "seg_idx": 13,
+    "id": "vrydRuOXbT_0013",
+    "offset": 93.22,
+    "duration": 1.850999999999999,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "So that is the approach.",
+    "normalized_text": "So that is the approach.",
+    "flags": []
+  },
+  {
+    "seg_idx": 14,
+    "id": "vrydRuOXbT_0014",
+    "offset": 95.094,
+    "duration": 12.495000000000005,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "So what we do is that to simulate these longer sequences, we revisit the data sets themselves and then we recreate sentences by choosing acceptable or unacceptable sentences from those datasets.",
+    "normalized_text": "So what we do is that to simulate these longer sequences, we revisit the data sets themselves and then we recreate sentences by choosing acceptable or unacceptable sentences from those datasets.",
+    "flags": []
+  },
+  {
+    "seg_idx": 15,
+    "id": "vrydRuOXbT_0015",
+    "offset": 108.135,
+    "duration": 10.531999999999996,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "So for example, here we have chosen like a typical pair of grammaticality from the BLiMP data set from the Adjunct Island case.",
+    "normalized_text": "So for example, here we have chosen like a typical pair of grammaticality from the BLiMP data set from the Adjunct Island case.",
+    "flags": [
+      "Technical benchmark/phenomenon/model term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 16,
+    "id": "vrydRuOXbT_0016",
+    "offset": 119.21,
+    "duration": 7.8160000000000025,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "And what we do is that to recreate like longer sequences and which are acceptable and which has the same matching of the grammatical structure.",
+    "normalized_text": "And what we do is that to recreate like longer sequences and which are acceptable and which has the same matching of the grammatical structure.",
+    "flags": []
+  },
+  {
+    "seg_idx": 17,
+    "id": "vrydRuOXbT_0017",
+    "offset": 127.51,
+    "duration": 9.271,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "We extract grammatical sentences from Adjunct Island and then we add it as a prefix to both the acceptable query and the unacceptable query.",
+    "normalized_text": "We extract grammatical sentences from Adjunct Island and then we add it as a prefix to both the acceptable query and the unacceptable query.",
+    "flags": [
+      "Technical benchmark/phenomenon/model term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 18,
+    "id": "vrydRuOXbT_0018",
+    "offset": 137.586,
+    "duration": 10.089999999999975,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "So we can do the same thing by choosing unacceptable sentences from the same matching, and that could also be used to test the models acceptability.",
+    "normalized_text": "So we can do the same thing by choosing unacceptable sentences from the same matching, and that could also be used to test the models acceptability.",
+    "flags": []
+  },
+  {
+    "seg_idx": 19,
+    "id": "vrydRuOXbT_0019",
+    "offset": 148.849,
+    "duration": 5.963000000000022,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "And we can also do the same by choosing sentences from a different subset or a different data set.",
+    "normalized_text": "And we can also do the same by choosing sentences from a different subset or a different data set.",
+    "flags": []
+  },
+  {
+    "seg_idx": 20,
+    "id": "vrydRuOXbT_0020",
+    "offset": 154.818,
+    "duration": 2.455999999999989,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "So that is what we call as the mismatch scenario.",
+    "normalized_text": "So that is what we call as the mismatch scenario.",
+    "flags": []
+  },
+  {
+    "seg_idx": 21,
+    "id": "vrydRuOXbT_0021",
+    "offset": 157.643,
+    "duration": 7.509999999999991,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "So here the sentences are still coming from a, relevant data sets but it's not from the same data set that you are evaluating with.",
+    "normalized_text": "So here the sentences are still coming from a, relevant data sets but it's not from the same data set that you are evaluating with.",
+    "flags": []
+  },
+  {
+    "seg_idx": 22,
+    "id": "vrydRuOXbT_0022",
+    "offset": 166.224,
+    "duration": 3.740000000000009,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "And we can do the same for unacceptability case.",
+    "normalized_text": "And we can do the same for unacceptability case.",
+    "flags": []
+  },
+  {
+    "seg_idx": 23,
+    "id": "vrydRuOXbT_0023",
+    "offset": 169.971,
+    "duration": 5.259999999999991,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "Finally, we can choose sentences from a completely unrelated domain such as Wikipedia.",
+    "normalized_text": "Finally, we can choose sentences from a completely unrelated domain such as Wikipedia.",
+    "flags": []
+  },
+  {
+    "seg_idx": 24,
+    "id": "vrydRuOXbT_0024",
+    "offset": 175.735,
+    "duration": 17.34099999999998,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "So this will tell us like whether the models acceptability judgments are actually impacted by any context, like, whether the context is coming from a different subset of the data set, or whether it's like completely irrelevant, to the current like to the sentence that we are looking at.",
+    "normalized_text": "So this will tell us like whether the models acceptability judgments are actually impacted by any context, like, whether the context is coming from a different subset of the data set, or whether it's like completely irrelevant, to the current like to the sentence that we are looking at.",
+    "flags": []
+  },
+  {
+    "seg_idx": 25,
+    "id": "vrydRuOXbT_0025",
+    "offset": 195.128,
+    "duration": 1.2270000000000039,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "So how does the model do?",
+    "normalized_text": "So how does the model do?",
+    "flags": []
+  },
+  {
+    "seg_idx": 26,
+    "id": "vrydRuOXbT_0026",
+    "offset": 196.902,
+    "duration": 10.689000000000021,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "So first, we look at the Wikipedia sentences, which are completely irrelevant to the current query pair, and there we find that the MPP judgments are mostly robust for arbitrary context length.",
+    "normalized_text": "So first, we look at the Wikipedia sentences, which are completely irrelevant to the current query pair, and there we find that the MPP judgments are mostly robust for arbitrary context length.",
+    "flags": []
+  },
+  {
+    "seg_idx": 27,
+    "id": "vrydRuOXbT_0027",
+    "offset": 207.976,
+    "duration": 7.081999999999994,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "We increase the context length toward up to 1024 for to max out OPT and GPT 2 models.",
+    "normalized_text": "We increase the context length toward up to 1024 for to max out OPT and GPT 2 models.",
+    "flags": [
+      "Awkward phrasing/wording - verify audio",
+      "Technical benchmark/phenomenon/model term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 28,
+    "id": "vrydRuOXbT_0028",
+    "offset": 215.547,
+    "duration": 5.344999999999999,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "And we saw here in the orange dotted line, the MPP judgments are relatively stable.",
+    "normalized_text": "And we saw here in the orange dotted line, the MPP judgments are relatively stable.",
+    "flags": []
+  },
+  {
+    "seg_idx": 29,
+    "id": "vrydRuOXbT_0029",
+    "offset": 222.644,
+    "duration": 3.602000000000004,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "Now, what happens when we choose sentences from the same data set?",
+    "normalized_text": "Now, what happens when we choose sentences from the same data set?",
+    "flags": []
+  },
+  {
+    "seg_idx": 30,
+    "id": "vrydRuOXbT_0030",
+    "offset": 226.232,
+    "duration": 8.311000000000007,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "So here we are choosing or creating sentences from acceptable and unacceptable domains from the same BLiMP or SyntaxGym dataset.",
+    "normalized_text": "So here we are choosing or creating sentences from acceptable and unacceptable domains from the same BLiMP or SyntaxGym dataset.",
+    "flags": [
+      "Technical benchmark/phenomenon/model term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 31,
+    "id": "vrydRuOXbT_0031",
+    "offset": 234.906,
+    "duration": 10.001000000000005,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "And there we see that the MPP judgments either increase or decrease significantly when you add either acceptable prefixes or unacceptable prefixes.",
+    "normalized_text": "And there we see that the MPP judgments either increase or decrease significantly when you add either acceptable prefixes or unacceptable prefixes.",
+    "flags": []
+  },
+  {
+    "seg_idx": 32,
+    "id": "vrydRuOXbT_0032",
+    "offset": 247.208,
+    "duration": 19.231000000000023,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "But when we match the structure, that is when we choose the sentences from the same phenomena in BLiMP or SyntaxGym, we see a massive increase or a massive decrease of the MPP judgement for the model, depending on whether the chosen prefix is acceptable or unacceptable.",
+    "normalized_text": "But when we match the structure, that is when we choose the sentences from the same phenomena in BLiMP or SyntaxGym, we see a massive increase or a massive decrease of the MPP judgement for the model, depending on whether the chosen prefix is acceptable or unacceptable.",
+    "flags": [
+      "Technical benchmark/phenomenon/model term - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 33,
+    "id": "vrydRuOXbT_0033",
+    "offset": 266.983,
+    "duration": 12.228999999999985,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "Now this and this is very large like this effect, increases throughout the context length and this would probably affect like newer language models which has large context window.",
+    "normalized_text": "Now this and this is very large like this effect, increases throughout the context length and this would probably affect like newer language models which has large context window.",
+    "flags": []
+  },
+  {
+    "seg_idx": 34,
+    "id": "vrydRuOXbT_0034",
+    "offset": 281.207,
+    "duration": 3.673000000000002,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "So why does the match prefix affect the language model judgement so much?",
+    "normalized_text": "So why does the match prefix affect the language model judgement so much?",
+    "flags": []
+  },
+  {
+    "seg_idx": 35,
+    "id": "vrydRuOXbT_0035",
+    "offset": 285.224,
+    "duration": 11.788000000000011,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "So we did a series of analysis where we tried to perturb the input sentence by, trying to preserve the relevant structure but adding like noise to the input.",
+    "normalized_text": "So we did a series of analysis where we tried to perturb the input sentence by, trying to preserve the relevant structure but adding like noise to the input.",
+    "flags": []
+  },
+  {
+    "seg_idx": 36,
+    "id": "vrydRuOXbT_0036",
+    "offset": 296.994,
+    "duration": 12.892999999999972,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "And after doing like several of these perturbations, we find that none of these noises are actually making the model like change its course in terms of how it shows us the MPP judgement print.",
+    "normalized_text": "And after doing like several of these perturbations, we find that none of these noises are actually making the model like change its course in terms of how it shows us the MPP judgement print.",
+    "flags": [
+      "Suspected word error ('trend'?) - verify audio"
+    ]
+  },
+  {
+    "seg_idx": 37,
+    "id": "vrydRuOXbT_0037",
+    "offset": 311.119,
+    "duration": 5.319999999999993,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "Basically, we find that the models are sensitive to the perturbed sentences in similar ways.",
+    "normalized_text": "Basically, we find that the models are sensitive to the perturbed sentences in similar ways.",
+    "flags": []
+  },
+  {
+    "seg_idx": 38,
+    "id": "vrydRuOXbT_0038",
+    "offset": 316.801,
+    "duration": 15.302999999999997,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "That is, when we perturb the sentences in the acceptable domain, we see similar increase in all the perturbations and when we perturb the sentences in the unacceptable domain, we see decrease in MPP judgments in similar fashion.",
+    "normalized_text": "That is, when we perturb the sentences in the acceptable domain, we see similar increase in all the perturbations and when we perturb the sentences in the unacceptable domain, we see decrease in MPP judgments in similar fashion.",
+    "flags": []
+  },
+  {
+    "seg_idx": 39,
+    "id": "vrydRuOXbT_0039",
+    "offset": 332.109,
+    "duration": 8.725999999999999,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "So, the key takeaways of our work is that language models are sensitive to latent syntactic and semantic features which are shared across the sentences.",
+    "normalized_text": "So, the key takeaways of our work is that language models are sensitive to latent syntactic and semantic features which are shared across the sentences.",
+    "flags": []
+  },
+  {
+    "seg_idx": 40,
+    "id": "vrydRuOXbT_0040",
+    "offset": 341.521,
+    "duration": 10.711999999999989,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "And the MPP evaluation the way that we do it currently with short and single sentence input, may not fully capture the language models abstract knowledge throughout the context window.",
+    "normalized_text": "And the MPP evaluation the way that we do it currently with short and single sentence input, may not fully capture the language models abstract knowledge throughout the context window.",
+    "flags": []
+  },
+  {
+    "seg_idx": 41,
+    "id": "vrydRuOXbT_0041",
+    "offset": 352.962,
+    "duration": 2.694999999999993,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "Please read our paper for more details of our experiments.",
+    "normalized_text": "Please read our paper for more details of our experiments.",
+    "flags": []
+  },
+  {
+    "seg_idx": 42,
+    "id": "vrydRuOXbT_0042",
+    "offset": 356.045,
+    "duration": 0.7969999999999686,
+    "speaker_id": "3",
+    "wav": "vrydRuOXbT.wav",
+    "raw_text": "Thank you for listening.",
+    "normalized_text": "Thank you for listening.",
+    "flags": []
+  }
+]

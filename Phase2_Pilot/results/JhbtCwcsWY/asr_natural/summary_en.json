@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "stage": "summarise",
+    "model": "google/flan-t5-base",
+    "device": "cpu",
+    "max_input_tokens": 512,
+    "max_new_tokens": 256,
+    "chunk_words": 180,
+    "prompt_hash": "d5996e0c97",
+    "condition": "asr_natural",
+    "time": "2026-11-29 19:52:49"
+  },
+  "chunks": [
+    {
+      "index": 0,
+      "source_text": "Hi! Welcome to our presentation of dPLAIN, a new corpus for German text simplification on the document level and on the sentence level. My name is Regina Stodden and I will guide you through the first part of the presentation. Let's first define text simplification. Text simplification is a process of adapting a text to improve the text comprehension of it for a specific target group, as people with reading problems or non-native speakers. To train a text simplification model, we require parallel pairs of text, for example, of documents or sentences. In the example here, you can see a parallel aligned sentence pair of a complex German sentence and its translation into plain language. To simplify the sentence, different techniques are possible, as you can see in the example, such as lexical substitution, clause deletion, clause deletion reordering, or insertion of words. We now propose our new corpus dPLAIN, because in the recent years there were some problems with existing corpora. So, for example, these corpora here are too small to train a text simplification model on. The other",
+      "notes": "dPLAIN corpus is a new corpus for German text simplification on the document level and on the sentence level."
+    },
+    {
+      "index": 1,
+      "source_text": "three models, which are proposed in recent years, are all automatically aligned, which means they can be error-prone in their alignments. Therefore, we propose our new corpus dPLAIN, which is split into two subcorpora, dPLAIN and dPLAIN. dPLAIN APA and dPLAIN Web. dPLAIN APA is based on used texts. In dPLAIN APA, we aligned 483 documents all manually. It results in roughly 30,000-13,000 parallel sentence pairs. For dPLAIN Web, this corpus includes different domains and we also align all of these 750 documents on the one hand manually and on the other hand with automatic alignment methods. In total we result in 30,450 sentence pairs. We analyzed our sentence pairs a little bit more, for example on the type of simplification. As you can see here, the Bible texts are much stronger simplified than, for example, the news texts or language learner texts. On all levels, regarding, for example, lexical simplification, structural simplification, also overall level of simplification. Furthermore, you can see that our D-Plane corpus has a high variety of different simplification transformations. So for example, in the D-Plane",
+      "notes": "We have a high variety of different simplification transformations."
+    },
+    {
+      "index": 2,
+      "source_text": "API corpus, we have much more reorderings and word additions than we have in the D-Plane web corpus. On the other hand, in the web corpus, we have much more rephrasing. So let's now see what we can do with this corpus. Hello, I am Omar, and now I will talk about the use cases for our dataset D-Plane. So for the first use case, we can evaluate automatic alignment methods. In the recent years, there has been a lot of alignment methods, but in the context of machine translations, where we have two parallel documents written in different languages, and we want to extract alignments of sentences in both documents. But in our use case, we are trying to extract alignments between sentences of two parallel documents, having the same language, having the same content, but they are on a different complexity levels. And now, as we have our dataset D-Plane, which have manually aligned sentences, we can use these sentences as gold standard alignments to evaluate some of the proposed alignment methods. And we did some adaptations to",
+      "notes": "API corpus, and we have a lot of rephrasings."
+    },
+    {
+      "index": 3,
+      "source_text": "the proposed methods, and we have published all these adaptations and the codes to run our experiments in the paper. At the end, we concluded that the best alignment, automatic alignment method to use for German text simplification is the method of mass align. And you can also find the code to run this method on your own documents in the paper. The second use case that we showed in our paper is a case of automatic text simplification by fine tuning language models to produce a simplified text from the complex input text. We have fine tuned two different models. We have fine tuned the model of long in part to produce document level simplifications. And we also fine tuned the normal base long, the normal base in part to produce sentence level simplifications. You can also find all the checkpoints and you can look into more details at the scores and the evaluation metrics of our experiments in the paper. We concluded that this basic fine tuning, could produce or could get scores better than the baseline scores.",
+      "notes": "We have published the proposed methods and the codes to run our experiments in the paper. At the end, we concluded that the best alignment, automatic alignment method to use for German text simplification is the method of mass align. And you can also find the code to run this method on your own documents in the paper. The second use case that we showed in our paper is a case of automatic text simplification by fine tuning language models to produce a simplified text from the complex input text. We have fine tuned two different models. We have fine tuned the model of long in part to produce document level simplifications. And we also fine tuned the normal base long, the normal base long to produce sentence level simplifications. You can also find all the checkpoints and you can look into more details at the scores and the evaluation metrics of our experiments in the paper. We concluded that this basic fine tuning, could produce or could get scores better than the baseline scores."
+    },
+    {
+      "index": 4,
+      "source_text": "And we propose those results as a benchmark, a base benchmark for the problem of automatic text simplification in the future. Thank you so much for your attention. And we hope to meet all of you during the conference. Thank you.",
+      "notes": "We propose these results as a benchmark, a base benchmark for the problem of automatic text simplification in the future."
+    }
+  ],
+  "notes": "dPLAIN corpus is a new corpus for German text simplification on the document level and on the sentence level.\n\nWe have a high variety of different simplification transformations.\n\nAPI corpus, and we have a lot of rephrasings.\n\nWe have published the proposed methods and the codes to run our experiments in the paper. At the end, we concluded that the best alignment, automatic alignment method to use for German text simplification is the method of mass align. And you can also find the code to run this method on your own documents in the paper. The second use case that we showed in our paper is a case of automatic text simplification by fine tuning language models to produce a simplified text from the complex input text. We have fine tuned two different models. We have fine tuned the model of long in part to produce document level simplifications. And we also fine tuned the normal base long, the normal base long to produce sentence level simplifications. You can also find all the checkpoints and you can look into more details at the scores and the evaluation metrics of our experiments in the paper. We concluded that this basic fine tuning, could produce or could get scores better than the baseline scores.\n\nWe propose these results as a benchmark, a base benchmark for the problem of automatic text simplification in the future."
+}
