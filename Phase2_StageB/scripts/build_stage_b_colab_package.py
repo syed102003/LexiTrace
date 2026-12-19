@@ -87,8 +87,7 @@ Processes the **4 authorized Stage B development lectures** (`B1: 6.034 L05`, `B
 3. Runs **Stage 2 (`Qwen/Qwen2.5-1.5B-Instruct`, CUDA `float16`, exact Stage A Condition 4 prompt `bf05deba60` & greedy decoding)** on those exact verified chunks, exporting `stage_b_qwen25_results.zip` (no translation, no silent input truncation)."""
         ),
         code_cell(
-            """#@title 1. Mount Google Drive, Install faster-whisper (if needed), Verify GPU & WAV Inputs
-from google.colab import drive
+            """from google.colab import drive
 drive.mount('/content/drive')
 
 import importlib.util, subprocess, sys
@@ -143,8 +142,7 @@ for lec in CFG['lectures']:
     print(f"VERIFIED INPUT {lec['id']} ({lec['slug']}): {actual_sz:,} B | sha256={actual_sha[:16]}...")"""
         ),
         code_cell(
-            """#@title 2. Run Faster-Whisper large-v3 ASR (T4 CUDA FP16) & Freeze Identical 180-Word Chunks
-import gc, os, time, zipfile
+            """import gc, os, time, zipfile
 from datetime import datetime
 
 def chunk_words(text: str, words_per_chunk: int = 180):
@@ -271,8 +269,7 @@ if STEP_MODE in ('ASR_ONLY', 'ASR_AND_QWEN'):
     print('SAVED Stage 1 ASR archive for local FLAN-T5-large C2 runs:', asr_zip_p)"""
         ),
         code_cell(
-            """#@title 3. Run Qwen/Qwen2.5-1.5B-Instruct (FP16) Across B1-B4 on Verified Identical Chunks
-import re, warnings
+            """import re, warnings
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 def build_chat_messages(src_text: str, s_cfg: dict):
