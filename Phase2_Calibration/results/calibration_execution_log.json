@@ -1,0 +1,726 @@
+{
+  "lecture_id": "6.0002_L04",
+  "condition": "asr_natural",
+  "config_snapshot": {
+    "asr": {
+      "model": "large-v3",
+      "device": "cpu",
+      "compute_type": "int8",
+      "language": "en",
+      "beam_size": 5
+    },
+    "summarisation": {
+      "model": "google/flan-t5-base",
+      "device": "auto",
+      "max_input_tokens": 512,
+      "max_new_tokens": 256,
+      "chunk_words": 180
+    },
+    "translation": {
+      "model": "facebook/nllb-200-distilled-600M",
+      "device": "auto",
+      "source_language_code": "eng_Latn",
+      "max_input_tokens": 512,
+      "max_new_tokens": 512
+    },
+    "target_languages": {
+      "ur": {
+        "name": "Urdu",
+        "code": "urd_Arab"
+      },
+      "ks": {
+        "name": "Kashmiri (Perso-Arabic script)",
+        "code": "kas_Arab"
+      },
+      "hi": {
+        "name": "Hindi",
+        "code": "hin_Deva"
+      },
+      "kn": {
+        "name": "Kannada",
+        "code": "kan_Knda"
+      }
+    },
+    "prompts": {
+      "summarise": "You are given a segment of a lecture transcript. Write concise study notes\nfor a student, in English, as short bullet points covering the main ideas.\nOutput only the notes.\n\nTranscript segment:\n{text}\n"
+    }
+  },
+  "input_wav": {
+    "path": "D:\\LexiTrace\\Calibration\\6.0002_L04_Stochastic_Thinking\\working\\6.0002_L04\\audio.wav",
+    "size_bytes": 95655876
+  },
+  "stages": {
+    "asr": {
+      "start_time": "2026-11-30T10:45:10.977297",
+      "end_time": "2026-11-30T12:51:44.852803",
+      "runtime_sec": 7593.99,
+      "output_path": "D:\\LexiTrace\\Calibration\\6.0002_L04_Stochastic_Thinking\\results\\6.0002_L04\\asr_natural\\asr.json",
+      "output_size_bytes": 934859,
+      "segment_count": 764,
+      "transcript_word_count": 6143,
+      "first_segment_start": 0.37,
+      "last_segment_end": 2979.42
+    },
+    "summarise": {
+      "start_time": "2026-11-30T12:51:44.880056",
+      "end_time": "2026-11-30T12:54:28.217506",
+      "runtime_sec": 163.34,
+      "output_path": "D:\\LexiTrace\\Calibration\\6.0002_L04_Stochastic_Thinking\\results\\6.0002_L04\\asr_natural\\summary_en.json",
+      "output_size_bytes": 55412,
+      "chunk_count": 35,
+      "summary_word_count": 1742,
+      "any_input_truncated": false,
+      "max_input_tokens_seen": 315,
+      "any_hit_max_new_tokens": true,
+      "empty_note_chunks": 0,
+      "chunk_audit": [
+        {
+          "index": 0,
+          "source_words": 180,
+          "notes_words": 10,
+          "input_tokens": 309,
+          "input_truncated": false,
+          "output_tokens": 17,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 1,
+          "source_words": 180,
+          "notes_words": 10,
+          "input_tokens": 287,
+          "input_truncated": false,
+          "output_tokens": 14,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 2,
+          "source_words": 180,
+          "notes_words": 4,
+          "input_tokens": 288,
+          "input_truncated": false,
+          "output_tokens": 9,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 3,
+          "source_words": 180,
+          "notes_words": 11,
+          "input_tokens": 308,
+          "input_truncated": false,
+          "output_tokens": 19,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 4,
+          "source_words": 180,
+          "notes_words": 7,
+          "input_tokens": 294,
+          "input_truncated": false,
+          "output_tokens": 10,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 5,
+          "source_words": 180,
+          "notes_words": 16,
+          "input_tokens": 300,
+          "input_truncated": false,
+          "output_tokens": 25,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 6,
+          "source_words": 180,
+          "notes_words": 2,
+          "input_tokens": 284,
+          "input_truncated": false,
+          "output_tokens": 4,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 7,
+          "source_words": 180,
+          "notes_words": 148,
+          "input_tokens": 294,
+          "input_truncated": false,
+          "output_tokens": 206,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 8,
+          "source_words": 180,
+          "notes_words": 14,
+          "input_tokens": 277,
+          "input_truncated": false,
+          "output_tokens": 20,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 9,
+          "source_words": 180,
+          "notes_words": 4,
+          "input_tokens": 279,
+          "input_truncated": false,
+          "output_tokens": 8,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 10,
+          "source_words": 180,
+          "notes_words": 16,
+          "input_tokens": 287,
+          "input_truncated": false,
+          "output_tokens": 23,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 11,
+          "source_words": 180,
+          "notes_words": 210,
+          "input_tokens": 273,
+          "input_truncated": false,
+          "output_tokens": 257,
+          "hit_max_new_tokens": true
+        },
+        {
+          "index": 12,
+          "source_words": 180,
+          "notes_words": 12,
+          "input_tokens": 271,
+          "input_truncated": false,
+          "output_tokens": 15,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 13,
+          "source_words": 180,
+          "notes_words": 5,
+          "input_tokens": 269,
+          "input_truncated": false,
+          "output_tokens": 8,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 14,
+          "source_words": 180,
+          "notes_words": 192,
+          "input_tokens": 288,
+          "input_truncated": false,
+          "output_tokens": 257,
+          "hit_max_new_tokens": true
+        },
+        {
+          "index": 15,
+          "source_words": 180,
+          "notes_words": 235,
+          "input_tokens": 289,
+          "input_truncated": false,
+          "output_tokens": 257,
+          "hit_max_new_tokens": true
+        },
+        {
+          "index": 16,
+          "source_words": 180,
+          "notes_words": 130,
+          "input_tokens": 283,
+          "input_truncated": false,
+          "output_tokens": 257,
+          "hit_max_new_tokens": true
+        },
+        {
+          "index": 17,
+          "source_words": 180,
+          "notes_words": 207,
+          "input_tokens": 281,
+          "input_truncated": false,
+          "output_tokens": 257,
+          "hit_max_new_tokens": true
+        },
+        {
+          "index": 18,
+          "source_words": 180,
+          "notes_words": 6,
+          "input_tokens": 296,
+          "input_truncated": false,
+          "output_tokens": 9,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 19,
+          "source_words": 180,
+          "notes_words": 6,
+          "input_tokens": 280,
+          "input_truncated": false,
+          "output_tokens": 8,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 20,
+          "source_words": 180,
+          "notes_words": 208,
+          "input_tokens": 285,
+          "input_truncated": false,
+          "output_tokens": 257,
+          "hit_max_new_tokens": true
+        },
+        {
+          "index": 21,
+          "source_words": 180,
+          "notes_words": 1,
+          "input_tokens": 279,
+          "input_truncated": false,
+          "output_tokens": 2,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 22,
+          "source_words": 180,
+          "notes_words": 10,
+          "input_tokens": 315,
+          "input_truncated": false,
+          "output_tokens": 21,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 23,
+          "source_words": 180,
+          "notes_words": 82,
+          "input_tokens": 288,
+          "input_truncated": false,
+          "output_tokens": 114,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 24,
+          "source_words": 180,
+          "notes_words": 16,
+          "input_tokens": 270,
+          "input_truncated": false,
+          "output_tokens": 19,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 25,
+          "source_words": 180,
+          "notes_words": 11,
+          "input_tokens": 276,
+          "input_truncated": false,
+          "output_tokens": 16,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 26,
+          "source_words": 180,
+          "notes_words": 21,
+          "input_tokens": 297,
+          "input_truncated": false,
+          "output_tokens": 25,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 27,
+          "source_words": 180,
+          "notes_words": 9,
+          "input_tokens": 277,
+          "input_truncated": false,
+          "output_tokens": 15,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 28,
+          "source_words": 180,
+          "notes_words": 6,
+          "input_tokens": 286,
+          "input_truncated": false,
+          "output_tokens": 11,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 29,
+          "source_words": 180,
+          "notes_words": 10,
+          "input_tokens": 284,
+          "input_truncated": false,
+          "output_tokens": 14,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 30,
+          "source_words": 180,
+          "notes_words": 26,
+          "input_tokens": 273,
+          "input_truncated": false,
+          "output_tokens": 33,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 31,
+          "source_words": 180,
+          "notes_words": 22,
+          "input_tokens": 279,
+          "input_truncated": false,
+          "output_tokens": 27,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 32,
+          "source_words": 180,
+          "notes_words": 19,
+          "input_tokens": 293,
+          "input_truncated": false,
+          "output_tokens": 27,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 33,
+          "source_words": 180,
+          "notes_words": 8,
+          "input_tokens": 279,
+          "input_truncated": false,
+          "output_tokens": 13,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 34,
+          "source_words": 23,
+          "notes_words": 48,
+          "input_tokens": 74,
+          "input_truncated": false,
+          "output_tokens": 61,
+          "hit_max_new_tokens": false
+        }
+      ]
+    },
+    "translate_ur": {
+      "start_time": "2026-11-30T12:54:28.261673",
+      "end_time": "2026-11-30T13:02:40.000949",
+      "runtime_sec": 491.74,
+      "output_path": "D:\\LexiTrace\\Calibration\\6.0002_L04_Stochastic_Thinking\\results\\6.0002_L04\\asr_natural\\translation_ur.json",
+      "output_size_bytes": 53168,
+      "chunk_count": 35,
+      "urdu_word_count": 2629,
+      "any_input_truncated": false,
+      "max_input_tokens_seen": 278,
+      "any_hit_max_new_tokens": true,
+      "empty_translation_chunks": 0,
+      "chunk_audit": [
+        {
+          "index": 0,
+          "english_words": 10,
+          "urdu_words": 16,
+          "input_tokens": 18,
+          "input_truncated": false,
+          "output_tokens": 21,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 1,
+          "english_words": 10,
+          "urdu_words": 10,
+          "input_tokens": 13,
+          "input_truncated": false,
+          "output_tokens": 12,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 2,
+          "english_words": 4,
+          "urdu_words": 6,
+          "input_tokens": 10,
+          "input_truncated": false,
+          "output_tokens": 12,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 3,
+          "english_words": 11,
+          "urdu_words": 16,
+          "input_tokens": 20,
+          "input_truncated": false,
+          "output_tokens": 21,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 4,
+          "english_words": 7,
+          "urdu_words": 12,
+          "input_tokens": 11,
+          "input_truncated": false,
+          "output_tokens": 16,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 5,
+          "english_words": 16,
+          "urdu_words": 17,
+          "input_tokens": 25,
+          "input_truncated": false,
+          "output_tokens": 21,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 6,
+          "english_words": 2,
+          "urdu_words": 3,
+          "input_tokens": 6,
+          "input_truncated": false,
+          "output_tokens": 8,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 7,
+          "english_words": 148,
+          "urdu_words": 210,
+          "input_tokens": 204,
+          "input_truncated": false,
+          "output_tokens": 243,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 8,
+          "english_words": 14,
+          "urdu_words": 13,
+          "input_tokens": 20,
+          "input_truncated": false,
+          "output_tokens": 19,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 9,
+          "english_words": 4,
+          "urdu_words": 4,
+          "input_tokens": 10,
+          "input_truncated": false,
+          "output_tokens": 8,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 10,
+          "english_words": 16,
+          "urdu_words": 18,
+          "input_tokens": 23,
+          "input_truncated": false,
+          "output_tokens": 21,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 11,
+          "english_words": 210,
+          "urdu_words": 499,
+          "input_tokens": 275,
+          "input_truncated": false,
+          "output_tokens": 513,
+          "hit_max_new_tokens": true
+        },
+        {
+          "index": 12,
+          "english_words": 12,
+          "urdu_words": 10,
+          "input_tokens": 16,
+          "input_truncated": false,
+          "output_tokens": 14,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 13,
+          "english_words": 5,
+          "urdu_words": 5,
+          "input_tokens": 11,
+          "input_truncated": false,
+          "output_tokens": 9,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 14,
+          "english_words": 192,
+          "urdu_words": 327,
+          "input_tokens": 258,
+          "input_truncated": false,
+          "output_tokens": 513,
+          "hit_max_new_tokens": true
+        },
+        {
+          "index": 15,
+          "english_words": 235,
+          "urdu_words": 227,
+          "input_tokens": 278,
+          "input_truncated": false,
+          "output_tokens": 335,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 16,
+          "english_words": 130,
+          "urdu_words": 171,
+          "input_tokens": 258,
+          "input_truncated": false,
+          "output_tokens": 513,
+          "hit_max_new_tokens": true
+        },
+        {
+          "index": 17,
+          "english_words": 207,
+          "urdu_words": 434,
+          "input_tokens": 258,
+          "input_truncated": false,
+          "output_tokens": 463,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 18,
+          "english_words": 6,
+          "urdu_words": 7,
+          "input_tokens": 9,
+          "input_truncated": false,
+          "output_tokens": 10,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 19,
+          "english_words": 6,
+          "urdu_words": 5,
+          "input_tokens": 10,
+          "input_truncated": false,
+          "output_tokens": 10,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 20,
+          "english_words": 208,
+          "urdu_words": 302,
+          "input_tokens": 258,
+          "input_truncated": false,
+          "output_tokens": 328,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 21,
+          "english_words": 1,
+          "urdu_words": 1,
+          "input_tokens": 4,
+          "input_truncated": false,
+          "output_tokens": 5,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 22,
+          "english_words": 10,
+          "urdu_words": 12,
+          "input_tokens": 17,
+          "input_truncated": false,
+          "output_tokens": 20,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 23,
+          "english_words": 82,
+          "urdu_words": 97,
+          "input_tokens": 115,
+          "input_truncated": false,
+          "output_tokens": 129,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 24,
+          "english_words": 16,
+          "urdu_words": 13,
+          "input_tokens": 21,
+          "input_truncated": false,
+          "output_tokens": 20,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 25,
+          "english_words": 11,
+          "urdu_words": 17,
+          "input_tokens": 17,
+          "input_truncated": false,
+          "output_tokens": 21,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 26,
+          "english_words": 21,
+          "urdu_words": 25,
+          "input_tokens": 25,
+          "input_truncated": false,
+          "output_tokens": 29,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 27,
+          "english_words": 9,
+          "urdu_words": 10,
+          "input_tokens": 16,
+          "input_truncated": false,
+          "output_tokens": 14,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 28,
+          "english_words": 6,
+          "urdu_words": 7,
+          "input_tokens": 12,
+          "input_truncated": false,
+          "output_tokens": 13,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 29,
+          "english_words": 10,
+          "urdu_words": 8,
+          "input_tokens": 13,
+          "input_truncated": false,
+          "output_tokens": 11,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 30,
+          "english_words": 26,
+          "urdu_words": 34,
+          "input_tokens": 34,
+          "input_truncated": false,
+          "output_tokens": 43,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 31,
+          "english_words": 22,
+          "urdu_words": 22,
+          "input_tokens": 30,
+          "input_truncated": false,
+          "output_tokens": 26,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 32,
+          "english_words": 19,
+          "urdu_words": 25,
+          "input_tokens": 28,
+          "input_truncated": false,
+          "output_tokens": 33,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 33,
+          "english_words": 8,
+          "urdu_words": 9,
+          "input_tokens": 13,
+          "input_truncated": false,
+          "output_tokens": 14,
+          "hit_max_new_tokens": false
+        },
+        {
+          "index": 34,
+          "english_words": 48,
+          "urdu_words": 37,
+          "input_tokens": 58,
+          "input_truncated": false,
+          "output_tokens": 62,
+          "hit_max_new_tokens": false
+        }
+      ]
+    }
+  },
+  "warnings": []
+}

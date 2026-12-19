@@ -1,0 +1,82 @@
+{
+  "experiment_id": "stage_b_b1_b4_asr_t4_and_cond4_qwen25_1_5b_fp16",
+  "stage_b_step_mode": "ASR_AND_QWEN",
+  "allowed_step_modes": [
+    "ASR_ONLY",
+    "QWEN_ONLY",
+    "ASR_AND_QWEN"
+  ],
+  "lectures": [
+    {
+      "id": "B1",
+      "slug": "B1_6.034_L05",
+      "course": "MIT 6.034 Fall 2010",
+      "title": "Lecture 5: Search: Optimal, Branch and Bound, A*",
+      "wav_relative_path": "B1_6.034_L05/audio.wav",
+      "wav_sha256": "a6ab6d53fd6ba2de7211f083cfc8881b98194c1f1704170a53433d921b971efa",
+      "wav_size_bytes": 93336052,
+      "wav_duration_sec": 2916.736
+    },
+    {
+      "id": "B2",
+      "slug": "B2_18.065_L06",
+      "course": "MIT 18.065 Spring 2018",
+      "title": "Lecture 6: Singular Value Decomposition (SVD)",
+      "wav_relative_path": "B2_18.065_L06/audio.wav",
+      "wav_sha256": "5570a9414c31012ddeb08cc204f1150b7d59a117f60abc3ce36e30f4b10e5cb1",
+      "wav_size_bytes": 102817028,
+      "wav_duration_sec": 3213.012
+    },
+    {
+      "id": "B3",
+      "slug": "B3_RES.6-008_L10",
+      "course": "MIT RES.6-008 Spring 2011",
+      "title": "Lecture 10: Circular Convolution",
+      "wav_relative_path": "B3_RES.6-008_L10/audio.wav",
+      "wav_sha256": "a2e789e781403f25542c806e8695fd4cc3ced4c3e7e864e59783b337face8a72",
+      "wav_size_bytes": 83146682,
+      "wav_duration_sec": 2598.315
+    },
+    {
+      "id": "B4",
+      "slug": "B4_8.04_L01",
+      "course": "MIT 8.04 Spring 2016",
+      "title": "Lecture 1 (Part 1): Quantum mechanics as a framework. Defining linearity",
+      "wav_relative_path": "B4_8.04_L01/audio.wav",
+      "wav_sha256": "cb856943d71dff7ce5a56eaca941838efe4c7ed25e4c66648d212156b9b28091",
+      "wav_size_bytes": 34203584,
+      "wav_duration_sec": 1068.843
+    }
+  ],
+  "asr": {
+    "model": "large-v3",
+    "device": "cuda",
+    "compute_type": "float16",
+    "language": "en",
+    "beam_size": 5,
+    "vad_filter": true,
+    "word_timestamps": true,
+    "condition": "asr_cuda_t4",
+    "note": "Matches Phase 1 Faster-Whisper large-v3 parameters on Colab T4 CUDA FP16 to replace ~6.9h local CPU ASR."
+  },
+  "chunk_words": 180,
+  "summarisation": {
+    "condition": "cond4_qwen25_1_5b_instruct",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "target_hardware": "Tesla T4 (CUDA)",
+    "dtype": "float16",
+    "prompt_mode": "qwen_chat_template_system_user",
+    "prompt_hash": "bf05deba60",
+    "system_prompt": "You write concise, factually faithful English lecture study notes from noisy automatic speech recognition (ASR) transcript segments. Preserve exact technical terms, definitions, formulas, numbers, code identifiers, examples, and causal or contrasting relationships (such as X vs. Y, if/then, or negations). Do NOT invent facts, add external background knowledge, or extrapolate beyond the segment. Omit greetings, website banners, and spoken disfluencies. Write only the notes as clear statements or short bullet points without introductory or closing chatter.",
+    "user_prompt_template": "Summarize only the substantive technical content from this lecture transcript segment (if the segment contains only course logistics or noise, state that briefly in one factual sentence). Keep all stated numbers, probabilities, equations, named concepts, and distinctions faithful to the transcript:\n\n{source_text}",
+    "max_input_tokens": 2048,
+    "silent_truncation_allowed": false,
+    "decoding": {
+      "do_sample": false,
+      "min_new_tokens": null,
+      "max_new_tokens": 256,
+      "repetition_penalty": 1.0
+    },
+    "translation_enabled": false
+  }
+}

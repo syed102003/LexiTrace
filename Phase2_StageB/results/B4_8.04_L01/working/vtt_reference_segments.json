@@ -1,0 +1,1880 @@
+{
+  "meta": {
+    "course": "MIT 8.04 Spring 2016",
+    "lecture": "Lecture 1 (Part 1): Quantum mechanics as a framework. Defining linearity",
+    "source_vtt": "D:\\LexiTrace\\StageB\\B4_8.04_L01\\source\\51a8bd6f3ed655fc8dbd16661910d21c_jANZxzetPaQ.vtt",
+    "provenance": "MIT OCW accessibility captioning; NOT domain-expert gold; requires audio verification",
+    "cue_count": 233,
+    "speakers_seen": [
+      "PROFESSOR"
+    ],
+    "word_count_raw": 1727,
+    "word_count_no_speaker_labels": 1726
+  },
+  "segments": [
+    {
+      "cue_id": 1,
+      "start": "00:00:00.740",
+      "end": "00:00:02.060",
+      "speaker": "PROFESSOR",
+      "raw_text": "PROFESSOR: Very good.",
+      "text": "Very good."
+    },
+    {
+      "cue_id": 2,
+      "start": "00:00:02.060",
+      "end": "00:00:04.670",
+      "speaker": "PROFESSOR",
+      "raw_text": "So it's time to start.",
+      "text": "So it's time to start."
+    },
+    {
+      "cue_id": 3,
+      "start": "00:00:04.670",
+      "end": "00:00:08.870",
+      "speaker": "PROFESSOR",
+      "raw_text": "So today, I want to talk about general features of quantum",
+      "text": "So today, I want to talk about general features of quantum"
+    },
+    {
+      "cue_id": 4,
+      "start": "00:00:08.870",
+      "end": "00:00:10.220",
+      "speaker": "PROFESSOR",
+      "raw_text": "mechanics.",
+      "text": "mechanics."
+    },
+    {
+      "cue_id": 5,
+      "start": "00:00:10.220",
+      "end": "00:00:14.270",
+      "speaker": "PROFESSOR",
+      "raw_text": "Quantum mechanics is something that takes some time to learn,",
+      "text": "Quantum mechanics is something that takes some time to learn,"
+    },
+    {
+      "cue_id": 6,
+      "start": "00:00:14.270",
+      "end": "00:00:18.470",
+      "speaker": "PROFESSOR",
+      "raw_text": "and we're going to be doing some of that learning this semester.",
+      "text": "and we're going to be doing some of that learning this semester."
+    },
+    {
+      "cue_id": 7,
+      "start": "00:00:18.470",
+      "end": "00:00:22.250",
+      "speaker": "PROFESSOR",
+      "raw_text": "But I want to give you a perspective of where we're",
+      "text": "But I want to give you a perspective of where we're"
+    },
+    {
+      "cue_id": 8,
+      "start": "00:00:22.250",
+      "end": "00:00:25.220",
+      "speaker": "PROFESSOR",
+      "raw_text": "going, what are the basic features, how",
+      "text": "going, what are the basic features, how"
+    },
+    {
+      "cue_id": 9,
+      "start": "00:00:25.220",
+      "end": "00:00:29.160",
+      "speaker": "PROFESSOR",
+      "raw_text": "quantum mechanics looks, what's surprising about it,",
+      "text": "quantum mechanics looks, what's surprising about it,"
+    },
+    {
+      "cue_id": 10,
+      "start": "00:00:29.160",
+      "end": "00:00:33.650",
+      "speaker": "PROFESSOR",
+      "raw_text": "and introduce some ideas that will",
+      "text": "and introduce some ideas that will"
+    },
+    {
+      "cue_id": 11,
+      "start": "00:00:33.650",
+      "end": "00:00:36.470",
+      "speaker": "PROFESSOR",
+      "raw_text": "be relevant throughout this semester and some",
+      "text": "be relevant throughout this semester and some"
+    },
+    {
+      "cue_id": 12,
+      "start": "00:00:36.470",
+      "end": "00:00:40.110",
+      "speaker": "PROFESSOR",
+      "raw_text": "that will be relevant for later courses as well.",
+      "text": "that will be relevant for later courses as well."
+    },
+    {
+      "cue_id": 13,
+      "start": "00:00:40.110",
+      "end": "00:00:43.740",
+      "speaker": "PROFESSOR",
+      "raw_text": "So it's an overview of quantum mechanics.",
+      "text": "So it's an overview of quantum mechanics."
+    },
+    {
+      "cue_id": 14,
+      "start": "00:00:43.740",
+      "end": "00:00:46.360",
+      "speaker": "PROFESSOR",
+      "raw_text": "So quantum mechanics, at this moment,",
+      "text": "So quantum mechanics, at this moment,"
+    },
+    {
+      "cue_id": 15,
+      "start": "00:00:46.360",
+      "end": "00:00:50.810",
+      "speaker": "PROFESSOR",
+      "raw_text": "is almost 100 years old.",
+      "text": "is almost 100 years old."
+    },
+    {
+      "cue_id": 16,
+      "start": "00:00:50.810",
+      "end": "00:00:53.000",
+      "speaker": "PROFESSOR",
+      "raw_text": "Officially-- and we will hear--",
+      "text": "Officially-- and we will hear--"
+    },
+    {
+      "cue_id": 17,
+      "start": "00:00:53.000",
+      "end": "00:00:59.330",
+      "speaker": "PROFESSOR",
+      "raw_text": "this year, in 2016, we're celebrating the centenary",
+      "text": "this year, in 2016, we're celebrating the centenary"
+    },
+    {
+      "cue_id": 18,
+      "start": "00:00:59.330",
+      "end": "00:01:01.790",
+      "speaker": "PROFESSOR",
+      "raw_text": "of general relativity.",
+      "text": "of general relativity."
+    },
+    {
+      "cue_id": 19,
+      "start": "00:01:01.790",
+      "end": "00:01:06.440",
+      "speaker": "PROFESSOR",
+      "raw_text": "And when will the centenary of quantum mechanics be?",
+      "text": "And when will the centenary of quantum mechanics be?"
+    },
+    {
+      "cue_id": 20,
+      "start": "00:01:06.440",
+      "end": "00:01:10.760",
+      "speaker": "PROFESSOR",
+      "raw_text": "I'm pretty sure it will be in 2025.",
+      "text": "I'm pretty sure it will be in 2025."
+    },
+    {
+      "cue_id": 21,
+      "start": "00:01:10.760",
+      "end": "00:01:16.370",
+      "speaker": "PROFESSOR",
+      "raw_text": "Because in 1925, Schrodinger and Heisenberg",
+      "text": "Because in 1925, Schrodinger and Heisenberg"
+    },
+    {
+      "cue_id": 22,
+      "start": "00:01:16.370",
+      "end": "00:01:21.020",
+      "speaker": "PROFESSOR",
+      "raw_text": "pretty much wrote down the equations of quantum mechanics.",
+      "text": "pretty much wrote down the equations of quantum mechanics."
+    },
+    {
+      "cue_id": 23,
+      "start": "00:01:21.020",
+      "end": "00:01:25.370",
+      "speaker": "PROFESSOR",
+      "raw_text": "But quantum mechanics really begins earlier.",
+      "text": "But quantum mechanics really begins earlier."
+    },
+    {
+      "cue_id": 24,
+      "start": "00:01:25.370",
+      "end": "00:01:32.180",
+      "speaker": "PROFESSOR",
+      "raw_text": "The routes that led to quantum mechanics began in the late",
+      "text": "The routes that led to quantum mechanics began in the late"
+    },
+    {
+      "cue_id": 25,
+      "start": "00:01:32.180",
+      "end": "00:01:37.100",
+      "speaker": "PROFESSOR",
+      "raw_text": "years of the 19th century with work of Planck,",
+      "text": "years of the 19th century with work of Planck,"
+    },
+    {
+      "cue_id": 26,
+      "start": "00:01:37.100",
+      "end": "00:01:39.470",
+      "speaker": "PROFESSOR",
+      "raw_text": "and then at the beginning of the century,",
+      "text": "and then at the beginning of the century,"
+    },
+    {
+      "cue_id": 27,
+      "start": "00:01:39.470",
+      "end": "00:01:44.790",
+      "speaker": "PROFESSOR",
+      "raw_text": "with work of Einstein and others,m as we will see today",
+      "text": "with work of Einstein and others,m as we will see today"
+    },
+    {
+      "cue_id": 28,
+      "start": "00:01:44.790",
+      "end": "00:01:46.640",
+      "speaker": "PROFESSOR",
+      "raw_text": "and in the next few lectures.",
+      "text": "and in the next few lectures."
+    },
+    {
+      "cue_id": 29,
+      "start": "00:01:46.640",
+      "end": "00:01:51.020",
+      "speaker": "PROFESSOR",
+      "raw_text": "So the thoughts, the puzzles, the ideas",
+      "text": "So the thoughts, the puzzles, the ideas"
+    },
+    {
+      "cue_id": 30,
+      "start": "00:01:51.020",
+      "end": "00:01:56.350",
+      "speaker": "PROFESSOR",
+      "raw_text": "that led to quantum mechanics begin before 1925,",
+      "text": "that led to quantum mechanics begin before 1925,"
+    },
+    {
+      "cue_id": 31,
+      "start": "00:01:56.350",
+      "end": "00:01:58.940",
+      "speaker": "PROFESSOR",
+      "raw_text": "and in 1925, it suddenly happened.",
+      "text": "and in 1925, it suddenly happened."
+    },
+    {
+      "cue_id": 32,
+      "start": "00:01:58.940",
+      "end": "00:02:02.450",
+      "speaker": "PROFESSOR",
+      "raw_text": "So what is quantum mechanics?",
+      "text": "So what is quantum mechanics?"
+    },
+    {
+      "cue_id": 33,
+      "start": "00:02:02.450",
+      "end": "00:02:06.860",
+      "speaker": "PROFESSOR",
+      "raw_text": "Quantum mechanics is really a framework to do physics,",
+      "text": "Quantum mechanics is really a framework to do physics,"
+    },
+    {
+      "cue_id": 34,
+      "start": "00:02:06.860",
+      "end": "00:02:07.880",
+      "speaker": "PROFESSOR",
+      "raw_text": "as we will understand.",
+      "text": "as we will understand."
+    },
+    {
+      "cue_id": 35,
+      "start": "00:02:07.880",
+      "end": "00:02:13.490",
+      "speaker": "PROFESSOR",
+      "raw_text": "So quantum physics has replaced classical physics",
+      "text": "So quantum physics has replaced classical physics"
+    },
+    {
+      "cue_id": 36,
+      "start": "00:02:13.490",
+      "end": "00:02:18.560",
+      "speaker": "PROFESSOR",
+      "raw_text": "as the correct description of fundamental theory.",
+      "text": "as the correct description of fundamental theory."
+    },
+    {
+      "cue_id": 37,
+      "start": "00:02:18.560",
+      "end": "00:02:22.580",
+      "speaker": "PROFESSOR",
+      "raw_text": "So classical physics may be a good approximation,",
+      "text": "So classical physics may be a good approximation,"
+    },
+    {
+      "cue_id": 38,
+      "start": "00:02:22.580",
+      "end": "00:02:26.630",
+      "speaker": "PROFESSOR",
+      "raw_text": "but we know that at some point, it's not quite right.",
+      "text": "but we know that at some point, it's not quite right."
+    },
+    {
+      "cue_id": 39,
+      "start": "00:02:26.630",
+      "end": "00:02:29.960",
+      "speaker": "PROFESSOR",
+      "raw_text": "It's not only not perfectly accurate.",
+      "text": "It's not only not perfectly accurate."
+    },
+    {
+      "cue_id": 40,
+      "start": "00:02:29.960",
+      "end": "00:02:35.420",
+      "speaker": "PROFESSOR",
+      "raw_text": "It's conceptually very different from the way things",
+      "text": "It's conceptually very different from the way things"
+    },
+    {
+      "cue_id": 41,
+      "start": "00:02:35.420",
+      "end": "00:02:36.560",
+      "speaker": "PROFESSOR",
+      "raw_text": "really work.",
+      "text": "really work."
+    },
+    {
+      "cue_id": 42,
+      "start": "00:02:36.560",
+      "end": "00:02:40.820",
+      "speaker": "PROFESSOR",
+      "raw_text": "So quantum physics has replaced classical physics.",
+      "text": "So quantum physics has replaced classical physics."
+    },
+    {
+      "cue_id": 43,
+      "start": "00:02:40.820",
+      "end": "00:02:44.480",
+      "speaker": "PROFESSOR",
+      "raw_text": "And quantum physics is the principles",
+      "text": "And quantum physics is the principles"
+    },
+    {
+      "cue_id": 44,
+      "start": "00:02:44.480",
+      "end": "00:02:50.060",
+      "speaker": "PROFESSOR",
+      "raw_text": "of quantum mechanics applied to different physical phenomena.",
+      "text": "of quantum mechanics applied to different physical phenomena."
+    },
+    {
+      "cue_id": 45,
+      "start": "00:02:50.060",
+      "end": "00:02:54.410",
+      "speaker": "PROFESSOR",
+      "raw_text": "So you have, for example, quantum electrodynamics,",
+      "text": "So you have, for example, quantum electrodynamics,"
+    },
+    {
+      "cue_id": 46,
+      "start": "00:02:54.410",
+      "end": "00:02:58.520",
+      "speaker": "PROFESSOR",
+      "raw_text": "which is quantum mechanics applied to electromagnetism.",
+      "text": "which is quantum mechanics applied to electromagnetism."
+    },
+    {
+      "cue_id": 47,
+      "start": "00:02:58.520",
+      "end": "00:03:01.490",
+      "speaker": "PROFESSOR",
+      "raw_text": "You have quantum chromodynamics, which",
+      "text": "You have quantum chromodynamics, which"
+    },
+    {
+      "cue_id": 48,
+      "start": "00:03:01.490",
+      "end": "00:03:05.480",
+      "speaker": "PROFESSOR",
+      "raw_text": "is quantum mechanics applied to the strong interaction.",
+      "text": "is quantum mechanics applied to the strong interaction."
+    },
+    {
+      "cue_id": 49,
+      "start": "00:03:05.480",
+      "end": "00:03:09.320",
+      "speaker": "PROFESSOR",
+      "raw_text": "You have quantum optics when you apply quantum mechanics",
+      "text": "You have quantum optics when you apply quantum mechanics"
+    },
+    {
+      "cue_id": 50,
+      "start": "00:03:09.320",
+      "end": "00:03:10.760",
+      "speaker": "PROFESSOR",
+      "raw_text": "to photons.",
+      "text": "to photons."
+    },
+    {
+      "cue_id": 51,
+      "start": "00:03:10.760",
+      "end": "00:03:13.790",
+      "speaker": "PROFESSOR",
+      "raw_text": "You have quantum gravity when you",
+      "text": "You have quantum gravity when you"
+    },
+    {
+      "cue_id": 52,
+      "start": "00:03:13.790",
+      "end": "00:03:18.620",
+      "speaker": "PROFESSOR",
+      "raw_text": "try to apply quantum mechanics to gravitation.",
+      "text": "try to apply quantum mechanics to gravitation."
+    },
+    {
+      "cue_id": 53,
+      "start": "00:03:18.620",
+      "end": "00:03:21.980",
+      "speaker": "PROFESSOR",
+      "raw_text": "Why the laughs?",
+      "text": "Why the laughs?"
+    },
+    {
+      "cue_id": 54,
+      "start": "00:03:21.980",
+      "end": "00:03:26.600",
+      "speaker": "PROFESSOR",
+      "raw_text": "And that's what gives rise to string theory, which",
+      "text": "And that's what gives rise to string theory, which"
+    },
+    {
+      "cue_id": 55,
+      "start": "00:03:26.600",
+      "end": "00:03:30.200",
+      "speaker": "PROFESSOR",
+      "raw_text": "is presumably a quantum theory of gravity,",
+      "text": "is presumably a quantum theory of gravity,"
+    },
+    {
+      "cue_id": 56,
+      "start": "00:03:30.200",
+      "end": "00:03:32.912",
+      "speaker": "PROFESSOR",
+      "raw_text": "and in fact, the quantum theory of all interactions",
+      "text": "and in fact, the quantum theory of all interactions"
+    },
+    {
+      "cue_id": 57,
+      "start": "00:03:32.912",
+      "end": "00:03:34.400",
+      "speaker": "PROFESSOR",
+      "raw_text": "if it is correct.",
+      "text": "if it is correct."
+    },
+    {
+      "cue_id": 58,
+      "start": "00:03:34.400",
+      "end": "00:03:36.890",
+      "speaker": "PROFESSOR",
+      "raw_text": "Because it not only describes gravity,",
+      "text": "Because it not only describes gravity,"
+    },
+    {
+      "cue_id": 59,
+      "start": "00:03:36.890",
+      "end": "00:03:39.660",
+      "speaker": "PROFESSOR",
+      "raw_text": "but it describes all other forces.",
+      "text": "but it describes all other forces."
+    },
+    {
+      "cue_id": 60,
+      "start": "00:03:39.660",
+      "end": "00:03:44.630",
+      "speaker": "PROFESSOR",
+      "raw_text": "So quantum mechanics is the framework,",
+      "text": "So quantum mechanics is the framework,"
+    },
+    {
+      "cue_id": 61,
+      "start": "00:03:44.630",
+      "end": "00:03:46.220",
+      "speaker": "PROFESSOR",
+      "raw_text": "and we apply it to many things.",
+      "text": "and we apply it to many things."
+    },
+    {
+      "cue_id": 62,
+      "start": "00:03:46.220",
+      "end": "00:03:49.490",
+      "speaker": "PROFESSOR",
+      "raw_text": "So what are we going to cover today?",
+      "text": "So what are we going to cover today?"
+    },
+    {
+      "cue_id": 63,
+      "start": "00:03:49.490",
+      "end": "00:03:50.990",
+      "speaker": "PROFESSOR",
+      "raw_text": "What are we going to review?",
+      "text": "What are we going to review?"
+    },
+    {
+      "cue_id": 64,
+      "start": "00:03:50.990",
+      "end": "00:03:59.280",
+      "speaker": "PROFESSOR",
+      "raw_text": "Essentially five topics-- one, the linearity",
+      "text": "Essentially five topics-- one, the linearity"
+    },
+    {
+      "cue_id": 65,
+      "start": "00:03:59.280",
+      "end": "00:04:14.350",
+      "speaker": "PROFESSOR",
+      "raw_text": "of quantum mechanics, two, the necessity of complex numbers,",
+      "text": "of quantum mechanics, two, the necessity of complex numbers,"
+    },
+    {
+      "cue_id": 66,
+      "start": "00:04:14.350",
+      "end": "00:04:25.950",
+      "speaker": "PROFESSOR",
+      "raw_text": "three, the laws of determinism, four,",
+      "text": "three, the laws of determinism, four,"
+    },
+    {
+      "cue_id": 67,
+      "start": "00:04:25.950",
+      "end": "00:04:41.530",
+      "speaker": "PROFESSOR",
+      "raw_text": "the unusual features of superposition,",
+      "text": "the unusual features of superposition,"
+    },
+    {
+      "cue_id": 68,
+      "start": "00:04:41.530",
+      "end": "00:04:45.970",
+      "speaker": "PROFESSOR",
+      "raw_text": "and finally, what is entanglement.",
+      "text": "and finally, what is entanglement."
+    },
+    {
+      "cue_id": 69,
+      "start": "00:04:52.890",
+      "end": "00:04:58.530",
+      "speaker": "PROFESSOR",
+      "raw_text": "So that's what we aim to discuss today.",
+      "text": "So that's what we aim to discuss today."
+    },
+    {
+      "cue_id": 70,
+      "start": "00:04:58.530",
+      "end": "00:05:04.900",
+      "speaker": "PROFESSOR",
+      "raw_text": "So we'll begin with number one, linearity.",
+      "text": "So we'll begin with number one, linearity."
+    },
+    {
+      "cue_id": 71,
+      "start": "00:05:04.900",
+      "end": "00:05:08.690",
+      "speaker": "PROFESSOR",
+      "raw_text": "And that's a very fundamental aspect",
+      "text": "And that's a very fundamental aspect"
+    },
+    {
+      "cue_id": 72,
+      "start": "00:05:08.690",
+      "end": "00:05:11.540",
+      "speaker": "PROFESSOR",
+      "raw_text": "of quantum mechanics, something that we have",
+      "text": "of quantum mechanics, something that we have"
+    },
+    {
+      "cue_id": 73,
+      "start": "00:05:11.540",
+      "end": "00:05:13.670",
+      "speaker": "PROFESSOR",
+      "raw_text": "to pay a lot of attention to.",
+      "text": "to pay a lot of attention to."
+    },
+    {
+      "cue_id": 74,
+      "start": "00:05:13.670",
+      "end": "00:05:17.090",
+      "speaker": "PROFESSOR",
+      "raw_text": "So whenever you have a theory, you",
+      "text": "So whenever you have a theory, you"
+    },
+    {
+      "cue_id": 75,
+      "start": "00:05:17.090",
+      "end": "00:05:19.980",
+      "speaker": "PROFESSOR",
+      "raw_text": "have some dynamical variables.",
+      "text": "have some dynamical variables."
+    },
+    {
+      "cue_id": 76,
+      "start": "00:05:19.980",
+      "end": "00:05:22.070",
+      "speaker": "PROFESSOR",
+      "raw_text": "These are the variables you want to find",
+      "text": "These are the variables you want to find"
+    },
+    {
+      "cue_id": 77,
+      "start": "00:05:22.070",
+      "end": "00:05:26.270",
+      "speaker": "PROFESSOR",
+      "raw_text": "their values because they are connected with observation.",
+      "text": "their values because they are connected with observation."
+    },
+    {
+      "cue_id": 78,
+      "start": "00:05:26.270",
+      "end": "00:05:29.600",
+      "speaker": "PROFESSOR",
+      "raw_text": "If you have dynamical variables, you",
+      "text": "If you have dynamical variables, you"
+    },
+    {
+      "cue_id": 79,
+      "start": "00:05:29.600",
+      "end": "00:05:33.020",
+      "speaker": "PROFESSOR",
+      "raw_text": "can compare the values of those variables,",
+      "text": "can compare the values of those variables,"
+    },
+    {
+      "cue_id": 80,
+      "start": "00:05:33.020",
+      "end": "00:05:36.350",
+      "speaker": "PROFESSOR",
+      "raw_text": "or some values deduced from those variables,",
+      "text": "or some values deduced from those variables,"
+    },
+    {
+      "cue_id": 81,
+      "start": "00:05:36.350",
+      "end": "00:05:38.460",
+      "speaker": "PROFESSOR",
+      "raw_text": "to the results of an experiment.",
+      "text": "to the results of an experiment."
+    },
+    {
+      "cue_id": 82,
+      "start": "00:05:38.460",
+      "end": "00:05:42.990",
+      "speaker": "PROFESSOR",
+      "raw_text": "So you have the equations of motion, so linearity.",
+      "text": "So you have the equations of motion, so linearity."
+    },
+    {
+      "cue_id": 83,
+      "start": "00:05:42.990",
+      "end": "00:05:47.210",
+      "speaker": "PROFESSOR",
+      "raw_text": "We're talking linearity.",
+      "text": "We're talking linearity."
+    },
+    {
+      "cue_id": 84,
+      "start": "00:05:47.210",
+      "end": "00:05:53.300",
+      "speaker": "PROFESSOR",
+      "raw_text": "You have some equations of motion, EOM.",
+      "text": "You have some equations of motion, EOM."
+    },
+    {
+      "cue_id": 85,
+      "start": "00:05:53.300",
+      "end": "00:06:00.770",
+      "speaker": "PROFESSOR",
+      "raw_text": "And you have dynamical variables.",
+      "text": "And you have dynamical variables."
+    },
+    {
+      "cue_id": 86,
+      "start": "00:06:00.770",
+      "end": "00:06:04.400",
+      "speaker": "PROFESSOR",
+      "raw_text": "If you have a theory, you have some equations,",
+      "text": "If you have a theory, you have some equations,"
+    },
+    {
+      "cue_id": 87,
+      "start": "00:06:04.400",
+      "end": "00:06:08.000",
+      "speaker": "PROFESSOR",
+      "raw_text": "and you have to solve for those dynamical variables.",
+      "text": "and you have to solve for those dynamical variables."
+    },
+    {
+      "cue_id": 88,
+      "start": "00:06:08.000",
+      "end": "00:06:14.450",
+      "speaker": "PROFESSOR",
+      "raw_text": "And the most famous example of a theory that is linear",
+      "text": "And the most famous example of a theory that is linear"
+    },
+    {
+      "cue_id": 89,
+      "start": "00:06:14.450",
+      "end": "00:06:18.470",
+      "speaker": "PROFESSOR",
+      "raw_text": "is Maxwell's theory of electromagnetism.",
+      "text": "is Maxwell's theory of electromagnetism."
+    },
+    {
+      "cue_id": 90,
+      "start": "00:06:18.470",
+      "end": "00:06:20.420",
+      "speaker": "PROFESSOR",
+      "raw_text": "Maxwell's theory of electromagnetism",
+      "text": "Maxwell's theory of electromagnetism"
+    },
+    {
+      "cue_id": 91,
+      "start": "00:06:20.420",
+      "end": "00:06:22.220",
+      "speaker": "PROFESSOR",
+      "raw_text": "is a linear theory.",
+      "text": "is a linear theory."
+    },
+    {
+      "cue_id": 92,
+      "start": "00:06:22.220",
+      "end": "00:06:24.270",
+      "speaker": "PROFESSOR",
+      "raw_text": "What does that mean?",
+      "text": "What does that mean?"
+    },
+    {
+      "cue_id": 93,
+      "start": "00:06:24.270",
+      "end": "00:06:26.810",
+      "speaker": "PROFESSOR",
+      "raw_text": "Well, first, practically, what it means",
+      "text": "Well, first, practically, what it means"
+    },
+    {
+      "cue_id": 94,
+      "start": "00:06:26.810",
+      "end": "00:06:29.030",
+      "speaker": "PROFESSOR",
+      "raw_text": "is that if you have a solution--",
+      "text": "is that if you have a solution--"
+    },
+    {
+      "cue_id": 95,
+      "start": "00:06:29.030",
+      "end": "00:06:35.640",
+      "speaker": "PROFESSOR",
+      "raw_text": "for example, a plane wave propagating in this direction--",
+      "text": "for example, a plane wave propagating in this direction--"
+    },
+    {
+      "cue_id": 96,
+      "start": "00:06:35.640",
+      "end": "00:06:38.390",
+      "speaker": "PROFESSOR",
+      "raw_text": "and you have another solution--",
+      "text": "and you have another solution--"
+    },
+    {
+      "cue_id": 97,
+      "start": "00:06:38.390",
+      "end": "00:06:42.710",
+      "speaker": "PROFESSOR",
+      "raw_text": "a plane wave propagating towards you--",
+      "text": "a plane wave propagating towards you--"
+    },
+    {
+      "cue_id": 98,
+      "start": "00:06:42.710",
+      "end": "00:06:46.180",
+      "speaker": "PROFESSOR",
+      "raw_text": "then you can form a third solution,",
+      "text": "then you can form a third solution,"
+    },
+    {
+      "cue_id": 99,
+      "start": "00:06:46.180",
+      "end": "00:06:52.500",
+      "speaker": "PROFESSOR",
+      "raw_text": "which is two plane waves propagating simultaneously.",
+      "text": "which is two plane waves propagating simultaneously."
+    },
+    {
+      "cue_id": 100,
+      "start": "00:06:52.500",
+      "end": "00:06:54.690",
+      "speaker": "PROFESSOR",
+      "raw_text": "And you don't have to change anything.",
+      "text": "And you don't have to change anything."
+    },
+    {
+      "cue_id": 101,
+      "start": "00:06:54.690",
+      "end": "00:06:59.920",
+      "speaker": "PROFESSOR",
+      "raw_text": "You can just put them together, and you get a new solution.",
+      "text": "You can just put them together, and you get a new solution."
+    },
+    {
+      "cue_id": 102,
+      "start": "00:06:59.920",
+      "end": "00:07:03.820",
+      "speaker": "PROFESSOR",
+      "raw_text": "The two waves propagate without touching each other,",
+      "text": "The two waves propagate without touching each other,"
+    },
+    {
+      "cue_id": 103,
+      "start": "00:07:03.820",
+      "end": "00:07:07.150",
+      "speaker": "PROFESSOR",
+      "raw_text": "without affecting each other.",
+      "text": "without affecting each other."
+    },
+    {
+      "cue_id": 104,
+      "start": "00:07:07.150",
+      "end": "00:07:10.990",
+      "speaker": "PROFESSOR",
+      "raw_text": "And together, they form a new solution.",
+      "text": "And together, they form a new solution."
+    },
+    {
+      "cue_id": 105,
+      "start": "00:07:10.990",
+      "end": "00:07:14.350",
+      "speaker": "PROFESSOR",
+      "raw_text": "This is extraordinarily useful in practice",
+      "text": "This is extraordinarily useful in practice"
+    },
+    {
+      "cue_id": 106,
+      "start": "00:07:14.350",
+      "end": "00:07:17.260",
+      "speaker": "PROFESSOR",
+      "raw_text": "because the air around us is filled",
+      "text": "because the air around us is filled"
+    },
+    {
+      "cue_id": 107,
+      "start": "00:07:17.260",
+      "end": "00:07:19.690",
+      "speaker": "PROFESSOR",
+      "raw_text": "with electromagnetic waves.",
+      "text": "with electromagnetic waves."
+    },
+    {
+      "cue_id": 108,
+      "start": "00:07:19.690",
+      "end": "00:07:24.850",
+      "speaker": "PROFESSOR",
+      "raw_text": "All your cell phones send electromagnetic waves",
+      "text": "All your cell phones send electromagnetic waves"
+    },
+    {
+      "cue_id": 109,
+      "start": "00:07:24.850",
+      "end": "00:07:28.870",
+      "speaker": "PROFESSOR",
+      "raw_text": "up the sky to satellites and radio stations",
+      "text": "up the sky to satellites and radio stations"
+    },
+    {
+      "cue_id": 110,
+      "start": "00:07:28.870",
+      "end": "00:07:33.160",
+      "speaker": "PROFESSOR",
+      "raw_text": "and transmitting stations, and the millions of phone calls",
+      "text": "and transmitting stations, and the millions of phone calls"
+    },
+    {
+      "cue_id": 111,
+      "start": "00:07:33.160",
+      "end": "00:07:37.990",
+      "speaker": "PROFESSOR",
+      "raw_text": "go simultaneously without affecting each other.",
+      "text": "go simultaneously without affecting each other."
+    },
+    {
+      "cue_id": 112,
+      "start": "00:07:37.990",
+      "end": "00:07:43.480",
+      "speaker": "PROFESSOR",
+      "raw_text": "A transatlantic cable can conduct millions of phone calls",
+      "text": "A transatlantic cable can conduct millions of phone calls"
+    },
+    {
+      "cue_id": 113,
+      "start": "00:07:43.480",
+      "end": "00:07:49.750",
+      "speaker": "PROFESSOR",
+      "raw_text": "at the same time, and as much data and video and internet.",
+      "text": "at the same time, and as much data and video and internet."
+    },
+    {
+      "cue_id": 114,
+      "start": "00:07:49.750",
+      "end": "00:07:51.750",
+      "speaker": "PROFESSOR",
+      "raw_text": "It's all superposition.",
+      "text": "It's all superposition."
+    },
+    {
+      "cue_id": 115,
+      "start": "00:07:51.750",
+      "end": "00:07:54.820",
+      "speaker": "PROFESSOR",
+      "raw_text": "All these millions of conversations",
+      "text": "All these millions of conversations"
+    },
+    {
+      "cue_id": 116,
+      "start": "00:07:54.820",
+      "end": "00:07:56.950",
+      "speaker": "PROFESSOR",
+      "raw_text": "go simultaneously through the cable",
+      "text": "go simultaneously through the cable"
+    },
+    {
+      "cue_id": 117,
+      "start": "00:07:56.950",
+      "end": "00:08:00.310",
+      "speaker": "PROFESSOR",
+      "raw_text": "without interfering with each other.",
+      "text": "without interfering with each other."
+    },
+    {
+      "cue_id": 118,
+      "start": "00:08:00.310",
+      "end": "00:08:04.330",
+      "speaker": "PROFESSOR",
+      "raw_text": "Mathematically, we have the following situation.",
+      "text": "Mathematically, we have the following situation."
+    },
+    {
+      "cue_id": 119,
+      "start": "00:08:04.330",
+      "end": "00:08:11.620",
+      "speaker": "PROFESSOR",
+      "raw_text": "In Maxwell's theory, you have an electric field,",
+      "text": "In Maxwell's theory, you have an electric field,"
+    },
+    {
+      "cue_id": 120,
+      "start": "00:08:11.620",
+      "end": "00:08:17.540",
+      "speaker": "PROFESSOR",
+      "raw_text": "a magnetic field, a charge density, and a current density.",
+      "text": "a magnetic field, a charge density, and a current density."
+    },
+    {
+      "cue_id": 121,
+      "start": "00:08:20.250",
+      "end": "00:08:25.360",
+      "speaker": "PROFESSOR",
+      "raw_text": "That's charge per unit area per unit of time.",
+      "text": "That's charge per unit area per unit of time."
+    },
+    {
+      "cue_id": 122,
+      "start": "00:08:25.360",
+      "end": "00:08:27.400",
+      "speaker": "PROFESSOR",
+      "raw_text": "That's the current density.",
+      "text": "That's the current density."
+    },
+    {
+      "cue_id": 123,
+      "start": "00:08:27.400",
+      "end": "00:08:33.640",
+      "speaker": "PROFESSOR",
+      "raw_text": "And this set of data correspond to a solution",
+      "text": "And this set of data correspond to a solution"
+    },
+    {
+      "cue_id": 124,
+      "start": "00:08:33.640",
+      "end": "00:08:37.309",
+      "speaker": "PROFESSOR",
+      "raw_text": "if they satisfy Maxwell's equations,",
+      "text": "if they satisfy Maxwell's equations,"
+    },
+    {
+      "cue_id": 125,
+      "start": "00:08:37.309",
+      "end": "00:08:41.500",
+      "speaker": "PROFESSOR",
+      "raw_text": "which is a set of equations for the electromagnetic field,",
+      "text": "which is a set of equations for the electromagnetic field,"
+    },
+    {
+      "cue_id": 126,
+      "start": "00:08:41.500",
+      "end": "00:08:43.700",
+      "speaker": "PROFESSOR",
+      "raw_text": "charged densities, and current density.",
+      "text": "charged densities, and current density."
+    },
+    {
+      "cue_id": 127,
+      "start": "00:08:43.700",
+      "end": "00:08:47.950",
+      "speaker": "PROFESSOR",
+      "raw_text": "So suppose this is a solution, that you verify that it",
+      "text": "So suppose this is a solution, that you verify that it"
+    },
+    {
+      "cue_id": 128,
+      "start": "00:08:47.950",
+      "end": "00:08:50.320",
+      "speaker": "PROFESSOR",
+      "raw_text": "solves Maxwell's equation.",
+      "text": "solves Maxwell's equation."
+    },
+    {
+      "cue_id": 129,
+      "start": "00:08:50.320",
+      "end": "00:08:58.780",
+      "speaker": "PROFESSOR",
+      "raw_text": "Then linearity implies the following.",
+      "text": "Then linearity implies the following."
+    },
+    {
+      "cue_id": 130,
+      "start": "00:08:58.780",
+      "end": "00:09:08.740",
+      "speaker": "PROFESSOR",
+      "raw_text": "You multiply this by alpha, alpha e, alpha b, alpha rho,",
+      "text": "You multiply this by alpha, alpha e, alpha b, alpha rho,"
+    },
+    {
+      "cue_id": 131,
+      "start": "00:09:08.740",
+      "end": "00:09:11.470",
+      "speaker": "PROFESSOR",
+      "raw_text": "and alpha j.",
+      "text": "and alpha j."
+    },
+    {
+      "cue_id": 132,
+      "start": "00:09:11.470",
+      "end": "00:09:13.720",
+      "speaker": "PROFESSOR",
+      "raw_text": "And think of this as the new electric field,",
+      "text": "And think of this as the new electric field,"
+    },
+    {
+      "cue_id": 133,
+      "start": "00:09:13.720",
+      "end": "00:09:16.450",
+      "speaker": "PROFESSOR",
+      "raw_text": "the new magnetic field, the new charged density,",
+      "text": "the new magnetic field, the new charged density,"
+    },
+    {
+      "cue_id": 134,
+      "start": "00:09:16.450",
+      "end": "00:09:18.910",
+      "speaker": "PROFESSOR",
+      "raw_text": "and the new current is also a solution.",
+      "text": "and the new current is also a solution."
+    },
+    {
+      "cue_id": 135,
+      "start": "00:09:25.420",
+      "end": "00:09:32.710",
+      "speaker": "PROFESSOR",
+      "raw_text": "If this is a solution, linearity implies",
+      "text": "If this is a solution, linearity implies"
+    },
+    {
+      "cue_id": 136,
+      "start": "00:09:32.710",
+      "end": "00:09:35.470",
+      "speaker": "PROFESSOR",
+      "raw_text": "that you can multiply those values",
+      "text": "that you can multiply those values"
+    },
+    {
+      "cue_id": 137,
+      "start": "00:09:35.470",
+      "end": "00:09:42.505",
+      "speaker": "PROFESSOR",
+      "raw_text": "by a number, a constant number, a alpha being a real number.",
+      "text": "by a number, a constant number, a alpha being a real number."
+    },
+    {
+      "cue_id": 138,
+      "start": "00:09:45.125",
+      "end": "00:09:48.150",
+      "speaker": "PROFESSOR",
+      "raw_text": "And this is still a solution.",
+      "text": "And this is still a solution."
+    },
+    {
+      "cue_id": 139,
+      "start": "00:09:48.150",
+      "end": "00:09:49.830",
+      "speaker": "PROFESSOR",
+      "raw_text": "It also implies more.",
+      "text": "It also implies more."
+    },
+    {
+      "cue_id": 140,
+      "start": "00:09:49.830",
+      "end": "00:09:52.680",
+      "speaker": "PROFESSOR",
+      "raw_text": "Linearity means another thing as well.",
+      "text": "Linearity means another thing as well."
+    },
+    {
+      "cue_id": 141,
+      "start": "00:09:52.680",
+      "end": "00:10:01.380",
+      "speaker": "PROFESSOR",
+      "raw_text": "It means that if you have two solutions, e1, b1, rho 1, j1,",
+      "text": "It means that if you have two solutions, e1, b1, rho 1, j1,"
+    },
+    {
+      "cue_id": 142,
+      "start": "00:10:01.380",
+      "end": "00:10:08.010",
+      "speaker": "PROFESSOR",
+      "raw_text": "and e2, b2, rho 2, j2--",
+      "text": "and e2, b2, rho 2, j2--"
+    },
+    {
+      "cue_id": 143,
+      "start": "00:10:11.050",
+      "end": "00:10:25.030",
+      "speaker": "PROFESSOR",
+      "raw_text": "if these are two solutions, then linearity",
+      "text": "if these are two solutions, then linearity"
+    },
+    {
+      "cue_id": 144,
+      "start": "00:10:25.030",
+      "end": "00:10:37.260",
+      "speaker": "PROFESSOR",
+      "raw_text": "implies that the sum e1 plus e2, b1 plus b2, rho 1 plus rho 2,",
+      "text": "implies that the sum e1 plus e2, b1 plus b2, rho 1 plus rho 2,"
+    },
+    {
+      "cue_id": 145,
+      "start": "00:10:37.260",
+      "end": "00:10:44.060",
+      "speaker": "PROFESSOR",
+      "raw_text": "and j1 plus j2 is also a solution.",
+      "text": "and j1 plus j2 is also a solution."
+    },
+    {
+      "cue_id": 146,
+      "start": "00:10:54.340",
+      "end": "00:11:00.330",
+      "speaker": "PROFESSOR",
+      "raw_text": "So that's the meaning, the technical meaning of linearity.",
+      "text": "So that's the meaning, the technical meaning of linearity."
+    },
+    {
+      "cue_id": 147,
+      "start": "00:11:00.330",
+      "end": "00:11:02.320",
+      "speaker": "PROFESSOR",
+      "raw_text": "We have two solutions.",
+      "text": "We have two solutions."
+    },
+    {
+      "cue_id": 148,
+      "start": "00:11:02.320",
+      "end": "00:11:03.100",
+      "speaker": "PROFESSOR",
+      "raw_text": "We can add them.",
+      "text": "We can add them."
+    },
+    {
+      "cue_id": 149,
+      "start": "00:11:03.100",
+      "end": "00:11:04.260",
+      "speaker": "PROFESSOR",
+      "raw_text": "We have a single solution.",
+      "text": "We have a single solution."
+    },
+    {
+      "cue_id": 150,
+      "start": "00:11:04.260",
+      "end": "00:11:07.220",
+      "speaker": "PROFESSOR",
+      "raw_text": "You can scale it by a number.",
+      "text": "You can scale it by a number."
+    },
+    {
+      "cue_id": 151,
+      "start": "00:11:07.220",
+      "end": "00:11:11.260",
+      "speaker": "PROFESSOR",
+      "raw_text": "Now, I have not shown you the equations",
+      "text": "Now, I have not shown you the equations"
+    },
+    {
+      "cue_id": 152,
+      "start": "00:11:11.260",
+      "end": "00:11:13.720",
+      "speaker": "PROFESSOR",
+      "raw_text": "and what makes them linear.",
+      "text": "and what makes them linear."
+    },
+    {
+      "cue_id": 153,
+      "start": "00:11:13.720",
+      "end": "00:11:17.800",
+      "speaker": "PROFESSOR",
+      "raw_text": "But I can explain this a little more as to",
+      "text": "But I can explain this a little more as to"
+    },
+    {
+      "cue_id": 154,
+      "start": "00:11:17.800",
+      "end": "00:11:21.130",
+      "speaker": "PROFESSOR",
+      "raw_text": "what does it mean to have a linear equation.",
+      "text": "what does it mean to have a linear equation."
+    },
+    {
+      "cue_id": 155,
+      "start": "00:11:21.130",
+      "end": "00:11:24.890",
+      "speaker": "PROFESSOR",
+      "raw_text": "Precisely what do we mean by a linear equation?",
+      "text": "Precisely what do we mean by a linear equation?"
+    },
+    {
+      "cue_id": 156,
+      "start": "00:11:24.890",
+      "end": "00:11:26.005",
+      "speaker": "PROFESSOR",
+      "raw_text": "So a linear equation.",
+      "text": "So a linear equation."
+    },
+    {
+      "cue_id": 157,
+      "start": "00:11:30.670",
+      "end": "00:11:32.870",
+      "speaker": "PROFESSOR",
+      "raw_text": "And we write it schematically.",
+      "text": "And we write it schematically."
+    },
+    {
+      "cue_id": 158,
+      "start": "00:11:32.870",
+      "end": "00:11:34.780",
+      "speaker": "PROFESSOR",
+      "raw_text": "We try to avoid details.",
+      "text": "We try to avoid details."
+    },
+    {
+      "cue_id": 159,
+      "start": "00:11:34.780",
+      "end": "00:11:37.750",
+      "speaker": "PROFESSOR",
+      "raw_text": "We try to get across the concept.",
+      "text": "We try to get across the concept."
+    },
+    {
+      "cue_id": 160,
+      "start": "00:11:37.750",
+      "end": "00:11:47.110",
+      "speaker": "PROFESSOR",
+      "raw_text": "A linear equation, we write this l u equal 0 where",
+      "text": "A linear equation, we write this l u equal 0 where"
+    },
+    {
+      "cue_id": 161,
+      "start": "00:11:47.110",
+      "end": "00:12:00.190",
+      "speaker": "PROFESSOR",
+      "raw_text": "u is your unknown and l is what is called the linear operator,",
+      "text": "u is your unknown and l is what is called the linear operator,"
+    },
+    {
+      "cue_id": 162,
+      "start": "00:12:00.190",
+      "end": "00:12:03.860",
+      "speaker": "PROFESSOR",
+      "raw_text": "something that acts on u.",
+      "text": "something that acts on u."
+    },
+    {
+      "cue_id": 163,
+      "start": "00:12:03.860",
+      "end": "00:12:09.440",
+      "speaker": "PROFESSOR",
+      "raw_text": "And that thing, the equation, is of the form l and u equal 0.",
+      "text": "And that thing, the equation, is of the form l and u equal 0."
+    },
+    {
+      "cue_id": 164,
+      "start": "00:12:09.440",
+      "end": "00:12:12.210",
+      "speaker": "PROFESSOR",
+      "raw_text": "Now, you might say, OK, that already",
+      "text": "Now, you might say, OK, that already"
+    },
+    {
+      "cue_id": 165,
+      "start": "00:12:12.210",
+      "end": "00:12:15.810",
+      "speaker": "PROFESSOR",
+      "raw_text": "looks to me a little strange, because you have just one",
+      "text": "looks to me a little strange, because you have just one"
+    },
+    {
+      "cue_id": 166,
+      "start": "00:12:15.810",
+      "end": "00:12:19.080",
+      "speaker": "PROFESSOR",
+      "raw_text": "unknown, and here we have several unknowns.",
+      "text": "unknown, and here we have several unknowns."
+    },
+    {
+      "cue_id": 167,
+      "start": "00:12:19.080",
+      "end": "00:12:21.560",
+      "speaker": "PROFESSOR",
+      "raw_text": "So this is not very general.",
+      "text": "So this is not very general."
+    },
+    {
+      "cue_id": 168,
+      "start": "00:12:21.560",
+      "end": "00:12:23.900",
+      "speaker": "PROFESSOR",
+      "raw_text": "And you could have several equations.",
+      "text": "And you could have several equations."
+    },
+    {
+      "cue_id": 169,
+      "start": "00:12:23.900",
+      "end": "00:12:26.900",
+      "speaker": "PROFESSOR",
+      "raw_text": "Well, that won't change much.",
+      "text": "Well, that won't change much."
+    },
+    {
+      "cue_id": 170,
+      "start": "00:12:26.900",
+      "end": "00:12:31.370",
+      "speaker": "PROFESSOR",
+      "raw_text": "We can have several linear operators",
+      "text": "We can have several linear operators"
+    },
+    {
+      "cue_id": 171,
+      "start": "00:12:31.370",
+      "end": "00:12:35.510",
+      "speaker": "PROFESSOR",
+      "raw_text": "if you have several equations, like l1 or something,",
+      "text": "if you have several equations, like l1 or something,"
+    },
+    {
+      "cue_id": 172,
+      "start": "00:12:35.510",
+      "end": "00:12:40.670",
+      "speaker": "PROFESSOR",
+      "raw_text": "l2 on something, all these ones equal to 0",
+      "text": "l2 on something, all these ones equal to 0"
+    },
+    {
+      "cue_id": 173,
+      "start": "00:12:40.670",
+      "end": "00:12:42.680",
+      "speaker": "PROFESSOR",
+      "raw_text": "as you have several equations.",
+      "text": "as you have several equations."
+    },
+    {
+      "cue_id": 174,
+      "start": "00:12:42.680",
+      "end": "00:12:46.940",
+      "speaker": "PROFESSOR",
+      "raw_text": "So you can have several u's or several unknowns,",
+      "text": "So you can have several u's or several unknowns,"
+    },
+    {
+      "cue_id": 175,
+      "start": "00:12:46.940",
+      "end": "00:12:53.771",
+      "speaker": "PROFESSOR",
+      "raw_text": "and you could say something like you have l on u, v,",
+      "text": "and you could say something like you have l on u, v,"
+    },
+    {
+      "cue_id": 176,
+      "start": "00:12:53.771",
+      "end": "00:12:59.330",
+      "speaker": "PROFESSOR",
+      "raw_text": "w equals 0 where you have several unknowns.",
+      "text": "w equals 0 where you have several unknowns."
+    },
+    {
+      "cue_id": 177,
+      "start": "00:12:59.330",
+      "end": "00:13:02.670",
+      "speaker": "PROFESSOR",
+      "raw_text": "But it's easier to just think of this first.",
+      "text": "But it's easier to just think of this first."
+    },
+    {
+      "cue_id": 178,
+      "start": "00:13:02.670",
+      "end": "00:13:05.570",
+      "speaker": "PROFESSOR",
+      "raw_text": "And once you understand this, you can think about the case",
+      "text": "And once you understand this, you can think about the case"
+    },
+    {
+      "cue_id": 179,
+      "start": "00:13:05.570",
+      "end": "00:13:07.290",
+      "speaker": "PROFESSOR",
+      "raw_text": "where you have many equations.",
+      "text": "where you have many equations."
+    },
+    {
+      "cue_id": 180,
+      "start": "00:13:07.290",
+      "end": "00:13:11.090",
+      "speaker": "PROFESSOR",
+      "raw_text": "So what is a linear equation?",
+      "text": "So what is a linear equation?"
+    },
+    {
+      "cue_id": 181,
+      "start": "00:13:11.090",
+      "end": "00:13:15.235",
+      "speaker": "PROFESSOR",
+      "raw_text": "It's something in which this l--",
+      "text": "It's something in which this l--"
+    },
+    {
+      "cue_id": 182,
+      "start": "00:13:15.235",
+      "end": "00:13:17.640",
+      "speaker": "PROFESSOR",
+      "raw_text": "the unknown can be anything, but l",
+      "text": "the unknown can be anything, but l"
+    },
+    {
+      "cue_id": 183,
+      "start": "00:13:17.640",
+      "end": "00:13:22.190",
+      "speaker": "PROFESSOR",
+      "raw_text": "must have important properties, as being a linear operator",
+      "text": "must have important properties, as being a linear operator"
+    },
+    {
+      "cue_id": 184,
+      "start": "00:13:22.190",
+      "end": "00:13:29.900",
+      "speaker": "PROFESSOR",
+      "raw_text": "will mean that l on a times u, where a is a number,",
+      "text": "will mean that l on a times u, where a is a number,"
+    },
+    {
+      "cue_id": 185,
+      "start": "00:13:29.900",
+      "end": "00:13:41.540",
+      "speaker": "PROFESSOR",
+      "raw_text": "should be equal to alu and l on u1 plus u2 on two unknowns",
+      "text": "should be equal to alu and l on u1 plus u2 on two unknowns"
+    },
+    {
+      "cue_id": 186,
+      "start": "00:13:41.540",
+      "end": "00:13:46.390",
+      "speaker": "PROFESSOR",
+      "raw_text": "is equal to lu 1 lu 2.",
+      "text": "is equal to lu 1 lu 2."
+    },
+    {
+      "cue_id": 187,
+      "start": "00:13:46.390",
+      "end": "00:13:50.505",
+      "speaker": "PROFESSOR",
+      "raw_text": "This is what we mean by the operator being linear.",
+      "text": "This is what we mean by the operator being linear."
+    },
+    {
+      "cue_id": 188,
+      "start": "00:13:54.300",
+      "end": "00:13:58.470",
+      "speaker": "PROFESSOR",
+      "raw_text": "So if an operator is linear, you also",
+      "text": "So if an operator is linear, you also"
+    },
+    {
+      "cue_id": 189,
+      "start": "00:13:58.470",
+      "end": "00:14:06.140",
+      "speaker": "PROFESSOR",
+      "raw_text": "have l on alpha u1 plus beta u2.",
+      "text": "have l on alpha u1 plus beta u2."
+    },
+    {
+      "cue_id": 190,
+      "start": "00:14:06.140",
+      "end": "00:14:09.950",
+      "speaker": "PROFESSOR",
+      "raw_text": "You apply first the second property, l on the first plus",
+      "text": "You apply first the second property, l on the first plus"
+    },
+    {
+      "cue_id": 191,
+      "start": "00:14:09.950",
+      "end": "00:14:11.700",
+      "speaker": "PROFESSOR",
+      "raw_text": "l on the second.",
+      "text": "l on the second."
+    },
+    {
+      "cue_id": 192,
+      "start": "00:14:11.700",
+      "end": "00:14:19.940",
+      "speaker": "PROFESSOR",
+      "raw_text": "So this is l of alpha u1 plus l of beta u2.",
+      "text": "So this is l of alpha u1 plus l of beta u2."
+    },
+    {
+      "cue_id": 193,
+      "start": "00:14:19.940",
+      "end": "00:14:22.130",
+      "speaker": "PROFESSOR",
+      "raw_text": "And then using the first property,",
+      "text": "And then using the first property,"
+    },
+    {
+      "cue_id": 194,
+      "start": "00:14:22.130",
+      "end": "00:14:29.680",
+      "speaker": "PROFESSOR",
+      "raw_text": "this is alpha l of u1 plus beta l of u2.",
+      "text": "this is alpha l of u1 plus beta l of u2."
+    },
+    {
+      "cue_id": 195,
+      "start": "00:14:29.680",
+      "end": "00:14:41.590",
+      "speaker": "PROFESSOR",
+      "raw_text": "And then you realize that if u1 and u2 are solutions--",
+      "text": "And then you realize that if u1 and u2 are solutions--"
+    },
+    {
+      "cue_id": 196,
+      "start": "00:14:41.590",
+      "end": "00:14:47.170",
+      "speaker": "PROFESSOR",
+      "raw_text": "which means lu 1 equal lu 2 equals 0",
+      "text": "which means lu 1 equal lu 2 equals 0"
+    },
+    {
+      "cue_id": 197,
+      "start": "00:14:47.170",
+      "end": "00:14:49.840",
+      "speaker": "PROFESSOR",
+      "raw_text": "if they solve the equation--",
+      "text": "if they solve the equation--"
+    },
+    {
+      "cue_id": 198,
+      "start": "00:14:49.840",
+      "end": "00:14:58.525",
+      "speaker": "PROFESSOR",
+      "raw_text": "then alpha u1 plus beta u2 is a solution.",
+      "text": "then alpha u1 plus beta u2 is a solution."
+    },
+    {
+      "cue_id": 199,
+      "start": "00:15:02.800",
+      "end": "00:15:10.270",
+      "speaker": "PROFESSOR",
+      "raw_text": "Because if lu1 is 0 and lu2 is 0, l of alpha u1 plus beta u2",
+      "text": "Because if lu1 is 0 and lu2 is 0, l of alpha u1 plus beta u2"
+    },
+    {
+      "cue_id": 200,
+      "start": "00:15:10.270",
+      "end": "00:15:13.180",
+      "speaker": "PROFESSOR",
+      "raw_text": "is 0, and it is a solution.",
+      "text": "is 0, and it is a solution."
+    },
+    {
+      "cue_id": 201,
+      "start": "00:15:13.180",
+      "end": "00:15:23.970",
+      "speaker": "PROFESSOR",
+      "raw_text": "So this is how we write a linear equation.",
+      "text": "So this is how we write a linear equation."
+    },
+    {
+      "cue_id": 202,
+      "start": "00:15:23.970",
+      "end": "00:15:27.620",
+      "speaker": "PROFESSOR",
+      "raw_text": "Now, an example probably would help.",
+      "text": "Now, an example probably would help."
+    },
+    {
+      "cue_id": 203,
+      "start": "00:15:27.620",
+      "end": "00:15:30.370",
+      "speaker": "PROFESSOR",
+      "raw_text": "If I have the differential equation",
+      "text": "If I have the differential equation"
+    },
+    {
+      "cue_id": 204,
+      "start": "00:15:30.370",
+      "end": "00:15:39.290",
+      "speaker": "PROFESSOR",
+      "raw_text": "du dt plus 1 over tau u equals 0,",
+      "text": "du dt plus 1 over tau u equals 0,"
+    },
+    {
+      "cue_id": 205,
+      "start": "00:15:39.290",
+      "end": "00:15:45.020",
+      "speaker": "PROFESSOR",
+      "raw_text": "I can write it as an equation of the form lu",
+      "text": "I can write it as an equation of the form lu"
+    },
+    {
+      "cue_id": 206,
+      "start": "00:15:45.020",
+      "end": "00:15:51.500",
+      "speaker": "PROFESSOR",
+      "raw_text": "equals 0 by taking l on u to be defined",
+      "text": "equals 0 by taking l on u to be defined"
+    },
+    {
+      "cue_id": 207,
+      "start": "00:15:51.500",
+      "end": "00:15:59.730",
+      "speaker": "PROFESSOR",
+      "raw_text": "to be vu vt plus 1 over tau u.",
+      "text": "to be vu vt plus 1 over tau u."
+    },
+    {
+      "cue_id": 208,
+      "start": "00:15:59.730",
+      "end": "00:16:02.300",
+      "speaker": "PROFESSOR",
+      "raw_text": "Now, it's pretty much--",
+      "text": "Now, it's pretty much--"
+    },
+    {
+      "cue_id": 209,
+      "start": "00:16:02.300",
+      "end": "00:16:03.770",
+      "speaker": "PROFESSOR",
+      "raw_text": "I haven't done much here.",
+      "text": "I haven't done much here."
+    },
+    {
+      "cue_id": 210,
+      "start": "00:16:03.770",
+      "end": "00:16:07.000",
+      "speaker": "PROFESSOR",
+      "raw_text": "I've just said, look, let's define l [? active ?] [? on ?]",
+      "text": "I've just said, look, let's define l [? active ?] [? on ?]"
+    },
+    {
+      "cue_id": 211,
+      "start": "00:16:07.000",
+      "end": "00:16:09.110",
+      "speaker": "PROFESSOR",
+      "raw_text": "u to be this.",
+      "text": "u to be this."
+    },
+    {
+      "cue_id": 212,
+      "start": "00:16:09.110",
+      "end": "00:16:13.370",
+      "speaker": "PROFESSOR",
+      "raw_text": "And then certainly, this equation is just lu equals 0.",
+      "text": "And then certainly, this equation is just lu equals 0."
+    },
+    {
+      "cue_id": 213,
+      "start": "00:16:13.370",
+      "end": "00:16:17.240",
+      "speaker": "PROFESSOR",
+      "raw_text": "The question would be maybe if somebody would tell you",
+      "text": "The question would be maybe if somebody would tell you"
+    },
+    {
+      "cue_id": 214,
+      "start": "00:16:17.240",
+      "end": "00:16:20.780",
+      "speaker": "PROFESSOR",
+      "raw_text": "how do you write l alone--",
+      "text": "how do you write l alone--"
+    },
+    {
+      "cue_id": 215,
+      "start": "00:16:20.780",
+      "end": "00:16:24.290",
+      "speaker": "PROFESSOR",
+      "raw_text": "well, l alone, probably we should write it",
+      "text": "well, l alone, probably we should write it"
+    },
+    {
+      "cue_id": 216,
+      "start": "00:16:24.290",
+      "end": "00:16:32.850",
+      "speaker": "PROFESSOR",
+      "raw_text": "as d dt without anything here plus 1 over tau.",
+      "text": "as d dt without anything here plus 1 over tau."
+    },
+    {
+      "cue_id": 217,
+      "start": "00:16:32.850",
+      "end": "00:16:35.080",
+      "speaker": "PROFESSOR",
+      "raw_text": "Now, that's a way you would write",
+      "text": "Now, that's a way you would write"
+    },
+    {
+      "cue_id": 218,
+      "start": "00:16:35.080",
+      "end": "00:16:37.930",
+      "speaker": "PROFESSOR",
+      "raw_text": "it to try to understand yourself what's going on.",
+      "text": "it to try to understand yourself what's going on."
+    },
+    {
+      "cue_id": 219,
+      "start": "00:16:37.930",
+      "end": "00:16:41.980",
+      "speaker": "PROFESSOR",
+      "raw_text": "And you say, well, then when l acts as the variable u,",
+      "text": "And you say, well, then when l acts as the variable u,"
+    },
+    {
+      "cue_id": 220,
+      "start": "00:16:41.980",
+      "end": "00:16:44.500",
+      "speaker": "PROFESSOR",
+      "raw_text": "the first term takes the derivative,",
+      "text": "the first term takes the derivative,"
+    },
+    {
+      "cue_id": 221,
+      "start": "00:16:44.500",
+      "end": "00:16:48.910",
+      "speaker": "PROFESSOR",
+      "raw_text": "and the second term, which is a number, just multiplies it.",
+      "text": "and the second term, which is a number, just multiplies it."
+    },
+    {
+      "cue_id": 222,
+      "start": "00:16:48.910",
+      "end": "00:16:52.236",
+      "speaker": "PROFESSOR",
+      "raw_text": "So you could write l as this thing.",
+      "text": "So you could write l as this thing."
+    },
+    {
+      "cue_id": 223,
+      "start": "00:16:52.236",
+      "end": "00:17:00.260",
+      "speaker": "PROFESSOR",
+      "raw_text": "And now it is straightforward to check",
+      "text": "And now it is straightforward to check"
+    },
+    {
+      "cue_id": 224,
+      "start": "00:17:00.260",
+      "end": "00:17:03.260",
+      "speaker": "PROFESSOR",
+      "raw_text": "that this is a linear operator.",
+      "text": "that this is a linear operator."
+    },
+    {
+      "cue_id": 225,
+      "start": "00:17:03.260",
+      "end": "00:17:08.286",
+      "speaker": "PROFESSOR",
+      "raw_text": "l is linear.",
+      "text": "l is linear."
+    },
+    {
+      "cue_id": 226,
+      "start": "00:17:08.286",
+      "end": "00:17:11.859",
+      "speaker": "PROFESSOR",
+      "raw_text": "And for that, you have to check the two properties there.",
+      "text": "And for that, you have to check the two properties there."
+    },
+    {
+      "cue_id": 227,
+      "start": "00:17:11.859",
+      "end": "00:17:20.440",
+      "speaker": "PROFESSOR",
+      "raw_text": "So for example, l on au would be ddt of au",
+      "text": "So for example, l on au would be ddt of au"
+    },
+    {
+      "cue_id": 228,
+      "start": "00:17:20.440",
+      "end": "00:17:28.630",
+      "speaker": "PROFESSOR",
+      "raw_text": "plus 1 over tau au, which is a times du d tau",
+      "text": "plus 1 over tau au, which is a times du d tau"
+    },
+    {
+      "cue_id": 229,
+      "start": "00:17:28.630",
+      "end": "00:17:32.185",
+      "speaker": "PROFESSOR",
+      "raw_text": "plus 1 over tau u, which is alu.",
+      "text": "plus 1 over tau u, which is alu."
+    },
+    {
+      "cue_id": 230,
+      "start": "00:17:34.700",
+      "end": "00:17:35.710",
+      "speaker": "PROFESSOR",
+      "raw_text": "And you can check.",
+      "text": "And you can check."
+    },
+    {
+      "cue_id": 231,
+      "start": "00:17:35.710",
+      "end": "00:17:38.740",
+      "speaker": "PROFESSOR",
+      "raw_text": "I asked you to check the other property",
+      "text": "I asked you to check the other property"
+    },
+    {
+      "cue_id": 232,
+      "start": "00:17:38.740",
+      "end": "00:17:46.780",
+      "speaker": "PROFESSOR",
+      "raw_text": "l on u1 plus u2 is equal to lu 1 plus lu 2.",
+      "text": "l on u1 plus u2 is equal to lu 1 plus lu 2."
+    },
+    {
+      "cue_id": 233,
+      "start": "00:17:46.780",
+      "end": "00:17:49.010",
+      "speaker": "PROFESSOR",
+      "raw_text": "Please do it.",
+      "text": "Please do it."
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "meta": {
+    "stage": "translate",
+    "language": "Urdu",
+    "language_code": "urd_Arab",
+    "model": "facebook/nllb-200-distilled-600M",
+    "device": "cpu",
+    "config_hash": "e7c452e453",
+    "condition": "asr_natural",
+    "time": "2026-11-30 13:02:39"
+  },
+  "chunks": [
+    {
+      "index": 0,
+      "english_notes": "I'm glad to say that it's not a plot summary.",
+      "translation": "مجھے خوشی ہے کہ میں یہ کہنا چاہتا ہوں کہ یہ ایک پلاٹ خلاصہ نہیں ہے."
+    },
+    {
+      "index": 1,
+      "english_notes": "The book is a good starting point for a student.",
+      "translation": "کتاب طالب علم کے لیے ایک اچھا نقطہ آغاز ہے۔"
+    },
+    {
+      "index": 2,
+      "english_notes": "Newtonian mechanics was introduced.",
+      "translation": "نیوٹن میکانکس متعارف کرایا گیا تھا۔"
+    },
+    {
+      "index": 3,
+      "english_notes": "argued that the Copenhagen Doctrine was a false and untrue statement.",
+      "translation": "اس نے یہ دلیل دی کہ کوپن ہیگن کی تعلیم ایک جھوٹا اور غلط بیان تھا۔"
+    },
+    {
+      "index": 4,
+      "english_notes": "The question is: Does it really matter?",
+      "translation": "سوال یہ ہے کہ کیا واقعی اس سے کوئی فرق پڑتا ہے؟"
+    },
+    {
+      "index": 5,
+      "english_notes": "I'm done with the work, I'm going to be able to do a lot of computation.",
+      "translation": "میں کام ختم کر چکا ہوں، میں بہت سے حساب کتاب کرنے کے قابل ہو جائے گا."
+    },
+    {
+      "index": 6,
+      "english_notes": "Random library.",
+      "translation": "بے ترتیب لائبریری."
+    },
+    {
+      "index": 7,
+      "english_notes": "This is a lecture on a new function in random called random.choice. It takes as an argument a sequence, in this case a list, and randomly chooses one member of the list. And it chooses it. Uniformly. It's a uniform distribution. And what that means is that it's equally probabile that it will choose any number in that list each time you call it. We'll later look at distributions that are not uniform, not equally probable, where things are weighted. But here, it's quite simple. It's just uniform. And then we can test it using a test role. Take some number of n. And roll it. Roll the die that many times and creates a string telling us what we got. Now, I know how many people here are either in 6041 or have taken 6041. Raise your hand. Oh, good. So very few of you know probability.",
+      "translation": "یہ ایک نئی تقریب پر ایک لیکچر ہے جو بے ترتیب میں ہے جسے random.choice کہا جاتا ہے۔ یہ ایک دلیل کے طور پر ایک ترتیب لیتا ہے ، اس معاملے میں ایک فہرست ، اور یہ بے ترتیب طور پر فہرست کے ایک رکن کو منتخب کرتا ہے۔ اور یہ اسے منتخب کرتا ہے۔ یکساں طور پر۔ یہ ایک یکساں تقسیم ہے۔ اور اس کا مطلب یہ ہے کہ اس کا مطلب یہ ہے کہ اس کا امکان ہے کہ اس فہرست میں ہر بار جب آپ اسے کال کریں گے تو یہ کسی بھی نمبر کو منتخب کرے گا۔ ہم بعد میں تقسیمات پر نظر ڈالیں گے جو یکساں نہیں ہیں ، یکساں طور پر نہیں ہیں ، جہاں چیزیں وزن میں ہیں۔ لیکن یہاں ، یہ بہت آسان ہے۔ یہ صرف یکساں ہے۔ اور پھر ہم اسے ٹیسٹ رول کا استعمال کرتے ہوئے جانچ سکتے ہیں۔ اور اسے کچھ نمبر لیں ۔ اور اسے رول کریں۔ ڈائی کو کئی بار رول کریں اور ہمیں بتائیں کہ ہمیں کیا ملتا ہے۔ اب ، میں جانتا ہوں کہ یہاں کتنے لوگ ہیں یا تو 6041 میں یا 604 میں لے گئے ہیں۔ آپ کا ہاتھ اٹھائیں۔ اوہ ، تو ، آپ کا امکان بہت اچھا ہے۔ آپ جانتے ہیں."
+    },
+    {
+      "index": 8,
+      "english_notes": "We can look at the probability of a roll by a vector of 0s.",
+      "translation": "ہم 0s کے ویکٹر کے ذریعے رول کی احتمال کو دیکھ سکتے ہیں."
+    },
+    {
+      "index": 9,
+      "english_notes": "Probability of five 1s.",
+      "translation": "پانچ 1s کے امکان."
+    },
+    {
+      "index": 10,
+      "english_notes": "Probability of something happening is a simple trick that we'll find we use a lot of.",
+      "translation": "کسی چیز کے ہونے کا امکان ایک آسان چال ہے جسے ہم بہت استعمال کرتے ہوئے دیکھیں گے."
+    },
+    {
+      "index": 11,
+      "english_notes": "The probability of it not happening is equal to the product of the probabilities of each of the events occurring. So the probability of A and B is 0.5. The probability of A and B is 0.4. The probability of A and B is 0.2. So you'd expect that, right? That it should be much smaller than either of the first two probabilities. This is the most common rule. It's something we use all the time in probabilities, the so-called multiplicative law. We have to be careful about it, however, in that it only holds if the events are actually independent. Two events are independent if the outcome of one has no influence on the outcome of the other. So when we rolled the die, we assumed that the first roll, we assumed that the first roll, we assumed that the first roll, we assumed that the first roll, we assumed that the first roll, we assumed that the first roll, we assumed that the first roll, we assumed that the first roll, we assumed that the first roll, we assumed that the first roll, we assumed that the first roll, we assumed that the first roll, we assumed that the first roll, we assumed that the first roll, we",
+      "translation": "اس کے ہونے کا امکان ہر واقعے کے ہونے کی امکانات کے ضارب کے برابر ہے۔ لہذا A اور B کا امکان 0.5 ہے۔ A اور B کا امکان 0.4 ہے۔ A اور B کا امکان 0.2 ہے۔ تو آپ توقع کرتے ہیں کہ یہ پہلے دو امکانات میں سے کسی ایک سے کہیں زیادہ چھوٹا ہونا چاہئے ، ٹھیک ہے؟ یہ سب سے عام اصول ہے۔ یہ کچھ ہے جو ہم ہر وقت امکانات میں استعمال کرتے ہیں ، نام نہاد ضرب کا قانون۔ ہمیں اس کے بارے میں محتاط رہنا ہوگا ، تاہم ، اس میں یہ صرف اس صورت میں برقرار رہتا ہے جب واقعے واقعی آزاد ہیں۔ دو واقعات آزاد ہیں اگر کسی کا نتیجہ دوسرے کے نتائج پر اثر انداز نہیں ہوتا ہے۔ لہذا جب ہم ڈائی رول کرتے ہیں تو ہم نے پہلا رول رول رول کیا ، ہم نے فرض کیا کہ ہم نے فرض کیا کہ پہلا رول رول ، ہم نے فرض کیا کہ ہم نے فرض کیا کہ ہم نے فرض کیا کہ پہلا رول ، ہم نے فرض کیا کہ ہم نے فرض کیا کہ ہم نے فرض کیا کہ پہلا رول ، ہم نے فرض کیا کہ ہم نے فرض کیا کہ پہلا رول ، ہم نے فرض کیا کہ ہم نے فرض کیا کہ پہلا رول ، ہم نے فرض کیا کہ ہم نے فرض کیا کہ پہلا رول ، ہم نے فرض کیا کہ ہم نے پہلے رول ، ہم نے فرض کیا کہ ہم نے پہلے رول ، ہم نے فرض کیا کہ ہم پہلے رول ، ہم نے فرض کیا کہ پہلے رول ، ہم پہلے رول ، ہم نے فرض کیا کہ ہم پہلے رول ، ہم پہلے رول ، ہم نے فرض کیا کہ ہم پہلے رول ، ہم پہلے رول ، ہم پہلے رول ، ہم نے فرض کیا ، ہم نے پہلے رول ، ہم نے فرض کیا کہ ہم پہلے رول ، ہم پہلے رول ، ہم نے پہلے رول ، ہم نے پہلے رول ، ہم نے پہلے رول ، ہم نے پہلے رول ، ہم نے پہلے رول ، ہم نے پہلے رول ، ہم نے پہلے رول ، ہم نے پہلے رول ، ہم نے ، ہم نے ، ہم نے ، ہم نے ، ہم نے ، ہم نے ، ہم نے ، ہم نے ، ہم نے ، ہم ، اور ہم ، اور ہم ، اور ہم ، اور ہم ، اور ہم ، اور ہم ، اور ہم ، ہم ، اور ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم"
+    },
+    {
+      "index": 12,
+      "english_notes": "The probability of a loss is seven over eight times six over.",
+      "translation": "ہار کا امکان سات پر آٹھ گنا چھ پر ہے."
+    },
+    {
+      "index": 13,
+      "english_notes": "Probabilities of winning and losing.",
+      "translation": "جیت اور ہار کے امکانات۔"
+    },
+    {
+      "index": 14,
+      "english_notes": "I'm going to roll the same die five times, say, 1,000 different times. And then I'm going to roll the same die five times, say, 1,000 different times. And then I'm going to roll the same die five times, say, 1,000 different times. And then I'm going to roll the same die five times, say, 1,000 different times. And then I'm going to roll the same die five times, say, 1,000 different times. And then I'm going to roll the same die five times, say, 1,000 different times. And then I'm going to roll the same die five times, say, 1,000 different times. And then I'm going to roll the same die five times, say, 1,000 different times. And then I'm going to roll the same die five times, say, 1,000 different times. And then I'm going to roll the same die five times, say, 1,000 different times. And then I'm going to roll the same die five times, say, 1,000 different times. And then I'm going to roll the same die five times, say, 1,000 different times. And then I'm going to roll the same die five times, say, 1,000 different",
+      "translation": "میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہزار مختلف بار۔ اور پھر میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہزار مختلف بار۔ اور پھر میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہزار مختلف بار۔ اور پھر میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہزار مختلف بار۔ اور پھر میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہزار مختلف بار۔ اور پھر میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہزار مختلف بار۔ اور پھر میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہزار مختلف بار۔ اور پھر میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہزار مختلف بار۔ اور پھر میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہزار مختلف بار۔ اور پھر میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہی ڈائی کو پانچ بار رول کروں گا، اور پھر میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہزار مختلف بار، اور پھر میں ایک ہی ڈائی کو پانچ بار مرنے جا رہا ہوں، کہیے، کہیے، کہیے، ایک ہزار مختلف بار، اور پھر میں پانچ بار مرنے جا رہا ہوں، اور میں ایک ہی رول کروں گا، کہیوں، کہ، کہیے، کہیے، میں ایک ہی، میں پانچ بار، میں ایک ہی، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں،"
+    },
+    {
+      "index": 15,
+      "english_notes": "The first step is to determine the length of the goal. The second step is to determine the length of the goal. The third step is to determine the length of the goal. The fourth step is to determine the length of the goal. The fifth step is to determine the length of the goal. The sixth step is to determine the length of the goal. The seventh step is to determine the length of the goal. The eighth step is to determine the length of the goal. The ninth step is to determine the length of the goal. The ninth step is to determine the length of the goal. The ninth step is to determine the length of the goal. The ninth step is to determine the length of the goal. The ninth step is to determine the length of the goal. The ninth step is to determine the length of the goal. The ninth step is to determine the length of the goal. The ninth step is to determine the length of the goal. The ninth step is to determine the length of the goal. The ninth step is to determine the length of the goal. The ninth step is to determine the length of the goal. The ninth step is to determine the length of the goal. The ninth step is to determine the length of the goal. The ninth step is",
+      "translation": "پہلا قدم مقصد کی لمبائی کا تعین کرنا ہے۔ دوسرا قدم مقصد کی لمبائی کا تعین کرنا ہے۔ تیسرا قدم مقصد کی لمبائی کا تعین کرنا ہے۔ چوتھا قدم مقصد کی لمبائی کا تعین کرنا ہے۔ پانچویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ چھٹا قدم مقصد کی لمبائی کا تعین کرنا ہے۔ ساتواں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ آٹھویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کا تعین کرنا ہے۔ نویں قدم مقصد ہے. نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم ہے. نویں قدم ہے. نویں قدم ہے."
+    },
+    {
+      "index": 16,
+      "english_notes": "The simulation is a simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple, simple",
+      "translation": "سمیلیشن ایک سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ"
+    },
+    {
+      "index": 17,
+      "english_notes": "The main idea of the lecture is that the probability of a random number being printed is a random number. The probability of a random number being printed is a random number. The probability of a random number being printed is a random number. The probability of a random number being printed is a random number. The probability of a random number being printed is a random number. The probability of a random number being printed is a random number. The probability of a random number being printed is a random number. The probability of a random number being printed is a random number. The probability of a random number being printed is a random number. The probability of a random number being printed is a random number. The probability of a random number being printed is a random number. The probability of a random number being printed is a random number. The probability of a random number being printed is a random number. The probability of a random number being printed is a random number. The probability of a random number being printed is a random number. The probability of a random number being printed is a random number. The probability of a random number being",
+      "translation": "اس لیکچر کا بنیادی خیال یہ ہے کہ کسی بے ترتیب نمبر کی پرنٹ ہونے کا امکان بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی پرنٹ ہونے کا امکان بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی پرنٹ ہونے کا امکان بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی پرنٹ ہونے کا امکان بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی پرنٹ ہونے کا امکان بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی پرنٹ ہونے کا امکان بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی پرنٹ ہونے کا امکان بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی پرنٹ ہونے کا امکان بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی پرنٹ ہونے کا امکان بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی پرنٹ ہونے کا امکان بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی بے ترتیب تعداد بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی بے ترتیب تعداد بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی بے ترتیب تعداد بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی بے ترتیب تعداد بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی بے ترتیب تعداد بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی بے ترتیب تعداد بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی بے ترتیب تعداد بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی بے ترتیب تعداد بے ترتیب نمبر کی بے ترتیب تعداد ہے۔ بے ترتیب نمبر کی بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد ہے۔ بے ترتیب نمبر کی بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد کی بے ترتیب تعداد ہے۔ بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد پرنٹ ہونے کا امکان بے ترتیب نمبر بے ترتیب نمبر ہے۔ بے ترتیب نمبر بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب ہے۔ بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب ہے۔ بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب بے ترتیب بے ترتیب پرنٹ کی بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب ہے."
+    },
+    {
+      "index": 18,
+      "english_notes": "0 is the most likely value.",
+      "translation": "0 سب سے زیادہ ممکنہ قدر ہے."
+    },
+    {
+      "index": 19,
+      "english_notes": "The simulation gives the wrong answer.",
+      "translation": "تخروپن غلط جواب دیتا ہے."
+    },
+    {
+      "index": 20,
+      "english_notes": "We can see that the probability of getting 5, 1's is a very small number of trials. We can see that the probability of getting 5, 1's is a very small number of trials. We can see that the probability of getting 5, 1's is a very small number of trials. We can see that the probability of getting 5, 1's is a very small number of trials. We can see that the probability of getting 5, 1's is a very small number of trials. We can see that the probability of getting 5, 1's is a very small number of trials. We can see that the probability of getting 5, 1's is a very small number of trials. We can see that the probability of getting 5, 1's is a very small number of trials. We can see that the probability of getting 5, 1's is a very small number of trials. We can see that the probability of getting 5, 1's is a very small number of trials. We can see that the probability of getting 5, 1's is a very small number of trials. We can see that the probability of getting 5, 1's is a very small number of trials. We can see that",
+      "translation": "ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 1 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 1 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 1 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 1 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 1 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 1 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 1 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 1 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 1 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے کہ 1 حاصل کرنے کا امکان بہت کم ہے. ہم 5 حاصل کرنے کے لئے ایک بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 کے لئے 5 کے لئے ایک بہت کم ہے. ہم 5 ٹیسٹ کی تعداد بہت کم ہے."
+    },
+    {
+      "index": 21,
+      "english_notes": "Simulation",
+      "translation": "تخروپن"
+    },
+    {
+      "index": 22,
+      "english_notes": "pigeonhole, we can find out how many pigeons there are.",
+      "translation": "کبوتر سوراخ، ہم معلوم کر سکتے ہیں کہ وہاں کتنے کبوتر ہیں."
+    },
+    {
+      "index": 23,
+      "english_notes": "The probability of two people not sharing a birthday is a fraction of the probability of two people not sharing a birthday. The proof that this is right is a little bit elaborate, but you can trust me. It's accurate. But it's a formula, and it's not that complicated a formula, though numbers like 366 factorial are big. All right. So let's approximate a solution. We'll write a simulation and see if we get the same answer that that formula gave us.",
+      "translation": "دو لوگوں کی سالگرہ کا اشتراک نہ کرنے کا امکان دو لوگوں کی سالگرہ کا اشتراک نہ کرنے کے امکان کا ایک حصہ ہے۔ اس کا ثبوت یہ ہے کہ یہ درست ہے تھوڑا سا elaborate ہے، لیکن آپ مجھ پر اعتماد کر سکتے ہیں. یہ درست ہے. لیکن یہ ایک فارمولہ ہے، اور یہ ایک پیچیدہ فارمولہ نہیں ہے، اگرچہ 366 فیکٹریل جیسے اعداد بڑے ہیں. ٹھیک ہے. تو چلو ایک حل کا تخمینہ لگائیں. ہم ایک تخروپن لکھیں گے اور دیکھیں کہ ہم ایک ہی جواب حاصل کریں گے کہ فارمولہ نے ہمیں دیا ہے."
+    },
+    {
+      "index": 24,
+      "english_notes": "The probability of the birthday problem is a factor of the probability of the same birthday.",
+      "translation": "سالگرہ کے مسئلے کا امکان ایک ہی سالگرہ کے امکان کا عنصر ہے۔"
+    },
+    {
+      "index": 25,
+      "english_notes": "I just wanted to make sure that I'm not wasting time.",
+      "translation": "میں صرف اس بات کا یقین کرنا چاہتا تھا کہ میں وقت ضائع نہیں کر رہا ہوں."
+    },
+    {
+      "index": 26,
+      "english_notes": "Then you can change the number of people to one, and then you can change the number of people to two.",
+      "translation": "پھر آپ لوگوں کی تعداد کو ایک میں تبدیل کر سکتے ہیں، اور پھر آپ لوگوں کی تعداد کو دو میں تبدیل کر سکتے ہیں."
+    },
+    {
+      "index": 27,
+      "english_notes": "We can get a radically different answer, not surprisingly.",
+      "translation": "ہمیں ایک مختلف جواب مل سکتا ہے، کوئی تعجب نہیں."
+    },
+    {
+      "index": 28,
+      "english_notes": "Christmas, and then you'll see Christmas.",
+      "translation": "کرسمس، اور پھر آپ کرسمس دیکھیں گے."
+    },
+    {
+      "index": 29,
+      "english_notes": "There were a total of 58 people in the class.",
+      "translation": "کلاس میں مجموعی طور پر 58 افراد تھے۔"
+    },
+    {
+      "index": 30,
+      "english_notes": "The 58th day of the year, February 29, occurs only once. The dates after that occur four times, except the dates after that occur four times.",
+      "translation": "سال کے 58 ویں دن، 29 فروری، صرف ایک بار ہوتا ہے۔ اس کے بعد کی تاریخیں چار بار ہوتی ہیں، سوائے اس کے کہ اس کے بعد کی تاریخیں چار بار ہوتی ہیں۔"
+    },
+    {
+      "index": 31,
+      "english_notes": "I'm going to try to get the probability of each date getting chosen by same date to be a little more straightforward.",
+      "translation": "میں کوشش کروں گا کہ ہر تاریخ کا انتخاب ایک ہی تاریخ کے ذریعہ ہونے کا امکان تھوڑا سا سیدھا ہو جائے۔"
+    },
+    {
+      "index": 32,
+      "english_notes": "I'm not sure what the main idea is, but I think it's a good idea to use simulation models.",
+      "translation": "مجھے یقین نہیں ہے کہ بنیادی خیال کیا ہے، لیکن مجھے لگتا ہے کہ یہ ایک اچھا خیال ہے کہ تخروپن ماڈل کا استعمال کریں."
+    },
+    {
+      "index": 33,
+      "english_notes": "We'll look at a useful class of models.",
+      "translation": "ہم ماڈل کی ایک مفید کلاس کو دیکھیں گے."
+    },
+    {
+      "index": 34,
+      "english_notes": "The first step is to create a simulation of a random walk. The second step is to produce a simulation of a random walk. The third step is to produce a simulation of a random walk. The fourth step is to produce a simulation of a random walk.",
+      "translation": "پہلا قدم ایک بے ترتیب چلنے کی تخروپن بنانا ہے۔ دوسرا مرحلہ بے ترتیب چلنے کی تخروپن بنانا ہے۔ تیسرا مرحلہ بے ترتیب چلنے کی تخروپن بنانا ہے۔ چوتھا مرحلہ بے ترتیب چلنے کی تخروپن بنانا ہے۔"
+    }
+  ],
+  "notes": "مجھے خوشی ہے کہ میں یہ کہنا چاہتا ہوں کہ یہ ایک پلاٹ خلاصہ نہیں ہے.\n\nکتاب طالب علم کے لیے ایک اچھا نقطہ آغاز ہے۔\n\nنیوٹن میکانکس متعارف کرایا گیا تھا۔\n\nاس نے یہ دلیل دی کہ کوپن ہیگن کی تعلیم ایک جھوٹا اور غلط بیان تھا۔\n\nسوال یہ ہے کہ کیا واقعی اس سے کوئی فرق پڑتا ہے؟\n\nمیں کام ختم کر چکا ہوں، میں بہت سے حساب کتاب کرنے کے قابل ہو جائے گا.\n\nبے ترتیب لائبریری.\n\nیہ ایک نئی تقریب پر ایک لیکچر ہے جو بے ترتیب میں ہے جسے random.choice کہا جاتا ہے۔ یہ ایک دلیل کے طور پر ایک ترتیب لیتا ہے ، اس معاملے میں ایک فہرست ، اور یہ بے ترتیب طور پر فہرست کے ایک رکن کو منتخب کرتا ہے۔ اور یہ اسے منتخب کرتا ہے۔ یکساں طور پر۔ یہ ایک یکساں تقسیم ہے۔ اور اس کا مطلب یہ ہے کہ اس کا مطلب یہ ہے کہ اس کا امکان ہے کہ اس فہرست میں ہر بار جب آپ اسے کال کریں گے تو یہ کسی بھی نمبر کو منتخب کرے گا۔ ہم بعد میں تقسیمات پر نظر ڈالیں گے جو یکساں نہیں ہیں ، یکساں طور پر نہیں ہیں ، جہاں چیزیں وزن میں ہیں۔ لیکن یہاں ، یہ بہت آسان ہے۔ یہ صرف یکساں ہے۔ اور پھر ہم اسے ٹیسٹ رول کا استعمال کرتے ہوئے جانچ سکتے ہیں۔ اور اسے کچھ نمبر لیں ۔ اور اسے رول کریں۔ ڈائی کو کئی بار رول کریں اور ہمیں بتائیں کہ ہمیں کیا ملتا ہے۔ اب ، میں جانتا ہوں کہ یہاں کتنے لوگ ہیں یا تو 6041 میں یا 604 میں لے گئے ہیں۔ آپ کا ہاتھ اٹھائیں۔ اوہ ، تو ، آپ کا امکان بہت اچھا ہے۔ آپ جانتے ہیں.\n\nہم 0s کے ویکٹر کے ذریعے رول کی احتمال کو دیکھ سکتے ہیں.\n\nپانچ 1s کے امکان.\n\nکسی چیز کے ہونے کا امکان ایک آسان چال ہے جسے ہم بہت استعمال کرتے ہوئے دیکھیں گے.\n\nاس کے ہونے کا امکان ہر واقعے کے ہونے کی امکانات کے ضارب کے برابر ہے۔ لہذا A اور B کا امکان 0.5 ہے۔ A اور B کا امکان 0.4 ہے۔ A اور B کا امکان 0.2 ہے۔ تو آپ توقع کرتے ہیں کہ یہ پہلے دو امکانات میں سے کسی ایک سے کہیں زیادہ چھوٹا ہونا چاہئے ، ٹھیک ہے؟ یہ سب سے عام اصول ہے۔ یہ کچھ ہے جو ہم ہر وقت امکانات میں استعمال کرتے ہیں ، نام نہاد ضرب کا قانون۔ ہمیں اس کے بارے میں محتاط رہنا ہوگا ، تاہم ، اس میں یہ صرف اس صورت میں برقرار رہتا ہے جب واقعے واقعی آزاد ہیں۔ دو واقعات آزاد ہیں اگر کسی کا نتیجہ دوسرے کے نتائج پر اثر انداز نہیں ہوتا ہے۔ لہذا جب ہم ڈائی رول کرتے ہیں تو ہم نے پہلا رول رول رول کیا ، ہم نے فرض کیا کہ ہم نے فرض کیا کہ پہلا رول رول ، ہم نے فرض کیا کہ ہم نے فرض کیا کہ ہم نے فرض کیا کہ پہلا رول ، ہم نے فرض کیا کہ ہم نے فرض کیا کہ ہم نے فرض کیا کہ پہلا رول ، ہم نے فرض کیا کہ ہم نے فرض کیا کہ پہلا رول ، ہم نے فرض کیا کہ ہم نے فرض کیا کہ پہلا رول ، ہم نے فرض کیا کہ ہم نے فرض کیا کہ پہلا رول ، ہم نے فرض کیا کہ ہم نے پہلے رول ، ہم نے فرض کیا کہ ہم نے پہلے رول ، ہم نے فرض کیا کہ ہم پہلے رول ، ہم نے فرض کیا کہ پہلے رول ، ہم پہلے رول ، ہم نے فرض کیا کہ ہم پہلے رول ، ہم پہلے رول ، ہم نے فرض کیا کہ ہم پہلے رول ، ہم پہلے رول ، ہم پہلے رول ، ہم نے فرض کیا ، ہم نے پہلے رول ، ہم نے فرض کیا کہ ہم پہلے رول ، ہم پہلے رول ، ہم نے پہلے رول ، ہم نے پہلے رول ، ہم نے پہلے رول ، ہم نے پہلے رول ، ہم نے پہلے رول ، ہم نے پہلے رول ، ہم نے پہلے رول ، ہم نے پہلے رول ، ہم نے ، ہم نے ، ہم نے ، ہم نے ، ہم نے ، ہم نے ، ہم نے ، ہم نے ، ہم نے ، ہم ، اور ہم ، اور ہم ، اور ہم ، اور ہم ، اور ہم ، اور ہم ، اور ہم ، ہم ، اور ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم ، ہم\n\nہار کا امکان سات پر آٹھ گنا چھ پر ہے.\n\nجیت اور ہار کے امکانات۔\n\nمیں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہزار مختلف بار۔ اور پھر میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہزار مختلف بار۔ اور پھر میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہزار مختلف بار۔ اور پھر میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہزار مختلف بار۔ اور پھر میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہزار مختلف بار۔ اور پھر میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہزار مختلف بار۔ اور پھر میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہزار مختلف بار۔ اور پھر میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہزار مختلف بار۔ اور پھر میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہزار مختلف بار۔ اور پھر میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہی ڈائی کو پانچ بار رول کروں گا، اور پھر میں ایک ہی ڈائی کو پانچ بار رول کروں گا، کہیے، ایک ہزار مختلف بار، اور پھر میں ایک ہی ڈائی کو پانچ بار مرنے جا رہا ہوں، کہیے، کہیے، کہیے، ایک ہزار مختلف بار، اور پھر میں پانچ بار مرنے جا رہا ہوں، اور میں ایک ہی رول کروں گا، کہیوں، کہ، کہیے، کہیے، میں ایک ہی، میں پانچ بار، میں ایک ہی، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں، میں،\n\nپہلا قدم مقصد کی لمبائی کا تعین کرنا ہے۔ دوسرا قدم مقصد کی لمبائی کا تعین کرنا ہے۔ تیسرا قدم مقصد کی لمبائی کا تعین کرنا ہے۔ چوتھا قدم مقصد کی لمبائی کا تعین کرنا ہے۔ پانچویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ چھٹا قدم مقصد کی لمبائی کا تعین کرنا ہے۔ ساتواں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ آٹھویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم مقصد کا تعین کرنا ہے۔ نویں قدم مقصد ہے. نویں قدم مقصد کی لمبائی کا تعین کرنا ہے۔ نویں قدم ہے. نویں قدم ہے. نویں قدم ہے.\n\nسمیلیشن ایک سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ، سادہ\n\nاس لیکچر کا بنیادی خیال یہ ہے کہ کسی بے ترتیب نمبر کی پرنٹ ہونے کا امکان بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی پرنٹ ہونے کا امکان بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی پرنٹ ہونے کا امکان بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی پرنٹ ہونے کا امکان بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی پرنٹ ہونے کا امکان بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی پرنٹ ہونے کا امکان بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی پرنٹ ہونے کا امکان بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی پرنٹ ہونے کا امکان بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی پرنٹ ہونے کا امکان بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی پرنٹ ہونے کا امکان بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی بے ترتیب تعداد بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی بے ترتیب تعداد بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی بے ترتیب تعداد بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی بے ترتیب تعداد بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی بے ترتیب تعداد بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی بے ترتیب تعداد بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی بے ترتیب تعداد بے ترتیب نمبر ہے۔ بے ترتیب نمبر کی بے ترتیب تعداد بے ترتیب نمبر کی بے ترتیب تعداد ہے۔ بے ترتیب نمبر کی بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد ہے۔ بے ترتیب نمبر کی بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد کی بے ترتیب تعداد ہے۔ بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد پرنٹ ہونے کا امکان بے ترتیب نمبر بے ترتیب نمبر ہے۔ بے ترتیب نمبر بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب ہے۔ بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب ہے۔ بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب بے ترتیب بے ترتیب پرنٹ کی بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب تعداد بے ترتیب ہے.\n\n0 سب سے زیادہ ممکنہ قدر ہے.\n\nتخروپن غلط جواب دیتا ہے.\n\nہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 1 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 1 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 1 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 1 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 1 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 1 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 1 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 1 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 1 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 حاصل کرنے کا امکان بہت کم ہے کہ 1 حاصل کرنے کا امکان بہت کم ہے. ہم 5 حاصل کرنے کے لئے ایک بہت کم ہے. ہم دیکھ سکتے ہیں کہ 5 کے لئے 5 کے لئے ایک بہت کم ہے. ہم 5 ٹیسٹ کی تعداد بہت کم ہے.\n\nتخروپن\n\nکبوتر سوراخ، ہم معلوم کر سکتے ہیں کہ وہاں کتنے کبوتر ہیں.\n\nدو لوگوں کی سالگرہ کا اشتراک نہ کرنے کا امکان دو لوگوں کی سالگرہ کا اشتراک نہ کرنے کے امکان کا ایک حصہ ہے۔ اس کا ثبوت یہ ہے کہ یہ درست ہے تھوڑا سا elaborate ہے، لیکن آپ مجھ پر اعتماد کر سکتے ہیں. یہ درست ہے. لیکن یہ ایک فارمولہ ہے، اور یہ ایک پیچیدہ فارمولہ نہیں ہے، اگرچہ 366 فیکٹریل جیسے اعداد بڑے ہیں. ٹھیک ہے. تو چلو ایک حل کا تخمینہ لگائیں. ہم ایک تخروپن لکھیں گے اور دیکھیں کہ ہم ایک ہی جواب حاصل کریں گے کہ فارمولہ نے ہمیں دیا ہے.\n\nسالگرہ کے مسئلے کا امکان ایک ہی سالگرہ کے امکان کا عنصر ہے۔\n\nمیں صرف اس بات کا یقین کرنا چاہتا تھا کہ میں وقت ضائع نہیں کر رہا ہوں.\n\nپھر آپ لوگوں کی تعداد کو ایک میں تبدیل کر سکتے ہیں، اور پھر آپ لوگوں کی تعداد کو دو میں تبدیل کر سکتے ہیں.\n\nہمیں ایک مختلف جواب مل سکتا ہے، کوئی تعجب نہیں.\n\nکرسمس، اور پھر آپ کرسمس دیکھیں گے.\n\nکلاس میں مجموعی طور پر 58 افراد تھے۔\n\nسال کے 58 ویں دن، 29 فروری، صرف ایک بار ہوتا ہے۔ اس کے بعد کی تاریخیں چار بار ہوتی ہیں، سوائے اس کے کہ اس کے بعد کی تاریخیں چار بار ہوتی ہیں۔\n\nمیں کوشش کروں گا کہ ہر تاریخ کا انتخاب ایک ہی تاریخ کے ذریعہ ہونے کا امکان تھوڑا سا سیدھا ہو جائے۔\n\nمجھے یقین نہیں ہے کہ بنیادی خیال کیا ہے، لیکن مجھے لگتا ہے کہ یہ ایک اچھا خیال ہے کہ تخروپن ماڈل کا استعمال کریں.\n\nہم ماڈل کی ایک مفید کلاس کو دیکھیں گے.\n\nپہلا قدم ایک بے ترتیب چلنے کی تخروپن بنانا ہے۔ دوسرا مرحلہ بے ترتیب چلنے کی تخروپن بنانا ہے۔ تیسرا مرحلہ بے ترتیب چلنے کی تخروپن بنانا ہے۔ چوتھا مرحلہ بے ترتیب چلنے کی تخروپن بنانا ہے۔"
+}

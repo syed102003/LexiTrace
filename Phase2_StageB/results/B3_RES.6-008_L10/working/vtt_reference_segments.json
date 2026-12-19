@@ -1,0 +1,5344 @@
+{
+  "meta": {
+    "course": "MIT RES.6-008 Spring 2011",
+    "lecture": "Lecture 10: Circular Convolution",
+    "source_vtt": "D:\\LexiTrace\\StageB\\B3_RES.6-008_L10\\source\\87415cf3a4365a219a1156ad4870b3c8_KbfL3lVgag.vtt",
+    "provenance": "MIT OCW accessibility captioning; NOT domain-expert gold; requires audio verification",
+    "cue_count": 666,
+    "speakers_seen": [
+      "PROFESSOR"
+    ],
+    "word_count_raw": 5458,
+    "word_count_no_speaker_labels": 5457
+  },
+  "segments": [
+    {
+      "cue_id": 1,
+      "start": "00:00:00.090",
+      "end": "00:00:02.490",
+      "speaker": null,
+      "raw_text": "The following content is provided under a Creative",
+      "text": "The following content is provided under a Creative"
+    },
+    {
+      "cue_id": 2,
+      "start": "00:00:02.490",
+      "end": "00:00:04.030",
+      "speaker": null,
+      "raw_text": "Commons license.",
+      "text": "Commons license."
+    },
+    {
+      "cue_id": 3,
+      "start": "00:00:04.030",
+      "end": "00:00:06.330",
+      "speaker": null,
+      "raw_text": "Your support will help MIT OpenCourseWare",
+      "text": "Your support will help MIT OpenCourseWare"
+    },
+    {
+      "cue_id": 4,
+      "start": "00:00:06.330",
+      "end": "00:00:10.720",
+      "speaker": null,
+      "raw_text": "continue to offer high quality educational resources for free.",
+      "text": "continue to offer high quality educational resources for free."
+    },
+    {
+      "cue_id": 5,
+      "start": "00:00:10.720",
+      "end": "00:00:13.320",
+      "speaker": null,
+      "raw_text": "To make a donation, or view additional materials",
+      "text": "To make a donation, or view additional materials"
+    },
+    {
+      "cue_id": 6,
+      "start": "00:00:13.320",
+      "end": "00:00:17.280",
+      "speaker": null,
+      "raw_text": "from hundreds of MIT courses, visit MIT OpenCourseWare",
+      "text": "from hundreds of MIT courses, visit MIT OpenCourseWare"
+    },
+    {
+      "cue_id": 7,
+      "start": "00:00:17.280",
+      "end": "00:00:18.450",
+      "speaker": null,
+      "raw_text": "at ocw.mit.edu.",
+      "text": "at ocw.mit.edu."
+    },
+    {
+      "cue_id": 8,
+      "start": "00:00:25.494",
+      "end": "00:00:29.940",
+      "speaker": null,
+      "raw_text": "[MUSIC PLAYING]",
+      "text": "[MUSIC PLAYING]"
+    },
+    {
+      "cue_id": 9,
+      "start": "00:00:55.630",
+      "end": "00:00:59.320",
+      "speaker": "PROFESSOR",
+      "raw_text": "PROFESSOR: When we introduced the discrete Fourier transform,",
+      "text": "When we introduced the discrete Fourier transform,"
+    },
+    {
+      "cue_id": 10,
+      "start": "00:00:59.320",
+      "end": "00:01:04.390",
+      "speaker": "PROFESSOR",
+      "raw_text": "one of the important aspects of that transform that I stressed",
+      "text": "one of the important aspects of that transform that I stressed"
+    },
+    {
+      "cue_id": 11,
+      "start": "00:01:04.390",
+      "end": "00:01:08.260",
+      "speaker": "PROFESSOR",
+      "raw_text": "was the fact that the discrete Fourier transform,",
+      "text": "was the fact that the discrete Fourier transform,"
+    },
+    {
+      "cue_id": 12,
+      "start": "00:01:08.260",
+      "end": "00:01:11.800",
+      "speaker": "PROFESSOR",
+      "raw_text": "as opposed to the Fourier or z transform,",
+      "text": "as opposed to the Fourier or z transform,"
+    },
+    {
+      "cue_id": 13,
+      "start": "00:01:11.800",
+      "end": "00:01:16.180",
+      "speaker": "PROFESSOR",
+      "raw_text": "actually has implications in terms of implementing",
+      "text": "actually has implications in terms of implementing"
+    },
+    {
+      "cue_id": 14,
+      "start": "00:01:16.180",
+      "end": "00:01:19.330",
+      "speaker": "PROFESSOR",
+      "raw_text": "discrete time linear systems.",
+      "text": "discrete time linear systems."
+    },
+    {
+      "cue_id": 15,
+      "start": "00:01:19.330",
+      "end": "00:01:25.540",
+      "speaker": "PROFESSOR",
+      "raw_text": "I commented, or suggested, that in fact, a linear system,",
+      "text": "I commented, or suggested, that in fact, a linear system,"
+    },
+    {
+      "cue_id": 16,
+      "start": "00:01:25.540",
+      "end": "00:01:31.000",
+      "speaker": "PROFESSOR",
+      "raw_text": "or a digital filter could be implemented explicitly",
+      "text": "or a digital filter could be implemented explicitly"
+    },
+    {
+      "cue_id": 17,
+      "start": "00:01:31.000",
+      "end": "00:01:35.110",
+      "speaker": "PROFESSOR",
+      "raw_text": "by computing the discrete Fourier transform of a unit",
+      "text": "by computing the discrete Fourier transform of a unit"
+    },
+    {
+      "cue_id": 18,
+      "start": "00:01:35.110",
+      "end": "00:01:38.560",
+      "speaker": "PROFESSOR",
+      "raw_text": "sample response and an input sequence,",
+      "text": "sample response and an input sequence,"
+    },
+    {
+      "cue_id": 19,
+      "start": "00:01:38.560",
+      "end": "00:01:41.920",
+      "speaker": "PROFESSOR",
+      "raw_text": "multiplying these transforms together, and then computing",
+      "text": "multiplying these transforms together, and then computing"
+    },
+    {
+      "cue_id": 20,
+      "start": "00:01:41.920",
+      "end": "00:01:46.300",
+      "speaker": "PROFESSOR",
+      "raw_text": "the inverse discrete Fourier transform.",
+      "text": "the inverse discrete Fourier transform."
+    },
+    {
+      "cue_id": 21,
+      "start": "00:01:46.300",
+      "end": "00:01:50.980",
+      "speaker": "PROFESSOR",
+      "raw_text": "There is a very efficient algorithm, in fact,",
+      "text": "There is a very efficient algorithm, in fact,"
+    },
+    {
+      "cue_id": 22,
+      "start": "00:01:50.980",
+      "end": "00:01:54.710",
+      "speaker": "PROFESSOR",
+      "raw_text": "for computing the discrete Fourier transform.",
+      "text": "for computing the discrete Fourier transform."
+    },
+    {
+      "cue_id": 23,
+      "start": "00:01:54.710",
+      "end": "00:01:58.060",
+      "speaker": "PROFESSOR",
+      "raw_text": "And so it will turn out, and we won't see this right away,",
+      "text": "And so it will turn out, and we won't see this right away,"
+    },
+    {
+      "cue_id": 24,
+      "start": "00:01:58.060",
+      "end": "00:02:00.970",
+      "speaker": "PROFESSOR",
+      "raw_text": "but we'll see it toward the end of this set of lectures,",
+      "text": "but we'll see it toward the end of this set of lectures,"
+    },
+    {
+      "cue_id": 25,
+      "start": "00:02:00.970",
+      "end": "00:02:02.830",
+      "speaker": "PROFESSOR",
+      "raw_text": "it will turn out that, in fact, that's",
+      "text": "it will turn out that, in fact, that's"
+    },
+    {
+      "cue_id": 26,
+      "start": "00:02:02.830",
+      "end": "00:02:08.110",
+      "speaker": "PROFESSOR",
+      "raw_text": "a very efficient way, often of implementing a convolution",
+      "text": "a very efficient way, often of implementing a convolution"
+    },
+    {
+      "cue_id": 27,
+      "start": "00:02:08.110",
+      "end": "00:02:11.660",
+      "speaker": "PROFESSOR",
+      "raw_text": "or implementing a digital filter.",
+      "text": "or implementing a digital filter."
+    },
+    {
+      "cue_id": 28,
+      "start": "00:02:11.660",
+      "end": "00:02:14.590",
+      "speaker": "PROFESSOR",
+      "raw_text": "Well, in the last lecture, we saw",
+      "text": "Well, in the last lecture, we saw"
+    },
+    {
+      "cue_id": 29,
+      "start": "00:02:14.590",
+      "end": "00:02:18.070",
+      "speaker": "PROFESSOR",
+      "raw_text": "that computing discrete Fourier transforms,",
+      "text": "that computing discrete Fourier transforms,"
+    },
+    {
+      "cue_id": 30,
+      "start": "00:02:18.070",
+      "end": "00:02:20.770",
+      "speaker": "PROFESSOR",
+      "raw_text": "multiplying those together, and then computing",
+      "text": "multiplying those together, and then computing"
+    },
+    {
+      "cue_id": 31,
+      "start": "00:02:20.770",
+      "end": "00:02:23.800",
+      "speaker": "PROFESSOR",
+      "raw_text": "the inverse discrete Fourier transform",
+      "text": "the inverse discrete Fourier transform"
+    },
+    {
+      "cue_id": 32,
+      "start": "00:02:23.800",
+      "end": "00:02:28.010",
+      "speaker": "PROFESSOR",
+      "raw_text": "doesn't give us a convolution in the usual sense.",
+      "text": "doesn't give us a convolution in the usual sense."
+    },
+    {
+      "cue_id": 33,
+      "start": "00:02:28.010",
+      "end": "00:02:31.000",
+      "speaker": "PROFESSOR",
+      "raw_text": "In other words, it doesn't give us a linear convolution,",
+      "text": "In other words, it doesn't give us a linear convolution,"
+    },
+    {
+      "cue_id": 34,
+      "start": "00:02:31.000",
+      "end": "00:02:33.990",
+      "speaker": "PROFESSOR",
+      "raw_text": "it gives us a circular convolution.",
+      "text": "it gives us a circular convolution."
+    },
+    {
+      "cue_id": 35,
+      "start": "00:02:33.990",
+      "end": "00:02:36.370",
+      "speaker": "PROFESSOR",
+      "raw_text": "And one of the important considerations",
+      "text": "And one of the important considerations"
+    },
+    {
+      "cue_id": 36,
+      "start": "00:02:36.370",
+      "end": "00:02:38.560",
+      "speaker": "PROFESSOR",
+      "raw_text": "in using the discrete Fourier transform",
+      "text": "in using the discrete Fourier transform"
+    },
+    {
+      "cue_id": 37,
+      "start": "00:02:38.560",
+      "end": "00:02:42.310",
+      "speaker": "PROFESSOR",
+      "raw_text": "to implement a digital filter or a discrete time system",
+      "text": "to implement a digital filter or a discrete time system"
+    },
+    {
+      "cue_id": 38,
+      "start": "00:02:42.310",
+      "end": "00:02:45.340",
+      "speaker": "PROFESSOR",
+      "raw_text": "is to account for this circularity,",
+      "text": "is to account for this circularity,"
+    },
+    {
+      "cue_id": 39,
+      "start": "00:02:45.340",
+      "end": "00:02:50.260",
+      "speaker": "PROFESSOR",
+      "raw_text": "or to modify the circular convolution so that it looks",
+      "text": "or to modify the circular convolution so that it looks"
+    },
+    {
+      "cue_id": 40,
+      "start": "00:02:50.260",
+      "end": "00:02:52.840",
+      "speaker": "PROFESSOR",
+      "raw_text": "like a linear convolution.",
+      "text": "like a linear convolution."
+    },
+    {
+      "cue_id": 41,
+      "start": "00:02:52.840",
+      "end": "00:02:56.590",
+      "speaker": "PROFESSOR",
+      "raw_text": "So in this lecture, what I would like to concentrate on, in fact",
+      "text": "So in this lecture, what I would like to concentrate on, in fact"
+    },
+    {
+      "cue_id": 42,
+      "start": "00:02:56.590",
+      "end": "00:03:00.730",
+      "speaker": "PROFESSOR",
+      "raw_text": "entirely for the whole lecture, is a discussion",
+      "text": "entirely for the whole lecture, is a discussion"
+    },
+    {
+      "cue_id": 43,
+      "start": "00:03:00.730",
+      "end": "00:03:03.310",
+      "speaker": "PROFESSOR",
+      "raw_text": "of circular convolution, with the hope",
+      "text": "of circular convolution, with the hope"
+    },
+    {
+      "cue_id": 44,
+      "start": "00:03:03.310",
+      "end": "00:03:05.470",
+      "speaker": "PROFESSOR",
+      "raw_text": "that at the end of this lecture there",
+      "text": "that at the end of this lecture there"
+    },
+    {
+      "cue_id": 45,
+      "start": "00:03:05.470",
+      "end": "00:03:08.830",
+      "speaker": "PROFESSOR",
+      "raw_text": "will be a very intuitive feeling for what",
+      "text": "will be a very intuitive feeling for what"
+    },
+    {
+      "cue_id": 46,
+      "start": "00:03:08.830",
+      "end": "00:03:11.200",
+      "speaker": "PROFESSOR",
+      "raw_text": "circular convolution means.",
+      "text": "circular convolution means."
+    },
+    {
+      "cue_id": 47,
+      "start": "00:03:11.200",
+      "end": "00:03:14.920",
+      "speaker": "PROFESSOR",
+      "raw_text": "And then also, how you can use circular convolution",
+      "text": "And then also, how you can use circular convolution"
+    },
+    {
+      "cue_id": 48,
+      "start": "00:03:14.920",
+      "end": "00:03:17.380",
+      "speaker": "PROFESSOR",
+      "raw_text": "to implement a linear convolution,",
+      "text": "to implement a linear convolution,"
+    },
+    {
+      "cue_id": 49,
+      "start": "00:03:17.380",
+      "end": "00:03:20.530",
+      "speaker": "PROFESSOR",
+      "raw_text": "and consequently, to implement a discrete time",
+      "text": "and consequently, to implement a discrete time"
+    },
+    {
+      "cue_id": 50,
+      "start": "00:03:20.530",
+      "end": "00:03:25.250",
+      "speaker": "PROFESSOR",
+      "raw_text": "linear system, for example, to implement a digital filter.",
+      "text": "linear system, for example, to implement a digital filter."
+    },
+    {
+      "cue_id": 51,
+      "start": "00:03:25.250",
+      "end": "00:03:31.300",
+      "speaker": "PROFESSOR",
+      "raw_text": "Well, first of all, to remind you of the convolution property",
+      "text": "Well, first of all, to remind you of the convolution property"
+    },
+    {
+      "cue_id": 52,
+      "start": "00:03:31.300",
+      "end": "00:03:36.090",
+      "speaker": "PROFESSOR",
+      "raw_text": "that we derived last time, we found that multiplying discrete",
+      "text": "that we derived last time, we found that multiplying discrete"
+    },
+    {
+      "cue_id": 53,
+      "start": "00:03:36.090",
+      "end": "00:03:40.150",
+      "speaker": "PROFESSOR",
+      "raw_text": "Fourier transforms leads to a circular convolution, which",
+      "text": "Fourier transforms leads to a circular convolution, which"
+    },
+    {
+      "cue_id": 54,
+      "start": "00:03:40.150",
+      "end": "00:03:43.540",
+      "speaker": "PROFESSOR",
+      "raw_text": "we denoted with an n and a circle",
+      "text": "we denoted with an n and a circle"
+    },
+    {
+      "cue_id": 55,
+      "start": "00:03:43.540",
+      "end": "00:03:48.130",
+      "speaker": "PROFESSOR",
+      "raw_text": "around it, meaning an N point circular convolution.",
+      "text": "around it, meaning an N point circular convolution."
+    },
+    {
+      "cue_id": 56,
+      "start": "00:03:48.130",
+      "end": "00:03:52.480",
+      "speaker": "PROFESSOR",
+      "raw_text": "And what that basically corresponded to",
+      "text": "And what that basically corresponded to"
+    },
+    {
+      "cue_id": 57,
+      "start": "00:03:52.480",
+      "end": "00:03:57.910",
+      "speaker": "PROFESSOR",
+      "raw_text": "was a periodic convolution of two periodic sequences, which",
+      "text": "was a periodic convolution of two periodic sequences, which"
+    },
+    {
+      "cue_id": 58,
+      "start": "00:03:57.910",
+      "end": "00:04:02.170",
+      "speaker": "PROFESSOR",
+      "raw_text": "are generated from these finite length sequences,",
+      "text": "are generated from these finite length sequences,"
+    },
+    {
+      "cue_id": 59,
+      "start": "00:04:02.170",
+      "end": "00:04:07.630",
+      "speaker": "PROFESSOR",
+      "raw_text": "by periodically repeating them with a period of capital N.",
+      "text": "by periodically repeating them with a period of capital N."
+    },
+    {
+      "cue_id": 60,
+      "start": "00:04:07.630",
+      "end": "00:04:12.880",
+      "speaker": "PROFESSOR",
+      "raw_text": "And then finally, extracting one N point period from that.",
+      "text": "And then finally, extracting one N point period from that."
+    },
+    {
+      "cue_id": 61,
+      "start": "00:04:12.880",
+      "end": "00:04:17.890",
+      "speaker": "PROFESSOR",
+      "raw_text": "The result being the circular convolution of x1 of n",
+      "text": "The result being the circular convolution of x1 of n"
+    },
+    {
+      "cue_id": 62,
+      "start": "00:04:17.890",
+      "end": "00:04:20.649",
+      "speaker": "PROFESSOR",
+      "raw_text": "with x2 of n.",
+      "text": "with x2 of n."
+    },
+    {
+      "cue_id": 63,
+      "start": "00:04:20.649",
+      "end": "00:04:23.980",
+      "speaker": "PROFESSOR",
+      "raw_text": "Notationally, also sometimes we wrote",
+      "text": "Notationally, also sometimes we wrote"
+    },
+    {
+      "cue_id": 64,
+      "start": "00:04:23.980",
+      "end": "00:04:27.370",
+      "speaker": "PROFESSOR",
+      "raw_text": "this in a slightly different way where",
+      "text": "this in a slightly different way where"
+    },
+    {
+      "cue_id": 65,
+      "start": "00:04:27.370",
+      "end": "00:04:31.960",
+      "speaker": "PROFESSOR",
+      "raw_text": "the periodic sequence, x1 tilde of m or n",
+      "text": "the periodic sequence, x1 tilde of m or n"
+    },
+    {
+      "cue_id": 66,
+      "start": "00:04:31.960",
+      "end": "00:04:34.675",
+      "speaker": "PROFESSOR",
+      "raw_text": "could also be written with a modular notation,",
+      "text": "could also be written with a modular notation,"
+    },
+    {
+      "cue_id": 67,
+      "start": "00:04:34.675",
+      "end": "00:04:38.680",
+      "speaker": "PROFESSOR",
+      "raw_text": "a double parentheses, and a subscript capital N,",
+      "text": "a double parentheses, and a subscript capital N,"
+    },
+    {
+      "cue_id": 68,
+      "start": "00:04:38.680",
+      "end": "00:04:43.396",
+      "speaker": "PROFESSOR",
+      "raw_text": "indicating that x1 of n or m--",
+      "text": "indicating that x1 of n or m--"
+    },
+    {
+      "cue_id": 69,
+      "start": "00:04:43.396",
+      "end": "00:04:47.270",
+      "speaker": "PROFESSOR",
+      "raw_text": "x1 tilde of m is generated from x1 of m",
+      "text": "x1 tilde of m is generated from x1 of m"
+    },
+    {
+      "cue_id": 70,
+      "start": "00:04:47.270",
+      "end": "00:04:50.790",
+      "speaker": "PROFESSOR",
+      "raw_text": "by simply taking this argument, modulo capital M--",
+      "text": "by simply taking this argument, modulo capital M--"
+    },
+    {
+      "cue_id": 71,
+      "start": "00:04:50.790",
+      "end": "00:04:52.610",
+      "speaker": "PROFESSOR",
+      "raw_text": "capital N.",
+      "text": "capital N."
+    },
+    {
+      "cue_id": 72,
+      "start": "00:04:52.610",
+      "end": "00:04:56.090",
+      "speaker": "PROFESSOR",
+      "raw_text": "So this is an alternative way of writing this.",
+      "text": "So this is an alternative way of writing this."
+    },
+    {
+      "cue_id": 73,
+      "start": "00:04:56.090",
+      "end": "00:04:59.360",
+      "speaker": "PROFESSOR",
+      "raw_text": "And finally, I pointed out in the last lecture,",
+      "text": "And finally, I pointed out in the last lecture,"
+    },
+    {
+      "cue_id": 74,
+      "start": "00:04:59.360",
+      "end": "00:05:03.030",
+      "speaker": "PROFESSOR",
+      "raw_text": "that if we just look at this expression,",
+      "text": "that if we just look at this expression,"
+    },
+    {
+      "cue_id": 75,
+      "start": "00:05:03.030",
+      "end": "00:05:09.440",
+      "speaker": "PROFESSOR",
+      "raw_text": "we see that x1 tilde of m, or equivalently x1 of m, modulo",
+      "text": "we see that x1 tilde of m, or equivalently x1 of m, modulo"
+    },
+    {
+      "cue_id": 76,
+      "start": "00:05:09.440",
+      "end": "00:05:15.350",
+      "speaker": "PROFESSOR",
+      "raw_text": "capital N, only involves values of this argument from 0",
+      "text": "capital N, only involves values of this argument from 0"
+    },
+    {
+      "cue_id": 77,
+      "start": "00:05:15.350",
+      "end": "00:05:19.890",
+      "speaker": "PROFESSOR",
+      "raw_text": "to capital N minus 1 and consequently as an alternative,",
+      "text": "to capital N minus 1 and consequently as an alternative,"
+    },
+    {
+      "cue_id": 78,
+      "start": "00:05:19.890",
+      "end": "00:05:24.710",
+      "speaker": "PROFESSOR",
+      "raw_text": "we can replace here x1 of m.",
+      "text": "we can replace here x1 of m."
+    },
+    {
+      "cue_id": 79,
+      "start": "00:05:24.710",
+      "end": "00:05:29.810",
+      "speaker": "PROFESSOR",
+      "raw_text": "So this was an expression for circular convolution",
+      "text": "So this was an expression for circular convolution"
+    },
+    {
+      "cue_id": 80,
+      "start": "00:05:29.810",
+      "end": "00:05:35.370",
+      "speaker": "PROFESSOR",
+      "raw_text": "of the two finite length sequences x1 of n and x2 of n.",
+      "text": "of the two finite length sequences x1 of n and x2 of n."
+    },
+    {
+      "cue_id": 81,
+      "start": "00:05:35.370",
+      "end": "00:05:38.940",
+      "speaker": "PROFESSOR",
+      "raw_text": "To remind you of how the mechanics",
+      "text": "To remind you of how the mechanics"
+    },
+    {
+      "cue_id": 82,
+      "start": "00:05:38.940",
+      "end": "00:05:43.080",
+      "speaker": "PROFESSOR",
+      "raw_text": "of the circular convolution are carried out,",
+      "text": "of the circular convolution are carried out,"
+    },
+    {
+      "cue_id": 83,
+      "start": "00:05:43.080",
+      "end": "00:05:46.980",
+      "speaker": "PROFESSOR",
+      "raw_text": "I showed you last time the circular convolution",
+      "text": "I showed you last time the circular convolution"
+    },
+    {
+      "cue_id": 84,
+      "start": "00:05:46.980",
+      "end": "00:05:52.470",
+      "speaker": "PROFESSOR",
+      "raw_text": "of one finite length sequence, x1 of m and x2 of m.",
+      "text": "of one finite length sequence, x1 of m and x2 of m."
+    },
+    {
+      "cue_id": 85,
+      "start": "00:05:52.470",
+      "end": "00:05:56.830",
+      "speaker": "PROFESSOR",
+      "raw_text": "And let me re-stress a couple of important points.",
+      "text": "And let me re-stress a couple of important points."
+    },
+    {
+      "cue_id": 86,
+      "start": "00:05:56.830",
+      "end": "00:06:02.610",
+      "speaker": "PROFESSOR",
+      "raw_text": "First of all, we form from x1 of m, rather from x2 two of m,",
+      "text": "First of all, we form from x1 of m, rather from x2 two of m,"
+    },
+    {
+      "cue_id": 87,
+      "start": "00:06:02.610",
+      "end": "00:06:08.740",
+      "speaker": "PROFESSOR",
+      "raw_text": "x2 of n minus m modulo capital N. And for example,",
+      "text": "x2 of n minus m modulo capital N. And for example,"
+    },
+    {
+      "cue_id": 88,
+      "start": "00:06:08.740",
+      "end": "00:06:10.470",
+      "speaker": "PROFESSOR",
+      "raw_text": "if little n equals 0, so that we're",
+      "text": "if little n equals 0, so that we're"
+    },
+    {
+      "cue_id": 89,
+      "start": "00:06:10.470",
+      "end": "00:06:14.580",
+      "speaker": "PROFESSOR",
+      "raw_text": "looking at x2 of minus m modulo capital N,",
+      "text": "looking at x2 of minus m modulo capital N,"
+    },
+    {
+      "cue_id": 90,
+      "start": "00:06:14.580",
+      "end": "00:06:18.390",
+      "speaker": "PROFESSOR",
+      "raw_text": "that corresponds to flipping this over and then",
+      "text": "that corresponds to flipping this over and then"
+    },
+    {
+      "cue_id": 91,
+      "start": "00:06:18.390",
+      "end": "00:06:23.730",
+      "speaker": "PROFESSOR",
+      "raw_text": "taking the values, module capital N, which basically",
+      "text": "taking the values, module capital N, which basically"
+    },
+    {
+      "cue_id": 92,
+      "start": "00:06:23.730",
+      "end": "00:06:26.100",
+      "speaker": "PROFESSOR",
+      "raw_text": "corresponds to flipping this over,",
+      "text": "corresponds to flipping this over,"
+    },
+    {
+      "cue_id": 93,
+      "start": "00:06:26.100",
+      "end": "00:06:28.260",
+      "speaker": "PROFESSOR",
+      "raw_text": "the points that come off the end get",
+      "text": "the points that come off the end get"
+    },
+    {
+      "cue_id": 94,
+      "start": "00:06:28.260",
+      "end": "00:06:33.690",
+      "speaker": "PROFESSOR",
+      "raw_text": "wrapped around back onto this side, as I've illustrated here.",
+      "text": "wrapped around back onto this side, as I've illustrated here."
+    },
+    {
+      "cue_id": 95,
+      "start": "00:06:33.690",
+      "end": "00:06:36.420",
+      "speaker": "PROFESSOR",
+      "raw_text": "Then if we shift, and I've indicated",
+      "text": "Then if we shift, and I've indicated"
+    },
+    {
+      "cue_id": 96,
+      "start": "00:06:36.420",
+      "end": "00:06:39.180",
+      "speaker": "PROFESSOR",
+      "raw_text": "with these dashed lines what would correspond",
+      "text": "with these dashed lines what would correspond"
+    },
+    {
+      "cue_id": 97,
+      "start": "00:06:39.180",
+      "end": "00:06:41.980",
+      "speaker": "PROFESSOR",
+      "raw_text": "to the periodic extension of this,",
+      "text": "to the periodic extension of this,"
+    },
+    {
+      "cue_id": 98,
+      "start": "00:06:41.980",
+      "end": "00:06:46.660",
+      "speaker": "PROFESSOR",
+      "raw_text": "although it's the interval from 0 to capital N minus 1,",
+      "text": "although it's the interval from 0 to capital N minus 1,"
+    },
+    {
+      "cue_id": 99,
+      "start": "00:06:46.660",
+      "end": "00:06:49.121",
+      "speaker": "PROFESSOR",
+      "raw_text": "which is the interval that I want to focus on.",
+      "text": "which is the interval that I want to focus on."
+    },
+    {
+      "cue_id": 100,
+      "start": "00:06:49.121",
+      "end": "00:06:49.620",
+      "speaker": "PROFESSOR",
+      "raw_text": "All right.",
+      "text": "All right."
+    },
+    {
+      "cue_id": 101,
+      "start": "00:06:49.620",
+      "end": "00:06:54.390",
+      "speaker": "PROFESSOR",
+      "raw_text": "Well, now as we change n, if this is generally n minus m,",
+      "text": "Well, now as we change n, if this is generally n minus m,"
+    },
+    {
+      "cue_id": 102,
+      "start": "00:06:54.390",
+      "end": "00:06:58.560",
+      "speaker": "PROFESSOR",
+      "raw_text": "that corresponds to a shift left or right of this sequence.",
+      "text": "that corresponds to a shift left or right of this sequence."
+    },
+    {
+      "cue_id": 103,
+      "start": "00:06:58.560",
+      "end": "00:07:03.440",
+      "speaker": "PROFESSOR",
+      "raw_text": "And if, let's say we look at x2 of 1 minus m,",
+      "text": "And if, let's say we look at x2 of 1 minus m,"
+    },
+    {
+      "cue_id": 104,
+      "start": "00:07:03.440",
+      "end": "00:07:06.840",
+      "speaker": "PROFESSOR",
+      "raw_text": "modulo capital N. That corresponds",
+      "text": "modulo capital N. That corresponds"
+    },
+    {
+      "cue_id": 105,
+      "start": "00:07:06.840",
+      "end": "00:07:11.040",
+      "speaker": "PROFESSOR",
+      "raw_text": "to shifting this sequence to the right by one point.",
+      "text": "to shifting this sequence to the right by one point."
+    },
+    {
+      "cue_id": 106,
+      "start": "00:07:11.040",
+      "end": "00:07:13.950",
+      "speaker": "PROFESSOR",
+      "raw_text": "And as this point falls off the end,",
+      "text": "And as this point falls off the end,"
+    },
+    {
+      "cue_id": 107,
+      "start": "00:07:13.950",
+      "end": "00:07:16.770",
+      "speaker": "PROFESSOR",
+      "raw_text": "it wraps around to the other side, which",
+      "text": "it wraps around to the other side, which"
+    },
+    {
+      "cue_id": 108,
+      "start": "00:07:16.770",
+      "end": "00:07:18.810",
+      "speaker": "PROFESSOR",
+      "raw_text": "is what I've illustrated here.",
+      "text": "is what I've illustrated here."
+    },
+    {
+      "cue_id": 109,
+      "start": "00:07:18.810",
+      "end": "00:07:23.100",
+      "speaker": "PROFESSOR",
+      "raw_text": "And then if we shift so that little n is equal to 2,",
+      "text": "And then if we shift so that little n is equal to 2,"
+    },
+    {
+      "cue_id": 110,
+      "start": "00:07:23.100",
+      "end": "00:07:26.280",
+      "speaker": "PROFESSOR",
+      "raw_text": "another point wraps around the end,",
+      "text": "another point wraps around the end,"
+    },
+    {
+      "cue_id": 111,
+      "start": "00:07:26.280",
+      "end": "00:07:28.320",
+      "speaker": "PROFESSOR",
+      "raw_text": "as I've indicated, et cetera.",
+      "text": "as I've indicated, et cetera."
+    },
+    {
+      "cue_id": 112,
+      "start": "00:07:28.320",
+      "end": "00:07:31.540",
+      "speaker": "PROFESSOR",
+      "raw_text": "And that's the kind of shifting that gets carried out.",
+      "text": "And that's the kind of shifting that gets carried out."
+    },
+    {
+      "cue_id": 113,
+      "start": "00:07:31.540",
+      "end": "00:07:34.510",
+      "speaker": "PROFESSOR",
+      "raw_text": "In other words, it's a circular shift that's implemented.",
+      "text": "In other words, it's a circular shift that's implemented."
+    },
+    {
+      "cue_id": 114,
+      "start": "00:07:34.510",
+      "end": "00:07:38.010",
+      "speaker": "PROFESSOR",
+      "raw_text": "To form the convolution, then for example, for little n",
+      "text": "To form the convolution, then for example, for little n"
+    },
+    {
+      "cue_id": 115,
+      "start": "00:07:38.010",
+      "end": "00:07:44.670",
+      "speaker": "PROFESSOR",
+      "raw_text": "equals 1, we multiply this set of values by this set of values",
+      "text": "equals 1, we multiply this set of values by this set of values"
+    },
+    {
+      "cue_id": 116,
+      "start": "00:07:44.670",
+      "end": "00:07:46.740",
+      "speaker": "PROFESSOR",
+      "raw_text": "and carry out the sum.",
+      "text": "and carry out the sum."
+    },
+    {
+      "cue_id": 117,
+      "start": "00:07:46.740",
+      "end": "00:07:48.870",
+      "speaker": "PROFESSOR",
+      "raw_text": "And as I indicated last time, it's",
+      "text": "And as I indicated last time, it's"
+    },
+    {
+      "cue_id": 118,
+      "start": "00:07:48.870",
+      "end": "00:07:51.240",
+      "speaker": "PROFESSOR",
+      "raw_text": "straightforward to see that the answer comes out",
+      "text": "straightforward to see that the answer comes out"
+    },
+    {
+      "cue_id": 119,
+      "start": "00:07:51.240",
+      "end": "00:07:56.220",
+      "speaker": "PROFESSOR",
+      "raw_text": "to be unity over the interval 0 to capital N minus 1.",
+      "text": "to be unity over the interval 0 to capital N minus 1."
+    },
+    {
+      "cue_id": 120,
+      "start": "00:07:56.220",
+      "end": "00:07:58.710",
+      "speaker": "PROFESSOR",
+      "raw_text": "But the important point, and the important picture",
+      "text": "But the important point, and the important picture"
+    },
+    {
+      "cue_id": 121,
+      "start": "00:07:58.710",
+      "end": "00:08:01.080",
+      "speaker": "PROFESSOR",
+      "raw_text": "that I tried to stress last time,",
+      "text": "that I tried to stress last time,"
+    },
+    {
+      "cue_id": 122,
+      "start": "00:08:01.080",
+      "end": "00:08:04.950",
+      "speaker": "PROFESSOR",
+      "raw_text": "was the notion of thinking of the sequences",
+      "text": "was the notion of thinking of the sequences"
+    },
+    {
+      "cue_id": 123,
+      "start": "00:08:04.950",
+      "end": "00:08:07.530",
+      "speaker": "PROFESSOR",
+      "raw_text": "as being wrapped around a cylinder, x1 of n",
+      "text": "as being wrapped around a cylinder, x1 of n"
+    },
+    {
+      "cue_id": 124,
+      "start": "00:08:07.530",
+      "end": "00:08:11.280",
+      "speaker": "PROFESSOR",
+      "raw_text": "wrapped around a cylinder, x2 of minus n",
+      "text": "wrapped around a cylinder, x2 of minus n"
+    },
+    {
+      "cue_id": 125,
+      "start": "00:08:11.280",
+      "end": "00:08:15.330",
+      "speaker": "PROFESSOR",
+      "raw_text": "wrapped around a cylinder, one cylinder put inside the other,",
+      "text": "wrapped around a cylinder, one cylinder put inside the other,"
+    },
+    {
+      "cue_id": 126,
+      "start": "00:08:15.330",
+      "end": "00:08:17.520",
+      "speaker": "PROFESSOR",
+      "raw_text": "and then as we form the convolution,",
+      "text": "and then as we form the convolution,"
+    },
+    {
+      "cue_id": 127,
+      "start": "00:08:17.520",
+      "end": "00:08:20.700",
+      "speaker": "PROFESSOR",
+      "raw_text": "the cylinders are turned with respect to each other,",
+      "text": "the cylinders are turned with respect to each other,"
+    },
+    {
+      "cue_id": 128,
+      "start": "00:08:20.700",
+      "end": "00:08:23.640",
+      "speaker": "PROFESSOR",
+      "raw_text": "and the values multiplied--",
+      "text": "and the values multiplied--"
+    },
+    {
+      "cue_id": 129,
+      "start": "00:08:23.640",
+      "end": "00:08:27.810",
+      "speaker": "PROFESSOR",
+      "raw_text": "successive values multiplied and then added around the cylinder.",
+      "text": "successive values multiplied and then added around the cylinder."
+    },
+    {
+      "cue_id": 130,
+      "start": "00:08:27.810",
+      "end": "00:08:32.630",
+      "speaker": "PROFESSOR",
+      "raw_text": "And that's the picture of circular convolution.",
+      "text": "And that's the picture of circular convolution."
+    },
+    {
+      "cue_id": 131,
+      "start": "00:08:32.630",
+      "end": "00:08:35.679",
+      "speaker": "PROFESSOR",
+      "raw_text": "Now there are other ways of looking",
+      "text": "Now there are other ways of looking"
+    },
+    {
+      "cue_id": 132,
+      "start": "00:08:35.679",
+      "end": "00:08:37.780",
+      "speaker": "PROFESSOR",
+      "raw_text": "at circular convolution.",
+      "text": "at circular convolution."
+    },
+    {
+      "cue_id": 133,
+      "start": "00:08:37.780",
+      "end": "00:08:43.600",
+      "speaker": "PROFESSOR",
+      "raw_text": "And one of them can be suggested by referring back",
+      "text": "And one of them can be suggested by referring back"
+    },
+    {
+      "cue_id": 134,
+      "start": "00:08:43.600",
+      "end": "00:08:46.310",
+      "speaker": "PROFESSOR",
+      "raw_text": "to this view graph.",
+      "text": "to this view graph."
+    },
+    {
+      "cue_id": 135,
+      "start": "00:08:46.310",
+      "end": "00:08:51.440",
+      "speaker": "PROFESSOR",
+      "raw_text": "We saw that we could express the circular convolution",
+      "text": "We saw that we could express the circular convolution"
+    },
+    {
+      "cue_id": 136,
+      "start": "00:08:51.440",
+      "end": "00:08:55.880",
+      "speaker": "PROFESSOR",
+      "raw_text": "in this form, or equivalently, what",
+      "text": "in this form, or equivalently, what"
+    },
+    {
+      "cue_id": 137,
+      "start": "00:08:55.880",
+      "end": "00:09:01.070",
+      "speaker": "PROFESSOR",
+      "raw_text": "this means, what this equation means, or can be interpreted",
+      "text": "this means, what this equation means, or can be interpreted"
+    },
+    {
+      "cue_id": 138,
+      "start": "00:09:01.070",
+      "end": "00:09:09.760",
+      "speaker": "PROFESSOR",
+      "raw_text": "as, is as the linear convolution of x1 of n and x2 tilde of n,",
+      "text": "as, is as the linear convolution of x1 of n and x2 tilde of n,"
+    },
+    {
+      "cue_id": 139,
+      "start": "00:09:09.760",
+      "end": "00:09:14.600",
+      "speaker": "PROFESSOR",
+      "raw_text": "or equivalently, x2 to of n modulo capital N,",
+      "text": "or equivalently, x2 to of n modulo capital N,"
+    },
+    {
+      "cue_id": 140,
+      "start": "00:09:14.600",
+      "end": "00:09:18.740",
+      "speaker": "PROFESSOR",
+      "raw_text": "and then one period extracted from that.",
+      "text": "and then one period extracted from that."
+    },
+    {
+      "cue_id": 141,
+      "start": "00:09:18.740",
+      "end": "00:09:22.460",
+      "speaker": "PROFESSOR",
+      "raw_text": "So in fact, another way of looking at circular convolution",
+      "text": "So in fact, another way of looking at circular convolution"
+    },
+    {
+      "cue_id": 142,
+      "start": "00:09:22.460",
+      "end": "00:09:26.810",
+      "speaker": "PROFESSOR",
+      "raw_text": "would be to form the linear convolution of x1 of n",
+      "text": "would be to form the linear convolution of x1 of n"
+    },
+    {
+      "cue_id": 143,
+      "start": "00:09:26.810",
+      "end": "00:09:31.580",
+      "speaker": "PROFESSOR",
+      "raw_text": "with the periodic counterpart of x2 of n,",
+      "text": "with the periodic counterpart of x2 of n,"
+    },
+    {
+      "cue_id": 144,
+      "start": "00:09:31.580",
+      "end": "00:09:34.130",
+      "speaker": "PROFESSOR",
+      "raw_text": "carry out that linear convolution",
+      "text": "carry out that linear convolution"
+    },
+    {
+      "cue_id": 145,
+      "start": "00:09:34.130",
+      "end": "00:09:38.070",
+      "speaker": "PROFESSOR",
+      "raw_text": "and then extract one period, which is what this function r",
+      "text": "and then extract one period, which is what this function r"
+    },
+    {
+      "cue_id": 146,
+      "start": "00:09:38.070",
+      "end": "00:09:41.520",
+      "speaker": "PROFESSOR",
+      "raw_text": "sub capital N of n is doing.",
+      "text": "sub capital N of n is doing."
+    },
+    {
+      "cue_id": 147,
+      "start": "00:09:41.520",
+      "end": "00:09:45.710",
+      "speaker": "PROFESSOR",
+      "raw_text": "How can we get the periodic sequence from x2 of n?",
+      "text": "How can we get the periodic sequence from x2 of n?"
+    },
+    {
+      "cue_id": 148,
+      "start": "00:09:45.710",
+      "end": "00:09:51.620",
+      "speaker": "PROFESSOR",
+      "raw_text": "Well, we could do that, for example, by convolving x2 of n",
+      "text": "Well, we could do that, for example, by convolving x2 of n"
+    },
+    {
+      "cue_id": 149,
+      "start": "00:09:51.620",
+      "end": "00:09:55.790",
+      "speaker": "PROFESSOR",
+      "raw_text": "with a pulse train where the spacing of the pulses",
+      "text": "with a pulse train where the spacing of the pulses"
+    },
+    {
+      "cue_id": 150,
+      "start": "00:09:55.790",
+      "end": "00:10:01.220",
+      "speaker": "PROFESSOR",
+      "raw_text": "is capital N. And that's illustrated on the next view",
+      "text": "is capital N. And that's illustrated on the next view"
+    },
+    {
+      "cue_id": 151,
+      "start": "00:10:01.220",
+      "end": "00:10:04.140",
+      "speaker": "PROFESSOR",
+      "raw_text": "graph.",
+      "text": "graph."
+    },
+    {
+      "cue_id": 152,
+      "start": "00:10:04.140",
+      "end": "00:10:08.190",
+      "speaker": "PROFESSOR",
+      "raw_text": "So that from the equation that we just saw,",
+      "text": "So that from the equation that we just saw,"
+    },
+    {
+      "cue_id": 153,
+      "start": "00:10:08.190",
+      "end": "00:10:14.310",
+      "speaker": "PROFESSOR",
+      "raw_text": "one possible way of thinking of circular convolution",
+      "text": "one possible way of thinking of circular convolution"
+    },
+    {
+      "cue_id": 154,
+      "start": "00:10:14.310",
+      "end": "00:10:22.410",
+      "speaker": "PROFESSOR",
+      "raw_text": "is as the generation of the periodic function x2 of n.",
+      "text": "is as the generation of the periodic function x2 of n."
+    },
+    {
+      "cue_id": 155,
+      "start": "00:10:22.410",
+      "end": "00:10:26.370",
+      "speaker": "PROFESSOR",
+      "raw_text": "By convolving x2 of n with a pulse train,",
+      "text": "By convolving x2 of n with a pulse train,"
+    },
+    {
+      "cue_id": 156,
+      "start": "00:10:26.370",
+      "end": "00:10:30.490",
+      "speaker": "PROFESSOR",
+      "raw_text": "then a linear convolution of that with x1 of n,",
+      "text": "then a linear convolution of that with x1 of n,"
+    },
+    {
+      "cue_id": 157,
+      "start": "00:10:30.490",
+      "end": "00:10:33.220",
+      "speaker": "PROFESSOR",
+      "raw_text": "and then finally, extracting one period,",
+      "text": "and then finally, extracting one period,"
+    },
+    {
+      "cue_id": 158,
+      "start": "00:10:33.220",
+      "end": "00:10:37.990",
+      "speaker": "PROFESSOR",
+      "raw_text": "which is what this function, multiplying x3 tilde of n does.",
+      "text": "which is what this function, multiplying x3 tilde of n does."
+    },
+    {
+      "cue_id": 159,
+      "start": "00:10:37.990",
+      "end": "00:10:41.130",
+      "speaker": "PROFESSOR",
+      "raw_text": "So we could generate a pulse train",
+      "text": "So we could generate a pulse train"
+    },
+    {
+      "cue_id": 160,
+      "start": "00:10:41.130",
+      "end": "00:10:47.040",
+      "speaker": "PROFESSOR",
+      "raw_text": "by taking a system whose unit sample response is",
+      "text": "by taking a system whose unit sample response is"
+    },
+    {
+      "cue_id": 161,
+      "start": "00:10:47.040",
+      "end": "00:10:53.610",
+      "speaker": "PROFESSOR",
+      "raw_text": "1 at a spacing of capital N, and it's 0 otherwise.",
+      "text": "1 at a spacing of capital N, and it's 0 otherwise."
+    },
+    {
+      "cue_id": 162,
+      "start": "00:10:53.610",
+      "end": "00:10:57.190",
+      "speaker": "PROFESSOR",
+      "raw_text": "Kicking that system with the unit sample, in which case,",
+      "text": "Kicking that system with the unit sample, in which case,"
+    },
+    {
+      "cue_id": 163,
+      "start": "00:10:57.190",
+      "end": "00:11:00.900",
+      "speaker": "PROFESSOR",
+      "raw_text": "we get this pulse train out.",
+      "text": "we get this pulse train out."
+    },
+    {
+      "cue_id": 164,
+      "start": "00:11:00.900",
+      "end": "00:11:04.680",
+      "speaker": "PROFESSOR",
+      "raw_text": "Using that as the excitation to a system",
+      "text": "Using that as the excitation to a system"
+    },
+    {
+      "cue_id": 165,
+      "start": "00:11:04.680",
+      "end": "00:11:09.450",
+      "speaker": "PROFESSOR",
+      "raw_text": "whose unit sample response is x2 of n, and what we'll get then",
+      "text": "whose unit sample response is x2 of n, and what we'll get then"
+    },
+    {
+      "cue_id": 166,
+      "start": "00:11:09.450",
+      "end": "00:11:14.040",
+      "speaker": "PROFESSOR",
+      "raw_text": "is x2 of n convolved with this pulse train,",
+      "text": "is x2 of n convolved with this pulse train,"
+    },
+    {
+      "cue_id": 167,
+      "start": "00:11:14.040",
+      "end": "00:11:19.710",
+      "speaker": "PROFESSOR",
+      "raw_text": "or x2 of n repeated at intervals of capital N,",
+      "text": "or x2 of n repeated at intervals of capital N,"
+    },
+    {
+      "cue_id": 168,
+      "start": "00:11:19.710",
+      "end": "00:11:23.710",
+      "speaker": "PROFESSOR",
+      "raw_text": "but that's x2 tilde of n, that's the periodic sequence that we",
+      "text": "but that's x2 tilde of n, that's the periodic sequence that we"
+    },
+    {
+      "cue_id": 169,
+      "start": "00:11:23.710",
+      "end": "00:11:24.210",
+      "speaker": "PROFESSOR",
+      "raw_text": "want.",
+      "text": "want."
+    },
+    {
+      "cue_id": 170,
+      "start": "00:11:24.210",
+      "end": "00:11:27.480",
+      "speaker": "PROFESSOR",
+      "raw_text": "That's the periodic counterpart of x2 of n.",
+      "text": "That's the periodic counterpart of x2 of n."
+    },
+    {
+      "cue_id": 171,
+      "start": "00:11:27.480",
+      "end": "00:11:31.650",
+      "speaker": "PROFESSOR",
+      "raw_text": "And so that is what we have here.",
+      "text": "And so that is what we have here."
+    },
+    {
+      "cue_id": 172,
+      "start": "00:11:31.650",
+      "end": "00:11:34.080",
+      "speaker": "PROFESSOR",
+      "raw_text": "Using that as the input to a system",
+      "text": "Using that as the input to a system"
+    },
+    {
+      "cue_id": 173,
+      "start": "00:11:34.080",
+      "end": "00:11:37.590",
+      "speaker": "PROFESSOR",
+      "raw_text": "whose unit sample response is x1 of n,",
+      "text": "whose unit sample response is x1 of n,"
+    },
+    {
+      "cue_id": 174,
+      "start": "00:11:37.590",
+      "end": "00:11:42.900",
+      "speaker": "PROFESSOR",
+      "raw_text": "and then the output is the periodic convolution of x1",
+      "text": "and then the output is the periodic convolution of x1"
+    },
+    {
+      "cue_id": 175,
+      "start": "00:11:42.900",
+      "end": "00:11:44.850",
+      "speaker": "PROFESSOR",
+      "raw_text": "of n with x2 of n.",
+      "text": "of n with x2 of n."
+    },
+    {
+      "cue_id": 176,
+      "start": "00:11:44.850",
+      "end": "00:11:47.550",
+      "speaker": "PROFESSOR",
+      "raw_text": "We extract one period and we get finally,",
+      "text": "We extract one period and we get finally,"
+    },
+    {
+      "cue_id": 177,
+      "start": "00:11:47.550",
+      "end": "00:11:52.090",
+      "speaker": "PROFESSOR",
+      "raw_text": "the circular convolution of the finite length sequences x1 of n",
+      "text": "the circular convolution of the finite length sequences x1 of n"
+    },
+    {
+      "cue_id": 178,
+      "start": "00:11:52.090",
+      "end": "00:11:54.900",
+      "speaker": "PROFESSOR",
+      "raw_text": "an x2 of n.",
+      "text": "an x2 of n."
+    },
+    {
+      "cue_id": 179,
+      "start": "00:11:54.900",
+      "end": "00:11:58.880",
+      "speaker": "PROFESSOR",
+      "raw_text": "Well, the fact that we could view the circular convolution",
+      "text": "Well, the fact that we could view the circular convolution"
+    },
+    {
+      "cue_id": 180,
+      "start": "00:11:58.880",
+      "end": "00:12:02.390",
+      "speaker": "PROFESSOR",
+      "raw_text": "in terms of a cascade of systems of this type",
+      "text": "in terms of a cascade of systems of this type"
+    },
+    {
+      "cue_id": 181,
+      "start": "00:12:02.390",
+      "end": "00:12:06.950",
+      "speaker": "PROFESSOR",
+      "raw_text": "leads to a very important and interesting interpretation",
+      "text": "leads to a very important and interesting interpretation"
+    },
+    {
+      "cue_id": 182,
+      "start": "00:12:06.950",
+      "end": "00:12:10.060",
+      "speaker": "PROFESSOR",
+      "raw_text": "of circular convolution.",
+      "text": "of circular convolution."
+    },
+    {
+      "cue_id": 183,
+      "start": "00:12:10.060",
+      "end": "00:12:20.660",
+      "speaker": "PROFESSOR",
+      "raw_text": "In particular, let's look at these systems,",
+      "text": "In particular, let's look at these systems,"
+    },
+    {
+      "cue_id": 184,
+      "start": "00:12:20.660",
+      "end": "00:12:23.720",
+      "speaker": "PROFESSOR",
+      "raw_text": "cascaded as they are here.",
+      "text": "cascaded as they are here."
+    },
+    {
+      "cue_id": 185,
+      "start": "00:12:23.720",
+      "end": "00:12:28.910",
+      "speaker": "PROFESSOR",
+      "raw_text": "So we have then, the cascade of these three systems",
+      "text": "So we have then, the cascade of these three systems"
+    },
+    {
+      "cue_id": 186,
+      "start": "00:12:28.910",
+      "end": "00:12:32.960",
+      "speaker": "PROFESSOR",
+      "raw_text": "to generate the circular convolution, which is x3 of n,",
+      "text": "to generate the circular convolution, which is x3 of n,"
+    },
+    {
+      "cue_id": 187,
+      "start": "00:12:32.960",
+      "end": "00:12:37.820",
+      "speaker": "PROFESSOR",
+      "raw_text": "the circular convolution of x1 of n and x2 of n.",
+      "text": "the circular convolution of x1 of n and x2 of n."
+    },
+    {
+      "cue_id": 188,
+      "start": "00:12:37.820",
+      "end": "00:12:42.740",
+      "speaker": "PROFESSOR",
+      "raw_text": "So this then is three systems linear shift invariant systems",
+      "text": "So this then is three systems linear shift invariant systems"
+    },
+    {
+      "cue_id": 189,
+      "start": "00:12:42.740",
+      "end": "00:12:44.900",
+      "speaker": "PROFESSOR",
+      "raw_text": "and cascade.",
+      "text": "and cascade."
+    },
+    {
+      "cue_id": 190,
+      "start": "00:12:44.900",
+      "end": "00:12:49.550",
+      "speaker": "PROFESSOR",
+      "raw_text": "And one of the important things that we know about linear shift",
+      "text": "And one of the important things that we know about linear shift"
+    },
+    {
+      "cue_id": 191,
+      "start": "00:12:49.550",
+      "end": "00:12:53.090",
+      "speaker": "PROFESSOR",
+      "raw_text": "invariant systems which are cascaded",
+      "text": "invariant systems which are cascaded"
+    },
+    {
+      "cue_id": 192,
+      "start": "00:12:53.090",
+      "end": "00:12:57.800",
+      "speaker": "PROFESSOR",
+      "raw_text": "is that the order in which they're cascaded is irrelevant.",
+      "text": "is that the order in which they're cascaded is irrelevant."
+    },
+    {
+      "cue_id": 193,
+      "start": "00:12:57.800",
+      "end": "00:13:00.590",
+      "speaker": "PROFESSOR",
+      "raw_text": "That's something we showed in one of the early lectures.",
+      "text": "That's something we showed in one of the early lectures."
+    },
+    {
+      "cue_id": 194,
+      "start": "00:13:00.590",
+      "end": "00:13:04.370",
+      "speaker": "PROFESSOR",
+      "raw_text": "So in fact, we can interchange the order of these systems",
+      "text": "So in fact, we can interchange the order of these systems"
+    },
+    {
+      "cue_id": 195,
+      "start": "00:13:04.370",
+      "end": "00:13:07.430",
+      "speaker": "PROFESSOR",
+      "raw_text": "any way that we want to.",
+      "text": "any way that we want to."
+    },
+    {
+      "cue_id": 196,
+      "start": "00:13:07.430",
+      "end": "00:13:09.740",
+      "speaker": "PROFESSOR",
+      "raw_text": "And in particular, let's interchange",
+      "text": "And in particular, let's interchange"
+    },
+    {
+      "cue_id": 197,
+      "start": "00:13:09.740",
+      "end": "00:13:13.370",
+      "speaker": "PROFESSOR",
+      "raw_text": "the order of these systems by taking this system which",
+      "text": "the order of these systems by taking this system which"
+    },
+    {
+      "cue_id": 198,
+      "start": "00:13:13.370",
+      "end": "00:13:16.370",
+      "speaker": "PROFESSOR",
+      "raw_text": "generates the pulse train, putting that",
+      "text": "generates the pulse train, putting that"
+    },
+    {
+      "cue_id": 199,
+      "start": "00:13:16.370",
+      "end": "00:13:19.700",
+      "speaker": "PROFESSOR",
+      "raw_text": "at the end of this cascade chain so",
+      "text": "at the end of this cascade chain so"
+    },
+    {
+      "cue_id": 200,
+      "start": "00:13:19.700",
+      "end": "00:13:22.880",
+      "speaker": "PROFESSOR",
+      "raw_text": "that instead of this cascade then,",
+      "text": "that instead of this cascade then,"
+    },
+    {
+      "cue_id": 201,
+      "start": "00:13:22.880",
+      "end": "00:13:27.170",
+      "speaker": "PROFESSOR",
+      "raw_text": "we have x2 of n cascaded with x1 of n,",
+      "text": "we have x2 of n cascaded with x1 of n,"
+    },
+    {
+      "cue_id": 202,
+      "start": "00:13:27.170",
+      "end": "00:13:30.590",
+      "speaker": "PROFESSOR",
+      "raw_text": "cascaded with p sub capital N of n.",
+      "text": "cascaded with p sub capital N of n."
+    },
+    {
+      "cue_id": 203,
+      "start": "00:13:30.590",
+      "end": "00:13:35.430",
+      "speaker": "PROFESSOR",
+      "raw_text": "And then of course, r sub n to extract the single period.",
+      "text": "And then of course, r sub n to extract the single period."
+    },
+    {
+      "cue_id": 204,
+      "start": "00:13:35.430",
+      "end": "00:13:37.980",
+      "speaker": "PROFESSOR",
+      "raw_text": "Well, what does this mean?",
+      "text": "Well, what does this mean?"
+    },
+    {
+      "cue_id": 205,
+      "start": "00:13:37.980",
+      "end": "00:13:41.390",
+      "speaker": "PROFESSOR",
+      "raw_text": "This means that I can equivalently",
+      "text": "This means that I can equivalently"
+    },
+    {
+      "cue_id": 206,
+      "start": "00:13:41.390",
+      "end": "00:13:46.910",
+      "speaker": "PROFESSOR",
+      "raw_text": "form the circular convolution of x1 of n and x2 of n",
+      "text": "form the circular convolution of x1 of n and x2 of n"
+    },
+    {
+      "cue_id": 207,
+      "start": "00:13:46.910",
+      "end": "00:13:51.650",
+      "speaker": "PROFESSOR",
+      "raw_text": "by first forming the linear convolution of x1 and x2.",
+      "text": "by first forming the linear convolution of x1 and x2."
+    },
+    {
+      "cue_id": 208,
+      "start": "00:13:51.650",
+      "end": "00:13:54.050",
+      "speaker": "PROFESSOR",
+      "raw_text": "That's of course, what the impulse response of these two",
+      "text": "That's of course, what the impulse response of these two"
+    },
+    {
+      "cue_id": 209,
+      "start": "00:13:54.050",
+      "end": "00:13:57.470",
+      "speaker": "PROFESSOR",
+      "raw_text": "systems and cascade is.",
+      "text": "systems and cascade is."
+    },
+    {
+      "cue_id": 210,
+      "start": "00:13:57.470",
+      "end": "00:14:00.170",
+      "speaker": "PROFESSOR",
+      "raw_text": "And then using that as the excitation",
+      "text": "And then using that as the excitation"
+    },
+    {
+      "cue_id": 211,
+      "start": "00:14:00.170",
+      "end": "00:14:05.480",
+      "speaker": "PROFESSOR",
+      "raw_text": "to a system whose unit sample response is a pulse train.",
+      "text": "to a system whose unit sample response is a pulse train."
+    },
+    {
+      "cue_id": 212,
+      "start": "00:14:05.480",
+      "end": "00:14:10.740",
+      "speaker": "PROFESSOR",
+      "raw_text": "So I can think of this then as the linear convolution.",
+      "text": "So I can think of this then as the linear convolution."
+    },
+    {
+      "cue_id": 213,
+      "start": "00:14:10.740",
+      "end": "00:14:17.920",
+      "speaker": "PROFESSOR",
+      "raw_text": "That convolved with a pulse train, one period extracted,",
+      "text": "That convolved with a pulse train, one period extracted,"
+    },
+    {
+      "cue_id": 214,
+      "start": "00:14:17.920",
+      "end": "00:14:21.450",
+      "speaker": "PROFESSOR",
+      "raw_text": "and the result is a circular convolution.",
+      "text": "and the result is a circular convolution."
+    },
+    {
+      "cue_id": 215,
+      "start": "00:14:21.450",
+      "end": "00:14:24.420",
+      "speaker": "PROFESSOR",
+      "raw_text": "That's a very useful and important interpretation",
+      "text": "That's a very useful and important interpretation"
+    },
+    {
+      "cue_id": 216,
+      "start": "00:14:24.420",
+      "end": "00:14:26.460",
+      "speaker": "PROFESSOR",
+      "raw_text": "of circular convolution.",
+      "text": "of circular convolution."
+    },
+    {
+      "cue_id": 217,
+      "start": "00:14:26.460",
+      "end": "00:14:29.040",
+      "speaker": "PROFESSOR",
+      "raw_text": "And the way to sort of say it in words, this",
+      "text": "And the way to sort of say it in words, this"
+    },
+    {
+      "cue_id": 218,
+      "start": "00:14:29.040",
+      "end": "00:14:32.490",
+      "speaker": "PROFESSOR",
+      "raw_text": "isn't exactly correct, but more or less",
+      "text": "isn't exactly correct, but more or less"
+    },
+    {
+      "cue_id": 219,
+      "start": "00:14:32.490",
+      "end": "00:14:36.930",
+      "speaker": "PROFESSOR",
+      "raw_text": "the way to say it in words is that the circular convolution",
+      "text": "the way to say it in words is that the circular convolution"
+    },
+    {
+      "cue_id": 220,
+      "start": "00:14:36.930",
+      "end": "00:14:42.900",
+      "speaker": "PROFESSOR",
+      "raw_text": "can be formed from a linear convolution plus aliasing.",
+      "text": "can be formed from a linear convolution plus aliasing."
+    },
+    {
+      "cue_id": 221,
+      "start": "00:14:42.900",
+      "end": "00:14:46.320",
+      "speaker": "PROFESSOR",
+      "raw_text": "You see this linear convolution in general,",
+      "text": "You see this linear convolution in general,"
+    },
+    {
+      "cue_id": 222,
+      "start": "00:14:46.320",
+      "end": "00:14:48.120",
+      "speaker": "PROFESSOR",
+      "raw_text": "is going to be longer than capital",
+      "text": "is going to be longer than capital"
+    },
+    {
+      "cue_id": 223,
+      "start": "00:14:48.120",
+      "end": "00:14:52.800",
+      "speaker": "PROFESSOR",
+      "raw_text": "N. The output of this system is this linear convolution",
+      "text": "N. The output of this system is this linear convolution"
+    },
+    {
+      "cue_id": 224,
+      "start": "00:14:52.800",
+      "end": "00:14:56.610",
+      "speaker": "PROFESSOR",
+      "raw_text": "repeated over and over again, added up over and over again",
+      "text": "repeated over and over again, added up over and over again"
+    },
+    {
+      "cue_id": 225,
+      "start": "00:14:56.610",
+      "end": "00:14:59.940",
+      "speaker": "PROFESSOR",
+      "raw_text": "with a spacing of capital N. So there is an interference,",
+      "text": "with a spacing of capital N. So there is an interference,"
+    },
+    {
+      "cue_id": 226,
+      "start": "00:14:59.940",
+      "end": "00:15:04.200",
+      "speaker": "PROFESSOR",
+      "raw_text": "if you want to call it that, between the successive replicas",
+      "text": "if you want to call it that, between the successive replicas"
+    },
+    {
+      "cue_id": 227,
+      "start": "00:15:04.200",
+      "end": "00:15:07.890",
+      "speaker": "PROFESSOR",
+      "raw_text": "of this linear convolution as they come out of this system.",
+      "text": "of this linear convolution as they come out of this system."
+    },
+    {
+      "cue_id": 228,
+      "start": "00:15:07.890",
+      "end": "00:15:10.320",
+      "speaker": "PROFESSOR",
+      "raw_text": "That's the aliasing, that's why aliasing",
+      "text": "That's the aliasing, that's why aliasing"
+    },
+    {
+      "cue_id": 229,
+      "start": "00:15:10.320",
+      "end": "00:15:13.140",
+      "speaker": "PROFESSOR",
+      "raw_text": "is stuck into that phrase.",
+      "text": "is stuck into that phrase."
+    },
+    {
+      "cue_id": 230,
+      "start": "00:15:13.140",
+      "end": "00:15:17.760",
+      "speaker": "PROFESSOR",
+      "raw_text": "But the way to summarize it or think about it",
+      "text": "But the way to summarize it or think about it"
+    },
+    {
+      "cue_id": 231,
+      "start": "00:15:17.760",
+      "end": "00:15:21.240",
+      "speaker": "PROFESSOR",
+      "raw_text": "is as circular convolution corresponding",
+      "text": "is as circular convolution corresponding"
+    },
+    {
+      "cue_id": 232,
+      "start": "00:15:21.240",
+      "end": "00:15:25.980",
+      "speaker": "PROFESSOR",
+      "raw_text": "to linear convolution plus aliasing.",
+      "text": "to linear convolution plus aliasing."
+    },
+    {
+      "cue_id": 233,
+      "start": "00:15:25.980",
+      "end": "00:15:30.150",
+      "speaker": "PROFESSOR",
+      "raw_text": "So here it is said again, circular convolution",
+      "text": "So here it is said again, circular convolution"
+    },
+    {
+      "cue_id": 234,
+      "start": "00:15:30.150",
+      "end": "00:15:33.900",
+      "speaker": "PROFESSOR",
+      "raw_text": "equals linear convolution plus aliasing.",
+      "text": "equals linear convolution plus aliasing."
+    },
+    {
+      "cue_id": 235,
+      "start": "00:15:33.900",
+      "end": "00:15:39.780",
+      "speaker": "PROFESSOR",
+      "raw_text": "What I mean by that is that if I have the linear convolution",
+      "text": "What I mean by that is that if I have the linear convolution"
+    },
+    {
+      "cue_id": 236,
+      "start": "00:15:39.780",
+      "end": "00:15:47.040",
+      "speaker": "PROFESSOR",
+      "raw_text": "of x1 of n and x2 of n, which I'm denoting by x3 hat of n,",
+      "text": "of x1 of n and x2 of n, which I'm denoting by x3 hat of n,"
+    },
+    {
+      "cue_id": 237,
+      "start": "00:15:47.040",
+      "end": "00:15:49.410",
+      "speaker": "PROFESSOR",
+      "raw_text": "and I want the circular convolution,",
+      "text": "and I want the circular convolution,"
+    },
+    {
+      "cue_id": 238,
+      "start": "00:15:49.410",
+      "end": "00:15:56.820",
+      "speaker": "PROFESSOR",
+      "raw_text": "the N point circular convolution of x1 of n with x2 of n,",
+      "text": "the N point circular convolution of x1 of n with x2 of n,"
+    },
+    {
+      "cue_id": 239,
+      "start": "00:15:56.820",
+      "end": "00:15:59.190",
+      "speaker": "PROFESSOR",
+      "raw_text": "I can get the circular convolution",
+      "text": "I can get the circular convolution"
+    },
+    {
+      "cue_id": 240,
+      "start": "00:15:59.190",
+      "end": "00:16:04.110",
+      "speaker": "PROFESSOR",
+      "raw_text": "from the linear convolution by taking the linear convolution",
+      "text": "from the linear convolution by taking the linear convolution"
+    },
+    {
+      "cue_id": 241,
+      "start": "00:16:04.110",
+      "end": "00:16:07.560",
+      "speaker": "PROFESSOR",
+      "raw_text": "and convolving it with a pulse train with a spacing",
+      "text": "and convolving it with a pulse train with a spacing"
+    },
+    {
+      "cue_id": 242,
+      "start": "00:16:07.560",
+      "end": "00:16:12.600",
+      "speaker": "PROFESSOR",
+      "raw_text": "of capital N, or equivalently adding it to itself,",
+      "text": "of capital N, or equivalently adding it to itself,"
+    },
+    {
+      "cue_id": 243,
+      "start": "00:16:12.600",
+      "end": "00:16:16.050",
+      "speaker": "PROFESSOR",
+      "raw_text": "delayed by capital N, 2 capital N minus capital N,",
+      "text": "delayed by capital N, 2 capital N minus capital N,"
+    },
+    {
+      "cue_id": 244,
+      "start": "00:16:16.050",
+      "end": "00:16:19.980",
+      "speaker": "PROFESSOR",
+      "raw_text": "minus 2 capital N, et cetera, and then extracting",
+      "text": "minus 2 capital N, et cetera, and then extracting"
+    },
+    {
+      "cue_id": 245,
+      "start": "00:16:19.980",
+      "end": "00:16:21.780",
+      "speaker": "PROFESSOR",
+      "raw_text": "a single period.",
+      "text": "a single period."
+    },
+    {
+      "cue_id": 246,
+      "start": "00:16:21.780",
+      "end": "00:16:26.310",
+      "speaker": "PROFESSOR",
+      "raw_text": "And often when you carry out a circular convolution of two",
+      "text": "And often when you carry out a circular convolution of two"
+    },
+    {
+      "cue_id": 247,
+      "start": "00:16:26.310",
+      "end": "00:16:29.310",
+      "speaker": "PROFESSOR",
+      "raw_text": "sequences or want to examine properties",
+      "text": "sequences or want to examine properties"
+    },
+    {
+      "cue_id": 248,
+      "start": "00:16:29.310",
+      "end": "00:16:34.530",
+      "speaker": "PROFESSOR",
+      "raw_text": "of circular convolution, the notion or interpretation",
+      "text": "of circular convolution, the notion or interpretation"
+    },
+    {
+      "cue_id": 249,
+      "start": "00:16:34.530",
+      "end": "00:16:38.130",
+      "speaker": "PROFESSOR",
+      "raw_text": "of circular convolution as linear convolution",
+      "text": "of circular convolution as linear convolution"
+    },
+    {
+      "cue_id": 250,
+      "start": "00:16:38.130",
+      "end": "00:16:45.540",
+      "speaker": "PROFESSOR",
+      "raw_text": "plus aliasing is an extremely useful sort of picture to have.",
+      "text": "plus aliasing is an extremely useful sort of picture to have."
+    },
+    {
+      "cue_id": 251,
+      "start": "00:16:45.540",
+      "end": "00:16:47.850",
+      "speaker": "PROFESSOR",
+      "raw_text": "So it's the kind of phrase that you",
+      "text": "So it's the kind of phrase that you"
+    },
+    {
+      "cue_id": 252,
+      "start": "00:16:47.850",
+      "end": "00:16:50.880",
+      "speaker": "PROFESSOR",
+      "raw_text": "should repeat to yourself two or three times for a week",
+      "text": "should repeat to yourself two or three times for a week"
+    },
+    {
+      "cue_id": 253,
+      "start": "00:16:50.880",
+      "end": "00:16:52.410",
+      "speaker": "PROFESSOR",
+      "raw_text": "before you go to bed.",
+      "text": "before you go to bed."
+    },
+    {
+      "cue_id": 254,
+      "start": "00:16:52.410",
+      "end": "00:16:56.340",
+      "speaker": "PROFESSOR",
+      "raw_text": "And in a short time, you'll understand the relationship",
+      "text": "And in a short time, you'll understand the relationship"
+    },
+    {
+      "cue_id": 255,
+      "start": "00:16:56.340",
+      "end": "00:17:00.120",
+      "speaker": "PROFESSOR",
+      "raw_text": "between circular convolution and linear convolution very well.",
+      "text": "between circular convolution and linear convolution very well."
+    },
+    {
+      "cue_id": 256,
+      "start": "00:17:00.120",
+      "end": "00:17:05.780",
+      "speaker": "PROFESSOR",
+      "raw_text": "Well, let's look at a couple of examples of this.",
+      "text": "Well, let's look at a couple of examples of this."
+    },
+    {
+      "cue_id": 257,
+      "start": "00:17:05.780",
+      "end": "00:17:12.280",
+      "speaker": "PROFESSOR",
+      "raw_text": "Here is a sequence, x1 of n, it's a six-point sequence.",
+      "text": "Here is a sequence, x1 of n, it's a six-point sequence."
+    },
+    {
+      "cue_id": 258,
+      "start": "00:17:12.280",
+      "end": "00:17:16.430",
+      "speaker": "PROFESSOR",
+      "raw_text": "And let's carry out the circular convolution",
+      "text": "And let's carry out the circular convolution"
+    },
+    {
+      "cue_id": 259,
+      "start": "00:17:16.430",
+      "end": "00:17:19.700",
+      "speaker": "PROFESSOR",
+      "raw_text": "of this sequence with itself, that",
+      "text": "of this sequence with itself, that"
+    },
+    {
+      "cue_id": 260,
+      "start": "00:17:19.700",
+      "end": "00:17:23.480",
+      "speaker": "PROFESSOR",
+      "raw_text": "makes it a relatively straightforward example.",
+      "text": "makes it a relatively straightforward example."
+    },
+    {
+      "cue_id": 261,
+      "start": "00:17:23.480",
+      "end": "00:17:26.900",
+      "speaker": "PROFESSOR",
+      "raw_text": "And let's do that by using the notion",
+      "text": "And let's do that by using the notion"
+    },
+    {
+      "cue_id": 262,
+      "start": "00:17:26.900",
+      "end": "00:17:29.570",
+      "speaker": "PROFESSOR",
+      "raw_text": "that circular convolution is linear convolution",
+      "text": "that circular convolution is linear convolution"
+    },
+    {
+      "cue_id": 263,
+      "start": "00:17:29.570",
+      "end": "00:17:31.790",
+      "speaker": "PROFESSOR",
+      "raw_text": "plus aliasing.",
+      "text": "plus aliasing."
+    },
+    {
+      "cue_id": 264,
+      "start": "00:17:31.790",
+      "end": "00:17:36.650",
+      "speaker": "PROFESSOR",
+      "raw_text": "So we want first of all, to form the linear convolution",
+      "text": "So we want first of all, to form the linear convolution"
+    },
+    {
+      "cue_id": 265,
+      "start": "00:17:36.650",
+      "end": "00:17:40.280",
+      "speaker": "PROFESSOR",
+      "raw_text": "of x1 of n and x2 of n.",
+      "text": "of x1 of n and x2 of n."
+    },
+    {
+      "cue_id": 266,
+      "start": "00:17:40.280",
+      "end": "00:17:44.360",
+      "speaker": "PROFESSOR",
+      "raw_text": "And as you should recall from similar examples in the earlier",
+      "text": "And as you should recall from similar examples in the earlier"
+    },
+    {
+      "cue_id": 267,
+      "start": "00:17:44.360",
+      "end": "00:17:47.090",
+      "speaker": "PROFESSOR",
+      "raw_text": "lectures, and examples that you've worked in the study",
+      "text": "lectures, and examples that you've worked in the study"
+    },
+    {
+      "cue_id": 268,
+      "start": "00:17:47.090",
+      "end": "00:17:51.770",
+      "speaker": "PROFESSOR",
+      "raw_text": "guide, the linear convolution of this sequence with itself",
+      "text": "guide, the linear convolution of this sequence with itself"
+    },
+    {
+      "cue_id": 269,
+      "start": "00:17:51.770",
+      "end": "00:17:55.160",
+      "speaker": "PROFESSOR",
+      "raw_text": "is a triangular sequence.",
+      "text": "is a triangular sequence."
+    },
+    {
+      "cue_id": 270,
+      "start": "00:17:55.160",
+      "end": "00:17:56.720",
+      "speaker": "PROFESSOR",
+      "raw_text": "We of course, take this sequence,",
+      "text": "We of course, take this sequence,"
+    },
+    {
+      "cue_id": 271,
+      "start": "00:17:56.720",
+      "end": "00:17:59.870",
+      "speaker": "PROFESSOR",
+      "raw_text": "flip it over, and slide it past itself.",
+      "text": "flip it over, and slide it past itself."
+    },
+    {
+      "cue_id": 272,
+      "start": "00:17:59.870",
+      "end": "00:18:02.540",
+      "speaker": "PROFESSOR",
+      "raw_text": "And as we slide along, we accumulate more and more",
+      "text": "And as we slide along, we accumulate more and more"
+    },
+    {
+      "cue_id": 273,
+      "start": "00:18:02.540",
+      "end": "00:18:04.460",
+      "speaker": "PROFESSOR",
+      "raw_text": "points.",
+      "text": "points."
+    },
+    {
+      "cue_id": 274,
+      "start": "00:18:04.460",
+      "end": "00:18:10.820",
+      "speaker": "PROFESSOR",
+      "raw_text": "And so, the linear convolution of x1 of n with x2 of n",
+      "text": "And so, the linear convolution of x1 of n with x2 of n"
+    },
+    {
+      "cue_id": 275,
+      "start": "00:18:10.820",
+      "end": "00:18:16.130",
+      "speaker": "PROFESSOR",
+      "raw_text": "is a triangular sequence, as I've indicated here.",
+      "text": "is a triangular sequence, as I've indicated here."
+    },
+    {
+      "cue_id": 276,
+      "start": "00:18:16.130",
+      "end": "00:18:20.345",
+      "speaker": "PROFESSOR",
+      "raw_text": "Well, now to form the circular convolution of x of n",
+      "text": "Well, now to form the circular convolution of x of n"
+    },
+    {
+      "cue_id": 277,
+      "start": "00:18:20.345",
+      "end": "00:18:23.030",
+      "speaker": "PROFESSOR",
+      "raw_text": "and x2 of n.",
+      "text": "and x2 of n."
+    },
+    {
+      "cue_id": 278,
+      "start": "00:18:23.030",
+      "end": "00:18:28.820",
+      "speaker": "PROFESSOR",
+      "raw_text": "What we need to do is repeat this triangular sequence over",
+      "text": "What we need to do is repeat this triangular sequence over"
+    },
+    {
+      "cue_id": 279,
+      "start": "00:18:28.820",
+      "end": "00:18:35.630",
+      "speaker": "PROFESSOR",
+      "raw_text": "and over again, add it to itself with a delay of capital N.",
+      "text": "and over again, add it to itself with a delay of capital N."
+    },
+    {
+      "cue_id": 280,
+      "start": "00:18:35.630",
+      "end": "00:18:39.030",
+      "speaker": "PROFESSOR",
+      "raw_text": "And capital N in this case is 6.",
+      "text": "And capital N in this case is 6."
+    },
+    {
+      "cue_id": 281,
+      "start": "00:18:39.030",
+      "end": "00:18:43.310",
+      "speaker": "PROFESSOR",
+      "raw_text": "So we want this sequence repeated over and over again",
+      "text": "So we want this sequence repeated over and over again"
+    },
+    {
+      "cue_id": 282,
+      "start": "00:18:43.310",
+      "end": "00:18:47.540",
+      "speaker": "PROFESSOR",
+      "raw_text": "and added to itself with a spacing of six and then 12",
+      "text": "and added to itself with a spacing of six and then 12"
+    },
+    {
+      "cue_id": 283,
+      "start": "00:18:47.540",
+      "end": "00:18:50.030",
+      "speaker": "PROFESSOR",
+      "raw_text": "and then 18, et cetera.",
+      "text": "and then 18, et cetera."
+    },
+    {
+      "cue_id": 284,
+      "start": "00:18:50.030",
+      "end": "00:18:55.160",
+      "speaker": "PROFESSOR",
+      "raw_text": "Or equivalently, we want the linear convolution convolved",
+      "text": "Or equivalently, we want the linear convolution convolved"
+    },
+    {
+      "cue_id": 285,
+      "start": "00:18:55.160",
+      "end": "00:18:59.960",
+      "speaker": "PROFESSOR",
+      "raw_text": "with a pulse train where the spacing of the pulses",
+      "text": "with a pulse train where the spacing of the pulses"
+    },
+    {
+      "cue_id": 286,
+      "start": "00:18:59.960",
+      "end": "00:19:03.020",
+      "speaker": "PROFESSOR",
+      "raw_text": "is capital N, which in this case is 6.",
+      "text": "is capital N, which in this case is 6."
+    },
+    {
+      "cue_id": 287,
+      "start": "00:19:03.020",
+      "end": "00:19:07.880",
+      "speaker": "PROFESSOR",
+      "raw_text": "So I've indicated here, the envelope of the triangular",
+      "text": "So I've indicated here, the envelope of the triangular"
+    },
+    {
+      "cue_id": 288,
+      "start": "00:19:07.880",
+      "end": "00:19:11.180",
+      "speaker": "PROFESSOR",
+      "raw_text": "sequence, that's the envelope here,",
+      "text": "sequence, that's the envelope here,"
+    },
+    {
+      "cue_id": 289,
+      "start": "00:19:11.180",
+      "end": "00:19:15.080",
+      "speaker": "PROFESSOR",
+      "raw_text": "the envelope of the triangular sequence.",
+      "text": "the envelope of the triangular sequence."
+    },
+    {
+      "cue_id": 290,
+      "start": "00:19:15.080",
+      "end": "00:19:20.330",
+      "speaker": "PROFESSOR",
+      "raw_text": "And you can see that if we overlap these triangles",
+      "text": "And you can see that if we overlap these triangles"
+    },
+    {
+      "cue_id": 291,
+      "start": "00:19:20.330",
+      "end": "00:19:24.860",
+      "speaker": "PROFESSOR",
+      "raw_text": "by a spacing of six, then in fact,",
+      "text": "by a spacing of six, then in fact,"
+    },
+    {
+      "cue_id": 292,
+      "start": "00:19:24.860",
+      "end": "00:19:28.460",
+      "speaker": "PROFESSOR",
+      "raw_text": "these points will get added to these points.",
+      "text": "these points will get added to these points."
+    },
+    {
+      "cue_id": 293,
+      "start": "00:19:28.460",
+      "end": "00:19:35.460",
+      "speaker": "PROFESSOR",
+      "raw_text": "Or when we add up the triangles, they'll always add up to 1.",
+      "text": "Or when we add up the triangles, they'll always add up to 1."
+    },
+    {
+      "cue_id": 294,
+      "start": "00:19:35.460",
+      "end": "00:19:39.770",
+      "speaker": "PROFESSOR",
+      "raw_text": "So when we carry out this convolution,",
+      "text": "So when we carry out this convolution,"
+    },
+    {
+      "cue_id": 295,
+      "start": "00:19:39.770",
+      "end": "00:19:44.750",
+      "speaker": "PROFESSOR",
+      "raw_text": "what we end up with are values that are constant",
+      "text": "what we end up with are values that are constant"
+    },
+    {
+      "cue_id": 296,
+      "start": "00:19:44.750",
+      "end": "00:19:47.270",
+      "speaker": "PROFESSOR",
+      "raw_text": "from minus infinity to plus infinity,",
+      "text": "from minus infinity to plus infinity,"
+    },
+    {
+      "cue_id": 297,
+      "start": "00:19:47.270",
+      "end": "00:19:50.840",
+      "speaker": "PROFESSOR",
+      "raw_text": "that's due to the convolution with this term.",
+      "text": "that's due to the convolution with this term."
+    },
+    {
+      "cue_id": 298,
+      "start": "00:19:50.840",
+      "end": "00:19:53.840",
+      "speaker": "PROFESSOR",
+      "raw_text": "Finally, to form the N point, or six-point",
+      "text": "Finally, to form the N point, or six-point"
+    },
+    {
+      "cue_id": 299,
+      "start": "00:19:53.840",
+      "end": "00:19:56.930",
+      "speaker": "PROFESSOR",
+      "raw_text": "in this case, circular convolution, what",
+      "text": "in this case, circular convolution, what"
+    },
+    {
+      "cue_id": 300,
+      "start": "00:19:56.930",
+      "end": "00:20:01.160",
+      "speaker": "PROFESSOR",
+      "raw_text": "we want to extract are the six points",
+      "text": "we want to extract are the six points"
+    },
+    {
+      "cue_id": 301,
+      "start": "00:20:01.160",
+      "end": "00:20:03.980",
+      "speaker": "PROFESSOR",
+      "raw_text": "of this sequence one, two, three, four, five,",
+      "text": "of this sequence one, two, three, four, five,"
+    },
+    {
+      "cue_id": 302,
+      "start": "00:20:03.980",
+      "end": "00:20:08.360",
+      "speaker": "PROFESSOR",
+      "raw_text": "six, those six points, set the rest to 0,",
+      "text": "six, those six points, set the rest to 0,"
+    },
+    {
+      "cue_id": 303,
+      "start": "00:20:08.360",
+      "end": "00:20:11.360",
+      "speaker": "PROFESSOR",
+      "raw_text": "and the result is, as I've indicated here.",
+      "text": "and the result is, as I've indicated here."
+    },
+    {
+      "cue_id": 304,
+      "start": "00:20:11.360",
+      "end": "00:20:15.110",
+      "speaker": "PROFESSOR",
+      "raw_text": "So this then is the N point circular convolution",
+      "text": "So this then is the N point circular convolution"
+    },
+    {
+      "cue_id": 305,
+      "start": "00:20:15.110",
+      "end": "00:20:17.960",
+      "speaker": "PROFESSOR",
+      "raw_text": "of x1 of n with x2 of n.",
+      "text": "of x1 of n with x2 of n."
+    },
+    {
+      "cue_id": 306,
+      "start": "00:20:17.960",
+      "end": "00:20:24.500",
+      "speaker": "PROFESSOR",
+      "raw_text": "This is the linear convolution of x1 of n with x2 of n.",
+      "text": "This is the linear convolution of x1 of n with x2 of n."
+    },
+    {
+      "cue_id": 307,
+      "start": "00:20:24.500",
+      "end": "00:20:28.220",
+      "speaker": "PROFESSOR",
+      "raw_text": "It should be clear that, or relatively clear",
+      "text": "It should be clear that, or relatively clear"
+    },
+    {
+      "cue_id": 308,
+      "start": "00:20:28.220",
+      "end": "00:20:31.970",
+      "speaker": "PROFESSOR",
+      "raw_text": "that this is, in fact, the way the circular convolution comes",
+      "text": "that this is, in fact, the way the circular convolution comes"
+    },
+    {
+      "cue_id": 309,
+      "start": "00:20:31.970",
+      "end": "00:20:37.310",
+      "speaker": "PROFESSOR",
+      "raw_text": "out, because if you imagine flipping this and sliding",
+      "text": "out, because if you imagine flipping this and sliding"
+    },
+    {
+      "cue_id": 310,
+      "start": "00:20:37.310",
+      "end": "00:20:41.120",
+      "speaker": "PROFESSOR",
+      "raw_text": "it, modulo capital N, or equivalently taking",
+      "text": "it, modulo capital N, or equivalently taking"
+    },
+    {
+      "cue_id": 311,
+      "start": "00:20:41.120",
+      "end": "00:20:44.330",
+      "speaker": "PROFESSOR",
+      "raw_text": "this sequence and wrapping it around the cylinder,",
+      "text": "this sequence and wrapping it around the cylinder,"
+    },
+    {
+      "cue_id": 312,
+      "start": "00:20:44.330",
+      "end": "00:20:46.610",
+      "speaker": "PROFESSOR",
+      "raw_text": "no matter how you twist the cylinder you always",
+      "text": "no matter how you twist the cylinder you always"
+    },
+    {
+      "cue_id": 313,
+      "start": "00:20:46.610",
+      "end": "00:20:48.140",
+      "speaker": "PROFESSOR",
+      "raw_text": "see the same points.",
+      "text": "see the same points."
+    },
+    {
+      "cue_id": 314,
+      "start": "00:20:48.140",
+      "end": "00:20:52.790",
+      "speaker": "PROFESSOR",
+      "raw_text": "So in fact, by evaluating the circular convolution",
+      "text": "So in fact, by evaluating the circular convolution"
+    },
+    {
+      "cue_id": 315,
+      "start": "00:20:52.790",
+      "end": "00:20:55.580",
+      "speaker": "PROFESSOR",
+      "raw_text": "using modulus arguments, you would of course,",
+      "text": "using modulus arguments, you would of course,"
+    },
+    {
+      "cue_id": 316,
+      "start": "00:20:55.580",
+      "end": "00:20:58.220",
+      "speaker": "PROFESSOR",
+      "raw_text": "come up with the same result. But we see here,",
+      "text": "come up with the same result. But we see here,"
+    },
+    {
+      "cue_id": 317,
+      "start": "00:20:58.220",
+      "end": "00:21:02.240",
+      "speaker": "PROFESSOR",
+      "raw_text": "how it comes out of this notion of linear convolution",
+      "text": "how it comes out of this notion of linear convolution"
+    },
+    {
+      "cue_id": 318,
+      "start": "00:21:02.240",
+      "end": "00:21:04.730",
+      "speaker": "PROFESSOR",
+      "raw_text": "plus aliasing.",
+      "text": "plus aliasing."
+    },
+    {
+      "cue_id": 319,
+      "start": "00:21:04.730",
+      "end": "00:21:07.670",
+      "speaker": "PROFESSOR",
+      "raw_text": "All right, well let's look at another example.",
+      "text": "All right, well let's look at another example."
+    },
+    {
+      "cue_id": 320,
+      "start": "00:21:10.490",
+      "end": "00:21:14.810",
+      "speaker": "PROFESSOR",
+      "raw_text": "Actually, it's the same example, but with one slight change",
+      "text": "Actually, it's the same example, but with one slight change"
+    },
+    {
+      "cue_id": 321,
+      "start": "00:21:14.810",
+      "end": "00:21:16.010",
+      "speaker": "PROFESSOR",
+      "raw_text": "to it.",
+      "text": "to it."
+    },
+    {
+      "cue_id": 322,
+      "start": "00:21:16.010",
+      "end": "00:21:21.530",
+      "speaker": "PROFESSOR",
+      "raw_text": "Here again, I have the example of x1 of n equal to x2 of n.",
+      "text": "Here again, I have the example of x1 of n equal to x2 of n."
+    },
+    {
+      "cue_id": 323,
+      "start": "00:21:21.530",
+      "end": "00:21:25.910",
+      "speaker": "PROFESSOR",
+      "raw_text": "And again, we take both of them as a boxcar sequence.",
+      "text": "And again, we take both of them as a boxcar sequence."
+    },
+    {
+      "cue_id": 324,
+      "start": "00:21:25.910",
+      "end": "00:21:29.060",
+      "speaker": "PROFESSOR",
+      "raw_text": "In other words, rectangular or constant value in the interval",
+      "text": "In other words, rectangular or constant value in the interval"
+    },
+    {
+      "cue_id": 325,
+      "start": "00:21:29.060",
+      "end": "00:21:34.290",
+      "speaker": "PROFESSOR",
+      "raw_text": "0 to n minus 1, and 0 outside that interval.",
+      "text": "0 to n minus 1, and 0 outside that interval."
+    },
+    {
+      "cue_id": 326,
+      "start": "00:21:34.290",
+      "end": "00:21:38.190",
+      "speaker": "PROFESSOR",
+      "raw_text": "Again of course, then we have the linear convolution",
+      "text": "Again of course, then we have the linear convolution"
+    },
+    {
+      "cue_id": 327,
+      "start": "00:21:38.190",
+      "end": "00:21:43.400",
+      "speaker": "PROFESSOR",
+      "raw_text": "of these two as a triangle, which",
+      "text": "of these two as a triangle, which"
+    },
+    {
+      "cue_id": 328,
+      "start": "00:21:43.400",
+      "end": "00:21:46.890",
+      "speaker": "PROFESSOR",
+      "raw_text": "is what I've denoted here.",
+      "text": "is what I've denoted here."
+    },
+    {
+      "cue_id": 329,
+      "start": "00:21:46.890",
+      "end": "00:21:51.960",
+      "speaker": "PROFESSOR",
+      "raw_text": "And now let's look, not at the N point circular convolution,",
+      "text": "And now let's look, not at the N point circular convolution,"
+    },
+    {
+      "cue_id": 330,
+      "start": "00:21:51.960",
+      "end": "00:21:56.820",
+      "speaker": "PROFESSOR",
+      "raw_text": "but at the 2n point circular convolution",
+      "text": "but at the 2n point circular convolution"
+    },
+    {
+      "cue_id": 331,
+      "start": "00:21:56.820",
+      "end": "00:22:00.990",
+      "speaker": "PROFESSOR",
+      "raw_text": "of x1 of with x2 of n.",
+      "text": "of x1 of with x2 of n."
+    },
+    {
+      "cue_id": 332,
+      "start": "00:22:00.990",
+      "end": "00:22:06.030",
+      "speaker": "PROFESSOR",
+      "raw_text": "In that case, we want this triangular sequence repeated",
+      "text": "In that case, we want this triangular sequence repeated"
+    },
+    {
+      "cue_id": 333,
+      "start": "00:22:06.030",
+      "end": "00:22:09.780",
+      "speaker": "PROFESSOR",
+      "raw_text": "and added to itself, not with a spacing of capital N",
+      "text": "and added to itself, not with a spacing of capital N"
+    },
+    {
+      "cue_id": 334,
+      "start": "00:22:09.780",
+      "end": "00:22:15.365",
+      "speaker": "PROFESSOR",
+      "raw_text": "as in the previous example, but with a spacing of 2 capital",
+      "text": "as in the previous example, but with a spacing of 2 capital"
+    },
+    {
+      "cue_id": 335,
+      "start": "00:22:15.365",
+      "end": "00:22:19.750",
+      "speaker": "PROFESSOR",
+      "raw_text": "N because we're doing a 2 capital N point",
+      "text": "N because we're doing a 2 capital N point"
+    },
+    {
+      "cue_id": 336,
+      "start": "00:22:19.750",
+      "end": "00:22:21.450",
+      "speaker": "PROFESSOR",
+      "raw_text": "circular convolution.",
+      "text": "circular convolution."
+    },
+    {
+      "cue_id": 337,
+      "start": "00:22:21.450",
+      "end": "00:22:24.210",
+      "speaker": "PROFESSOR",
+      "raw_text": "Well if we do that, then we end up with this triangular",
+      "text": "Well if we do that, then we end up with this triangular"
+    },
+    {
+      "cue_id": 338,
+      "start": "00:22:24.210",
+      "end": "00:22:28.410",
+      "speaker": "PROFESSOR",
+      "raw_text": "sequence added to itself starting here, finishing over",
+      "text": "sequence added to itself starting here, finishing over"
+    },
+    {
+      "cue_id": 339,
+      "start": "00:22:28.410",
+      "end": "00:22:28.920",
+      "speaker": "PROFESSOR",
+      "raw_text": "there.",
+      "text": "there."
+    },
+    {
+      "cue_id": 340,
+      "start": "00:22:28.920",
+      "end": "00:22:33.900",
+      "speaker": "PROFESSOR",
+      "raw_text": "Or in general, if we convolve it with this pulse train,",
+      "text": "Or in general, if we convolve it with this pulse train,"
+    },
+    {
+      "cue_id": 341,
+      "start": "00:22:33.900",
+      "end": "00:22:39.700",
+      "speaker": "PROFESSOR",
+      "raw_text": "then the resulting periodic sequence that we end up with",
+      "text": "then the resulting periodic sequence that we end up with"
+    },
+    {
+      "cue_id": 342,
+      "start": "00:22:39.700",
+      "end": "00:22:43.920",
+      "speaker": "PROFESSOR",
+      "raw_text": "has triangular periods to it with a period now,",
+      "text": "has triangular periods to it with a period now,"
+    },
+    {
+      "cue_id": 343,
+      "start": "00:22:43.920",
+      "end": "00:22:47.030",
+      "speaker": "PROFESSOR",
+      "raw_text": "not have capital N as we had in the previous example,",
+      "text": "not have capital N as we had in the previous example,"
+    },
+    {
+      "cue_id": 344,
+      "start": "00:22:47.030",
+      "end": "00:22:50.020",
+      "speaker": "PROFESSOR",
+      "raw_text": "but of 2 capital N.",
+      "text": "but of 2 capital N."
+    },
+    {
+      "cue_id": 345,
+      "start": "00:22:50.020",
+      "end": "00:22:54.820",
+      "speaker": "PROFESSOR",
+      "raw_text": "Finally, to get the circular convolution, we see that,",
+      "text": "Finally, to get the circular convolution, we see that,"
+    },
+    {
+      "cue_id": 346,
+      "start": "00:22:54.820",
+      "end": "00:22:59.890",
+      "speaker": "PROFESSOR",
+      "raw_text": "or we recall that we want to extract one period of this.",
+      "text": "or we recall that we want to extract one period of this."
+    },
+    {
+      "cue_id": 347,
+      "start": "00:22:59.890",
+      "end": "00:23:06.680",
+      "speaker": "PROFESSOR",
+      "raw_text": "So we extract a period from 0 to 2 capital N minus 1.",
+      "text": "So we extract a period from 0 to 2 capital N minus 1."
+    },
+    {
+      "cue_id": 348,
+      "start": "00:23:06.680",
+      "end": "00:23:10.210",
+      "speaker": "PROFESSOR",
+      "raw_text": "So we have 0 to 2 capital N minus 1.",
+      "text": "So we have 0 to 2 capital N minus 1."
+    },
+    {
+      "cue_id": 349,
+      "start": "00:23:10.210",
+      "end": "00:23:14.830",
+      "speaker": "PROFESSOR",
+      "raw_text": "And this result then is the 2 N point circular convolution",
+      "text": "And this result then is the 2 N point circular convolution"
+    },
+    {
+      "cue_id": 350,
+      "start": "00:23:14.830",
+      "end": "00:23:19.370",
+      "speaker": "PROFESSOR",
+      "raw_text": "of x1 of n with x2 two of n.",
+      "text": "of x1 of n with x2 two of n."
+    },
+    {
+      "cue_id": 351,
+      "start": "00:23:19.370",
+      "end": "00:23:23.080",
+      "speaker": "PROFESSOR",
+      "raw_text": "It's interesting to note that in this case,",
+      "text": "It's interesting to note that in this case,"
+    },
+    {
+      "cue_id": 352,
+      "start": "00:23:23.080",
+      "end": "00:23:26.320",
+      "speaker": "PROFESSOR",
+      "raw_text": "the circular convolution in fact,",
+      "text": "the circular convolution in fact,"
+    },
+    {
+      "cue_id": 353,
+      "start": "00:23:26.320",
+      "end": "00:23:29.250",
+      "speaker": "PROFESSOR",
+      "raw_text": "came out looking like the linear convolution of x",
+      "text": "came out looking like the linear convolution of x"
+    },
+    {
+      "cue_id": 354,
+      "start": "00:23:29.250",
+      "end": "00:23:32.230",
+      "speaker": "PROFESSOR",
+      "raw_text": "of n and x2 of n.",
+      "text": "of n and x2 of n."
+    },
+    {
+      "cue_id": 355,
+      "start": "00:23:32.230",
+      "end": "00:23:34.810",
+      "speaker": "PROFESSOR",
+      "raw_text": "And the reason for that we see, is",
+      "text": "And the reason for that we see, is"
+    },
+    {
+      "cue_id": 356,
+      "start": "00:23:34.810",
+      "end": "00:23:39.460",
+      "speaker": "PROFESSOR",
+      "raw_text": "that when we did the convolution with this pulse train,",
+      "text": "that when we did the convolution with this pulse train,"
+    },
+    {
+      "cue_id": 357,
+      "start": "00:23:39.460",
+      "end": "00:23:42.580",
+      "speaker": "PROFESSOR",
+      "raw_text": "we chose the spacing of the pulse train",
+      "text": "we chose the spacing of the pulse train"
+    },
+    {
+      "cue_id": 358,
+      "start": "00:23:42.580",
+      "end": "00:23:46.780",
+      "speaker": "PROFESSOR",
+      "raw_text": "large enough so that there was no interference",
+      "text": "large enough so that there was no interference"
+    },
+    {
+      "cue_id": 359,
+      "start": "00:23:46.780",
+      "end": "00:23:51.810",
+      "speaker": "PROFESSOR",
+      "raw_text": "from successive replicas of this linear convolution.",
+      "text": "from successive replicas of this linear convolution."
+    },
+    {
+      "cue_id": 360,
+      "start": "00:23:51.810",
+      "end": "00:23:54.360",
+      "speaker": "PROFESSOR",
+      "raw_text": "Well, that suggests an interesting thing.",
+      "text": "Well, that suggests an interesting thing."
+    },
+    {
+      "cue_id": 361,
+      "start": "00:23:54.360",
+      "end": "00:23:58.230",
+      "speaker": "PROFESSOR",
+      "raw_text": "It suggests that we could in fact,",
+      "text": "It suggests that we could in fact,"
+    },
+    {
+      "cue_id": 362,
+      "start": "00:23:58.230",
+      "end": "00:24:04.140",
+      "speaker": "PROFESSOR",
+      "raw_text": "implement a linear convolution from a circular convolution",
+      "text": "implement a linear convolution from a circular convolution"
+    },
+    {
+      "cue_id": 363,
+      "start": "00:24:04.140",
+      "end": "00:24:07.740",
+      "speaker": "PROFESSOR",
+      "raw_text": "if we're careful enough to pick the length",
+      "text": "if we're careful enough to pick the length"
+    },
+    {
+      "cue_id": 364,
+      "start": "00:24:07.740",
+      "end": "00:24:11.250",
+      "speaker": "PROFESSOR",
+      "raw_text": "of the circular convolution long enough.",
+      "text": "of the circular convolution long enough."
+    },
+    {
+      "cue_id": 365,
+      "start": "00:24:11.250",
+      "end": "00:24:12.900",
+      "speaker": "PROFESSOR",
+      "raw_text": "Now what does long enough mean?",
+      "text": "Now what does long enough mean?"
+    },
+    {
+      "cue_id": 366,
+      "start": "00:24:12.900",
+      "end": "00:24:16.170",
+      "speaker": "PROFESSOR",
+      "raw_text": "Well, long enough means that the length",
+      "text": "Well, long enough means that the length"
+    },
+    {
+      "cue_id": 367,
+      "start": "00:24:16.170",
+      "end": "00:24:20.790",
+      "speaker": "PROFESSOR",
+      "raw_text": "of the circular convolution has to be longer",
+      "text": "of the circular convolution has to be longer"
+    },
+    {
+      "cue_id": 368,
+      "start": "00:24:20.790",
+      "end": "00:24:24.870",
+      "speaker": "PROFESSOR",
+      "raw_text": "than the length of the linear convolution.",
+      "text": "than the length of the linear convolution."
+    },
+    {
+      "cue_id": 369,
+      "start": "00:24:24.870",
+      "end": "00:24:26.760",
+      "speaker": "PROFESSOR",
+      "raw_text": "You can show incidentally, and you'll",
+      "text": "You can show incidentally, and you'll"
+    },
+    {
+      "cue_id": 370,
+      "start": "00:24:26.760",
+      "end": "00:24:29.460",
+      "speaker": "PROFESSOR",
+      "raw_text": "see this in more detail in the text,",
+      "text": "see this in more detail in the text,"
+    },
+    {
+      "cue_id": 371,
+      "start": "00:24:29.460",
+      "end": "00:24:33.690",
+      "speaker": "PROFESSOR",
+      "raw_text": "that if you have sequence of length capital N",
+      "text": "that if you have sequence of length capital N"
+    },
+    {
+      "cue_id": 372,
+      "start": "00:24:33.690",
+      "end": "00:24:36.930",
+      "speaker": "PROFESSOR",
+      "raw_text": "and another sequence of length capital M,",
+      "text": "and another sequence of length capital M,"
+    },
+    {
+      "cue_id": 373,
+      "start": "00:24:36.930",
+      "end": "00:24:39.060",
+      "speaker": "PROFESSOR",
+      "raw_text": "then the linear convolution of the two",
+      "text": "then the linear convolution of the two"
+    },
+    {
+      "cue_id": 374,
+      "start": "00:24:39.060",
+      "end": "00:24:43.500",
+      "speaker": "PROFESSOR",
+      "raw_text": "is always going to be shorter than or equal to n",
+      "text": "is always going to be shorter than or equal to n"
+    },
+    {
+      "cue_id": 375,
+      "start": "00:24:43.500",
+      "end": "00:24:46.020",
+      "speaker": "PROFESSOR",
+      "raw_text": "plus m minus one points.",
+      "text": "plus m minus one points."
+    },
+    {
+      "cue_id": 376,
+      "start": "00:24:46.020",
+      "end": "00:24:47.850",
+      "speaker": "PROFESSOR",
+      "raw_text": "So if we do the circular convolution",
+      "text": "So if we do the circular convolution"
+    },
+    {
+      "cue_id": 377,
+      "start": "00:24:47.850",
+      "end": "00:24:51.930",
+      "speaker": "PROFESSOR",
+      "raw_text": "on the basis of n plus m minus 1, or n plus m--",
+      "text": "on the basis of n plus m minus 1, or n plus m--"
+    },
+    {
+      "cue_id": 378,
+      "start": "00:24:51.930",
+      "end": "00:24:55.080",
+      "speaker": "PROFESSOR",
+      "raw_text": "well, take n plus m, that will certainly work,",
+      "text": "well, take n plus m, that will certainly work,"
+    },
+    {
+      "cue_id": 379,
+      "start": "00:24:55.080",
+      "end": "00:25:00.060",
+      "speaker": "PROFESSOR",
+      "raw_text": "then the circular convolution will end up corresponding",
+      "text": "then the circular convolution will end up corresponding"
+    },
+    {
+      "cue_id": 380,
+      "start": "00:25:00.060",
+      "end": "00:25:02.190",
+      "speaker": "PROFESSOR",
+      "raw_text": "to a linear convolution.",
+      "text": "to a linear convolution."
+    },
+    {
+      "cue_id": 381,
+      "start": "00:25:02.190",
+      "end": "00:25:08.820",
+      "speaker": "PROFESSOR",
+      "raw_text": "And this is the way that we can carry out a linear convolution",
+      "text": "And this is the way that we can carry out a linear convolution"
+    },
+    {
+      "cue_id": 382,
+      "start": "00:25:08.820",
+      "end": "00:25:11.220",
+      "speaker": "PROFESSOR",
+      "raw_text": "using circular convolution.",
+      "text": "using circular convolution."
+    },
+    {
+      "cue_id": 383,
+      "start": "00:25:11.220",
+      "end": "00:25:16.530",
+      "speaker": "PROFESSOR",
+      "raw_text": "This is commonly referred to as padding with zeros.",
+      "text": "This is commonly referred to as padding with zeros."
+    },
+    {
+      "cue_id": 384,
+      "start": "00:25:16.530",
+      "end": "00:25:22.440",
+      "speaker": "PROFESSOR",
+      "raw_text": "And what that means is treating this N point sequence not as",
+      "text": "And what that means is treating this N point sequence not as"
+    },
+    {
+      "cue_id": 385,
+      "start": "00:25:22.440",
+      "end": "00:25:24.060",
+      "speaker": "PROFESSOR",
+      "raw_text": "an N point sequence when we compute",
+      "text": "an N point sequence when we compute"
+    },
+    {
+      "cue_id": 386,
+      "start": "00:25:24.060",
+      "end": "00:25:30.240",
+      "speaker": "PROFESSOR",
+      "raw_text": "the DFT, but as a sequence of length 2 capital N,",
+      "text": "the DFT, but as a sequence of length 2 capital N,"
+    },
+    {
+      "cue_id": 387,
+      "start": "00:25:30.240",
+      "end": "00:25:33.930",
+      "speaker": "PROFESSOR",
+      "raw_text": "so that if we computed a 2 capital N point",
+      "text": "so that if we computed a 2 capital N point"
+    },
+    {
+      "cue_id": 388,
+      "start": "00:25:33.930",
+      "end": "00:25:40.050",
+      "speaker": "PROFESSOR",
+      "raw_text": "DFT of this sequence, padding out with capital N zeroes,",
+      "text": "DFT of this sequence, padding out with capital N zeroes,"
+    },
+    {
+      "cue_id": 389,
+      "start": "00:25:40.050",
+      "end": "00:25:44.010",
+      "speaker": "PROFESSOR",
+      "raw_text": "multiplied that DFT together with itself",
+      "text": "multiplied that DFT together with itself"
+    },
+    {
+      "cue_id": 390,
+      "start": "00:25:44.010",
+      "end": "00:25:47.790",
+      "speaker": "PROFESSOR",
+      "raw_text": "and then computed the inverse DFT, what we would get,",
+      "text": "and then computed the inverse DFT, what we would get,"
+    },
+    {
+      "cue_id": 391,
+      "start": "00:25:47.790",
+      "end": "00:25:51.600",
+      "speaker": "PROFESSOR",
+      "raw_text": "in fact, because of the fact that we padded out with zeroes",
+      "text": "in fact, because of the fact that we padded out with zeroes"
+    },
+    {
+      "cue_id": 392,
+      "start": "00:25:51.600",
+      "end": "00:25:55.680",
+      "speaker": "PROFESSOR",
+      "raw_text": "is a 2 N point circular convolution,",
+      "text": "is a 2 N point circular convolution,"
+    },
+    {
+      "cue_id": 393,
+      "start": "00:25:55.680",
+      "end": "00:25:59.340",
+      "speaker": "PROFESSOR",
+      "raw_text": "which would correspond to the linear convolution.",
+      "text": "which would correspond to the linear convolution."
+    },
+    {
+      "cue_id": 394,
+      "start": "00:25:59.340",
+      "end": "00:26:03.360",
+      "speaker": "PROFESSOR",
+      "raw_text": "So this is the way, then that we can",
+      "text": "So this is the way, then that we can"
+    },
+    {
+      "cue_id": 395,
+      "start": "00:26:03.360",
+      "end": "00:26:06.870",
+      "speaker": "PROFESSOR",
+      "raw_text": "modify a circular convolution so that it implements",
+      "text": "modify a circular convolution so that it implements"
+    },
+    {
+      "cue_id": 396,
+      "start": "00:26:06.870",
+      "end": "00:26:09.510",
+      "speaker": "PROFESSOR",
+      "raw_text": "for us a linear convolution.",
+      "text": "for us a linear convolution."
+    },
+    {
+      "cue_id": 397,
+      "start": "00:26:09.510",
+      "end": "00:26:14.880",
+      "speaker": "PROFESSOR",
+      "raw_text": "And when we actually implement a digital filter,",
+      "text": "And when we actually implement a digital filter,"
+    },
+    {
+      "cue_id": 398,
+      "start": "00:26:14.880",
+      "end": "00:26:18.630",
+      "speaker": "PROFESSOR",
+      "raw_text": "or a discrete time system using an explicit computation",
+      "text": "or a discrete time system using an explicit computation"
+    },
+    {
+      "cue_id": 399,
+      "start": "00:26:18.630",
+      "end": "00:26:21.690",
+      "speaker": "PROFESSOR",
+      "raw_text": "of the discrete Fourier transform, then of course,",
+      "text": "of the discrete Fourier transform, then of course,"
+    },
+    {
+      "cue_id": 400,
+      "start": "00:26:21.690",
+      "end": "00:26:26.190",
+      "speaker": "PROFESSOR",
+      "raw_text": "this is what we have to do to avoid the circular convolution",
+      "text": "this is what we have to do to avoid the circular convolution"
+    },
+    {
+      "cue_id": 401,
+      "start": "00:26:26.190",
+      "end": "00:26:30.210",
+      "speaker": "PROFESSOR",
+      "raw_text": "since what we want in that case is a linear convolution.",
+      "text": "since what we want in that case is a linear convolution."
+    },
+    {
+      "cue_id": 402,
+      "start": "00:26:30.210",
+      "end": "00:26:33.090",
+      "speaker": "PROFESSOR",
+      "raw_text": "Well, it's important, very important",
+      "text": "Well, it's important, very important"
+    },
+    {
+      "cue_id": 403,
+      "start": "00:26:33.090",
+      "end": "00:26:36.000",
+      "speaker": "PROFESSOR",
+      "raw_text": "to keep straight first of all, the properties",
+      "text": "to keep straight first of all, the properties"
+    },
+    {
+      "cue_id": 404,
+      "start": "00:26:36.000",
+      "end": "00:26:37.650",
+      "speaker": "PROFESSOR",
+      "raw_text": "of circular convolution.",
+      "text": "of circular convolution."
+    },
+    {
+      "cue_id": 405,
+      "start": "00:26:37.650",
+      "end": "00:26:39.980",
+      "speaker": "PROFESSOR",
+      "raw_text": "Sometimes in fact, circular convolution",
+      "text": "Sometimes in fact, circular convolution"
+    },
+    {
+      "cue_id": 406,
+      "start": "00:26:39.980",
+      "end": "00:26:42.420",
+      "speaker": "PROFESSOR",
+      "raw_text": "is what you would like to get.",
+      "text": "is what you would like to get."
+    },
+    {
+      "cue_id": 407,
+      "start": "00:26:42.420",
+      "end": "00:26:45.300",
+      "speaker": "PROFESSOR",
+      "raw_text": "The notion, the relationship between circular and linear",
+      "text": "The notion, the relationship between circular and linear"
+    },
+    {
+      "cue_id": 408,
+      "start": "00:26:45.300",
+      "end": "00:26:49.080",
+      "speaker": "PROFESSOR",
+      "raw_text": "convolution, mainly this notion of circular convolution",
+      "text": "convolution, mainly this notion of circular convolution"
+    },
+    {
+      "cue_id": 409,
+      "start": "00:26:49.080",
+      "end": "00:26:52.230",
+      "speaker": "PROFESSOR",
+      "raw_text": "being equal to linear convolution plus aliasing.",
+      "text": "being equal to linear convolution plus aliasing."
+    },
+    {
+      "cue_id": 410,
+      "start": "00:26:52.230",
+      "end": "00:26:54.120",
+      "speaker": "PROFESSOR",
+      "raw_text": "And then finally the way in which",
+      "text": "And then finally the way in which"
+    },
+    {
+      "cue_id": 411,
+      "start": "00:26:54.120",
+      "end": "00:26:57.750",
+      "speaker": "PROFESSOR",
+      "raw_text": "you can use a circular convolution to actually",
+      "text": "you can use a circular convolution to actually"
+    },
+    {
+      "cue_id": 412,
+      "start": "00:26:57.750",
+      "end": "00:27:01.570",
+      "speaker": "PROFESSOR",
+      "raw_text": "implement a linear convolution.",
+      "text": "implement a linear convolution."
+    },
+    {
+      "cue_id": 413,
+      "start": "00:27:01.570",
+      "end": "00:27:03.930",
+      "speaker": "PROFESSOR",
+      "raw_text": "Now what I'd like to do is really",
+      "text": "Now what I'd like to do is really"
+    },
+    {
+      "cue_id": 414,
+      "start": "00:27:03.930",
+      "end": "00:27:10.200",
+      "speaker": "PROFESSOR",
+      "raw_text": "cement this by illustrating these notions, finally,",
+      "text": "cement this by illustrating these notions, finally,"
+    },
+    {
+      "cue_id": 415,
+      "start": "00:27:10.200",
+      "end": "00:27:14.140",
+      "speaker": "PROFESSOR",
+      "raw_text": "with a film which will depict a number of things.",
+      "text": "with a film which will depict a number of things."
+    },
+    {
+      "cue_id": 416,
+      "start": "00:27:14.140",
+      "end": "00:27:16.830",
+      "speaker": "PROFESSOR",
+      "raw_text": "It's actually the continuation of a film",
+      "text": "It's actually the continuation of a film"
+    },
+    {
+      "cue_id": 417,
+      "start": "00:27:16.830",
+      "end": "00:27:19.560",
+      "speaker": "PROFESSOR",
+      "raw_text": "that you saw in the first lecture",
+      "text": "that you saw in the first lecture"
+    },
+    {
+      "cue_id": 418,
+      "start": "00:27:19.560",
+      "end": "00:27:22.810",
+      "speaker": "PROFESSOR",
+      "raw_text": "that we had on discrete time convolution.",
+      "text": "that we had on discrete time convolution."
+    },
+    {
+      "cue_id": 419,
+      "start": "00:27:22.810",
+      "end": "00:27:27.450",
+      "speaker": "PROFESSOR",
+      "raw_text": "We'll show first of all, linear convolution",
+      "text": "We'll show first of all, linear convolution"
+    },
+    {
+      "cue_id": 420,
+      "start": "00:27:27.450",
+      "end": "00:27:30.450",
+      "speaker": "PROFESSOR",
+      "raw_text": "just exactly as you had seen before.",
+      "text": "just exactly as you had seen before."
+    },
+    {
+      "cue_id": 421,
+      "start": "00:27:30.450",
+      "end": "00:27:34.140",
+      "speaker": "PROFESSOR",
+      "raw_text": "Second of all, periodic or circular convolution",
+      "text": "Second of all, periodic or circular convolution"
+    },
+    {
+      "cue_id": 422,
+      "start": "00:27:34.140",
+      "end": "00:27:36.580",
+      "speaker": "PROFESSOR",
+      "raw_text": "and the difference between them.",
+      "text": "and the difference between them."
+    },
+    {
+      "cue_id": 423,
+      "start": "00:27:36.580",
+      "end": "00:27:38.940",
+      "speaker": "PROFESSOR",
+      "raw_text": "The third thing that the film will illustrate",
+      "text": "The third thing that the film will illustrate"
+    },
+    {
+      "cue_id": 424,
+      "start": "00:27:38.940",
+      "end": "00:27:42.720",
+      "speaker": "PROFESSOR",
+      "raw_text": "is the relationship between linear convolution",
+      "text": "is the relationship between linear convolution"
+    },
+    {
+      "cue_id": 425,
+      "start": "00:27:42.720",
+      "end": "00:27:45.720",
+      "speaker": "PROFESSOR",
+      "raw_text": "and periodic or circular convolution, namely,",
+      "text": "and periodic or circular convolution, namely,"
+    },
+    {
+      "cue_id": 426,
+      "start": "00:27:45.720",
+      "end": "00:27:47.730",
+      "speaker": "PROFESSOR",
+      "raw_text": "the notion of circular convolution",
+      "text": "the notion of circular convolution"
+    },
+    {
+      "cue_id": 427,
+      "start": "00:27:47.730",
+      "end": "00:27:51.840",
+      "speaker": "PROFESSOR",
+      "raw_text": "as linear convolution plus aliasing.",
+      "text": "as linear convolution plus aliasing."
+    },
+    {
+      "cue_id": 428,
+      "start": "00:27:51.840",
+      "end": "00:27:56.340",
+      "speaker": "PROFESSOR",
+      "raw_text": "And finally, the fourth thing that it will illustrate",
+      "text": "And finally, the fourth thing that it will illustrate"
+    },
+    {
+      "cue_id": 429,
+      "start": "00:27:56.340",
+      "end": "00:28:00.720",
+      "speaker": "PROFESSOR",
+      "raw_text": "is this notion of padding with zeros",
+      "text": "is this notion of padding with zeros"
+    },
+    {
+      "cue_id": 430,
+      "start": "00:28:00.720",
+      "end": "00:28:03.750",
+      "speaker": "PROFESSOR",
+      "raw_text": "so that a circular convolution can",
+      "text": "so that a circular convolution can"
+    },
+    {
+      "cue_id": 431,
+      "start": "00:28:03.750",
+      "end": "00:28:07.060",
+      "speaker": "PROFESSOR",
+      "raw_text": "be used to implement a linear convolution.",
+      "text": "be used to implement a linear convolution."
+    },
+    {
+      "cue_id": 432,
+      "start": "00:28:07.060",
+      "end": "00:28:09.330",
+      "speaker": "PROFESSOR",
+      "raw_text": "So let's go to the film now and go",
+      "text": "So let's go to the film now and go"
+    },
+    {
+      "cue_id": 433,
+      "start": "00:28:09.330",
+      "end": "00:28:12.300",
+      "speaker": "PROFESSOR",
+      "raw_text": "through these various examples with the hope",
+      "text": "through these various examples with the hope"
+    },
+    {
+      "cue_id": 434,
+      "start": "00:28:12.300",
+      "end": "00:28:17.580",
+      "speaker": "PROFESSOR",
+      "raw_text": "that at the end of this, the notion and relationships will",
+      "text": "that at the end of this, the notion and relationships will"
+    },
+    {
+      "cue_id": 435,
+      "start": "00:28:17.580",
+      "end": "00:28:18.500",
+      "speaker": "PROFESSOR",
+      "raw_text": "really be very, vivid.",
+      "text": "really be very, vivid."
+    },
+    {
+      "cue_id": 436,
+      "start": "00:28:29.680",
+      "end": "00:28:32.590",
+      "speaker": "PROFESSOR",
+      "raw_text": "OK the convolutions sum then, we have is the sum",
+      "text": "OK the convolutions sum then, we have is the sum"
+    },
+    {
+      "cue_id": 437,
+      "start": "00:28:32.590",
+      "end": "00:28:35.560",
+      "speaker": "PROFESSOR",
+      "raw_text": "of x of k, h of n minus k.",
+      "text": "of x of k, h of n minus k."
+    },
+    {
+      "cue_id": 438,
+      "start": "00:28:35.560",
+      "end": "00:28:38.200",
+      "speaker": "PROFESSOR",
+      "raw_text": "And so what we would like to illustrate",
+      "text": "And so what we would like to illustrate"
+    },
+    {
+      "cue_id": 439,
+      "start": "00:28:38.200",
+      "end": "00:28:42.460",
+      "speaker": "PROFESSOR",
+      "raw_text": "is the operation of evaluating this sum.",
+      "text": "is the operation of evaluating this sum."
+    },
+    {
+      "cue_id": 440,
+      "start": "00:28:42.460",
+      "end": "00:28:46.750",
+      "speaker": "PROFESSOR",
+      "raw_text": "On the top we have x of k, on the bottom we have h of k,",
+      "text": "On the top we have x of k, on the bottom we have h of k,"
+    },
+    {
+      "cue_id": 441,
+      "start": "00:28:46.750",
+      "end": "00:28:49.390",
+      "speaker": "PROFESSOR",
+      "raw_text": "h of k being an exponential.",
+      "text": "h of k being an exponential."
+    },
+    {
+      "cue_id": 442,
+      "start": "00:28:49.390",
+      "end": "00:28:55.030",
+      "speaker": "PROFESSOR",
+      "raw_text": "And now we see h of minus k, namely h of k flipped over.",
+      "text": "And now we see h of minus k, namely h of k flipped over."
+    },
+    {
+      "cue_id": 443,
+      "start": "00:28:55.030",
+      "end": "00:28:58.600",
+      "speaker": "PROFESSOR",
+      "raw_text": "As we shift h of k to the left, corresponding to n",
+      "text": "As we shift h of k to the left, corresponding to n"
+    },
+    {
+      "cue_id": 444,
+      "start": "00:28:58.600",
+      "end": "00:29:03.355",
+      "speaker": "PROFESSOR",
+      "raw_text": "equals minus 1, then back to 0, and now to the right.",
+      "text": "equals minus 1, then back to 0, and now to the right."
+    },
+    {
+      "cue_id": 445,
+      "start": "00:29:06.050",
+      "end": "00:29:09.010",
+      "speaker": "PROFESSOR",
+      "raw_text": "So we have h of 1 minus k.",
+      "text": "So we have h of 1 minus k."
+    },
+    {
+      "cue_id": 446,
+      "start": "00:29:09.010",
+      "end": "00:29:13.000",
+      "speaker": "PROFESSOR",
+      "raw_text": "And then to form y of n, we want the product",
+      "text": "And then to form y of n, we want the product"
+    },
+    {
+      "cue_id": 447,
+      "start": "00:29:13.000",
+      "end": "00:29:17.200",
+      "speaker": "PROFESSOR",
+      "raw_text": "of h of minus k shifted with x of k,",
+      "text": "of h of minus k shifted with x of k,"
+    },
+    {
+      "cue_id": 448,
+      "start": "00:29:17.200",
+      "end": "00:29:21.440",
+      "speaker": "PROFESSOR",
+      "raw_text": "that product summed from minus infinity to plus infinity.",
+      "text": "that product summed from minus infinity to plus infinity."
+    },
+    {
+      "cue_id": 449,
+      "start": "00:29:21.440",
+      "end": "00:29:27.010",
+      "speaker": "PROFESSOR",
+      "raw_text": "\" here we see x of k times h of 1 minus k, 2 minus k,",
+      "text": "\" here we see x of k times h of 1 minus k, 2 minus k,"
+    },
+    {
+      "cue_id": 450,
+      "start": "00:29:27.010",
+      "end": "00:29:31.170",
+      "speaker": "PROFESSOR",
+      "raw_text": "3 minus k, et cetera, those multiplied and then summed from",
+      "text": "3 minus k, et cetera, those multiplied and then summed from"
+    },
+    {
+      "cue_id": 451,
+      "start": "00:29:31.170",
+      "end": "00:29:33.480",
+      "speaker": "PROFESSOR",
+      "raw_text": "minus infinity to plus infinity.",
+      "text": "minus infinity to plus infinity."
+    },
+    {
+      "cue_id": 452,
+      "start": "00:29:33.480",
+      "end": "00:29:37.330",
+      "speaker": "PROFESSOR",
+      "raw_text": "We see during this portion that more and more values of h",
+      "text": "We see during this portion that more and more values of h"
+    },
+    {
+      "cue_id": 453,
+      "start": "00:29:37.330",
+      "end": "00:29:39.880",
+      "speaker": "PROFESSOR",
+      "raw_text": "are engaged with non-zero values of x.",
+      "text": "are engaged with non-zero values of x."
+    },
+    {
+      "cue_id": 454,
+      "start": "00:29:39.880",
+      "end": "00:29:44.320",
+      "speaker": "PROFESSOR",
+      "raw_text": "And so y of n grows until we reach the point where values",
+      "text": "And so y of n grows until we reach the point where values"
+    },
+    {
+      "cue_id": 455,
+      "start": "00:29:44.320",
+      "end": "00:29:49.780",
+      "speaker": "PROFESSOR",
+      "raw_text": "fall off the end of the non-zero values of x, where y of n",
+      "text": "fall off the end of the non-zero values of x, where y of n"
+    },
+    {
+      "cue_id": 456,
+      "start": "00:29:49.780",
+      "end": "00:29:51.400",
+      "speaker": "PROFESSOR",
+      "raw_text": "decays.",
+      "text": "decays."
+    },
+    {
+      "cue_id": 457,
+      "start": "00:29:51.400",
+      "end": "00:29:56.890",
+      "speaker": "PROFESSOR",
+      "raw_text": "So this then is an illustration of the linear convolution",
+      "text": "So this then is an illustration of the linear convolution"
+    },
+    {
+      "cue_id": 458,
+      "start": "00:29:56.890",
+      "end": "00:29:59.425",
+      "speaker": "PROFESSOR",
+      "raw_text": "of x of k with h of k.",
+      "text": "of x of k with h of k."
+    },
+    {
+      "cue_id": 459,
+      "start": "00:30:07.760",
+      "end": "00:30:10.100",
+      "speaker": "PROFESSOR",
+      "raw_text": "Now what we'd like to compare this with",
+      "text": "Now what we'd like to compare this with"
+    },
+    {
+      "cue_id": 460,
+      "start": "00:30:10.100",
+      "end": "00:30:15.110",
+      "speaker": "PROFESSOR",
+      "raw_text": "is periodic convolution where the sum is of a similar form,",
+      "text": "is periodic convolution where the sum is of a similar form,"
+    },
+    {
+      "cue_id": 461,
+      "start": "00:30:15.110",
+      "end": "00:30:20.310",
+      "speaker": "PROFESSOR",
+      "raw_text": "but the arguments are taken modulo capital M.",
+      "text": "but the arguments are taken modulo capital M."
+    },
+    {
+      "cue_id": 462,
+      "start": "00:30:20.310",
+      "end": "00:30:22.380",
+      "speaker": "PROFESSOR",
+      "raw_text": "And in this case then, the shifting",
+      "text": "And in this case then, the shifting"
+    },
+    {
+      "cue_id": 463,
+      "start": "00:30:22.380",
+      "end": "00:30:25.470",
+      "speaker": "PROFESSOR",
+      "raw_text": "is a circular shifting rather than a linear shifting.",
+      "text": "is a circular shifting rather than a linear shifting."
+    },
+    {
+      "cue_id": 464,
+      "start": "00:30:25.470",
+      "end": "00:30:29.100",
+      "speaker": "PROFESSOR",
+      "raw_text": "On the top again, we have x of k, modulo M.",
+      "text": "On the top again, we have x of k, modulo M."
+    },
+    {
+      "cue_id": 465,
+      "start": "00:30:29.100",
+      "end": "00:30:31.830",
+      "speaker": "PROFESSOR",
+      "raw_text": "On the bottom, h of k, modulo m.",
+      "text": "On the bottom, h of k, modulo m."
+    },
+    {
+      "cue_id": 466,
+      "start": "00:30:31.830",
+      "end": "00:30:38.340",
+      "speaker": "PROFESSOR",
+      "raw_text": "Now h minus k, modulo m, and we see that as we shift,",
+      "text": "Now h minus k, modulo m, and we see that as we shift,"
+    },
+    {
+      "cue_id": 467,
+      "start": "00:30:38.340",
+      "end": "00:30:41.820",
+      "speaker": "PROFESSOR",
+      "raw_text": "the shift is circular modulo capital M.",
+      "text": "the shift is circular modulo capital M."
+    },
+    {
+      "cue_id": 468,
+      "start": "00:30:41.820",
+      "end": "00:30:48.540",
+      "speaker": "PROFESSOR",
+      "raw_text": "So there's 0, h of 0 minus k, modulo capital M, h of 1",
+      "text": "So there's 0, h of 0 minus k, modulo capital M, h of 1"
+    },
+    {
+      "cue_id": 469,
+      "start": "00:30:48.540",
+      "end": "00:30:51.630",
+      "speaker": "PROFESSOR",
+      "raw_text": "minus k, modulo capital M that was shifted",
+      "text": "minus k, modulo capital M that was shifted"
+    },
+    {
+      "cue_id": 470,
+      "start": "00:30:51.630",
+      "end": "00:30:54.810",
+      "speaker": "PROFESSOR",
+      "raw_text": "to the right circularly by 1.",
+      "text": "to the right circularly by 1."
+    },
+    {
+      "cue_id": 471,
+      "start": "00:30:54.810",
+      "end": "00:30:59.360",
+      "speaker": "PROFESSOR",
+      "raw_text": "And now we want to look at the sum from 0 to m minus 1",
+      "text": "And now we want to look at the sum from 0 to m minus 1"
+    },
+    {
+      "cue_id": 472,
+      "start": "00:30:59.360",
+      "end": "00:31:02.060",
+      "speaker": "PROFESSOR",
+      "raw_text": "of the product of those.",
+      "text": "of the product of those."
+    },
+    {
+      "cue_id": 473,
+      "start": "00:31:02.060",
+      "end": "00:31:06.800",
+      "speaker": "PROFESSOR",
+      "raw_text": "And the thing to notice is that since x of k",
+      "text": "And the thing to notice is that since x of k"
+    },
+    {
+      "cue_id": 474,
+      "start": "00:31:06.800",
+      "end": "00:31:10.380",
+      "speaker": "PROFESSOR",
+      "raw_text": "is of length capital M, as we implement",
+      "text": "is of length capital M, as we implement"
+    },
+    {
+      "cue_id": 475,
+      "start": "00:31:10.380",
+      "end": "00:31:16.220",
+      "speaker": "PROFESSOR",
+      "raw_text": "the circular shift of h of minus k, the values of h of k,",
+      "text": "the circular shift of h of minus k, the values of h of k,"
+    },
+    {
+      "cue_id": 476,
+      "start": "00:31:16.220",
+      "end": "00:31:20.930",
+      "speaker": "PROFESSOR",
+      "raw_text": "or h if minus k are always engaged with unity values of x,",
+      "text": "or h if minus k are always engaged with unity values of x,"
+    },
+    {
+      "cue_id": 477,
+      "start": "00:31:20.930",
+      "end": "00:31:26.240",
+      "speaker": "PROFESSOR",
+      "raw_text": "and consequently, y always comes out to have the same value.",
+      "text": "and consequently, y always comes out to have the same value."
+    },
+    {
+      "cue_id": 478,
+      "start": "00:31:26.240",
+      "end": "00:31:29.720",
+      "speaker": "PROFESSOR",
+      "raw_text": "To see the relationship between the periodic and aperiodic",
+      "text": "To see the relationship between the periodic and aperiodic"
+    },
+    {
+      "cue_id": 479,
+      "start": "00:31:29.720",
+      "end": "00:31:34.280",
+      "speaker": "PROFESSOR",
+      "raw_text": "convolution, namely the aliasing relationship,",
+      "text": "convolution, namely the aliasing relationship,"
+    },
+    {
+      "cue_id": 480,
+      "start": "00:31:34.280",
+      "end": "00:31:39.720",
+      "speaker": "PROFESSOR",
+      "raw_text": "we can simply look at the aperiodic convolution,",
+      "text": "we can simply look at the aperiodic convolution,"
+    },
+    {
+      "cue_id": 481,
+      "start": "00:31:39.720",
+      "end": "00:31:44.000",
+      "speaker": "PROFESSOR",
+      "raw_text": "or linear convolution, take the second m values,",
+      "text": "or linear convolution, take the second m values,"
+    },
+    {
+      "cue_id": 482,
+      "start": "00:31:44.000",
+      "end": "00:31:47.600",
+      "speaker": "PROFESSOR",
+      "raw_text": "added to the first m values, and when",
+      "text": "added to the first m values, and when"
+    },
+    {
+      "cue_id": 483,
+      "start": "00:31:47.600",
+      "end": "00:31:51.230",
+      "speaker": "PROFESSOR",
+      "raw_text": "we carry out that sum, what we get is a constant.",
+      "text": "we carry out that sum, what we get is a constant."
+    },
+    {
+      "cue_id": 484,
+      "start": "00:31:51.230",
+      "end": "00:31:55.790",
+      "speaker": "PROFESSOR",
+      "raw_text": "In general, the relationship is that the circular convolution",
+      "text": "In general, the relationship is that the circular convolution"
+    },
+    {
+      "cue_id": 485,
+      "start": "00:31:55.790",
+      "end": "00:31:59.100",
+      "speaker": "PROFESSOR",
+      "raw_text": "is y of n plus y of n plus capital M, y of n",
+      "text": "is y of n plus y of n plus capital M, y of n"
+    },
+    {
+      "cue_id": 486,
+      "start": "00:31:59.100",
+      "end": "00:32:01.850",
+      "speaker": "PROFESSOR",
+      "raw_text": "plus 2 capital M, et cetera.",
+      "text": "plus 2 capital M, et cetera."
+    },
+    {
+      "cue_id": 487,
+      "start": "00:32:01.850",
+      "end": "00:32:05.060",
+      "speaker": "PROFESSOR",
+      "raw_text": "Next, what we would like to illustrate",
+      "text": "Next, what we would like to illustrate"
+    },
+    {
+      "cue_id": 488,
+      "start": "00:32:05.060",
+      "end": "00:32:09.320",
+      "speaker": "PROFESSOR",
+      "raw_text": "is the fact that the linear convolution",
+      "text": "is the fact that the linear convolution"
+    },
+    {
+      "cue_id": 489,
+      "start": "00:32:09.320",
+      "end": "00:32:11.690",
+      "speaker": "PROFESSOR",
+      "raw_text": "can be obtained from a circular convolution",
+      "text": "can be obtained from a circular convolution"
+    },
+    {
+      "cue_id": 490,
+      "start": "00:32:11.690",
+      "end": "00:32:13.940",
+      "speaker": "PROFESSOR",
+      "raw_text": "if we pad out with zeros.",
+      "text": "if we pad out with zeros."
+    },
+    {
+      "cue_id": 491,
+      "start": "00:32:13.940",
+      "end": "00:32:17.960",
+      "speaker": "PROFESSOR",
+      "raw_text": "So now we're going to implement the circular convolution,",
+      "text": "So now we're going to implement the circular convolution,"
+    },
+    {
+      "cue_id": 492,
+      "start": "00:32:17.960",
+      "end": "00:32:21.920",
+      "speaker": "PROFESSOR",
+      "raw_text": "but notice that we've padded x of k",
+      "text": "but notice that we've padded x of k"
+    },
+    {
+      "cue_id": 493,
+      "start": "00:32:21.920",
+      "end": "00:32:25.130",
+      "speaker": "PROFESSOR",
+      "raw_text": "out with a number of zeros.",
+      "text": "out with a number of zeros."
+    },
+    {
+      "cue_id": 494,
+      "start": "00:32:25.130",
+      "end": "00:32:29.240",
+      "speaker": "PROFESSOR",
+      "raw_text": "In that case, as we do the circular shifting of h,",
+      "text": "In that case, as we do the circular shifting of h,"
+    },
+    {
+      "cue_id": 495,
+      "start": "00:32:29.240",
+      "end": "00:32:33.440",
+      "speaker": "PROFESSOR",
+      "raw_text": "the values on the right are multiplied only",
+      "text": "the values on the right are multiplied only"
+    },
+    {
+      "cue_id": 496,
+      "start": "00:32:33.440",
+      "end": "00:32:36.710",
+      "speaker": "PROFESSOR",
+      "raw_text": "by the zero values that we appended x with,",
+      "text": "by the zero values that we appended x with,"
+    },
+    {
+      "cue_id": 497,
+      "start": "00:32:36.710",
+      "end": "00:32:40.790",
+      "speaker": "PROFESSOR",
+      "raw_text": "and so this looks exactly the same as if we were sliding h",
+      "text": "and so this looks exactly the same as if we were sliding h"
+    },
+    {
+      "cue_id": 498,
+      "start": "00:32:40.790",
+      "end": "00:32:43.230",
+      "speaker": "PROFESSOR",
+      "raw_text": "in from the left-hand end.",
+      "text": "in from the left-hand end."
+    },
+    {
+      "cue_id": 499,
+      "start": "00:32:43.230",
+      "end": "00:32:48.890",
+      "speaker": "PROFESSOR",
+      "raw_text": "And so what results then is the linear convolution.",
+      "text": "And so what results then is the linear convolution."
+    },
+    {
+      "cue_id": 500,
+      "start": "00:32:48.890",
+      "end": "00:32:53.090",
+      "speaker": "PROFESSOR",
+      "raw_text": "Although we're implementing a circular convolution, because",
+      "text": "Although we're implementing a circular convolution, because"
+    },
+    {
+      "cue_id": 501,
+      "start": "00:32:53.090",
+      "end": "00:32:56.150",
+      "speaker": "PROFESSOR",
+      "raw_text": "of the fact that we've augmented with zeros,",
+      "text": "of the fact that we've augmented with zeros,"
+    },
+    {
+      "cue_id": 502,
+      "start": "00:32:56.150",
+      "end": "00:32:59.900",
+      "speaker": "PROFESSOR",
+      "raw_text": "the resulting answer is exactly the same",
+      "text": "the resulting answer is exactly the same"
+    },
+    {
+      "cue_id": 503,
+      "start": "00:32:59.900",
+      "end": "00:33:04.670",
+      "speaker": "PROFESSOR",
+      "raw_text": "as the linear convolution of x of n with h of n.",
+      "text": "as the linear convolution of x of n with h of n."
+    },
+    {
+      "cue_id": 504,
+      "start": "00:33:10.420",
+      "end": "00:33:15.730",
+      "speaker": "PROFESSOR",
+      "raw_text": "All right, well hopefully, through the film",
+      "text": "All right, well hopefully, through the film"
+    },
+    {
+      "cue_id": 505,
+      "start": "00:33:15.730",
+      "end": "00:33:19.000",
+      "speaker": "PROFESSOR",
+      "raw_text": "you got to see the dynamics of convolution",
+      "text": "you got to see the dynamics of convolution"
+    },
+    {
+      "cue_id": 506,
+      "start": "00:33:19.000",
+      "end": "00:33:24.760",
+      "speaker": "PROFESSOR",
+      "raw_text": "in these relationships that I've been trying so hard to stress.",
+      "text": "in these relationships that I've been trying so hard to stress."
+    },
+    {
+      "cue_id": 507,
+      "start": "00:33:24.760",
+      "end": "00:33:29.440",
+      "speaker": "PROFESSOR",
+      "raw_text": "And now if we return to the example",
+      "text": "And now if we return to the example"
+    },
+    {
+      "cue_id": 508,
+      "start": "00:33:29.440",
+      "end": "00:33:33.910",
+      "speaker": "PROFESSOR",
+      "raw_text": "that we were talking about before the film,",
+      "text": "that we were talking about before the film,"
+    },
+    {
+      "cue_id": 509,
+      "start": "00:33:33.910",
+      "end": "00:33:38.230",
+      "speaker": "PROFESSOR",
+      "raw_text": "it should be clear that through this notion of padding",
+      "text": "it should be clear that through this notion of padding"
+    },
+    {
+      "cue_id": 510,
+      "start": "00:33:38.230",
+      "end": "00:33:41.830",
+      "speaker": "PROFESSOR",
+      "raw_text": "with zeros, we can implement a linear convolution,",
+      "text": "with zeros, we can implement a linear convolution,"
+    },
+    {
+      "cue_id": 511,
+      "start": "00:33:41.830",
+      "end": "00:33:45.850",
+      "speaker": "PROFESSOR",
+      "raw_text": "and thereby implement a discrete time",
+      "text": "and thereby implement a discrete time"
+    },
+    {
+      "cue_id": 512,
+      "start": "00:33:45.850",
+      "end": "00:33:49.900",
+      "speaker": "PROFESSOR",
+      "raw_text": "linear shift invariant system using circular convolution,",
+      "text": "linear shift invariant system using circular convolution,"
+    },
+    {
+      "cue_id": 513,
+      "start": "00:33:49.900",
+      "end": "00:33:54.160",
+      "speaker": "PROFESSOR",
+      "raw_text": "or equivalently, computing DFTs, multiplying and computing",
+      "text": "or equivalently, computing DFTs, multiplying and computing"
+    },
+    {
+      "cue_id": 514,
+      "start": "00:33:54.160",
+      "end": "00:33:55.010",
+      "speaker": "PROFESSOR",
+      "raw_text": "the inverse DFT.",
+      "text": "the inverse DFT."
+    },
+    {
+      "cue_id": 515,
+      "start": "00:33:57.650",
+      "end": "00:34:01.350",
+      "speaker": "PROFESSOR",
+      "raw_text": "Well there's only one hitch to that,",
+      "text": "Well there's only one hitch to that,"
+    },
+    {
+      "cue_id": 516,
+      "start": "00:34:01.350",
+      "end": "00:34:03.150",
+      "speaker": "PROFESSOR",
+      "raw_text": "and that's the following, suppose",
+      "text": "and that's the following, suppose"
+    },
+    {
+      "cue_id": 517,
+      "start": "00:34:03.150",
+      "end": "00:34:10.530",
+      "speaker": "PROFESSOR",
+      "raw_text": "that what I wanted to implement was a discrete time system.",
+      "text": "that what I wanted to implement was a discrete time system."
+    },
+    {
+      "cue_id": 518,
+      "start": "00:34:10.530",
+      "end": "00:34:15.480",
+      "speaker": "PROFESSOR",
+      "raw_text": "Let's take the impulse response as this sequence x1 of n.",
+      "text": "Let's take the impulse response as this sequence x1 of n."
+    },
+    {
+      "cue_id": 519,
+      "start": "00:34:15.480",
+      "end": "00:34:20.130",
+      "speaker": "PROFESSOR",
+      "raw_text": "And let's say that the input to the filter",
+      "text": "And let's say that the input to the filter"
+    },
+    {
+      "cue_id": 520,
+      "start": "00:34:20.130",
+      "end": "00:34:24.780",
+      "speaker": "PROFESSOR",
+      "raw_text": "was also a sequence of length capital N, or capital M.",
+      "text": "was also a sequence of length capital N, or capital M."
+    },
+    {
+      "cue_id": 521,
+      "start": "00:34:24.780",
+      "end": "00:34:26.550",
+      "speaker": "PROFESSOR",
+      "raw_text": "Then, on the basis of everything we've",
+      "text": "Then, on the basis of everything we've"
+    },
+    {
+      "cue_id": 522,
+      "start": "00:34:26.550",
+      "end": "00:34:28.860",
+      "speaker": "PROFESSOR",
+      "raw_text": "been saying in this lecture, clearly we",
+      "text": "been saying in this lecture, clearly we"
+    },
+    {
+      "cue_id": 523,
+      "start": "00:34:28.860",
+      "end": "00:34:33.900",
+      "speaker": "PROFESSOR",
+      "raw_text": "could do the convolution by padding out with enough zeros,",
+      "text": "could do the convolution by padding out with enough zeros,"
+    },
+    {
+      "cue_id": 524,
+      "start": "00:34:33.900",
+      "end": "00:34:35.880",
+      "speaker": "PROFESSOR",
+      "raw_text": "computing the discrete Fourier transform,",
+      "text": "computing the discrete Fourier transform,"
+    },
+    {
+      "cue_id": 525,
+      "start": "00:34:35.880",
+      "end": "00:34:39.250",
+      "speaker": "PROFESSOR",
+      "raw_text": "multiplying and inverse transforming.",
+      "text": "multiplying and inverse transforming."
+    },
+    {
+      "cue_id": 526,
+      "start": "00:34:39.250",
+      "end": "00:34:42.750",
+      "speaker": "PROFESSOR",
+      "raw_text": "However, in order to do that, obviously",
+      "text": "However, in order to do that, obviously"
+    },
+    {
+      "cue_id": 527,
+      "start": "00:34:42.750",
+      "end": "00:34:47.610",
+      "speaker": "PROFESSOR",
+      "raw_text": "for the input, before we compute the discrete Fourier transform,",
+      "text": "for the input, before we compute the discrete Fourier transform,"
+    },
+    {
+      "cue_id": 528,
+      "start": "00:34:47.610",
+      "end": "00:34:50.250",
+      "speaker": "PROFESSOR",
+      "raw_text": "we have to wait until the entire input comes in.",
+      "text": "we have to wait until the entire input comes in."
+    },
+    {
+      "cue_id": 529,
+      "start": "00:34:50.250",
+      "end": "00:34:53.820",
+      "speaker": "PROFESSOR",
+      "raw_text": "In other words, we need a buffer that's long enough",
+      "text": "In other words, we need a buffer that's long enough"
+    },
+    {
+      "cue_id": 530,
+      "start": "00:34:53.820",
+      "end": "00:34:55.929",
+      "speaker": "PROFESSOR",
+      "raw_text": "to hold the entire input.",
+      "text": "to hold the entire input."
+    },
+    {
+      "cue_id": 531,
+      "start": "00:34:55.929",
+      "end": "00:35:01.920",
+      "speaker": "PROFESSOR",
+      "raw_text": "Furthermore what we need to do is compute a Fourier transform,",
+      "text": "Furthermore what we need to do is compute a Fourier transform,"
+    },
+    {
+      "cue_id": 532,
+      "start": "00:35:01.920",
+      "end": "00:35:07.320",
+      "speaker": "PROFESSOR",
+      "raw_text": "discrete Fourier transform, that is at least as long",
+      "text": "discrete Fourier transform, that is at least as long"
+    },
+    {
+      "cue_id": 533,
+      "start": "00:35:07.320",
+      "end": "00:35:09.340",
+      "speaker": "PROFESSOR",
+      "raw_text": "as the input data.",
+      "text": "as the input data."
+    },
+    {
+      "cue_id": 534,
+      "start": "00:35:09.340",
+      "end": "00:35:11.610",
+      "speaker": "PROFESSOR",
+      "raw_text": "In fact, as long as the input data,",
+      "text": "In fact, as long as the input data,"
+    },
+    {
+      "cue_id": 535,
+      "start": "00:35:11.610",
+      "end": "00:35:15.390",
+      "speaker": "PROFESSOR",
+      "raw_text": "plus the length of the unit sample response.",
+      "text": "plus the length of the unit sample response."
+    },
+    {
+      "cue_id": 536,
+      "start": "00:35:15.390",
+      "end": "00:35:21.210",
+      "speaker": "PROFESSOR",
+      "raw_text": "Now obviously, if we want to filter some signal like, let's",
+      "text": "Now obviously, if we want to filter some signal like, let's"
+    },
+    {
+      "cue_id": 537,
+      "start": "00:35:21.210",
+      "end": "00:35:24.510",
+      "speaker": "PROFESSOR",
+      "raw_text": "say, one of Beethoven's symphonies,",
+      "text": "say, one of Beethoven's symphonies,"
+    },
+    {
+      "cue_id": 538,
+      "start": "00:35:24.510",
+      "end": "00:35:26.490",
+      "speaker": "PROFESSOR",
+      "raw_text": "clearly we're not first of all, going",
+      "text": "clearly we're not first of all, going"
+    },
+    {
+      "cue_id": 539,
+      "start": "00:35:26.490",
+      "end": "00:35:30.180",
+      "speaker": "PROFESSOR",
+      "raw_text": "to want to buffer the entire input signal.",
+      "text": "to want to buffer the entire input signal."
+    },
+    {
+      "cue_id": 540,
+      "start": "00:35:30.180",
+      "end": "00:35:33.480",
+      "speaker": "PROFESSOR",
+      "raw_text": "Second of all, you can imagine computationally that at,",
+      "text": "Second of all, you can imagine computationally that at,"
+    },
+    {
+      "cue_id": 541,
+      "start": "00:35:33.480",
+      "end": "00:35:36.540",
+      "speaker": "PROFESSOR",
+      "raw_text": "say a 10 kilohertz or 20 kilohertz sampling rate,",
+      "text": "say a 10 kilohertz or 20 kilohertz sampling rate,"
+    },
+    {
+      "cue_id": 542,
+      "start": "00:35:36.540",
+      "end": "00:35:39.900",
+      "speaker": "PROFESSOR",
+      "raw_text": "we'd be talking about a discrete Fourier transform that's",
+      "text": "we'd be talking about a discrete Fourier transform that's"
+    },
+    {
+      "cue_id": 543,
+      "start": "00:35:39.900",
+      "end": "00:35:42.640",
+      "speaker": "PROFESSOR",
+      "raw_text": "astronomical in length.",
+      "text": "astronomical in length."
+    },
+    {
+      "cue_id": 544,
+      "start": "00:35:42.640",
+      "end": "00:35:48.870",
+      "speaker": "PROFESSOR",
+      "raw_text": "So if we want to implement a digital filter,",
+      "text": "So if we want to implement a digital filter,"
+    },
+    {
+      "cue_id": 545,
+      "start": "00:35:48.870",
+      "end": "00:35:55.080",
+      "speaker": "PROFESSOR",
+      "raw_text": "or a discrete time system using this kind of approach,",
+      "text": "or a discrete time system using this kind of approach,"
+    },
+    {
+      "cue_id": 546,
+      "start": "00:35:55.080",
+      "end": "00:35:59.460",
+      "speaker": "PROFESSOR",
+      "raw_text": "then we would like to have some strategy that",
+      "text": "then we would like to have some strategy that"
+    },
+    {
+      "cue_id": 547,
+      "start": "00:35:59.460",
+      "end": "00:36:03.060",
+      "speaker": "PROFESSOR",
+      "raw_text": "avoids the problem of having to buffer the entire input.",
+      "text": "avoids the problem of having to buffer the entire input."
+    },
+    {
+      "cue_id": 548,
+      "start": "00:36:03.060",
+      "end": "00:36:08.970",
+      "speaker": "PROFESSOR",
+      "raw_text": "And one way of doing that is by sectioning the input signal.",
+      "text": "And one way of doing that is by sectioning the input signal."
+    },
+    {
+      "cue_id": 549,
+      "start": "00:36:08.970",
+      "end": "00:36:16.200",
+      "speaker": "PROFESSOR",
+      "raw_text": "So that, suppose we had as an example, a unit sample",
+      "text": "So that, suppose we had as an example, a unit sample"
+    },
+    {
+      "cue_id": 550,
+      "start": "00:36:16.200",
+      "end": "00:36:20.340",
+      "speaker": "PROFESSOR",
+      "raw_text": "response which was of length capital M,",
+      "text": "response which was of length capital M,"
+    },
+    {
+      "cue_id": 551,
+      "start": "00:36:20.340",
+      "end": "00:36:23.970",
+      "speaker": "PROFESSOR",
+      "raw_text": "so it runs from 0 to capital M minus 1.",
+      "text": "so it runs from 0 to capital M minus 1."
+    },
+    {
+      "cue_id": 552,
+      "start": "00:36:23.970",
+      "end": "00:36:28.760",
+      "speaker": "PROFESSOR",
+      "raw_text": "We have an input signal that's arbitrarily long, starts at 0,",
+      "text": "We have an input signal that's arbitrarily long, starts at 0,"
+    },
+    {
+      "cue_id": 553,
+      "start": "00:36:28.760",
+      "end": "00:36:33.900",
+      "speaker": "PROFESSOR",
+      "raw_text": "let's say, and runs on for an indefinite length.",
+      "text": "let's say, and runs on for an indefinite length."
+    },
+    {
+      "cue_id": 554,
+      "start": "00:36:33.900",
+      "end": "00:36:39.330",
+      "speaker": "PROFESSOR",
+      "raw_text": "We can imagine sectioning the input, sectioning x of n",
+      "text": "We can imagine sectioning the input, sectioning x of n"
+    },
+    {
+      "cue_id": 555,
+      "start": "00:36:39.330",
+      "end": "00:36:42.660",
+      "speaker": "PROFESSOR",
+      "raw_text": "into sections of some length, and let's call the length",
+      "text": "into sections of some length, and let's call the length"
+    },
+    {
+      "cue_id": 556,
+      "start": "00:36:42.660",
+      "end": "00:36:47.820",
+      "speaker": "PROFESSOR",
+      "raw_text": "capital L, so that we have a number of sections",
+      "text": "capital L, so that we have a number of sections"
+    },
+    {
+      "cue_id": 557,
+      "start": "00:36:47.820",
+      "end": "00:36:51.120",
+      "speaker": "PROFESSOR",
+      "raw_text": "of length capital L.",
+      "text": "of length capital L."
+    },
+    {
+      "cue_id": 558,
+      "start": "00:36:51.120",
+      "end": "00:36:53.040",
+      "speaker": "PROFESSOR",
+      "raw_text": "Now we know, and you should recall",
+      "text": "Now we know, and you should recall"
+    },
+    {
+      "cue_id": 559,
+      "start": "00:36:53.040",
+      "end": "00:36:55.560",
+      "speaker": "PROFESSOR",
+      "raw_text": "from when we discussed convolution,",
+      "text": "from when we discussed convolution,"
+    },
+    {
+      "cue_id": 560,
+      "start": "00:36:55.560",
+      "end": "00:36:59.190",
+      "speaker": "PROFESSOR",
+      "raw_text": "that the convolution of a sum, the convolution of h",
+      "text": "that the convolution of a sum, the convolution of h"
+    },
+    {
+      "cue_id": 561,
+      "start": "00:36:59.190",
+      "end": "00:37:02.250",
+      "speaker": "PROFESSOR",
+      "raw_text": "of n with the sum of things is equal to the sum",
+      "text": "of n with the sum of things is equal to the sum"
+    },
+    {
+      "cue_id": 562,
+      "start": "00:37:02.250",
+      "end": "00:37:03.930",
+      "speaker": "PROFESSOR",
+      "raw_text": "of the convolutions.",
+      "text": "of the convolutions."
+    },
+    {
+      "cue_id": 563,
+      "start": "00:37:03.930",
+      "end": "00:37:08.850",
+      "speaker": "PROFESSOR",
+      "raw_text": "So that if we generated a set of sequences, each one",
+      "text": "So that if we generated a set of sequences, each one"
+    },
+    {
+      "cue_id": 564,
+      "start": "00:37:08.850",
+      "end": "00:37:13.680",
+      "speaker": "PROFESSOR",
+      "raw_text": "corresponding to a different section of the input,",
+      "text": "corresponding to a different section of the input,"
+    },
+    {
+      "cue_id": 565,
+      "start": "00:37:13.680",
+      "end": "00:37:17.460",
+      "speaker": "PROFESSOR",
+      "raw_text": "we could convolve each of those with h of n,",
+      "text": "we could convolve each of those with h of n,"
+    },
+    {
+      "cue_id": 566,
+      "start": "00:37:17.460",
+      "end": "00:37:21.780",
+      "speaker": "PROFESSOR",
+      "raw_text": "and then add the resulting convolutions together",
+      "text": "and then add the resulting convolutions together"
+    },
+    {
+      "cue_id": 567,
+      "start": "00:37:21.780",
+      "end": "00:37:24.390",
+      "speaker": "PROFESSOR",
+      "raw_text": "to form the output y of n.",
+      "text": "to form the output y of n."
+    },
+    {
+      "cue_id": 568,
+      "start": "00:37:24.390",
+      "end": "00:37:28.600",
+      "speaker": "PROFESSOR",
+      "raw_text": "So if we section the input, x of n,",
+      "text": "So if we section the input, x of n,"
+    },
+    {
+      "cue_id": 569,
+      "start": "00:37:28.600",
+      "end": "00:37:31.750",
+      "speaker": "PROFESSOR",
+      "raw_text": "we can then form a set of sequences, each one of which",
+      "text": "we can then form a set of sequences, each one of which"
+    },
+    {
+      "cue_id": 570,
+      "start": "00:37:31.750",
+      "end": "00:37:34.210",
+      "speaker": "PROFESSOR",
+      "raw_text": "corresponds to one of these sections",
+      "text": "corresponds to one of these sections"
+    },
+    {
+      "cue_id": 571,
+      "start": "00:37:34.210",
+      "end": "00:37:38.350",
+      "speaker": "PROFESSOR",
+      "raw_text": "and is 0 outside the interval that I've",
+      "text": "and is 0 outside the interval that I've"
+    },
+    {
+      "cue_id": 572,
+      "start": "00:37:38.350",
+      "end": "00:37:41.650",
+      "speaker": "PROFESSOR",
+      "raw_text": "indicated for each one of these colored sections.",
+      "text": "indicated for each one of these colored sections."
+    },
+    {
+      "cue_id": 573,
+      "start": "00:37:41.650",
+      "end": "00:37:47.680",
+      "speaker": "PROFESSOR",
+      "raw_text": "And we would end up with a set of sub sequences",
+      "text": "And we would end up with a set of sub sequences"
+    },
+    {
+      "cue_id": 574,
+      "start": "00:37:47.680",
+      "end": "00:37:52.300",
+      "speaker": "PROFESSOR",
+      "raw_text": "which would, for example, look like this, x 0 of n,",
+      "text": "which would, for example, look like this, x 0 of n,"
+    },
+    {
+      "cue_id": 575,
+      "start": "00:37:52.300",
+      "end": "00:37:57.960",
+      "speaker": "PROFESSOR",
+      "raw_text": "corresponding to the first l points, and 0 afterwards.",
+      "text": "corresponding to the first l points, and 0 afterwards."
+    },
+    {
+      "cue_id": 576,
+      "start": "00:37:57.960",
+      "end": "00:38:01.990",
+      "speaker": "PROFESSOR",
+      "raw_text": "X1 of n corresponding to the second l points,",
+      "text": "X1 of n corresponding to the second l points,"
+    },
+    {
+      "cue_id": 577,
+      "start": "00:38:01.990",
+      "end": "00:38:04.620",
+      "speaker": "PROFESSOR",
+      "raw_text": "and 0 afterwards and before.",
+      "text": "and 0 afterwards and before."
+    },
+    {
+      "cue_id": 578,
+      "start": "00:38:04.620",
+      "end": "00:38:07.270",
+      "speaker": "PROFESSOR",
+      "raw_text": "X two of n, the next set of l points.",
+      "text": "X two of n, the next set of l points."
+    },
+    {
+      "cue_id": 579,
+      "start": "00:38:07.270",
+      "end": "00:38:09.220",
+      "speaker": "PROFESSOR",
+      "raw_text": "X3 of n, the next set of l points.",
+      "text": "X3 of n, the next set of l points."
+    },
+    {
+      "cue_id": 580,
+      "start": "00:38:09.220",
+      "end": "00:38:12.250",
+      "speaker": "PROFESSOR",
+      "raw_text": "And we could continue on like that.",
+      "text": "And we could continue on like that."
+    },
+    {
+      "cue_id": 581,
+      "start": "00:38:12.250",
+      "end": "00:38:17.200",
+      "speaker": "PROFESSOR",
+      "raw_text": "Implement the convolution of each one of these sections",
+      "text": "Implement the convolution of each one of these sections"
+    },
+    {
+      "cue_id": 582,
+      "start": "00:38:17.200",
+      "end": "00:38:20.180",
+      "speaker": "PROFESSOR",
+      "raw_text": "with the unit sample response.",
+      "text": "with the unit sample response."
+    },
+    {
+      "cue_id": 583,
+      "start": "00:38:20.180",
+      "end": "00:38:23.780",
+      "speaker": "PROFESSOR",
+      "raw_text": "And then add the resulting outputs together.",
+      "text": "And then add the resulting outputs together."
+    },
+    {
+      "cue_id": 584,
+      "start": "00:38:23.780",
+      "end": "00:38:26.390",
+      "speaker": "PROFESSOR",
+      "raw_text": "In that case, the length transform",
+      "text": "In that case, the length transform"
+    },
+    {
+      "cue_id": 585,
+      "start": "00:38:26.390",
+      "end": "00:38:30.680",
+      "speaker": "PROFESSOR",
+      "raw_text": "that we would need to compute the linear convolution",
+      "text": "that we would need to compute the linear convolution"
+    },
+    {
+      "cue_id": 586,
+      "start": "00:38:30.680",
+      "end": "00:38:35.900",
+      "speaker": "PROFESSOR",
+      "raw_text": "of this l point section with the input h of n,",
+      "text": "of this l point section with the input h of n,"
+    },
+    {
+      "cue_id": 587,
+      "start": "00:38:35.900",
+      "end": "00:38:38.450",
+      "speaker": "PROFESSOR",
+      "raw_text": "would be where h of n was of length m,",
+      "text": "would be where h of n was of length m,"
+    },
+    {
+      "cue_id": 588,
+      "start": "00:38:38.450",
+      "end": "00:38:41.990",
+      "speaker": "PROFESSOR",
+      "raw_text": "would be a DFT of length l plus m minus 1.",
+      "text": "would be a DFT of length l plus m minus 1."
+    },
+    {
+      "cue_id": 589,
+      "start": "00:38:41.990",
+      "end": "00:38:43.970",
+      "speaker": "PROFESSOR",
+      "raw_text": "L plus m certainly works, but it turns out",
+      "text": "L plus m certainly works, but it turns out"
+    },
+    {
+      "cue_id": 590,
+      "start": "00:38:43.970",
+      "end": "00:38:47.790",
+      "speaker": "PROFESSOR",
+      "raw_text": "l plus m minus 1 is enough.",
+      "text": "l plus m minus 1 is enough."
+    },
+    {
+      "cue_id": 591,
+      "start": "00:38:47.790",
+      "end": "00:38:51.560",
+      "speaker": "PROFESSOR",
+      "raw_text": "Now obviously we have to make sure that we line up.",
+      "text": "Now obviously we have to make sure that we line up."
+    },
+    {
+      "cue_id": 592,
+      "start": "00:38:51.560",
+      "end": "00:38:55.100",
+      "speaker": "PROFESSOR",
+      "raw_text": "If we have the input sections delayed by a certain amount,",
+      "text": "If we have the input sections delayed by a certain amount,"
+    },
+    {
+      "cue_id": 593,
+      "start": "00:38:55.100",
+      "end": "00:38:59.060",
+      "speaker": "PROFESSOR",
+      "raw_text": "we have to make sure that we line up the output sections.",
+      "text": "we have to make sure that we line up the output sections."
+    },
+    {
+      "cue_id": 594,
+      "start": "00:38:59.060",
+      "end": "00:39:11.170",
+      "speaker": "PROFESSOR",
+      "raw_text": "And what we end up with then is a set of output sub sequences",
+      "text": "And what we end up with then is a set of output sub sequences"
+    },
+    {
+      "cue_id": 595,
+      "start": "00:39:11.170",
+      "end": "00:39:14.050",
+      "speaker": "PROFESSOR",
+      "raw_text": "which correspond to the convolution",
+      "text": "which correspond to the convolution"
+    },
+    {
+      "cue_id": 596,
+      "start": "00:39:14.050",
+      "end": "00:39:19.240",
+      "speaker": "PROFESSOR",
+      "raw_text": "of each one of the input sections with h of n.",
+      "text": "of each one of the input sections with h of n."
+    },
+    {
+      "cue_id": 597,
+      "start": "00:39:19.240",
+      "end": "00:39:26.020",
+      "speaker": "PROFESSOR",
+      "raw_text": "Now we started out with sections of length L. We convolved those",
+      "text": "Now we started out with sections of length L. We convolved those"
+    },
+    {
+      "cue_id": 598,
+      "start": "00:39:26.020",
+      "end": "00:39:31.860",
+      "speaker": "PROFESSOR",
+      "raw_text": "with a unit sample response of length m.",
+      "text": "with a unit sample response of length m."
+    },
+    {
+      "cue_id": 599,
+      "start": "00:39:31.860",
+      "end": "00:39:34.980",
+      "speaker": "PROFESSOR",
+      "raw_text": "The resulting length of the convolution",
+      "text": "The resulting length of the convolution"
+    },
+    {
+      "cue_id": 600,
+      "start": "00:39:34.980",
+      "end": "00:39:37.290",
+      "speaker": "PROFESSOR",
+      "raw_text": "will be L plus m minus 1.",
+      "text": "will be L plus m minus 1."
+    },
+    {
+      "cue_id": 601,
+      "start": "00:39:37.290",
+      "end": "00:39:41.010",
+      "speaker": "PROFESSOR",
+      "raw_text": "We've seen that in a variety of ways.",
+      "text": "We've seen that in a variety of ways."
+    },
+    {
+      "cue_id": 602,
+      "start": "00:39:41.010",
+      "end": "00:39:46.590",
+      "speaker": "PROFESSOR",
+      "raw_text": "And consequently, when we consider adding up the outputs",
+      "text": "And consequently, when we consider adding up the outputs"
+    },
+    {
+      "cue_id": 603,
+      "start": "00:39:46.590",
+      "end": "00:39:51.960",
+      "speaker": "PROFESSOR",
+      "raw_text": "from the convolution with each one of the subsections,",
+      "text": "from the convolution with each one of the subsections,"
+    },
+    {
+      "cue_id": 604,
+      "start": "00:39:51.960",
+      "end": "00:39:54.300",
+      "speaker": "PROFESSOR",
+      "raw_text": "if this is the point that corresponds",
+      "text": "if this is the point that corresponds"
+    },
+    {
+      "cue_id": 605,
+      "start": "00:39:54.300",
+      "end": "00:39:58.800",
+      "speaker": "PROFESSOR",
+      "raw_text": "to l, this is just exactly the right delay,",
+      "text": "to l, this is just exactly the right delay,"
+    },
+    {
+      "cue_id": 606,
+      "start": "00:39:58.800",
+      "end": "00:40:00.840",
+      "speaker": "PROFESSOR",
+      "raw_text": "we notice that there's a tail out",
+      "text": "we notice that there's a tail out"
+    },
+    {
+      "cue_id": 607,
+      "start": "00:40:00.840",
+      "end": "00:40:03.180",
+      "speaker": "PROFESSOR",
+      "raw_text": "of the convolution in this section",
+      "text": "of the convolution in this section"
+    },
+    {
+      "cue_id": 608,
+      "start": "00:40:03.180",
+      "end": "00:40:07.830",
+      "speaker": "PROFESSOR",
+      "raw_text": "that overlaps into the first m minus 1,",
+      "text": "that overlaps into the first m minus 1,"
+    },
+    {
+      "cue_id": 609,
+      "start": "00:40:07.830",
+      "end": "00:40:11.270",
+      "speaker": "PROFESSOR",
+      "raw_text": "or N points of it's m minus 1 points,",
+      "text": "or N points of it's m minus 1 points,"
+    },
+    {
+      "cue_id": 610,
+      "start": "00:40:11.270",
+      "end": "00:40:14.970",
+      "speaker": "PROFESSOR",
+      "raw_text": "actually, of this section.",
+      "text": "actually, of this section."
+    },
+    {
+      "cue_id": 611,
+      "start": "00:40:14.970",
+      "end": "00:40:17.790",
+      "speaker": "PROFESSOR",
+      "raw_text": "Likewise, there are m minus 1 points",
+      "text": "Likewise, there are m minus 1 points"
+    },
+    {
+      "cue_id": 612,
+      "start": "00:40:17.790",
+      "end": "00:40:21.960",
+      "speaker": "PROFESSOR",
+      "raw_text": "at the tail of this one that overlap into the first m points",
+      "text": "at the tail of this one that overlap into the first m points"
+    },
+    {
+      "cue_id": 613,
+      "start": "00:40:21.960",
+      "end": "00:40:23.100",
+      "speaker": "PROFESSOR",
+      "raw_text": "here.",
+      "text": "here."
+    },
+    {
+      "cue_id": 614,
+      "start": "00:40:23.100",
+      "end": "00:40:28.350",
+      "speaker": "PROFESSOR",
+      "raw_text": "So that when we add up the output sub sequences,",
+      "text": "So that when we add up the output sub sequences,"
+    },
+    {
+      "cue_id": 615,
+      "start": "00:40:28.350",
+      "end": "00:40:32.910",
+      "speaker": "PROFESSOR",
+      "raw_text": "what we have is an overlap between the tail",
+      "text": "what we have is an overlap between the tail"
+    },
+    {
+      "cue_id": 616,
+      "start": "00:40:32.910",
+      "end": "00:40:34.990",
+      "speaker": "PROFESSOR",
+      "raw_text": "of this section and the beginning of this one,",
+      "text": "of this section and the beginning of this one,"
+    },
+    {
+      "cue_id": 617,
+      "start": "00:40:34.990",
+      "end": "00:40:39.210",
+      "speaker": "PROFESSOR",
+      "raw_text": "since this starts at l and this runs longer than l.",
+      "text": "since this starts at l and this runs longer than l."
+    },
+    {
+      "cue_id": 618,
+      "start": "00:40:39.210",
+      "end": "00:40:42.240",
+      "speaker": "PROFESSOR",
+      "raw_text": "Similarly, an overlap from the tail of this",
+      "text": "Similarly, an overlap from the tail of this"
+    },
+    {
+      "cue_id": 619,
+      "start": "00:40:42.240",
+      "end": "00:40:44.070",
+      "speaker": "PROFESSOR",
+      "raw_text": "into the beginning of this one.",
+      "text": "into the beginning of this one."
+    },
+    {
+      "cue_id": 620,
+      "start": "00:40:44.070",
+      "end": "00:40:45.990",
+      "speaker": "PROFESSOR",
+      "raw_text": "And that continues on.",
+      "text": "And that continues on."
+    },
+    {
+      "cue_id": 621,
+      "start": "00:40:45.990",
+      "end": "00:40:49.170",
+      "speaker": "PROFESSOR",
+      "raw_text": "Because of that, this technique for suctioning and then",
+      "text": "Because of that, this technique for suctioning and then"
+    },
+    {
+      "cue_id": 622,
+      "start": "00:40:49.170",
+      "end": "00:40:51.510",
+      "speaker": "PROFESSOR",
+      "raw_text": "adding the results together is often",
+      "text": "adding the results together is often"
+    },
+    {
+      "cue_id": 623,
+      "start": "00:40:51.510",
+      "end": "00:40:55.200",
+      "speaker": "PROFESSOR",
+      "raw_text": "referred to as the overlap add method",
+      "text": "referred to as the overlap add method"
+    },
+    {
+      "cue_id": 624,
+      "start": "00:40:55.200",
+      "end": "00:40:59.850",
+      "speaker": "PROFESSOR",
+      "raw_text": "because we overlap the outputs and then add these together.",
+      "text": "because we overlap the outputs and then add these together."
+    },
+    {
+      "cue_id": 625,
+      "start": "00:40:59.850",
+      "end": "00:41:01.980",
+      "speaker": "PROFESSOR",
+      "raw_text": "These pieces will add.",
+      "text": "These pieces will add."
+    },
+    {
+      "cue_id": 626,
+      "start": "00:41:01.980",
+      "end": "00:41:07.330",
+      "speaker": "PROFESSOR",
+      "raw_text": "These blue pieces will add, et cetera, down the line.",
+      "text": "These blue pieces will add, et cetera, down the line."
+    },
+    {
+      "cue_id": 627,
+      "start": "00:41:07.330",
+      "end": "00:41:10.920",
+      "speaker": "PROFESSOR",
+      "raw_text": "There's also another method for sectioning",
+      "text": "There's also another method for sectioning"
+    },
+    {
+      "cue_id": 628,
+      "start": "00:41:10.920",
+      "end": "00:41:15.130",
+      "speaker": "PROFESSOR",
+      "raw_text": "using circular convolution and fitting the outputs together,",
+      "text": "using circular convolution and fitting the outputs together,"
+    },
+    {
+      "cue_id": 629,
+      "start": "00:41:15.130",
+      "end": "00:41:19.770",
+      "speaker": "PROFESSOR",
+      "raw_text": "which is a method that is referred to as the overlap",
+      "text": "which is a method that is referred to as the overlap"
+    },
+    {
+      "cue_id": 630,
+      "start": "00:41:19.770",
+      "end": "00:41:21.090",
+      "speaker": "PROFESSOR",
+      "raw_text": "save method.",
+      "text": "save method."
+    },
+    {
+      "cue_id": 631,
+      "start": "00:41:21.090",
+      "end": "00:41:26.910",
+      "speaker": "PROFESSOR",
+      "raw_text": "And that method is discussed in some detail in the text,",
+      "text": "And that method is discussed in some detail in the text,"
+    },
+    {
+      "cue_id": 632,
+      "start": "00:41:26.910",
+      "end": "00:41:29.490",
+      "speaker": "PROFESSOR",
+      "raw_text": "and corresponds basically, to implementing",
+      "text": "and corresponds basically, to implementing"
+    },
+    {
+      "cue_id": 633,
+      "start": "00:41:29.490",
+      "end": "00:41:32.190",
+      "speaker": "PROFESSOR",
+      "raw_text": "a circular convolution of the sections",
+      "text": "a circular convolution of the sections"
+    },
+    {
+      "cue_id": 634,
+      "start": "00:41:32.190",
+      "end": "00:41:35.464",
+      "speaker": "PROFESSOR",
+      "raw_text": "rather than a linear convolution as we did here.",
+      "text": "rather than a linear convolution as we did here."
+    },
+    {
+      "cue_id": 635,
+      "start": "00:41:35.464",
+      "end": "00:41:38.130",
+      "speaker": "PROFESSOR",
+      "raw_text": "The linear convolution, we could get from a circular convolution",
+      "text": "The linear convolution, we could get from a circular convolution"
+    },
+    {
+      "cue_id": 636,
+      "start": "00:41:38.130",
+      "end": "00:41:39.930",
+      "speaker": "PROFESSOR",
+      "raw_text": "by padding with zeros.",
+      "text": "by padding with zeros."
+    },
+    {
+      "cue_id": 637,
+      "start": "00:41:39.930",
+      "end": "00:41:43.500",
+      "speaker": "PROFESSOR",
+      "raw_text": "Alternatively, we can take the circular convolution",
+      "text": "Alternatively, we can take the circular convolution"
+    },
+    {
+      "cue_id": 638,
+      "start": "00:41:43.500",
+      "end": "00:41:46.050",
+      "speaker": "PROFESSOR",
+      "raw_text": "and discard the points that don't correspond",
+      "text": "and discard the points that don't correspond"
+    },
+    {
+      "cue_id": 639,
+      "start": "00:41:46.050",
+      "end": "00:41:48.120",
+      "speaker": "PROFESSOR",
+      "raw_text": "to a linear convolution.",
+      "text": "to a linear convolution."
+    },
+    {
+      "cue_id": 640,
+      "start": "00:41:48.120",
+      "end": "00:41:52.120",
+      "speaker": "PROFESSOR",
+      "raw_text": "Well, there are a variety of techniques of this type.",
+      "text": "Well, there are a variety of techniques of this type."
+    },
+    {
+      "cue_id": 641,
+      "start": "00:41:52.120",
+      "end": "00:41:56.940",
+      "speaker": "PROFESSOR",
+      "raw_text": "The important point though, is that circular convolution",
+      "text": "The important point though, is that circular convolution"
+    },
+    {
+      "cue_id": 642,
+      "start": "00:41:56.940",
+      "end": "00:42:02.010",
+      "speaker": "PROFESSOR",
+      "raw_text": "can, in fact, be used to implement linear convolution.",
+      "text": "can, in fact, be used to implement linear convolution."
+    },
+    {
+      "cue_id": 643,
+      "start": "00:42:02.010",
+      "end": "00:42:06.440",
+      "speaker": "PROFESSOR",
+      "raw_text": "It can be used to implement digital filters",
+      "text": "It can be used to implement digital filters"
+    },
+    {
+      "cue_id": 644,
+      "start": "00:42:06.440",
+      "end": "00:42:08.790",
+      "speaker": "PROFESSOR",
+      "raw_text": "or discrete time linear systems.",
+      "text": "or discrete time linear systems."
+    },
+    {
+      "cue_id": 645,
+      "start": "00:42:08.790",
+      "end": "00:42:11.400",
+      "speaker": "PROFESSOR",
+      "raw_text": "And in fact, although this--",
+      "text": "And in fact, although this--"
+    },
+    {
+      "cue_id": 646,
+      "start": "00:42:11.400",
+      "end": "00:42:14.010",
+      "speaker": "PROFESSOR",
+      "raw_text": "there's nothing that we've said that clearly makes this",
+      "text": "there's nothing that we've said that clearly makes this"
+    },
+    {
+      "cue_id": 647,
+      "start": "00:42:14.010",
+      "end": "00:42:17.670",
+      "speaker": "PROFESSOR",
+      "raw_text": "obvious, in fact, there are very efficient ways",
+      "text": "obvious, in fact, there are very efficient ways"
+    },
+    {
+      "cue_id": 648,
+      "start": "00:42:17.670",
+      "end": "00:42:21.520",
+      "speaker": "PROFESSOR",
+      "raw_text": "of computing the discrete Fourier transform,",
+      "text": "of computing the discrete Fourier transform,"
+    },
+    {
+      "cue_id": 649,
+      "start": "00:42:21.520",
+      "end": "00:42:24.060",
+      "speaker": "PROFESSOR",
+      "raw_text": "which in fact make this notion of computing",
+      "text": "which in fact make this notion of computing"
+    },
+    {
+      "cue_id": 650,
+      "start": "00:42:24.060",
+      "end": "00:42:28.950",
+      "speaker": "PROFESSOR",
+      "raw_text": "the transform, multiplying and inverse transforming,",
+      "text": "the transform, multiplying and inverse transforming,"
+    },
+    {
+      "cue_id": 651,
+      "start": "00:42:28.950",
+      "end": "00:42:34.260",
+      "speaker": "PROFESSOR",
+      "raw_text": "an efficient method for implementing a digital filter.",
+      "text": "an efficient method for implementing a digital filter."
+    },
+    {
+      "cue_id": 652,
+      "start": "00:42:34.260",
+      "end": "00:42:37.500",
+      "speaker": "PROFESSOR",
+      "raw_text": "All right, well this concludes our discussion",
+      "text": "All right, well this concludes our discussion"
+    },
+    {
+      "cue_id": 653,
+      "start": "00:42:37.500",
+      "end": "00:42:40.350",
+      "speaker": "PROFESSOR",
+      "raw_text": "of the discrete Fourier transform.",
+      "text": "of the discrete Fourier transform."
+    },
+    {
+      "cue_id": 654,
+      "start": "00:42:40.350",
+      "end": "00:42:42.660",
+      "speaker": "PROFESSOR",
+      "raw_text": "Toward the end of this set of lectures,",
+      "text": "Toward the end of this set of lectures,"
+    },
+    {
+      "cue_id": 655,
+      "start": "00:42:42.660",
+      "end": "00:42:45.540",
+      "speaker": "PROFESSOR",
+      "raw_text": "we'll return actually, to the discrete Fourier",
+      "text": "we'll return actually, to the discrete Fourier"
+    },
+    {
+      "cue_id": 656,
+      "start": "00:42:45.540",
+      "end": "00:42:49.330",
+      "speaker": "PROFESSOR",
+      "raw_text": "transform again, where at that time, what we'll",
+      "text": "transform again, where at that time, what we'll"
+    },
+    {
+      "cue_id": 657,
+      "start": "00:42:49.330",
+      "end": "00:42:51.870",
+      "speaker": "PROFESSOR",
+      "raw_text": "want to talk about is specifically",
+      "text": "want to talk about is specifically"
+    },
+    {
+      "cue_id": 658,
+      "start": "00:42:51.870",
+      "end": "00:42:55.740",
+      "speaker": "PROFESSOR",
+      "raw_text": "the computation of the discrete Fourier transform, which",
+      "text": "the computation of the discrete Fourier transform, which"
+    },
+    {
+      "cue_id": 659,
+      "start": "00:42:55.740",
+      "end": "00:42:58.740",
+      "speaker": "PROFESSOR",
+      "raw_text": "leads to notions such as the fast Fourier transform",
+      "text": "leads to notions such as the fast Fourier transform"
+    },
+    {
+      "cue_id": 660,
+      "start": "00:42:58.740",
+      "end": "00:43:00.060",
+      "speaker": "PROFESSOR",
+      "raw_text": "algorithm.",
+      "text": "algorithm."
+    },
+    {
+      "cue_id": 661,
+      "start": "00:43:00.060",
+      "end": "00:43:02.280",
+      "speaker": "PROFESSOR",
+      "raw_text": "It's that computational efficiency",
+      "text": "It's that computational efficiency"
+    },
+    {
+      "cue_id": 662,
+      "start": "00:43:02.280",
+      "end": "00:43:04.290",
+      "speaker": "PROFESSOR",
+      "raw_text": "that makes some of these ideas that we've",
+      "text": "that makes some of these ideas that we've"
+    },
+    {
+      "cue_id": 663,
+      "start": "00:43:04.290",
+      "end": "00:43:07.740",
+      "speaker": "PROFESSOR",
+      "raw_text": "talked about in the last few lectures so important",
+      "text": "talked about in the last few lectures so important"
+    },
+    {
+      "cue_id": 664,
+      "start": "00:43:07.740",
+      "end": "00:43:10.290",
+      "speaker": "PROFESSOR",
+      "raw_text": "in terms of implementing digital filters.",
+      "text": "in terms of implementing digital filters."
+    },
+    {
+      "cue_id": 665,
+      "start": "00:43:10.290",
+      "end": "00:43:12.930",
+      "speaker": "PROFESSOR",
+      "raw_text": "Thank you.",
+      "text": "Thank you."
+    },
+    {
+      "cue_id": 666,
+      "start": "00:43:12.930",
+      "end": "00:43:15.080",
+      "speaker": "PROFESSOR",
+      "raw_text": "[MUSIC PLAYING]",
+      "text": "[MUSIC PLAYING]"
+    }
+  ]
+}

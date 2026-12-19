@@ -1,0 +1,235 @@
+{
+  "lectures": {
+    "B1": {
+      "id": "B1",
+      "slug": "B1_6.034_L05",
+      "course": "MIT 6.034 Fall 2010",
+      "title": "Lecture 5: Search: Optimal, Branch and Bound, A*",
+      "license": "CC BY-NC-SA 4.0",
+      "source_assets": {
+        "mp4": {
+          "path": "D:\\LexiTrace\\StageB\\B1_6.034_L05\\source\\MIT6_034F10_lec05_300k.mp4",
+          "url": "https://archive.org/download/MIT6.034F10/MIT6_034F10_lec05_300k.mp4",
+          "size_bytes": 175570075,
+          "expected_bytes": 175570075,
+          "sha256": "9f206948c09c0dee5c8a1b30899c0b377cac5e9cd2823c3f17d41448b4869bdc"
+        },
+        "vtt": {
+          "path": "D:\\LexiTrace\\StageB\\B1_6.034_L05\\source\\c7730e2ca4d75a189880041c6cc4a682_gGQ-vAmdAOI.vtt",
+          "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/c7730e2ca4d75a189880041c6cc4a682_gGQ-vAmdAOI.vtt",
+          "size_bytes": 60283,
+          "expected_bytes": 60283,
+          "sha256": "b8d470d88f88ab8e48bbed44474319a07bd28a284cfedf928e85b661e31b7659"
+        },
+        "pdf": {
+          "path": "D:\\LexiTrace\\StageB\\B1_6.034_L05\\source\\3c419a58126d8c55a9417664b1437dc2_gGQ-vAmdAOI.pdf",
+          "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/3c419a58126d8c55a9417664b1437dc2_gGQ-vAmdAOI.pdf",
+          "size_bytes": 71479,
+          "expected_bytes": 71479,
+          "sha256": "e6fa578e1abe71d74a9340c58615a9937f885d985f19b00d6b73aae4188c8132"
+        }
+      },
+      "audio": {
+        "wav_path": "D:\\LexiTrace\\StageB\\B1_6.034_L05\\working\\audio.wav",
+        "wav_size_bytes": 93336052,
+        "wav_sha256": "a6ab6d53fd6ba2de7211f083cfc8881b98194c1f1704170a53433d921b971efa",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 46667776,
+        "wav_duration_sec": 2916.736,
+        "wav_duration_min": 48.61,
+        "mp4_duration_sec": 2916.718,
+        "full_decode_exit_code": 0
+      },
+      "vtt_reference": {
+        "course": "MIT 6.034 Fall 2010",
+        "lecture": "Lecture 5: Search: Optimal, Branch and Bound, A*",
+        "source_vtt": "D:\\LexiTrace\\StageB\\B1_6.034_L05\\source\\c7730e2ca4d75a189880041c6cc4a682_gGQ-vAmdAOI.vtt",
+        "provenance": "MIT OCW accessibility captioning; NOT domain-expert gold; requires audio verification",
+        "cue_count": 845,
+        "speakers_seen": [
+          "AUDIENCE",
+          "PROFESSOR"
+        ],
+        "word_count_raw": 6592,
+        "word_count_no_speaker_labels": 6565,
+        "vtt_reference_json": "D:\\LexiTrace\\StageB\\B1_6.034_L05\\working\\vtt_reference_segments.json",
+        "vtt_reference_clean_txt": "D:\\LexiTrace\\StageB\\B1_6.034_L05\\working\\vtt_reference_clean.txt"
+      }
+    },
+    "B2": {
+      "id": "B2",
+      "slug": "B2_18.065_L06",
+      "course": "MIT 18.065 Spring 2018",
+      "title": "Lecture 6: Singular Value Decomposition (SVD)",
+      "license": "CC BY-NC-SA 4.0",
+      "source_assets": {
+        "mp4": {
+          "path": "D:\\LexiTrace\\StageB\\B2_18.065_L06\\source\\MIT18_065S18_Lecture06_300k.mp4",
+          "url": "https://archive.org/download/MIT18.065S18/MIT18_065S18_Lecture06_300k.mp4",
+          "size_bytes": 124948233,
+          "expected_bytes": 124948233,
+          "sha256": "48c8d9eb549d2eb71b502fd665b0ce4763641f68f505628dc015fa1e09ed4991"
+        },
+        "vtt": {
+          "path": "D:\\LexiTrace\\StageB\\B2_18.065_L06\\source\\cbdda6e124ef5ddcb284b3eaa7329669_rYz83XPxiZo.vtt",
+          "url": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cbdda6e124ef5ddcb284b3eaa7329669_rYz83XPxiZo.vtt",
+          "size_bytes": 56419,
+          "expected_bytes": 56419,
+          "sha256": "8b3a44898157c52d1175e1ddd41fd4c812e236f28a64f03a9ef12b23b3b4be75"
+        },
+        "pdf": {
+          "path": "D:\\LexiTrace\\StageB\\B2_18.065_L06\\source\\e6d220ed61ce3b1ebe002c67e04b63dd_rYz83XPxiZo.pdf",
+          "url": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/e6d220ed61ce3b1ebe002c67e04b63dd_rYz83XPxiZo.pdf",
+          "size_bytes": 55971,
+          "expected_bytes": 55971,
+          "sha256": "cd0cf5cceeda83e0a9cd390fc06519c32a86b71e4c230108b882585056207a3d"
+        }
+      },
+      "audio": {
+        "wav_path": "D:\\LexiTrace\\StageB\\B2_18.065_L06\\working\\audio.wav",
+        "wav_size_bytes": 102817028,
+        "wav_sha256": "5570a9414c31012ddeb08cc204f1150b7d59a117f60abc3ce36e30f4b10e5cb1",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 51408192,
+        "wav_duration_sec": 3213.012,
+        "wav_duration_min": 53.55,
+        "mp4_duration_sec": 3213.012,
+        "full_decode_exit_code": 0
+      },
+      "vtt_reference": {
+        "course": "MIT 18.065 Spring 2018",
+        "lecture": "Lecture 6: Singular Value Decomposition (SVD)",
+        "source_vtt": "D:\\LexiTrace\\StageB\\B2_18.065_L06\\source\\cbdda6e124ef5ddcb284b3eaa7329669_rYz83XPxiZo.vtt",
+        "provenance": "MIT OCW accessibility captioning; NOT domain-expert gold; requires audio verification",
+        "cue_count": 834,
+        "speakers_seen": [
+          "ANNOUNCER",
+          "AUDIENCE",
+          "PROFESSOR"
+        ],
+        "word_count_raw": 5964,
+        "word_count_no_speaker_labels": 5948,
+        "vtt_reference_json": "D:\\LexiTrace\\StageB\\B2_18.065_L06\\working\\vtt_reference_segments.json",
+        "vtt_reference_clean_txt": "D:\\LexiTrace\\StageB\\B2_18.065_L06\\working\\vtt_reference_clean.txt"
+      }
+    },
+    "B3": {
+      "id": "B3",
+      "slug": "B3_RES.6-008_L10",
+      "course": "MIT RES.6-008 Spring 2011",
+      "title": "Lecture 10: Circular Convolution",
+      "license": "CC BY-NC-SA 4.0",
+      "source_assets": {
+        "mp4": {
+          "path": "D:\\LexiTrace\\StageB\\B3_RES.6-008_L10\\source\\MITRES6_008_lec10_300k.mp4",
+          "url": "https://archive.org/download/MITRES.6-008/MITRES6_008_lec10_300k.mp4",
+          "size_bytes": 99862599,
+          "expected_bytes": 99862599,
+          "sha256": "373ca92846d80fde359674cd4bbda2e73515500ffdc73b60fe82c7c9fca904f9"
+        },
+        "vtt": {
+          "path": "D:\\LexiTrace\\StageB\\B3_RES.6-008_L10\\source\\87415cf3a4365a219a1156ad4870b3c8_KbfL3lVgag.vtt",
+          "url": "https://ocw.mit.edu/courses/res-6-008-digital-signal-processing-spring-2011/87415cf3a4365a219a1156ad4870b3c8_KbfL3lVgag.vtt",
+          "size_bytes": 50402,
+          "expected_bytes": 50402,
+          "sha256": "62b178484ed7ae4f9019911791b59c27310770690d1da5034fd648a030f60f70"
+        },
+        "pdf": {
+          "path": "D:\\LexiTrace\\StageB\\B3_RES.6-008_L10\\source\\74da8b6376d86b814939ec8ac479ab45_KbfL3lVgag.pdf",
+          "url": "https://ocw.mit.edu/courses/res-6-008-digital-signal-processing-spring-2011/74da8b6376d86b814939ec8ac479ab45_KbfL3lVgag.pdf",
+          "size_bytes": 48566,
+          "expected_bytes": 48566,
+          "sha256": "2d9b2ce5a40ed5348c89e11d3fff4b85779224bb74fed529550226ac4746e4c3"
+        }
+      },
+      "audio": {
+        "wav_path": "D:\\LexiTrace\\StageB\\B3_RES.6-008_L10\\working\\audio.wav",
+        "wav_size_bytes": 83146682,
+        "wav_sha256": "a2e789e781403f25542c806e8695fd4cc3ced4c3e7e864e59783b337face8a72",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 41573035,
+        "wav_duration_sec": 2598.315,
+        "wav_duration_min": 43.31,
+        "mp4_duration_sec": 2598.315,
+        "full_decode_exit_code": 0
+      },
+      "vtt_reference": {
+        "course": "MIT RES.6-008 Spring 2011",
+        "lecture": "Lecture 10: Circular Convolution",
+        "source_vtt": "D:\\LexiTrace\\StageB\\B3_RES.6-008_L10\\source\\87415cf3a4365a219a1156ad4870b3c8_KbfL3lVgag.vtt",
+        "provenance": "MIT OCW accessibility captioning; NOT domain-expert gold; requires audio verification",
+        "cue_count": 666,
+        "speakers_seen": [
+          "PROFESSOR"
+        ],
+        "word_count_raw": 5458,
+        "word_count_no_speaker_labels": 5457,
+        "vtt_reference_json": "D:\\LexiTrace\\StageB\\B3_RES.6-008_L10\\working\\vtt_reference_segments.json",
+        "vtt_reference_clean_txt": "D:\\LexiTrace\\StageB\\B3_RES.6-008_L10\\working\\vtt_reference_clean.txt"
+      }
+    },
+    "B4": {
+      "id": "B4",
+      "slug": "B4_8.04_L01",
+      "course": "MIT 8.04 Spring 2016",
+      "title": "Lecture 1 (Part 1): Quantum mechanics as a framework. Defining linearity",
+      "license": "CC BY-NC-SA 4.0",
+      "source_assets": {
+        "mp4": {
+          "path": "D:\\LexiTrace\\StageB\\B4_8.04_L01\\source\\MIT8_04S16_lec01_s1_300k.mp4",
+          "url": "https://archive.org/download/MIT8.04S16/MIT8_04S16_lec01_s1_300k.mp4",
+          "size_bytes": 41937317,
+          "expected_bytes": 41937317,
+          "sha256": "b02123dec20c24794afb98856cb20f535e48e86830c8cd332c1d1aded155b980"
+        },
+        "vtt": {
+          "path": "D:\\LexiTrace\\StageB\\B4_8.04_L01\\source\\51a8bd6f3ed655fc8dbd16661910d21c_jANZxzetPaQ.vtt",
+          "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/51a8bd6f3ed655fc8dbd16661910d21c_jANZxzetPaQ.vtt",
+          "size_bytes": 16763,
+          "expected_bytes": 16763,
+          "sha256": "b2923118a2842e5f9242293d1ad327048b9e3fc768466820fd7fe0fae4d352c9"
+        },
+        "pdf": {
+          "path": "D:\\LexiTrace\\StageB\\B4_8.04_L01\\source\\05d9ae93346e82ce080953f6de2147d5_jANZxzetPaQ.pdf",
+          "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/05d9ae93346e82ce080953f6de2147d5_jANZxzetPaQ.pdf",
+          "size_bytes": 23754,
+          "expected_bytes": 23754,
+          "sha256": "a96de41dd28d61875bb7c0ecad9939038cb5e400d7fe84f57c2b034450b1005d"
+        }
+      },
+      "audio": {
+        "wav_path": "D:\\LexiTrace\\StageB\\B4_8.04_L01\\working\\audio.wav",
+        "wav_size_bytes": 34203584,
+        "wav_sha256": "cb856943d71dff7ce5a56eaca941838efe4c7ed25e4c66648d212156b9b28091",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 17101483,
+        "wav_duration_sec": 1068.843,
+        "wav_duration_min": 17.81,
+        "mp4_duration_sec": 1069.01,
+        "full_decode_exit_code": 0
+      },
+      "vtt_reference": {
+        "course": "MIT 8.04 Spring 2016",
+        "lecture": "Lecture 1 (Part 1): Quantum mechanics as a framework. Defining linearity",
+        "source_vtt": "D:\\LexiTrace\\StageB\\B4_8.04_L01\\source\\51a8bd6f3ed655fc8dbd16661910d21c_jANZxzetPaQ.vtt",
+        "provenance": "MIT OCW accessibility captioning; NOT domain-expert gold; requires audio verification",
+        "cue_count": 233,
+        "speakers_seen": [
+          "PROFESSOR"
+        ],
+        "word_count_raw": 1727,
+        "word_count_no_speaker_labels": 1726,
+        "vtt_reference_json": "D:\\LexiTrace\\StageB\\B4_8.04_L01\\working\\vtt_reference_segments.json",
+        "vtt_reference_clean_txt": "D:\\LexiTrace\\StageB\\B4_8.04_L01\\working\\vtt_reference_clean.txt"
+      }
+    }
+  }
+}

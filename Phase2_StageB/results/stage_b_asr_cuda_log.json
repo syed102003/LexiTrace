@@ -1,0 +1,55 @@
+{
+  "asr_config": {
+    "model": "large-v3",
+    "device": "cuda",
+    "compute_type": "float16",
+    "language": "en",
+    "beam_size": 5,
+    "vad_filter": true,
+    "word_timestamps": true,
+    "condition": "asr_cuda_t4",
+    "note": "Matches Phase 1 Faster-Whisper large-v3 parameters on Colab T4 CUDA FP16 to replace ~6.9h local CPU ASR."
+  },
+  "lectures": {
+    "B1": {
+      "status": "COMPLETED",
+      "asr_load_sec": 7.567,
+      "asr_runtime_sec": 419.07,
+      "segments": 835,
+      "words": 6631,
+      "chunks": 37,
+      "inputs_sha256": "101d59fb58348077e5ffb539a41e05f6eedc25ecf09785dddc92a390d9c70677",
+      "asr_path": "/content/drive/MyDrive/LexiTrace_StageB/results/B1_6.034_L05/asr_cuda_t4/asr.json"
+    },
+    "B2": {
+      "status": "COMPLETED",
+      "asr_load_sec": 7.567,
+      "asr_runtime_sec": 292.26,
+      "segments": 899,
+      "words": 6081,
+      "chunks": 34,
+      "inputs_sha256": "ade1f76319e8592b6ffdd35db230a89c84e23b2d05c5bafa7ed6cc0bbfeabfef",
+      "asr_path": "/content/drive/MyDrive/LexiTrace_StageB/results/B2_18.065_L06/asr_cuda_t4/asr.json"
+    },
+    "B3": {
+      "status": "COMPLETED",
+      "asr_load_sec": 7.567,
+      "asr_runtime_sec": 291.19,
+      "segments": 798,
+      "words": 5535,
+      "chunks": 31,
+      "inputs_sha256": "b713d92a44691afe1df2100bbd90dd98896789780c6e75ead3e73f02daf00a64",
+      "asr_path": "/content/drive/MyDrive/LexiTrace_StageB/results/B3_RES.6-008_L10/asr_cuda_t4/asr.json"
+    },
+    "B4": {
+      "status": "COMPLETED",
+      "asr_load_sec": 7.567,
+      "asr_runtime_sec": 93.05,
+      "segments": 253,
+      "words": 1766,
+      "chunks": 10,
+      "inputs_sha256": "9895f133341e19797abc633a08c74f5647e01f09dce1b136eeeb512f1ddc678d",
+      "asr_path": "/content/drive/MyDrive/LexiTrace_StageB/results/B4_8.04_L01/asr_cuda_t4/asr.json"
+    }
+  }
+}

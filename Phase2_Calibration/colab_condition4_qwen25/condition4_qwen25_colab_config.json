@@ -1,0 +1,30 @@
+{
+  "experiment_id": "stage_a_6.0002_l04_cond4_qwen25_1_5b_instruct_colab_t4_fp16",
+  "lecture_id": "6.0002_L04",
+  "condition": "cond4_qwen25_1_5b_instruct",
+  "reference_condition": "asr_natural",
+  "execution_mode": "SMOKE_TEST",
+  "allowed_execution_modes": [
+    "SMOKE_TEST",
+    "FULL_RUN"
+  ],
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "target_hardware": "Tesla T4 (CUDA)",
+  "dtype": "float16",
+  "chunk_words": 180,
+  "expected_chunks": 35,
+  "expected_inputs_sha256": "7e625b32fe34e67b5b5cd93682510d1c91f39a2537bd5cb6adfd924a44198044",
+  "prompt_mode": "qwen_chat_template_system_user",
+  "prompt_hash": "bf05deba60",
+  "system_prompt": "You write concise, factually faithful English lecture study notes from noisy automatic speech recognition (ASR) transcript segments. Preserve exact technical terms, definitions, formulas, numbers, code identifiers, examples, and causal or contrasting relationships (such as X vs. Y, if/then, or negations). Do NOT invent facts, add external background knowledge, or extrapolate beyond the segment. Omit greetings, website banners, and spoken disfluencies. Write only the notes as clear statements or short bullet points without introductory or closing chatter.",
+  "user_prompt_template": "Summarize only the substantive technical content from this lecture transcript segment (if the segment contains only course logistics or noise, state that briefly in one factual sentence). Keep all stated numbers, probabilities, equations, named concepts, and distinctions faithful to the transcript:\n\n{source_text}",
+  "max_input_tokens": 2048,
+  "silent_truncation_allowed": false,
+  "decoding": {
+    "do_sample": false,
+    "min_new_tokens": null,
+    "max_new_tokens": 256,
+    "repetition_penalty": 1.0
+  },
+  "translation_enabled": false
+}
