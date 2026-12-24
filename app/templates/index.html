@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexiTrace — Research-Informed Lecture Intake &amp; Multilingual Notes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-mark">LT</div>
+      <div>
+        <h1>LexiTrace</h1>
+        <p class="subtitle">Traceable ASR Transcripts &rarr; English Notes &rarr; Hindi &amp; Urdu Workspace</p>
+      </div>
+    </div>
+    <div class="system-badge" id="systemBanner">
+      Checking runtime status...
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Lecture Intake</h2>
+        <div class="intake-tabs" role="tablist">
+          <button type="button" class="intake-tab active" data-intake="upload">Upload File</button>
+          <button type="button" class="intake-tab" data-intake="url">Paste Lecture Link</button>
+        </div>
+
+        <form id="uploadForm" class="stack">
+          <label class="field">
+            <span>Lecture Title</span>
+            <input type="text" name="title" id="uploadTitle" placeholder="e.g., Lecture 3: Dynamic Programming" />
+          </label>
+          <label class="field">
+            <span>Course / Tag</span>
+            <input type="text" name="course_tag" id="uploadCourse" value="General" placeholder="e.g., CS-201" />
+          </label>
+          <label class="field">
+            <span>Audio or Video File (.wav, .mp3, .m4a, .mp4, .mkv, .webm)</span>
+            <input type="file" name="file" id="uploadFile" required accept=".wav,.mp3,.m4a,.ogg,.flac,.aac,.mp4,.mkv,.webm,.mov" />
+          </label>
+          <button type="submit" class="btn btn-primary" id="uploadBtn">Upload &amp; Queue 10-Stage Job</button>
+        </form>
+
+        <form id="urlForm" class="stack" hidden>
+          <label class="field">
+            <span>Lecture URL (YouTube, Google Drive, Direct Media, Open University)</span>
+            <input type="url" name="url" id="urlInput" required placeholder="https://archive.org/download/.../lec.mp4" />
+          </label>
+          <label class="field">
+            <span>Lecture Title (Optional)</span>
+            <input type="text" id="urlTitle" placeholder="Auto-detected from URL if empty" />
+          </label>
+          <label class="field">
+            <span>Course / Tag</span>
+            <input type="text" id="urlCourse" value="General" />
+          </label>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-outline" id="inspectUrlBtn">Check Link Adapter</button>
+            <button type="submit" class="btn btn-primary" id="submitUrlBtn">Retrieve &amp; Queue</button>
+          </div>
+          <div id="urlInspectResult" class="disclaimer" hidden></div>
+          <p class="hint">Permitted public URLs only. Private, expired, DRM-protected, or login-gated sources are rejected cleanly without bypassing protections.</p>
+        </form>
+
+        <div class="divider"></div>
+        <button type="button" class="btn btn-secondary btn-full" id="loadSampleBtn">
+          Load Sample Test Lecture (Synthetic Demo)
+        </button>
+        <p class="hint">Loads synthetic test data (not the 30 MIT research lectures) so you can test editing, provenance, RTL Urdu, retranslation, and export.</p>
+      </section>
+
+      <section class="panel" id="jobPanel" hidden>
+        <h2>10-Stage Job Progress</h2>
+        <div class="job-status-line">
+          <span class="pill pill-info" id="jobStatusPill">queued</span>
+          <span id="jobProgressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="jobProgressBar" style="width: 0%"></div>
+        </div>
+        <p class="hint" id="jobStageMsg">Waiting...</p>
+        <p class="disclaimer" id="jobErrorBox" hidden></p>
+      </section>
+
+      <section class="panel" id="workerConfigPanel">
+        <h2>Colab T4 Worker (Milestone 3)</h2>
+        <form id="workerConfigForm" class="stack">
+          <label class="field">
+            <span>Processing Backend</span>
+            <select id="workerBackendMode">
+              <option value="sample_stub">sample_stub (Offline UI/Pipeline Demo)</option>
+              <option value="colab_remote">colab_remote (Real Colab T4 Worker)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Colab Worker Tunnel URL</span>
+            <input type="url" id="workerUrlInput" placeholder="https://xxxx.ngrok-free.app" />
+          </label>
+          <label class="field">
+            <span>Bearer Auth Token (Session memory only)</span>
+            <input type="password" id="workerTokenInput" autocomplete="off" placeholder="Paste Colab Secret token" />
+          </label>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-outline" id="testWorkerBtn">Check Worker Health</button>
+            <button type="submit" class="btn btn-primary" id="saveWorkerBtn">Save Worker Config</button>
+          </div>
+          <div id="workerHealthBox" class="disclaimer" hidden></div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Lectures</h2>
+          <button type="button" class="btn-link" id="refreshLecturesBtn">Refresh</button>
+        </div>
+        <ul class="lecture-list" id="lectureList">
+          <li class="empty-state">No lectures yet. Upload audio/video, paste a permitted link, or load the Sample Test Lecture.</li>
+        </ul>
+      </section>
+    </aside>
+
+    <section class="workspace">
+      <div id="emptyWorkspace" class="panel empty-workspace">
+        <h2>Select, Upload, or Link a Lecture</h2>
+        <p>Submit a local recording or permitted lecture URL on the left, or click <strong>Load Sample Test Lecture</strong> to explore timestamped transcripts, research-informed error provenance, heuristic vs. confirmed warnings, RTL Urdu rendering, individual note retranslation, and Markdown/JSON/TXT exports.</p>
+      </div>
+
+      <div id="lectureWorkspace" hidden>
+        <div class="panel lecture-header">
+          <div>
+            <div class="meta-row">
+              <span class="pill pill-neutral" id="wsCourse">Course</span>
+              <span class="pill pill-info" id="wsPlatformBadge">local_upload</span>
+              <span class="pill pill-warning" id="wsSampleBadge" hidden>SYNTHETIC SAMPLE DATA</span>
+              <span class="pill pill-info" id="wsBackendBadge">sample_stub</span>
+              <span class="muted" id="wsFileMeta"></span>
+            </div>
+            <h2 id="wsTitle">Lecture Title</h2>
+            <p class="hint" id="wsSourceUrl" hidden></p>
+            <p class="disclaimer" id="wsDisclaimer"></p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-danger-outline" id="deleteLectureBtn">Delete Lecture</button>
+          </div>
+        </div>
+
+        <nav class="tabs" role="tablist">
+          <button type="button" class="tab active" data-tab="notes">Editable Notes (<span id="tabNotesCount">0</span>)</button>
+          <button type="button" class="tab" data-tab="transcript">Timestamped Transcript (<span id="tabSegsCount">0</span>)</button>
+          <button type="button" class="tab" data-tab="architecture">10-Stage Architecture &amp; Adapters</button>
+        </nav>
+
+        <div id="tabNotes" class="tab-panel active">
+          <div class="panel toolbar">
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-small" id="selectAllBtn">Select All</button>
+              <button type="button" class="btn btn-small" id="deselectAllBtn">Deselect All</button>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="showDeletedToggle" />
+                <span>Show deleted notes</span>
+              </label>
+            </div>
+            <div class="toolbar-group">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="exportSelectedOnly" checked />
+                <span>Selected only</span>
+              </label>
+              <button type="button" class="btn btn-small btn-outline" data-export="md">Export .md</button>
+              <button type="button" class="btn btn-small btn-outline" data-export="json">Export .json</button>
+              <button type="button" class="btn btn-small btn-outline" data-export="txt">Export .txt</button>
+            </div>
+          </div>
+          <div id="notesContainer" class="stack"></div>
+        </div>
+
+        <div id="tabTranscript" class="tab-panel" hidden>
+          <div class="panel" id="speechCoverageBanner">
+            <p class="hint">Research safeguard: ASR transcripts may invert contrastive statements (C20), hallucinate repeated sentences (C16), drop numeric factors (C30/C26), or miss unmic'd student speech (C27–C29). Edit the corrected text inline while keeping raw ASR preserved.</p>
+          </div>
+          <div id="segmentsContainer" class="stack"></div>
+        </div>
+
+        <div id="tabArchitecture" class="tab-panel" hidden>
+          <div class="panel stack" id="architecturePanel"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
