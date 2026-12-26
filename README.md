@@ -1,200 +1,195 @@
 # LexiTrace
-### Tracking Technical Concepts Through ASR, Summarisation and Translation in Cross-Lingual Lectures
 
-LexiTrace is a research-oriented project that investigates how technical concepts are preserved, altered, omitted, or mistranslated as educational lecture content passes through multiple language-processing stages.
+**Version:** `v0.0.1` — Version Zero
 
-The project focuses on the interaction between Automatic Speech Recognition (ASR), text summarisation, and machine translation, particularly in technical and educational contexts.
+An AI-powered lecture-to-study-notes application that processes lectures and helps students create editable, structured study materials with diagrams and PDF export.
 
-The broader goal is to understand how errors introduced at one stage affect the representation and understanding of technical concepts in subsequent stages, and to use these findings to develop a research-informed interactive lecture companion.
-
----
-
-## 1. Motivation
-
-Recorded lectures are an important source of educational content. However, transforming spoken lectures into concise notes in another language involves several potentially error-prone stages.
-
-For example:
-
-- ASR may incorrectly recognise technical terminology.
-- Summarisation may omit or alter important technical concepts.
-- Machine translation may mistranslate domain-specific expressions.
-- Errors introduced in earlier stages may propagate through subsequent stages.
-
-A transcript can have a relatively low overall word error rate while still containing errors that significantly affect the meaning of an important technical concept.
-
-LexiTrace investigates this problem by examining concept-level changes throughout the processing pipeline rather than evaluating each component only in isolation.
+> **Early Release Notice (`v0.0.1`):** LexiTrace Version Zero is an early working release grounded in cross-lingual research experiments. Generated study notes still require quality improvements and human review. The AI pipeline does **not** yet reliably remove irrelevant lecture material (such as greetings, administrative announcements, or filler speech) or produce perfect, publication-ready notes without editing.
 
 ---
 
-## 2. Research Objectives
+## 1. Project Overview
 
-The primary objectives are:
-
-1. Investigate the preservation of technical concepts across ASR, summarisation, and translation.
-2. Study how different types of ASR errors affect downstream summaries and translations.
-3. Examine whether summarisation preserves, removes, or recovers technical information.
-4. Analyse how technical terminology changes during cross-lingual translation.
-5. Identify concepts that are particularly vulnerable to information loss or semantic distortion.
-6. Use research findings to inform the development of an interactive lecture companion.
+LexiTrace combines empirical cross-lingual pipeline research with a practical study-notes workspace. Its research tracks examine how technical definitions, equations, and numerical parameters degrade, distort, or disappear across **Automatic Speech Recognition (ASR)**, **summarisation**, and **machine translation**. Those findings inform the application design, where users upload recorded lectures, inspect structured study notes alongside timestamp-linked audio/transcripts, refine text and diagrams interactively, and export formatted study packets.
 
 ---
 
-## 3. System Architecture
+## 2. Current Capabilities (`v0.0.1`)
 
-The initial experimental pipeline follows three sequential stages:
-
-```text
-             Lecture Audio
-                   |
-                   v
-       Automatic Speech Recognition
-             Faster-Whisper
-                   |
-                   v
-          English Transcript
-                   |
-                   v
-             Summarisation
-              FLAN-T5
-                   |
-                   v
-            English Notes
-                   |
-                   v
-           Machine Translation
-                 NLLB
-                   |
-                   v
-            Urdu Translation
-```
-
-Each stage produces structured outputs that can be inspected and used in subsequent experiments.
-
-The initial implementation uses English lecture audio, generates English summaries, and translates the summaries into Urdu.
+- **Two-Step Lecture Intake:** Upload local audio/video files (`MP4`, `MP3`, `WAV`, `M4A`, `WebM`) or submit permitted public media URLs (`yt-dlp` / direct HTTP retrieval with explicit rejection of private, gated, or DRM links). Before processing starts, choose the **target number of notes** (`5`, `10`, `15`, `20`, or Custom `1–50`), primary output language, structure template, and diagram auto-suggestion.
+- **Note-by-Note Rich Workspace:**
+  - Left note navigation rail with reordering (`Up`/`Down`), adding custom notes, duplicating, splitting, soft-deleting, and restoring.
+  - Interactive `contenteditable` editor supporting headings, bulleted/numbered lists, inline highlights, dynamic tables (`+ Row` / `+ Col`), formula blocks, callout boxes (`Quick Tip`, `Important`, `Warning`, `Solved Answer`, etc.), and automatic in-session saving.
+- **Integrated SVG Diagram Studio:** Create, edit, align, and rotate flowcharts, concept maps, trees, neural network schematics, and callouts attached directly to individual notes (`attached_note_id`), or Accept/Edit/Reject AI-suggested diagrams.
+- **Live Document Preview & Single-Language Export:** Real-time preview pane switching between active-note preview and full-document preview, plus export to **PDF** (via headless Chromium/Edge), **Markdown**, **TXT**, and **JSON** with recorded export history.
+- **Multilingual Notes & Stale-State Tracking:** Generates notes in one chosen primary language by default and allows optional per-note or whole-document translation without overwriting user-edited translations (`user_edited` protection and `stale` flags when source English changes).
+- **Audio-Linked Transcript Drawer:** Timestamped ASR segments linked to lecture playback; editing transcript segments flags affected notes as `needs_review` without overwriting manual note edits.
+- **Flexible Inference Routing:** Supports local CUDA GPU, local CPU (where RAM permits), authenticated remote Google Colab T4 HTTP worker (`app/colab_worker/`), and offline deterministic `sample_stub` mode for UI testing.
 
 ---
 
-## 4. Research Methodology
+## 3. Technology Stack
 
-The project is organised into four phases.
-
-| Phase | Description | Status |
-|---|---|---|
-| Phase 1 | Baseline Pipeline Development | Completed |
-| Phase 2 | Controlled Experiments and Concept Tracking | Planned |
-| Phase 3 | Research-Informed Application Development | Planned |
-| Phase 4 | Evaluation and Research Documentation | Planned |
-
-### Phase 1 — Baseline Pipeline
-
-Develop a working ASR → summarisation → translation pipeline.
-
-The initial implementation establishes the experimental foundation and produces structured outputs for subsequent analysis.
-
-### Phase 2 — Core Research
-
-Investigate how technical concepts change across the processing pipeline.
-
-Planned research activities include:
-
-- Controlled ASR error injection.
-- Comparison of technical and non-technical recognition errors.
-- Concept preservation and omission analysis.
-- Error propagation across summarisation and translation.
-- Investigation of semantic distortion and potential information recovery.
-
-### Phase 3 — Application Development
-
-Develop an interactive lecture companion informed by the findings of the research.
-
-Potential capabilities include:
-
-- Lecture transcription and multilingual notes.
-- Timestamp-linked lecture navigation.
-- Editable notes.
-- Translation and concept clarification.
-- Identification of potentially unreliable technical concepts.
-
-Application features will be guided by the research findings rather than developed independently of them.
-
-### Phase 4 — Evaluation and Documentation
-
-Conduct systematic evaluation and document the two complementary contributions:
-
-1. The research contribution: analysis of technical-concept changes across language-processing stages.
-2. The software contribution: development and evaluation of the interactive lecture companion.
-
----
-
-## 5. Technologies and Models
-
-| Component | Technology / Model |
+| Layer | Technologies |
 |---|---|
-| Programming Language | Python |
-| Speech Recognition | Faster-Whisper — `large-v3` (`int8` CPU baseline; `float16` CUDA T4 in Stage B) |
-| Summarisation (Baseline & Stage A/B Candidates) | `google/flan-t5-base` (C1), `google/flan-t5-large` (C2), `facebook/bart-large-cnn` (C3), `Qwen/Qwen2.5-1.5B-Instruct` (C4) |
-| Machine Translation | `facebook/nllb-200-distilled-600M` |
-| Deep Learning Framework | PyTorch |
-| Model Framework | Hugging Face Transformers |
-| Configuration | YAML / JSON |
-| Experimental Outputs | JSON / CSV |
-| Version Control | Git and GitHub |
-
-The local baseline models run offline without paid inference APIs; GPU-intensive Stage A/B Qwen and Stage B ASR screening runs were executed cleanly on Google Colab Tesla T4 with bit-identical chunk verification.
-
-**Note:** Model licences and usage restrictions must be checked before redistribution or commercial deployment.
+| **Backend & Persistence** | Python 3.11+, Flask 3, SQLite (`app/schema.sql`), Waitress (Windows WSGI) / Gunicorn (Linux WSGI) |
+| **Frontend Workspace** | Vanilla JavaScript (`app/static/app.js`), SVG Canvas Studio (`app/static/diagram_editor.js`), CSS3, HTML5 |
+| **Speech Recognition** | `Systran/faster-whisper-large-v3` (pinned revision `edaa852ec7e145841d8ffdb056a99866b5f0a478`) |
+| **Study-Note Summarisation** | `Qwen/Qwen2.5-1.5B-Instruct` (pinned revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`) |
+| **Multilingual Translation** | `facebook/nllb-200-distilled-600M` (pinned revision `f8d333a098d19b4fd9a8b18f94170487ad3f821d`) |
+| **Media & PDF Rendering** | FFmpeg (16 kHz mono WAV extraction), `yt-dlp` (public URLs), Headless Microsoft Edge / Google Chrome / Chromium (with WeasyPrint fallback) |
 
 ---
 
-## 6. Repository Structure
+## 4. Architecture Overview
 
 ```text
-LexiTrace/
-│
-├── README.md
-├── LICENSE
-├── requirements.txt
-├── .gitignore
-│
-├── Phase1_Baseline/                 # Frozen baseline pipeline, L01 audio/outputs, observations
-├── Phase2_Pilot/                    # MCIF-ST methodological pilot (5 ACL 2023 talks)
-├── Phase2_Calibration/              # Stage A single-lecture calibration (MIT 6.0002 L04, C1-C4)
-│   ├── reports/                     # Calibration audits, protocol decision, Stage B plans
-│   ├── results/                     # Concept/chunk CSVs, JSON audits, logs, 6.0002_L04 summaries
-│   ├── scripts/                     # Stage A runners, unit tests, 3- & 4-condition audit scripts
-│   └── colab_condition4_qwen25/     # Isolated Colab T4 FP16 package for C4 (Qwen2.5-1.5B)
-└── Phase2_StageB/                   # Stage B model screening (4 MIT OCW lectures B1-B4: C2 vs C4)
-    ├── reports/                     # Stage B comparative concept-preservation report
-    ├── results/                     # B1-B4 ASR/summary JSONs, 49-concept & 112-chunk CSVs/JSON, dual-rater sheet
-    ├── scripts/                     # Stage B acquisition, chunk verification, C2 runner, audit & kappa tests
-    ├── colab_stage_b/               # Colab T4 ASR + C4 Qwen execution notebook & config
-    └── stage_b_acquisition_manifest.json
+User Media / Public URL
+        |
+        v
+[Step 1 -> Step 2 Intake Config]  (Note count 1-50, Language, Template, Diagrams)
+        |
+        v
+[Execution Router: app/services/hardware.py]
+   |-- local_gpu / local_cpu
+   |-- remote_worker (app/colab_worker/worker_server.py + LexiTrace_Colab_T4_Worker_v2.ipynb)
+   '-- sample_stub (offline demo fixture)
+        |
+        v
+[10-Stage Processing Pipeline: app/services/pipeline.py]
+   Media Verification -> 16 kHz WAV -> ASR -> Transcript/Gap Risk Checks
+   -> Study Section Synthesis (app/services/study_notes.py)
+   -> Optional NLLB Translation -> Reliability & Numerical Guards
+        |
+        v
+[Note-by-Note Workspace + Diagram Studio + Live Preview] -> [PDF / MD / TXT / JSON]
 ```
 
-Raw media (`.mp4`, `.wav`), archive bundles (`.zip`), and model weights/caches remain stored externally outside Git version control.
+See [docs/architecture.md](docs/architecture.md) for module responsibilities and frozen specification parameters.
 
 ---
 
-## 7. Current Progress
+## 5. Supported Languages
 
-**Completed Milestones:**
-- **Phase 1 — Baseline Pipeline (Frozen):** End-to-end ASR (`Faster-Whisper large-v3`) → summarisation (`google/flan-t5-base`) → Urdu translation (`facebook/nllb-200-distilled-600M`) verified on `L01`.
-- **Phase 2 — `MCIF-ST` Methodological Pilot:** Evaluated `5` scientific talks and established audio-anchored, concept-level trajectory tracking (`Phase2_Pilot/`).
-- **Phase 2 Stage A — Single-Lecture Calibration (`MIT 6.0002` L04, `35` chunks, `65` concepts):** Audited Conditions `C1` (`flan-t5-base`), `C2` (`flan-t5-large`), `C3` (`bart-large-cnn`), and `C4` (`Qwen2.5-1.5B-Instruct`). Single-lecture results are diagnostic only (`Phase2_Calibration/reports/stage_a_four_condition_comparison_report.md`).
-- **Phase 2 Stage B — Multi-Lecture Screening (`B1–B4`, `112` chunks, `49` locked concepts):** Screened `C2` (`flan-t5-large`) vs. `C4` (`Qwen2.5-1.5B-Instruct`) across AI search (`6.034`), SVD linear algebra (`18.065`), DSP (`RES.6-008`), and quantum physics (`8.04`). Neither candidate passed Stage B cleanly without further mitigation (`C2`: `61.22%` retained, `16.33%` corrupt; `C4`: `57.14%` retained, `28.57%` corrupt), and blind Rater 2 adjudication (`Cohen's kappa`) remains pending prior to main-study protocol freeze (`Phase2_StageB/reports/stage_b_comparison_report.md`).
+| Language | Code | NLLB Target Code | Script / Direction |
+|---|---|---|---|
+| **English** | `en` | `eng_Latn` | Latin (LTR) |
+| **Hindi** | `hi` | `hin_Deva` | Devanagari (LTR) |
+| **Urdu** | `ur` | `urd_Arab` | Arabic (RTL) |
+| **Kannada** | `kn` | `kan_Knda` | Kannada (LTR) |
+| **Tamil** | `ta` | `tam_Taml` | Tamil (LTR) |
+| **Malayalam** | `ml` | `mal_Mlym` | Malayalam (LTR) |
 
-**In Progress / Next Milestone:** Complete blind Rater 2 annotation on the Stage B `98`-item sheet, resolve Stage 2 Condition 2 selection/translation screening, and freeze the full protocol before beginning the held-out `30`-lecture main study.
-
----
-
-## 8. Project Vision
-
-LexiTrace aims to move beyond conventional pipeline-level evaluation by examining whether the technical meaning of educational content survives successive transformations.
-
-Ultimately, the project seeks to connect empirical research on language-processing errors with practical tools that help learners identify, inspect, and understand potentially altered technical information.
+> Automatic note translation quality varies across technical terminology and scripts in `v0.0.1`; users should review translated equations and domain terms carefully.
 
 ---
 
-## 9. Project Status
+## 6. Local Installation & Configuration
 
-This repository is under active research development (`Phase1_Baseline/`, `Phase2_Pilot/`, `Phase2_Calibration/`, and `Phase2_StageB/` tracked; main `30`-lecture corpus not yet processed). Research experiments and systematic evaluation precede Phase 3 interactive companion development.
+### Prerequisites
+- Python `3.11+`
+- `ffmpeg` available on `PATH` (for real audio/video extraction)
+- Microsoft Edge, Google Chrome, or Chromium (for PDF export rendering)
+- Optional: CUDA GPU (`>= 6 GiB` VRAM) or Google Colab T4 GPU session for running full Whisper + Qwen + NLLB inference remotely
+
+### Setup Steps
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/syed102003/LexiTrace.git
+   cd LexiTrace
+   ```
+2. Install web application dependencies:
+   ```bash
+   pip install -r app/requirements.txt
+   ```
+   *(Optional, for local CPU/GPU ML inference instead of Colab T4 worker / demo mode)*:
+   ```bash
+   pip install -r app/requirements-ml.txt
+   ```
+3. Copy the environment configuration template and set paths:
+   ```bash
+   cp app/.env.example .env
+   ```
+   Key environment variables (see [docs/deployment.md](docs/deployment.md) for full details):
+   - `LEXITRACE_APPDATA_DIR`: Local SQLite DB, uploads, exports, and logs directory (never committed to Git).
+   - `LEXITRACE_BACKEND_MODE`: `auto`, `local_gpu`, `local_cpu`, `remote_worker`, or `sample_stub`.
+   - `LEXITRACE_WORKER_URL` / `LEXITRACE_WORKER_TOKEN`: Optional remote Colab T4 worker URL and Bearer token (kept in runtime memory only, never saved to SQLite or browser storage).
+   - `HF_HOME` / `HF_HUB_CACHE`: Optional local Hugging Face cache directory.
+   - `LEXITRACE_PDF_BROWSER`: Optional explicit browser executable path for headless PDF generation.
+
+---
+
+## 7. Application Launch
+
+```bash
+# Development Flask server
+python app/run.py
+
+# Windows WSGI server
+waitress-serve --listen=127.0.0.1:5000 app.wsgi:application
+
+# Linux / macOS WSGI server
+gunicorn --bind 0.0.0.0:5000 --workers 2 --threads 4 --timeout 180 app.wsgi:application
+
+# Docker Compose
+cd app && docker compose up --build -d
+```
+
+Open `http://127.0.0.1:5000` in a browser. Verification tests can be run without downloading ML weights:
+```bash
+python -m unittest -v app/tests/test_app.py app/tests/test_research_benchmark.py app/tests/test_colab_worker.py app/tests/test_milestone4_full.py Phase2_StageC/scripts/test_stage_c_evaluation.py
+```
+
+---
+
+## 8. Research Overview & External Artifacts
+
+Existing phase directories are preserved verbatim so all frozen cross-references, scripts, and benchmark tests remain intact:
+
+- **Phase 1 — Baseline Pipeline (`Phase1_Baseline/`):** Frozen sequential baseline (`Faster-Whisper large-v3` -> `google/flan-t5-base` -> `nllb-200-distilled-600M`), configuration, `L01` outputs, and baseline observations.
+- **Phase 2 — Methodological Pilot, Stage A Calibration & Stage B Screening (`Phase2_Pilot/`, `Phase2_Calibration/`, `Phase2_StageB/`):**
+  - `Phase2_Pilot/`: `MCIF-ST` 5-talk methodological pilot establishing audio-anchored concept tracking.
+  - `Phase2_Calibration/`: Stage A single-lecture 4-condition audit (`65` concepts, `35` chunks on MIT `6.0002` L04) across `flan-t5-base`, `flan-t5-large`, `bart-large-cnn`, and `Qwen2.5-1.5B-Instruct`.
+  - `Phase2_StageB/`: Stage B 4-lecture model screening (`49` concepts across `112` chunks) comparing `flan-t5-large` vs. `Qwen2.5-1.5B-Instruct` with blinded dual-rater Cohen's kappa and human adjudication, selecting `Qwen2.5-1.5B-Instruct`.
+- **Phase 3 — Stage C Corpus Acquisition & Evaluation Infrastructure (`Phase2_StageC/`):**
+  - Permanent 30-lecture + 1-reserve MIT OCW `CC BY-NC-SA 4.0` acquisition manifest (`stage_c_acquisition_manifest.json`) and targeted multimodal QA (`C23`, `C28`, `C_RES_01`).
+  - v1/v2 structural and Unicode-aware Devanagari telemetry audits covering `1,266` chunks.
+  - Independent draft/validated concept inventories (`315` concepts), multi-stage error provenance schema, human annotation templates, and evaluation unit tests.
+
+### Excluded Research Media & Model Caches
+Large lecture video/audio files (`.mp4`, `.wav`), extracted multimodal review clips/frames, SQLite databases, logs, and Hugging Face weight caches are excluded from Git.
+- **Lecture source media:** Re-acquirable directly from the MIT OpenCourseWare / Internet Archive URLs recorded in `Phase2_StageB/stage_b_acquisition_manifest.json` and `Phase2_StageC/stage_c_acquisition_manifest.json`.
+- **Model weights:** Downloaded automatically via Hugging Face Hub into `HF_HOME` / `HF_HUB_CACHE` at the pinned revisions in `app/services/frozen_spec.py`.
+
+---
+
+## 9. Known Version Zero (`v0.0.1`) Limitations
+
+- Generated study notes are rough structured drafts and **require human review and editing** before studying or sharing.
+- Spoken greetings, lecture logistics, course announcements, jokes, and repetitive remarks are **not yet reliably filtered out** from generated notes.
+- Note explanations can remain overly brief, miss subtle mathematical conditions/signs, or carry forward ASR errors when audio is unclear.
+- Auto-suggested diagrams provide structural scaffolds only and often require manual layout, relabelling, or rejection in Diagram Studio.
+- Complex multi-line equations and dense tables can vary across browsers/PDF page breaks.
+- Long CPU-only inference is impractical on consumer 16 GB laptops without a GPU or remote Colab T4 worker.
+
+---
+
+## 10. Future Development Roadmap
+
+Planned improvements after Version Zero (`v0.0.1`):
+
+1. Better identification of important lecture concepts.
+2. Removing greetings, introductions, course announcements, and irrelevant spoken content.
+3. Producing concise but sufficiently detailed explanations.
+4. Better topic identification and note organisation.
+5. Improved technical terminology and numerical accuracy.
+6. Better diagram generation and placement.
+7. Better PDF formatting and consistency.
+8. Improved multilingual output.
+9. Better application reliability and user experience.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE). Research corpus references to MIT OpenCourseWare lectures retain their upstream `CC BY-NC-SA 4.0` attribution.

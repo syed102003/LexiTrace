@@ -19,6 +19,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
+from app.config import SUPPORTED_LANGUAGES
 from app.services.frozen_spec import (
     ASR_MODEL_ID,
     ASR_REVISION,
@@ -226,10 +227,12 @@ class FrozenColabPipelineEngine:
         import torch
         from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
-        if target_key not in NLLB_TARGETS:
+        if target_key in NLLB_TARGETS:
+            target_code = NLLB_TARGETS[target_key]["code"]
+        elif target_key in SUPPORTED_LANGUAGES and target_key != "en":
+            target_code = SUPPORTED_LANGUAGES[target_key]["nllb_code"]
+        else:
             raise ValueError(f"Unsupported NLLB target key: {target_key!r}")
-        target_cfg = NLLB_TARGETS[target_key]
-        target_code = target_cfg["code"]
 
         t0 = time.perf_counter()
         tokenizer = AutoTokenizer.from_pretrained(
@@ -384,7 +387,11 @@ def create_worker_app(
         job_id = str(uuid.uuid4())
         lecture_title = (request.form.get("lecture_title") or Path(up.filename).stem).strip()
         raw_targets = request.form.get("target_languages", "hi,ur")
-        targets = [t.strip() for t in raw_targets.split(",") if t.strip() in NLLB_TARGETS] or ["hi", "ur"]
+        targets = [
+            t.strip()
+            for t in raw_targets.split(",")
+            if t.strip() in SUPPORTED_LANGUAGES and t.strip() != "en"
+        ] or ["hi", "ur"]
 
         wav_path = app.config["WORKER_WORK_DIR"] / f"{job_id}_{secure_filename(up.filename)}"
         up.save(str(wav_path))
@@ -417,7 +424,9 @@ def create_worker_app(
                 for i, tgt in enumerate(targets):
                     st.stage_key = "translating_hi_ur"
                     st.progress_pct = 75 + (i * 10)
-                    st.stage_message = f"Running {TRANSLATION_MODEL_ID}@{TRANSLATION_REVISION[:8]} -> {NLLB_TARGETS[tgt]['code']}..."
+                    t_meta = NLLB_TARGETS.get(tgt) or SUPPORTED_LANGUAGES[tgt]
+                    t_label = t_meta.get("code") or t_meta.get("nllb_code", tgt)
+                    st.stage_message = f"Running {TRANSLATION_MODEL_ID}@{TRANSLATION_REVISION[:8]} -> {t_label}..."
                     translations[tgt] = eng.run_translation(en_notes, tgt, inputs_sha256=inputs_sha)
 
                 st.result = {
@@ -494,8 +503,8 @@ def create_worker_app(
         if not en_text:
             return jsonify({"error": "english_note cannot be empty."}), 400
         targets = data.get("targets") or ["hi", "ur"]
-        if not isinstance(targets, list) or not all(t in NLLB_TARGETS for t in targets):
-            return jsonify({"error": "targets must be a subset of ['hi', 'ur']."}), 400
+        if not isinstance(targets, list) or not all(t in SUPPORTED_LANGUAGES and t != "en" for t in targets):
+            return jsonify({"error": "targets must be a subset of ['hi', 'ur', 'kn', 'ta', 'ml']."}), 400
 
         eng = app.config["WORKER_ENGINE"]
         out = {}

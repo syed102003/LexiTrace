@@ -1,0 +1,104 @@
+{
+  "C23": {
+    "lecture_id": "C23",
+    "slug": "C23_RES.6-007_L14",
+    "assets": {
+      "mp4": {
+        "path": "D:\\LexiTrace\\StageC\\C23_RES.6-007_L14\\source\\MITRES_6-007S11lec14_300k.mp4",
+        "url": "http://www.archive.org/download/MITRES.6.007S11/MITRES_6-007S11lec14_300k.mp4",
+        "size_bytes": 82951682,
+        "expected_bytes": 82951682,
+        "sha256": "550b15adc579770a87a25420dabdddd86fd4e66124fd85e8c81ffc7ede4ab782"
+      },
+      "vtt": {
+        "path": "D:\\LexiTrace\\StageC\\C23_RES.6-007_L14\\source\\8e8c5641b89b55a19a591ffad7077066_KT3yNuY_FPM.vtt",
+        "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/8e8c5641b89b55a19a591ffad7077066_KT3yNuY_FPM.vtt",
+        "size_bytes": 50499,
+        "expected_bytes": 50499,
+        "sha256": "af2a257ad76008f48b0a125c835af1ae2f273752dd51b90308e28c18040a8b30"
+      },
+      "tr_pdf": {
+        "path": "D:\\LexiTrace\\StageC\\C23_RES.6-007_L14\\source\\68dde7192bbc7f25afb5de5d259f0781_KT3yNuY_FPM.pdf",
+        "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/68dde7192bbc7f25afb5de5d259f0781_KT3yNuY_FPM.pdf",
+        "size_bytes": 62675,
+        "expected_bytes": 62675,
+        "sha256": "eb14dea19673d4a51244b958d9886bb9879594852d5da6adb916aebc8e181677"
+      },
+      "slide_pdf": {
+        "path": "D:\\LexiTrace\\StageC\\C23_RES.6-007_L14\\source\\440890ad828f2ae54b340f449e24eda3_MITRES_6_007S11_lec14.pdf",
+        "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/440890ad828f2ae54b340f449e24eda3_MITRES_6_007S11_lec14.pdf",
+        "size_bytes": 548103,
+        "expected_bytes": 548103,
+        "sha256": "932c868513f05aed02196ff0a73b562b868e30e128e05956baf389a1a06ae349"
+      }
+    }
+  },
+  "C28": {
+    "lecture_id": "C28",
+    "slug": "C28_6.003_L13",
+    "assets": {
+      "mp4": {
+        "path": "D:\\LexiTrace\\StageC\\C28_6.003_L13\\source\\MIT6_003F11_lec13_300k.mp4",
+        "url": "http://www.archive.org/download/MIT6.003F11/MIT6_003F11_lec13_300k.mp4",
+        "size_bytes": 112467439,
+        "expected_bytes": 112467439,
+        "sha256": "9cb63a9797b7a49ffea3c076fdeb30f11c953e0473d148766b2cc2bb0b30a2fc"
+      },
+      "vtt": {
+        "path": "D:\\LexiTrace\\StageC\\C28_6.003_L13\\source\\ca727b30e05558b4b83bbbe338d49649_gxgV_oOG7Zc.vtt",
+        "url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/ca727b30e05558b4b83bbbe338d49649_gxgV_oOG7Zc.vtt",
+        "size_bytes": 68759,
+        "expected_bytes": 68759,
+        "sha256": "3737cb0b5d0eac779f4edecbbe69a49a647fa24635728da800cb5e7ba1a8ea1d"
+      },
+      "tr_pdf": {
+        "path": "D:\\LexiTrace\\StageC\\C28_6.003_L13\\source\\17978607bd9e9c1d8adc909b838c693b_gxgV_oOG7Zc.pdf",
+        "url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/17978607bd9e9c1d8adc909b838c693b_gxgV_oOG7Zc.pdf",
+        "size_bytes": 67493,
+        "expected_bytes": 67493,
+        "sha256": "35103f947686ffb21e9411363c26e2a1d7c803b20c477a8b745fb992652aa3f5"
+      },
+      "slide_pdf": {
+        "path": "D:\\LexiTrace\\StageC\\C28_6.003_L13\\source\\43225bd796f8a82c15e6969162f84ee3_MIT6_003F11_lec13.pdf",
+        "url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/43225bd796f8a82c15e6969162f84ee3_MIT6_003F11_lec13.pdf",
+        "size_bytes": 805560,
+        "expected_bytes": 805560,
+        "sha256": "dd04ece34207e4c47b7aace1e48f7908ecbd222fe4f67a89097bcc2b4146436d"
+      }
+    }
+  },
+  "C_RES_01": {
+    "lecture_id": "C_RES_01",
+    "slug": "C_RES_01_RES.6-007_L15",
+    "assets": {
+      "mp4": {
+        "path": "D:\\LexiTrace\\StageC\\C_RES_01_RES.6-007_L15\\source\\MITRES_6-007S11lec15_300k.mp4",
+        "url": "http://www.archive.org/download/MITRES.6.007S11/MITRES_6-007S11lec15_300k.mp4",
+        "size_bytes": 99687369,
+        "expected_bytes": 99687369,
+        "sha256": "c289bf6f2e3b0b5646b8b87e2bf015b3ff1f05be3da4b1b06c9614c67b2f8f30"
+      },
+      "vtt": {
+        "path": "D:\\LexiTrace\\StageC\\C_RES_01_RES.6-007_L15\\source\\e06da856a4a35916904b1d8687572fd7_GrnYlDAsmuA.vtt",
+        "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/e06da856a4a35916904b1d8687572fd7_GrnYlDAsmuA.vtt",
+        "size_bytes": 48481,
+        "expected_bytes": 48481,
+        "sha256": "d327ece4c023dd9550515e260a7a7ebfa6d39a33daa20b604f8bec927455ebee"
+      },
+      "tr_pdf": {
+        "path": "D:\\LexiTrace\\StageC\\C_RES_01_RES.6-007_L15\\source\\be9d41f5a16eabb013cae3946cf99ec6_GrnYlDAsmuA.pdf",
+        "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/be9d41f5a16eabb013cae3946cf99ec6_GrnYlDAsmuA.pdf",
+        "size_bytes": 56692,
+        "expected_bytes": 56692,
+        "sha256": "88e2932b9dabcfbb3215a19b402033aeab8b006481717a80256b035b3086d4f9"
+      },
+      "slide_pdf": {
+        "path": "D:\\LexiTrace\\StageC\\C_RES_01_RES.6-007_L15\\source\\c0f6454b25a3207af3ada5d540227db8_MITRES_6_007S11_lec15.pdf",
+        "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/c0f6454b25a3207af3ada5d540227db8_MITRES_6_007S11_lec15.pdf",
+        "size_bytes": 409758,
+        "expected_bytes": 409758,
+        "sha256": "d960a987601d66893167f6d4d82fc5877104194418eb46614d409fa31c812c84"
+      }
+    }
+  }
+}

@@ -1,0 +1,1267 @@
+﻿lecture_id,course,domain_group,chunk_index,source_words,summary_en_words,summary_en_empty,summary_en_short_le15w,summary_en_missing_punct,summary_en_rep_flag,translation_hi_words,translation_hi_empty,translation_hi_rep_flag,translation_ur_words,translation_ur_empty,translation_ur_rep_flag
+C01,6.0001,CS & Data Science,0,180,29,False,False,False,False,36,False,True,33,False,False
+C01,6.0001,CS & Data Science,1,180,20,False,False,False,False,22,False,False,25,False,False
+C01,6.0001,CS & Data Science,2,180,63,False,False,False,False,73,False,True,77,False,False
+C01,6.0001,CS & Data Science,3,180,26,False,False,False,False,25,False,False,39,False,False
+C01,6.0001,CS & Data Science,4,180,36,False,False,False,False,52,False,True,54,False,False
+C01,6.0001,CS & Data Science,5,180,73,False,False,False,False,92,False,True,104,False,False
+C01,6.0001,CS & Data Science,6,180,72,False,False,False,False,90,False,False,96,False,False
+C01,6.0001,CS & Data Science,7,180,57,False,False,False,False,77,False,True,85,False,False
+C01,6.0001,CS & Data Science,8,180,52,False,False,False,False,70,False,True,76,False,False
+C01,6.0001,CS & Data Science,9,180,21,False,False,False,False,18,False,False,28,False,False
+C01,6.0001,CS & Data Science,10,180,31,False,False,False,False,44,False,False,47,False,False
+C01,6.0001,CS & Data Science,11,180,56,False,False,False,True,89,False,True,41,False,False
+C01,6.0001,CS & Data Science,12,180,48,False,False,False,False,52,False,True,53,False,False
+C01,6.0001,CS & Data Science,13,180,23,False,False,False,False,37,False,False,40,False,False
+C01,6.0001,CS & Data Science,14,180,20,False,False,False,False,31,False,False,35,False,False
+C01,6.0001,CS & Data Science,15,180,20,False,False,False,False,24,False,False,25,False,False
+C01,6.0001,CS & Data Science,16,180,21,False,False,False,False,27,False,False,29,False,False
+C01,6.0001,CS & Data Science,17,180,38,False,False,False,False,60,False,True,63,False,False
+C01,6.0001,CS & Data Science,18,180,13,False,True,False,False,11,False,False,12,False,False
+C01,6.0001,CS & Data Science,19,180,14,False,True,False,False,18,False,False,16,False,False
+C01,6.0001,CS & Data Science,20,180,50,False,False,False,False,69,False,True,73,False,False
+C01,6.0001,CS & Data Science,21,180,25,False,False,False,False,30,False,False,33,False,False
+C01,6.0001,CS & Data Science,22,180,13,False,True,False,False,16,False,False,20,False,False
+C01,6.0001,CS & Data Science,23,180,22,False,False,False,False,30,False,False,27,False,False
+C01,6.0001,CS & Data Science,24,180,57,False,False,False,False,71,False,True,77,False,False
+C01,6.0001,CS & Data Science,25,180,82,False,False,False,False,85,False,True,104,False,False
+C01,6.0001,CS & Data Science,26,180,42,False,False,False,False,49,False,True,52,False,False
+C01,6.0001,CS & Data Science,27,180,27,False,False,False,False,25,False,False,28,False,False
+C01,6.0001,CS & Data Science,28,180,18,False,False,False,False,23,False,False,23,False,False
+C01,6.0001,CS & Data Science,29,180,18,False,False,False,False,13,False,False,23,False,False
+C01,6.0001,CS & Data Science,30,180,31,False,False,False,False,42,False,False,56,False,False
+C01,6.0001,CS & Data Science,31,180,20,False,False,False,False,28,False,False,27,False,False
+C01,6.0001,CS & Data Science,32,180,34,False,False,False,False,43,False,False,46,False,False
+C01,6.0001,CS & Data Science,33,180,28,False,False,False,False,30,False,False,32,False,False
+C01,6.0001,CS & Data Science,34,180,27,False,False,False,False,39,False,False,43,False,False
+C01,6.0001,CS & Data Science,35,180,49,False,False,False,False,68,False,True,79,False,False
+C01,6.0001,CS & Data Science,36,20,15,False,True,False,False,12,False,False,24,False,False
+C02,6.0001,CS & Data Science,0,180,11,False,True,False,False,14,False,False,15,False,False
+C02,6.0001,CS & Data Science,1,180,58,False,False,False,False,75,False,False,90,False,False
+C02,6.0001,CS & Data Science,2,180,31,False,False,False,False,40,False,False,39,False,False
+C02,6.0001,CS & Data Science,3,180,15,False,True,False,False,24,False,False,30,False,False
+C02,6.0001,CS & Data Science,4,180,39,False,False,True,False,44,False,True,47,False,False
+C02,6.0001,CS & Data Science,5,180,12,False,True,False,False,16,False,False,20,False,False
+C02,6.0001,CS & Data Science,6,180,15,False,True,False,False,20,False,False,20,False,False
+C02,6.0001,CS & Data Science,7,180,35,False,False,False,False,54,False,False,52,False,False
+C02,6.0001,CS & Data Science,8,180,61,False,False,False,False,75,False,False,86,False,False
+C02,6.0001,CS & Data Science,9,180,27,False,False,False,False,39,False,False,45,False,False
+C02,6.0001,CS & Data Science,10,180,15,False,True,False,False,16,False,False,17,False,False
+C02,6.0001,CS & Data Science,11,180,44,False,False,False,False,55,False,True,60,False,False
+C02,6.0001,CS & Data Science,12,180,23,False,False,False,False,27,False,False,32,False,False
+C02,6.0001,CS & Data Science,13,180,36,False,False,False,False,42,False,False,49,False,False
+C02,6.0001,CS & Data Science,14,180,33,False,False,False,False,46,False,False,49,False,False
+C02,6.0001,CS & Data Science,15,180,30,False,False,False,False,34,False,False,40,False,False
+C02,6.0001,CS & Data Science,16,180,39,False,False,False,False,40,False,True,45,False,False
+C02,6.0001,CS & Data Science,17,180,37,False,False,False,False,50,False,True,55,False,False
+C02,6.0001,CS & Data Science,18,180,35,False,False,False,False,44,False,False,49,False,False
+C02,6.0001,CS & Data Science,19,180,27,False,False,False,False,32,False,False,38,False,False
+C02,6.0001,CS & Data Science,20,180,64,False,False,False,False,74,False,False,80,False,False
+C02,6.0001,CS & Data Science,21,180,43,False,False,False,False,55,False,False,61,False,False
+C02,6.0001,CS & Data Science,22,180,49,False,False,False,False,61,False,False,59,False,False
+C02,6.0001,CS & Data Science,23,180,15,False,True,False,False,21,False,False,20,False,False
+C02,6.0001,CS & Data Science,24,180,42,False,False,False,False,60,False,False,64,False,False
+C02,6.0001,CS & Data Science,25,180,39,False,False,False,False,43,False,False,38,False,False
+C02,6.0001,CS & Data Science,26,180,43,False,False,False,False,46,False,False,53,False,False
+C02,6.0001,CS & Data Science,27,180,55,False,False,False,False,71,False,True,73,False,True
+C02,6.0001,CS & Data Science,28,180,53,False,False,False,False,60,False,False,69,False,False
+C02,6.0001,CS & Data Science,29,180,68,False,False,True,False,79,False,True,86,False,False
+C02,6.0001,CS & Data Science,30,180,31,False,False,False,False,39,False,False,37,False,False
+C02,6.0001,CS & Data Science,31,180,15,False,True,True,False,18,False,False,22,False,False
+C02,6.0001,CS & Data Science,32,180,63,False,False,False,False,84,False,True,91,False,True
+C02,6.0001,CS & Data Science,33,180,32,False,False,False,False,48,False,False,50,False,False
+C02,6.0001,CS & Data Science,34,180,18,False,False,False,False,25,False,False,28,False,False
+C02,6.0001,CS & Data Science,35,176,30,False,False,False,False,44,False,True,45,False,False
+C03,6.0001,CS & Data Science,0,180,84,False,False,False,False,100,False,True,110,False,False
+C03,6.0001,CS & Data Science,1,180,33,False,False,False,False,44,False,False,42,False,False
+C03,6.0001,CS & Data Science,2,180,24,False,False,False,False,25,False,False,21,False,False
+C03,6.0001,CS & Data Science,3,180,64,False,False,False,False,77,False,True,84,False,False
+C03,6.0001,CS & Data Science,4,180,42,False,False,False,False,52,False,False,60,False,False
+C03,6.0001,CS & Data Science,5,180,35,False,False,False,False,51,False,True,54,False,False
+C03,6.0001,CS & Data Science,6,180,41,False,False,False,False,55,False,True,56,False,False
+C03,6.0001,CS & Data Science,7,180,32,False,False,False,False,33,False,False,38,False,False
+C03,6.0001,CS & Data Science,8,180,50,False,False,False,False,66,False,False,64,False,False
+C03,6.0001,CS & Data Science,9,180,34,False,False,False,False,36,False,True,40,False,False
+C03,6.0001,CS & Data Science,10,180,25,False,False,False,False,35,False,False,39,False,False
+C03,6.0001,CS & Data Science,11,180,31,False,False,False,False,44,False,False,43,False,False
+C03,6.0001,CS & Data Science,12,180,32,False,False,False,False,40,False,False,48,False,False
+C03,6.0001,CS & Data Science,13,180,37,False,False,False,False,49,False,False,56,False,False
+C03,6.0001,CS & Data Science,14,180,34,False,False,False,False,41,False,False,43,False,False
+C03,6.0001,CS & Data Science,15,180,176,False,False,True,False,404,False,True,192,False,False
+C03,6.0001,CS & Data Science,16,180,45,False,False,False,False,53,False,True,55,False,False
+C03,6.0001,CS & Data Science,17,180,50,False,False,False,False,73,False,True,80,False,True
+C03,6.0001,CS & Data Science,18,180,39,False,False,False,False,53,False,False,52,False,False
+C03,6.0001,CS & Data Science,19,180,67,False,False,False,True,76,False,True,88,False,True
+C03,6.0001,CS & Data Science,20,180,11,False,True,False,False,11,False,False,12,False,False
+C03,6.0001,CS & Data Science,21,180,69,False,False,False,False,87,False,True,99,False,False
+C03,6.0001,CS & Data Science,22,180,26,False,False,False,False,36,False,True,37,False,False
+C03,6.0001,CS & Data Science,23,180,31,False,False,False,False,38,False,False,38,False,False
+C03,6.0001,CS & Data Science,24,180,17,False,False,False,False,26,False,False,31,False,False
+C03,6.0001,CS & Data Science,25,180,39,False,False,False,False,49,False,False,57,False,False
+C03,6.0001,CS & Data Science,26,180,49,False,False,False,False,62,False,True,64,False,False
+C03,6.0001,CS & Data Science,27,180,41,False,False,False,False,51,False,False,52,False,False
+C03,6.0001,CS & Data Science,28,180,75,False,False,False,False,74,False,True,77,False,False
+C03,6.0001,CS & Data Science,29,180,46,False,False,False,False,53,False,False,54,False,False
+C03,6.0001,CS & Data Science,30,180,79,False,False,False,False,101,False,True,104,False,False
+C03,6.0001,CS & Data Science,31,180,41,False,False,False,False,49,False,False,52,False,False
+C03,6.0001,CS & Data Science,32,180,42,False,False,False,False,55,False,False,58,False,False
+C03,6.0001,CS & Data Science,33,180,49,False,False,False,False,55,False,True,58,False,False
+C03,6.0001,CS & Data Science,34,180,37,False,False,False,False,47,False,False,53,False,False
+C03,6.0001,CS & Data Science,35,180,47,False,False,True,False,56,False,False,61,False,False
+C03,6.0001,CS & Data Science,36,180,56,False,False,False,False,71,False,True,79,False,False
+C03,6.0001,CS & Data Science,37,180,39,False,False,False,False,47,False,False,54,False,False
+C03,6.0001,CS & Data Science,38,180,76,False,False,False,True,91,False,True,94,False,False
+C03,6.0001,CS & Data Science,39,180,36,False,False,False,False,37,False,False,40,False,False
+C03,6.0001,CS & Data Science,40,180,19,False,False,False,False,24,False,False,23,False,False
+C03,6.0001,CS & Data Science,41,180,42,False,False,False,False,60,False,False,73,False,False
+C03,6.0001,CS & Data Science,42,180,33,False,False,False,False,41,False,False,45,False,False
+C03,6.0001,CS & Data Science,43,180,26,False,False,False,False,31,False,False,32,False,False
+C03,6.0001,CS & Data Science,44,180,71,False,False,False,False,82,False,False,92,False,False
+C03,6.0001,CS & Data Science,45,180,31,False,False,False,False,31,False,False,39,False,False
+C03,6.0001,CS & Data Science,46,180,64,False,False,False,False,80,False,False,91,False,False
+C03,6.0001,CS & Data Science,47,180,52,False,False,False,False,38,False,False,77,False,False
+C03,6.0001,CS & Data Science,48,180,22,False,False,False,False,38,False,False,39,False,False
+C03,6.0001,CS & Data Science,49,180,18,False,False,False,False,24,False,False,26,False,False
+C03,6.0001,CS & Data Science,50,6,4,False,True,False,False,4,False,False,4,False,False
+C04,6.0001,CS & Data Science,0,180,15,False,True,False,False,20,False,False,23,False,False
+C04,6.0001,CS & Data Science,1,180,45,False,False,False,False,63,False,True,73,False,False
+C04,6.0001,CS & Data Science,2,180,74,False,False,False,False,93,False,True,97,False,False
+C04,6.0001,CS & Data Science,3,180,13,False,True,False,False,19,False,False,23,False,False
+C04,6.0001,CS & Data Science,4,180,11,False,True,False,False,12,False,False,13,False,False
+C04,6.0001,CS & Data Science,5,180,19,False,False,False,False,29,False,False,32,False,False
+C04,6.0001,CS & Data Science,6,180,22,False,False,False,False,35,False,False,39,False,False
+C04,6.0001,CS & Data Science,7,180,35,False,False,False,False,40,False,False,39,False,False
+C04,6.0001,CS & Data Science,8,180,42,False,False,False,False,50,False,False,56,False,False
+C04,6.0001,CS & Data Science,9,180,23,False,False,True,False,33,False,False,38,False,False
+C04,6.0001,CS & Data Science,10,180,32,False,False,True,False,45,False,False,51,False,False
+C04,6.0001,CS & Data Science,11,180,36,False,False,False,False,52,False,False,60,False,False
+C04,6.0001,CS & Data Science,12,180,40,False,False,False,False,61,False,False,68,False,False
+C04,6.0001,CS & Data Science,13,180,48,False,False,False,False,56,False,True,63,False,False
+C04,6.0001,CS & Data Science,14,180,20,False,False,False,False,23,False,False,27,False,False
+C04,6.0001,CS & Data Science,15,180,83,False,False,False,False,118,False,True,116,False,True
+C04,6.0001,CS & Data Science,16,180,36,False,False,False,False,48,False,True,48,False,False
+C04,6.0001,CS & Data Science,17,180,8,False,True,False,False,9,False,False,9,False,False
+C04,6.0001,CS & Data Science,18,180,30,False,False,False,False,34,False,False,35,False,False
+C04,6.0001,CS & Data Science,19,180,62,False,False,False,False,70,False,False,76,False,False
+C04,6.0001,CS & Data Science,20,180,13,False,True,False,False,17,False,False,16,False,False
+C04,6.0001,CS & Data Science,21,180,33,False,False,True,False,45,False,True,48,False,False
+C04,6.0001,CS & Data Science,22,180,33,False,False,True,False,41,False,False,48,False,False
+C04,6.0001,CS & Data Science,23,180,71,False,False,False,False,88,False,True,93,False,False
+C04,6.0001,CS & Data Science,24,180,48,False,False,False,False,63,False,False,66,False,False
+C04,6.0001,CS & Data Science,25,180,26,False,False,False,False,33,False,False,33,False,False
+C04,6.0001,CS & Data Science,26,180,30,False,False,False,False,44,False,True,36,False,True
+C04,6.0001,CS & Data Science,27,180,26,False,False,False,False,20,False,False,36,False,False
+C04,6.0001,CS & Data Science,28,180,41,False,False,False,False,56,False,True,61,False,False
+C04,6.0001,CS & Data Science,29,180,51,False,False,False,False,69,False,False,78,False,False
+C04,6.0001,CS & Data Science,30,180,32,False,False,False,False,40,False,True,40,False,False
+C04,6.0001,CS & Data Science,31,180,29,False,False,False,False,40,False,True,43,False,False
+C04,6.0001,CS & Data Science,32,180,66,False,False,True,False,78,False,False,73,False,False
+C04,6.0001,CS & Data Science,33,180,50,False,False,False,False,67,False,True,79,False,False
+C04,6.0001,CS & Data Science,34,180,27,False,False,False,False,27,False,False,28,False,False
+C04,6.0001,CS & Data Science,35,180,21,False,False,False,False,25,False,False,29,False,False
+C04,6.0001,CS & Data Science,36,180,31,False,False,False,False,45,False,False,48,False,False
+C04,6.0001,CS & Data Science,37,180,47,False,False,False,False,50,False,False,54,False,False
+C04,6.0001,CS & Data Science,38,180,26,False,False,False,False,37,False,True,44,False,False
+C04,6.0001,CS & Data Science,39,180,14,False,True,False,False,20,False,False,22,False,False
+C04,6.0001,CS & Data Science,40,48,11,False,True,False,False,13,False,False,15,False,False
+C05,6.0001,CS & Data Science,0,180,13,False,True,False,False,13,False,False,18,False,False
+C05,6.0001,CS & Data Science,1,180,33,False,False,False,False,40,False,False,50,False,False
+C05,6.0001,CS & Data Science,2,180,69,False,False,False,False,76,False,True,78,False,False
+C05,6.0001,CS & Data Science,3,180,30,False,False,False,False,40,False,False,43,False,False
+C05,6.0001,CS & Data Science,4,180,31,False,False,False,False,42,False,False,46,False,False
+C05,6.0001,CS & Data Science,5,180,25,False,False,False,False,35,False,False,41,False,False
+C05,6.0001,CS & Data Science,6,180,70,False,False,False,False,84,False,False,92,False,False
+C05,6.0001,CS & Data Science,7,180,24,False,False,False,False,22,False,False,21,False,False
+C05,6.0001,CS & Data Science,8,180,86,False,False,False,True,103,False,True,123,False,True
+C05,6.0001,CS & Data Science,9,180,14,False,True,False,False,18,False,False,19,False,False
+C05,6.0001,CS & Data Science,10,180,28,False,False,False,False,39,False,False,38,False,False
+C05,6.0001,CS & Data Science,11,180,31,False,False,False,False,41,False,False,42,False,False
+C05,6.0001,CS & Data Science,12,180,50,False,False,False,False,59,False,False,67,False,False
+C05,6.0001,CS & Data Science,13,180,19,False,False,False,False,25,False,False,25,False,False
+C05,6.0001,CS & Data Science,14,180,59,False,False,True,False,63,False,False,67,False,False
+C05,6.0001,CS & Data Science,15,180,53,False,False,False,False,59,False,False,72,False,False
+C05,6.0001,CS & Data Science,16,180,64,False,False,False,False,83,False,True,86,False,False
+C05,6.0001,CS & Data Science,17,180,41,False,False,False,False,53,False,False,55,False,False
+C05,6.0001,CS & Data Science,18,180,23,False,False,False,False,27,False,False,27,False,False
+C05,6.0001,CS & Data Science,19,180,25,False,False,True,False,30,False,False,32,False,False
+C05,6.0001,CS & Data Science,20,180,25,False,False,False,False,20,False,False,25,False,False
+C05,6.0001,CS & Data Science,21,180,47,False,False,False,False,54,False,False,60,False,False
+C05,6.0001,CS & Data Science,22,180,61,False,False,False,False,68,False,False,75,False,False
+C05,6.0001,CS & Data Science,23,180,61,False,False,False,False,54,False,True,81,False,False
+C05,6.0001,CS & Data Science,24,180,40,False,False,False,False,40,False,False,43,False,False
+C05,6.0001,CS & Data Science,25,180,37,False,False,False,False,41,False,False,42,False,False
+C05,6.0001,CS & Data Science,26,180,20,False,False,False,False,22,False,False,25,False,False
+C05,6.0001,CS & Data Science,27,180,21,False,False,False,False,27,False,False,30,False,False
+C05,6.0001,CS & Data Science,28,180,46,False,False,False,False,67,False,True,79,False,False
+C05,6.0001,CS & Data Science,29,180,16,False,False,False,False,27,False,False,27,False,False
+C05,6.0001,CS & Data Science,30,180,24,False,False,False,False,27,False,False,30,False,False
+C05,6.0001,CS & Data Science,31,180,33,False,False,False,True,36,False,True,43,False,True
+C05,6.0001,CS & Data Science,32,180,43,False,False,False,False,52,False,False,55,False,False
+C05,6.0001,CS & Data Science,33,180,56,False,False,False,False,56,False,True,61,False,False
+C05,6.0001,CS & Data Science,34,180,53,False,False,False,False,57,False,False,58,False,False
+C05,6.0001,CS & Data Science,35,180,44,False,False,False,False,54,False,False,54,False,False
+C05,6.0001,CS & Data Science,36,180,66,False,False,False,False,64,False,False,72,False,False
+C05,6.0001,CS & Data Science,37,180,15,False,True,False,False,20,False,False,21,False,False
+C05,6.0001,CS & Data Science,38,180,23,False,False,False,False,31,False,False,30,False,False
+C05,6.0001,CS & Data Science,39,180,16,False,False,False,False,21,False,False,22,False,False
+C05,6.0001,CS & Data Science,40,180,28,False,False,False,False,39,False,False,41,False,False
+C05,6.0001,CS & Data Science,41,180,37,False,False,False,False,46,False,False,52,False,False
+C05,6.0001,CS & Data Science,42,180,38,False,False,False,False,34,False,False,35,False,False
+C05,6.0001,CS & Data Science,43,180,38,False,False,False,False,46,False,True,54,False,False
+C05,6.0001,CS & Data Science,44,180,18,False,False,False,False,24,False,False,24,False,False
+C05,6.0001,CS & Data Science,45,180,25,False,False,False,False,30,False,False,35,False,False
+C05,6.0001,CS & Data Science,46,180,21,False,False,False,False,24,False,False,25,False,False
+C05,6.0001,CS & Data Science,47,180,25,False,False,False,False,39,False,False,41,False,False
+C05,6.0001,CS & Data Science,48,146,26,False,False,False,False,36,False,False,35,False,False
+C06,6.0002,CS & Data Science,0,180,25,False,False,True,False,27,False,False,30,False,False
+C06,6.0002,CS & Data Science,1,180,80,False,False,False,False,88,False,True,95,False,False
+C06,6.0002,CS & Data Science,2,180,34,False,False,False,False,45,False,False,44,False,False
+C06,6.0002,CS & Data Science,3,180,59,False,False,False,False,71,False,False,86,False,False
+C06,6.0002,CS & Data Science,4,180,30,False,False,False,False,43,False,False,39,False,False
+C06,6.0002,CS & Data Science,5,180,31,False,False,False,False,32,False,False,34,False,False
+C06,6.0002,CS & Data Science,6,180,38,False,False,False,False,38,False,False,37,False,False
+C06,6.0002,CS & Data Science,7,180,36,False,False,False,False,43,False,False,50,False,False
+C06,6.0002,CS & Data Science,8,180,92,False,False,False,False,115,False,True,127,False,False
+C06,6.0002,CS & Data Science,9,180,63,False,False,False,False,69,False,False,72,False,False
+C06,6.0002,CS & Data Science,10,180,50,False,False,False,False,53,False,False,62,False,False
+C06,6.0002,CS & Data Science,11,180,19,False,False,False,False,26,False,False,22,False,False
+C06,6.0002,CS & Data Science,12,180,15,False,True,False,False,18,False,False,15,False,False
+C06,6.0002,CS & Data Science,13,180,59,False,False,False,False,68,False,False,75,False,False
+C06,6.0002,CS & Data Science,14,180,105,False,False,False,False,138,False,False,152,False,False
+C06,6.0002,CS & Data Science,15,180,21,False,False,False,False,30,False,False,31,False,False
+C06,6.0002,CS & Data Science,16,180,38,False,False,False,False,44,False,True,52,False,False
+C06,6.0002,CS & Data Science,17,180,5,False,True,False,False,6,False,False,6,False,False
+C06,6.0002,CS & Data Science,18,180,27,False,False,False,False,29,False,False,38,False,False
+C06,6.0002,CS & Data Science,19,180,59,False,False,False,False,66,False,True,68,False,False
+C06,6.0002,CS & Data Science,20,180,58,False,False,False,False,73,False,True,75,False,False
+C06,6.0002,CS & Data Science,21,180,26,False,False,False,False,33,False,False,32,False,False
+C06,6.0002,CS & Data Science,22,180,26,False,False,False,False,44,False,False,46,False,False
+C06,6.0002,CS & Data Science,23,180,64,False,False,False,False,82,False,False,93,False,False
+C06,6.0002,CS & Data Science,24,180,43,False,False,False,False,57,False,False,67,False,False
+C06,6.0002,CS & Data Science,25,180,35,False,False,False,False,48,False,False,57,False,False
+C06,6.0002,CS & Data Science,26,180,14,False,True,False,False,17,False,False,21,False,False
+C06,6.0002,CS & Data Science,27,180,23,False,False,False,False,26,False,False,25,False,False
+C06,6.0002,CS & Data Science,28,180,20,False,False,False,False,22,False,False,26,False,False
+C06,6.0002,CS & Data Science,29,180,31,False,False,False,False,31,False,False,33,False,False
+C06,6.0002,CS & Data Science,30,180,26,False,False,False,False,19,False,False,30,False,False
+C06,6.0002,CS & Data Science,31,180,25,False,False,False,False,30,False,False,32,False,False
+C06,6.0002,CS & Data Science,32,180,35,False,False,False,False,31,False,True,31,False,False
+C06,6.0002,CS & Data Science,33,177,52,False,False,False,False,65,False,False,75,False,False
+C07,6.0002,CS & Data Science,0,180,18,False,False,False,False,22,False,False,26,False,False
+C07,6.0002,CS & Data Science,1,180,41,False,False,False,False,48,False,False,58,False,False
+C07,6.0002,CS & Data Science,2,180,82,False,False,False,True,77,False,True,77,False,False
+C07,6.0002,CS & Data Science,3,180,38,False,False,False,False,23,False,False,40,False,False
+C07,6.0002,CS & Data Science,4,180,33,False,False,False,False,36,False,False,46,False,False
+C07,6.0002,CS & Data Science,5,180,9,False,True,False,False,14,False,False,13,False,False
+C07,6.0002,CS & Data Science,6,180,34,False,False,False,False,41,False,False,45,False,False
+C07,6.0002,CS & Data Science,7,180,46,False,False,False,False,50,False,False,56,False,False
+C07,6.0002,CS & Data Science,8,180,23,False,False,False,False,33,False,False,35,False,False
+C07,6.0002,CS & Data Science,9,180,44,False,False,False,False,59,False,True,57,False,False
+C07,6.0002,CS & Data Science,10,180,39,False,False,False,False,341,False,True,55,False,False
+C07,6.0002,CS & Data Science,11,180,34,False,False,False,False,217,False,True,50,False,True
+C07,6.0002,CS & Data Science,12,180,43,False,False,False,False,51,False,False,51,False,False
+C07,6.0002,CS & Data Science,13,180,47,False,False,False,False,55,False,True,59,False,False
+C07,6.0002,CS & Data Science,14,180,85,False,False,False,False,107,False,True,111,False,False
+C07,6.0002,CS & Data Science,15,180,34,False,False,False,False,44,False,True,51,False,False
+C07,6.0002,CS & Data Science,16,180,49,False,False,False,False,68,False,False,75,False,False
+C07,6.0002,CS & Data Science,17,180,10,False,True,False,False,11,False,False,12,False,False
+C07,6.0002,CS & Data Science,18,180,54,False,False,False,False,68,False,False,72,False,False
+C07,6.0002,CS & Data Science,19,180,18,False,False,False,False,29,False,False,29,False,False
+C07,6.0002,CS & Data Science,20,180,37,False,False,True,False,44,False,False,52,False,False
+C07,6.0002,CS & Data Science,21,180,26,False,False,False,False,35,False,False,30,False,False
+C07,6.0002,CS & Data Science,22,180,74,False,False,False,False,92,False,True,90,False,False
+C07,6.0002,CS & Data Science,23,180,52,False,False,False,False,55,False,True,65,False,False
+C07,6.0002,CS & Data Science,24,180,59,False,False,False,False,50,False,False,59,False,False
+C07,6.0002,CS & Data Science,25,180,20,False,False,False,False,33,False,True,30,False,False
+C07,6.0002,CS & Data Science,26,180,43,False,False,True,False,50,False,False,52,False,False
+C07,6.0002,CS & Data Science,27,180,15,False,True,False,False,20,False,False,19,False,False
+C07,6.0002,CS & Data Science,28,180,19,False,False,False,False,24,False,False,26,False,False
+C07,6.0002,CS & Data Science,29,180,59,False,False,False,False,53,False,True,81,False,False
+C07,6.0002,CS & Data Science,30,180,20,False,False,False,False,33,False,False,30,False,False
+C07,6.0002,CS & Data Science,31,180,40,False,False,False,False,54,False,False,52,False,False
+C07,6.0002,CS & Data Science,32,180,28,False,False,False,False,39,False,False,40,False,False
+C07,6.0002,CS & Data Science,33,180,51,False,False,False,False,67,False,True,63,False,False
+C07,6.0002,CS & Data Science,34,180,14,False,True,False,False,18,False,False,22,False,False
+C07,6.0002,CS & Data Science,35,83,53,False,False,False,False,62,False,False,65,False,False
+C08,6.0002,CS & Data Science,0,180,33,False,False,False,False,49,False,False,56,False,False
+C08,6.0002,CS & Data Science,1,180,20,False,False,False,False,21,False,False,30,False,False
+C08,6.0002,CS & Data Science,2,180,13,False,True,False,False,18,False,False,22,False,False
+C08,6.0002,CS & Data Science,3,180,17,False,False,False,False,21,False,False,25,False,False
+C08,6.0002,CS & Data Science,4,180,52,False,False,False,False,57,False,False,69,False,False
+C08,6.0002,CS & Data Science,5,180,71,False,False,False,False,79,False,True,86,False,False
+C08,6.0002,CS & Data Science,6,180,48,False,False,False,False,57,False,False,67,False,False
+C08,6.0002,CS & Data Science,7,180,27,False,False,False,False,22,False,False,23,False,False
+C08,6.0002,CS & Data Science,8,180,20,False,False,False,False,24,False,False,26,False,False
+C08,6.0002,CS & Data Science,9,180,41,False,False,False,False,45,False,False,52,False,False
+C08,6.0002,CS & Data Science,10,180,41,False,False,False,False,45,False,False,45,False,False
+C08,6.0002,CS & Data Science,11,180,14,False,True,False,False,13,False,False,14,False,False
+C08,6.0002,CS & Data Science,12,180,27,False,False,False,False,14,False,False,40,False,False
+C08,6.0002,CS & Data Science,13,180,34,False,False,False,False,41,False,False,57,False,False
+C08,6.0002,CS & Data Science,14,180,55,False,False,False,False,64,False,True,80,False,False
+C08,6.0002,CS & Data Science,15,180,27,False,False,False,False,29,False,False,33,False,False
+C08,6.0002,CS & Data Science,16,180,37,False,False,False,False,38,False,False,45,False,False
+C08,6.0002,CS & Data Science,17,180,22,False,False,False,False,22,False,False,27,False,False
+C08,6.0002,CS & Data Science,18,180,13,False,True,False,False,14,False,False,15,False,False
+C08,6.0002,CS & Data Science,19,180,52,False,False,False,False,50,False,False,50,False,False
+C08,6.0002,CS & Data Science,20,180,41,False,False,False,False,43,False,False,24,False,False
+C08,6.0002,CS & Data Science,21,180,52,False,False,False,False,63,False,True,65,False,False
+C08,6.0002,CS & Data Science,22,180,25,False,False,False,False,24,False,False,29,False,False
+C08,6.0002,CS & Data Science,23,180,44,False,False,False,False,45,False,False,55,False,False
+C08,6.0002,CS & Data Science,24,180,34,False,False,True,False,41,False,False,45,False,False
+C08,6.0002,CS & Data Science,25,180,31,False,False,False,False,39,False,True,38,False,False
+C08,6.0002,CS & Data Science,26,180,31,False,False,False,False,31,False,False,38,False,False
+C08,6.0002,CS & Data Science,27,180,46,False,False,False,False,60,False,True,71,False,False
+C08,6.0002,CS & Data Science,28,180,12,False,True,False,False,14,False,False,15,False,False
+C08,6.0002,CS & Data Science,29,180,46,False,False,False,False,51,False,False,50,False,False
+C08,6.0002,CS & Data Science,30,180,31,False,False,False,False,33,False,False,34,False,False
+C08,6.0002,CS & Data Science,31,133,28,False,False,False,False,31,False,False,37,False,False
+C09,6.0002,CS & Data Science,0,180,24,False,False,False,False,33,False,False,37,False,False
+C09,6.0002,CS & Data Science,1,180,10,False,True,False,False,10,False,False,13,False,False
+C09,6.0002,CS & Data Science,2,180,28,False,False,False,False,36,False,False,46,False,False
+C09,6.0002,CS & Data Science,3,180,25,False,False,False,False,39,False,False,45,False,False
+C09,6.0002,CS & Data Science,4,180,65,False,False,False,False,90,False,True,108,False,False
+C09,6.0002,CS & Data Science,5,180,35,False,False,False,False,46,False,False,60,False,False
+C09,6.0002,CS & Data Science,6,180,27,False,False,False,False,41,False,False,43,False,False
+C09,6.0002,CS & Data Science,7,180,36,False,False,False,False,42,False,False,48,False,False
+C09,6.0002,CS & Data Science,8,180,39,False,False,False,False,50,False,True,52,False,False
+C09,6.0002,CS & Data Science,9,180,68,False,False,False,False,89,False,False,98,False,False
+C09,6.0002,CS & Data Science,10,180,39,False,False,False,False,57,False,False,62,False,False
+C09,6.0002,CS & Data Science,11,180,42,False,False,False,False,58,False,False,61,False,False
+C09,6.0002,CS & Data Science,12,180,33,False,False,False,False,46,False,False,56,False,False
+C09,6.0002,CS & Data Science,13,180,50,False,False,False,False,69,False,True,77,False,False
+C09,6.0002,CS & Data Science,14,180,29,False,False,False,False,39,False,False,45,False,False
+C09,6.0002,CS & Data Science,15,180,51,False,False,False,False,65,False,False,70,False,False
+C09,6.0002,CS & Data Science,16,180,13,False,True,False,False,20,False,False,20,False,False
+C09,6.0002,CS & Data Science,17,180,50,False,False,False,False,70,False,True,67,False,False
+C09,6.0002,CS & Data Science,18,180,18,False,False,False,False,20,False,False,21,False,False
+C09,6.0002,CS & Data Science,19,180,38,False,False,False,False,46,False,False,48,False,False
+C09,6.0002,CS & Data Science,20,180,57,False,False,False,False,74,False,False,81,False,False
+C09,6.0002,CS & Data Science,21,180,56,False,False,False,False,63,False,False,78,False,False
+C09,6.0002,CS & Data Science,22,180,46,False,False,False,False,54,False,False,73,False,False
+C09,6.0002,CS & Data Science,23,180,34,False,False,False,False,44,False,False,50,False,True
+C09,6.0002,CS & Data Science,24,180,44,False,False,False,False,52,False,False,58,False,False
+C09,6.0002,CS & Data Science,25,180,56,False,False,False,False,65,False,False,75,False,False
+C09,6.0002,CS & Data Science,26,180,26,False,False,False,False,38,False,False,38,False,False
+C09,6.0002,CS & Data Science,27,180,28,False,False,False,False,35,False,False,43,False,False
+C09,6.0002,CS & Data Science,28,180,34,False,False,False,False,46,False,False,48,False,False
+C09,6.0002,CS & Data Science,29,180,31,False,False,False,False,42,False,False,49,False,False
+C09,6.0002,CS & Data Science,30,180,26,False,False,True,False,28,False,False,37,False,False
+C09,6.0002,CS & Data Science,31,180,23,False,False,False,False,31,False,False,33,False,False
+C09,6.0002,CS & Data Science,32,180,44,False,False,False,False,56,False,False,180,False,True
+C09,6.0002,CS & Data Science,33,180,45,False,False,False,False,55,False,True,61,False,False
+C09,6.0002,CS & Data Science,34,180,13,False,True,False,False,20,False,False,21,False,False
+C09,6.0002,CS & Data Science,35,180,51,False,False,False,False,55,False,False,64,False,False
+C09,6.0002,CS & Data Science,36,180,39,False,False,False,False,40,False,False,45,False,False
+C09,6.0002,CS & Data Science,37,180,46,False,False,False,False,47,False,False,65,False,False
+C09,6.0002,CS & Data Science,38,180,46,False,False,False,False,46,False,False,53,False,False
+C09,6.0002,CS & Data Science,39,180,66,False,False,False,False,80,False,False,97,False,False
+C09,6.0002,CS & Data Science,40,180,29,False,False,False,False,35,False,False,39,False,False
+C09,6.0002,CS & Data Science,41,180,49,False,False,False,False,53,False,False,69,False,False
+C09,6.0002,CS & Data Science,42,180,15,False,True,False,False,21,False,False,25,False,False
+C09,6.0002,CS & Data Science,43,180,38,False,False,False,False,42,False,False,44,False,False
+C09,6.0002,CS & Data Science,44,180,30,False,False,False,False,44,False,False,44,False,False
+C09,6.0002,CS & Data Science,45,180,62,False,False,False,False,82,False,False,94,False,True
+C09,6.0002,CS & Data Science,46,180,14,False,True,False,False,16,False,False,17,False,False
+C09,6.0002,CS & Data Science,47,180,14,False,True,False,False,14,False,False,16,False,False
+C09,6.0002,CS & Data Science,48,180,26,False,False,False,False,44,False,False,53,False,False
+C09,6.0002,CS & Data Science,49,180,62,False,False,False,False,63,False,False,71,False,False
+C09,6.0002,CS & Data Science,50,180,92,False,False,False,False,105,False,True,120,False,True
+C09,6.0002,CS & Data Science,51,180,40,False,False,False,False,53,False,False,56,False,False
+C09,6.0002,CS & Data Science,52,35,9,False,True,False,False,7,False,False,9,False,False
+C10,6.0002,CS & Data Science,0,180,33,False,False,False,False,21,False,False,35,False,False
+C10,6.0002,CS & Data Science,1,180,17,False,False,False,False,19,False,False,20,False,False
+C10,6.0002,CS & Data Science,2,180,41,False,False,False,True,53,False,True,54,False,True
+C10,6.0002,CS & Data Science,3,180,70,False,False,False,False,90,False,True,93,False,False
+C10,6.0002,CS & Data Science,4,180,24,False,False,False,False,37,False,False,44,False,False
+C10,6.0002,CS & Data Science,5,180,14,False,True,False,False,14,False,False,12,False,False
+C10,6.0002,CS & Data Science,6,180,22,False,False,False,False,27,False,False,28,False,False
+C10,6.0002,CS & Data Science,7,180,14,False,True,False,False,19,False,False,24,False,False
+C10,6.0002,CS & Data Science,8,180,57,False,False,False,False,63,False,False,69,False,False
+C10,6.0002,CS & Data Science,9,180,61,False,False,False,False,85,False,False,85,False,False
+C10,6.0002,CS & Data Science,10,180,40,False,False,False,False,52,False,False,58,False,False
+C10,6.0002,CS & Data Science,11,180,36,False,False,False,False,48,False,False,52,False,False
+C10,6.0002,CS & Data Science,12,180,16,False,False,False,False,23,False,False,25,False,False
+C10,6.0002,CS & Data Science,13,180,23,False,False,False,False,27,False,False,30,False,False
+C10,6.0002,CS & Data Science,14,180,30,False,False,False,False,35,False,False,45,False,False
+C10,6.0002,CS & Data Science,15,180,65,False,False,False,False,73,False,True,80,False,False
+C10,6.0002,CS & Data Science,16,180,45,False,False,False,False,59,False,False,59,False,False
+C10,6.0002,CS & Data Science,17,180,7,False,True,False,False,12,False,False,11,False,False
+C10,6.0002,CS & Data Science,18,180,42,False,False,False,False,60,False,False,66,False,False
+C10,6.0002,CS & Data Science,19,180,83,False,False,False,False,93,False,False,110,False,False
+C10,6.0002,CS & Data Science,20,180,34,False,False,False,False,50,False,False,57,False,False
+C10,6.0002,CS & Data Science,21,180,19,False,False,False,False,21,False,False,22,False,False
+C10,6.0002,CS & Data Science,22,180,33,False,False,False,False,33,False,False,44,False,False
+C10,6.0002,CS & Data Science,23,180,47,False,False,False,False,53,False,False,66,False,False
+C10,6.0002,CS & Data Science,24,180,69,False,False,False,False,82,False,False,87,False,False
+C10,6.0002,CS & Data Science,25,180,33,False,False,False,False,43,False,False,51,False,False
+C10,6.0002,CS & Data Science,26,180,21,False,False,False,False,29,False,False,26,False,False
+C10,6.0002,CS & Data Science,27,180,38,False,False,False,False,49,False,True,54,False,False
+C10,6.0002,CS & Data Science,28,180,48,False,False,False,False,59,False,True,67,False,False
+C10,6.0002,CS & Data Science,29,180,27,False,False,False,False,38,False,False,44,False,False
+C10,6.0002,CS & Data Science,30,180,45,False,False,False,False,58,False,True,69,False,False
+C10,6.0002,CS & Data Science,31,180,20,False,False,False,False,22,False,False,30,False,False
+C10,6.0002,CS & Data Science,32,180,37,False,False,False,False,47,False,False,54,False,False
+C10,6.0002,CS & Data Science,33,153,23,False,False,False,False,33,False,False,42,False,False
+C11,6.041,Mathematics & Theory,0,180,23,False,False,False,False,31,False,False,27,False,False
+C11,6.041,Mathematics & Theory,1,180,38,False,False,False,False,43,False,True,45,False,False
+C11,6.041,Mathematics & Theory,2,180,29,False,False,False,False,37,False,False,44,False,False
+C11,6.041,Mathematics & Theory,3,180,32,False,False,False,False,47,False,False,54,False,False
+C11,6.041,Mathematics & Theory,4,180,47,False,False,False,False,52,False,False,57,False,False
+C11,6.041,Mathematics & Theory,5,180,25,False,False,False,False,14,False,False,27,False,False
+C11,6.041,Mathematics & Theory,6,180,23,False,False,False,False,24,False,False,21,False,False
+C11,6.041,Mathematics & Theory,7,180,32,False,False,False,False,35,False,False,41,False,False
+C11,6.041,Mathematics & Theory,8,180,21,False,False,False,False,24,False,False,28,False,False
+C11,6.041,Mathematics & Theory,9,180,10,False,True,False,False,8,False,False,8,False,False
+C11,6.041,Mathematics & Theory,10,180,67,False,False,False,True,66,False,True,71,False,True
+C11,6.041,Mathematics & Theory,11,180,21,False,False,False,False,27,False,True,24,False,False
+C11,6.041,Mathematics & Theory,12,180,29,False,False,False,False,27,False,False,28,False,False
+C11,6.041,Mathematics & Theory,13,180,64,False,False,False,False,69,False,True,72,False,False
+C11,6.041,Mathematics & Theory,14,180,29,False,False,False,False,30,False,False,33,False,False
+C11,6.041,Mathematics & Theory,15,180,35,False,False,False,False,42,False,False,51,False,False
+C11,6.041,Mathematics & Theory,16,180,87,False,False,False,False,96,False,True,97,False,False
+C11,6.041,Mathematics & Theory,17,180,33,False,False,False,False,36,False,False,37,False,False
+C11,6.041,Mathematics & Theory,18,180,42,False,False,False,False,40,False,True,41,False,False
+C11,6.041,Mathematics & Theory,19,180,14,False,True,False,False,13,False,False,14,False,False
+C11,6.041,Mathematics & Theory,20,180,26,False,False,False,False,30,False,True,30,False,False
+C11,6.041,Mathematics & Theory,21,180,15,False,True,False,False,14,False,False,22,False,False
+C11,6.041,Mathematics & Theory,22,180,25,False,False,False,False,22,False,False,20,False,False
+C11,6.041,Mathematics & Theory,23,180,72,False,False,False,False,94,False,True,105,False,False
+C11,6.041,Mathematics & Theory,24,180,14,False,True,False,False,15,False,False,18,False,False
+C11,6.041,Mathematics & Theory,25,180,25,False,False,False,False,21,False,False,24,False,False
+C11,6.041,Mathematics & Theory,26,180,51,False,False,False,False,72,False,False,74,False,False
+C11,6.041,Mathematics & Theory,27,180,81,False,False,False,False,98,False,True,111,False,False
+C11,6.041,Mathematics & Theory,28,180,14,False,True,False,False,12,False,False,14,False,False
+C11,6.041,Mathematics & Theory,29,180,13,False,True,False,False,15,False,False,15,False,False
+C11,6.041,Mathematics & Theory,30,180,5,False,True,False,False,7,False,False,8,False,False
+C11,6.041,Mathematics & Theory,31,180,15,False,True,False,False,27,False,False,25,False,False
+C11,6.041,Mathematics & Theory,32,180,10,False,True,False,False,10,False,False,13,False,False
+C11,6.041,Mathematics & Theory,33,180,16,False,False,False,False,13,False,False,19,False,False
+C11,6.041,Mathematics & Theory,34,180,10,False,True,False,False,12,False,False,11,False,False
+C11,6.041,Mathematics & Theory,35,176,39,False,False,False,False,43,False,False,44,False,False
+C12,6.041,Mathematics & Theory,0,180,18,False,False,False,False,25,False,False,29,False,False
+C12,6.041,Mathematics & Theory,1,180,36,False,False,False,False,37,False,True,43,False,False
+C12,6.041,Mathematics & Theory,2,180,95,False,False,False,False,101,False,True,110,False,True
+C12,6.041,Mathematics & Theory,3,180,40,False,False,False,False,38,False,False,47,False,False
+C12,6.041,Mathematics & Theory,4,180,43,False,False,False,False,46,False,False,51,False,False
+C12,6.041,Mathematics & Theory,5,180,75,False,False,False,False,78,False,True,89,False,False
+C12,6.041,Mathematics & Theory,6,180,24,False,False,False,False,22,False,False,24,False,False
+C12,6.041,Mathematics & Theory,7,180,18,False,False,False,False,17,False,False,19,False,False
+C12,6.041,Mathematics & Theory,8,180,33,False,False,False,False,38,False,False,39,False,False
+C12,6.041,Mathematics & Theory,9,180,45,False,False,False,False,48,False,True,58,False,False
+C12,6.041,Mathematics & Theory,10,180,46,False,False,False,False,52,False,True,58,False,False
+C12,6.041,Mathematics & Theory,11,180,24,False,False,False,False,24,False,False,25,False,False
+C12,6.041,Mathematics & Theory,12,180,54,False,False,False,False,59,False,True,64,False,False
+C12,6.041,Mathematics & Theory,13,180,17,False,False,False,False,21,False,False,20,False,False
+C12,6.041,Mathematics & Theory,14,180,21,False,False,False,False,21,False,False,24,False,False
+C12,6.041,Mathematics & Theory,15,180,26,False,False,False,False,24,False,False,28,False,False
+C12,6.041,Mathematics & Theory,16,180,87,False,False,False,False,83,False,False,96,False,False
+C12,6.041,Mathematics & Theory,17,180,68,False,False,False,False,79,False,True,89,False,False
+C12,6.041,Mathematics & Theory,18,180,17,False,False,False,False,16,False,False,18,False,False
+C12,6.041,Mathematics & Theory,19,180,24,False,False,False,False,20,False,False,21,False,False
+C12,6.041,Mathematics & Theory,20,180,74,False,False,False,False,47,False,False,80,False,False
+C12,6.041,Mathematics & Theory,21,180,16,False,False,False,False,19,False,False,28,False,False
+C12,6.041,Mathematics & Theory,22,180,60,False,False,False,False,78,False,True,91,False,False
+C12,6.041,Mathematics & Theory,23,180,22,False,False,False,False,26,False,False,30,False,False
+C12,6.041,Mathematics & Theory,24,180,62,False,False,False,False,65,False,False,72,False,False
+C12,6.041,Mathematics & Theory,25,180,53,False,False,False,False,63,False,False,74,False,False
+C12,6.041,Mathematics & Theory,26,180,21,False,False,False,False,22,False,False,24,False,False
+C12,6.041,Mathematics & Theory,27,180,18,False,False,False,False,21,False,False,25,False,False
+C12,6.041,Mathematics & Theory,28,180,51,False,False,False,False,56,False,False,68,False,False
+C12,6.041,Mathematics & Theory,29,180,61,False,False,False,False,68,False,False,73,False,False
+C12,6.041,Mathematics & Theory,30,180,26,False,False,False,False,36,False,False,39,False,False
+C12,6.041,Mathematics & Theory,31,180,60,False,False,False,False,67,False,True,72,False,False
+C12,6.041,Mathematics & Theory,32,180,59,False,False,False,True,54,False,True,54,False,False
+C12,6.041,Mathematics & Theory,33,180,53,False,False,False,False,81,False,False,96,False,False
+C12,6.041,Mathematics & Theory,34,180,17,False,False,False,False,25,False,False,24,False,False
+C12,6.041,Mathematics & Theory,35,180,20,False,False,False,False,25,False,False,26,False,False
+C12,6.041,Mathematics & Theory,36,180,37,False,False,False,False,36,False,True,42,False,False
+C12,6.041,Mathematics & Theory,37,180,93,False,False,False,False,94,False,True,99,False,False
+C12,6.041,Mathematics & Theory,38,180,52,False,False,False,False,49,False,True,52,False,False
+C12,6.041,Mathematics & Theory,39,180,90,False,False,True,False,103,False,True,115,False,True
+C12,6.041,Mathematics & Theory,40,107,28,False,False,False,False,31,False,False,38,False,False
+C13,6.041,Mathematics & Theory,0,180,18,False,False,False,False,23,False,False,27,False,False
+C13,6.041,Mathematics & Theory,1,180,35,False,False,False,False,43,False,False,53,False,False
+C13,6.041,Mathematics & Theory,2,180,29,False,False,False,False,29,False,False,30,False,False
+C13,6.041,Mathematics & Theory,3,180,57,False,False,False,False,66,False,False,70,False,False
+C13,6.041,Mathematics & Theory,4,180,24,False,False,False,False,25,False,False,25,False,False
+C13,6.041,Mathematics & Theory,5,180,122,False,False,False,False,130,False,False,149,False,False
+C13,6.041,Mathematics & Theory,6,180,72,False,False,False,False,73,False,False,78,False,False
+C13,6.041,Mathematics & Theory,7,180,14,False,True,False,False,17,False,False,18,False,False
+C13,6.041,Mathematics & Theory,8,180,18,False,False,False,False,19,False,False,20,False,False
+C13,6.041,Mathematics & Theory,9,180,29,False,False,False,False,26,False,False,26,False,False
+C13,6.041,Mathematics & Theory,10,180,58,False,False,False,False,62,False,False,66,False,False
+C13,6.041,Mathematics & Theory,11,180,19,False,False,False,False,23,False,False,25,False,False
+C13,6.041,Mathematics & Theory,12,180,31,False,False,False,False,44,False,False,42,False,False
+C13,6.041,Mathematics & Theory,13,180,48,False,False,False,False,54,False,True,69,False,False
+C13,6.041,Mathematics & Theory,14,180,45,False,False,False,False,56,False,False,66,False,False
+C13,6.041,Mathematics & Theory,15,180,30,False,False,False,False,32,False,False,34,False,False
+C13,6.041,Mathematics & Theory,16,180,11,False,True,False,False,10,False,False,10,False,False
+C13,6.041,Mathematics & Theory,17,180,64,False,False,False,False,64,False,False,67,False,False
+C13,6.041,Mathematics & Theory,18,180,16,False,False,False,False,20,False,False,20,False,False
+C13,6.041,Mathematics & Theory,19,180,27,False,False,False,False,30,False,False,31,False,False
+C13,6.041,Mathematics & Theory,20,180,32,False,False,False,False,32,False,False,44,False,False
+C13,6.041,Mathematics & Theory,21,180,34,False,False,False,False,32,False,False,42,False,False
+C13,6.041,Mathematics & Theory,22,180,22,False,False,False,False,20,False,False,21,False,False
+C13,6.041,Mathematics & Theory,23,180,13,False,True,False,False,12,False,False,13,False,False
+C13,6.041,Mathematics & Theory,24,180,29,False,False,False,False,32,False,False,33,False,False
+C13,6.041,Mathematics & Theory,25,180,23,False,False,False,False,21,False,False,25,False,False
+C13,6.041,Mathematics & Theory,26,180,20,False,False,False,False,28,False,False,27,False,False
+C13,6.041,Mathematics & Theory,27,180,65,False,False,False,False,62,False,True,67,False,False
+C13,6.041,Mathematics & Theory,28,180,45,False,False,False,False,45,False,True,49,False,False
+C13,6.041,Mathematics & Theory,29,180,28,False,False,False,False,35,False,False,31,False,False
+C13,6.041,Mathematics & Theory,30,180,25,False,False,False,False,25,False,False,23,False,False
+C13,6.041,Mathematics & Theory,31,180,83,False,False,False,False,76,False,True,89,False,False
+C13,6.041,Mathematics & Theory,32,180,40,False,False,False,False,36,False,False,40,False,False
+C13,6.041,Mathematics & Theory,33,180,37,False,False,False,False,48,False,False,50,False,False
+C13,6.041,Mathematics & Theory,34,180,31,False,False,False,False,34,False,False,33,False,False
+C13,6.041,Mathematics & Theory,35,180,41,False,False,False,False,49,False,False,55,False,False
+C13,6.041,Mathematics & Theory,36,180,31,False,False,False,False,38,False,True,41,False,False
+C13,6.041,Mathematics & Theory,37,180,38,False,False,False,False,43,False,False,43,False,False
+C13,6.041,Mathematics & Theory,38,180,27,False,False,False,False,28,False,False,30,False,False
+C13,6.041,Mathematics & Theory,39,49,7,False,True,False,False,6,False,False,7,False,False
+C14,6.041,Mathematics & Theory,0,180,13,False,True,False,False,15,False,False,18,False,False
+C14,6.041,Mathematics & Theory,1,180,29,False,False,False,False,33,False,False,34,False,False
+C14,6.041,Mathematics & Theory,2,180,68,False,False,False,False,84,False,True,95,False,False
+C14,6.041,Mathematics & Theory,3,180,42,False,False,False,False,44,False,False,46,False,False
+C14,6.041,Mathematics & Theory,4,180,69,False,False,False,False,75,False,True,82,False,False
+C14,6.041,Mathematics & Theory,5,180,51,False,False,False,False,57,False,True,58,False,False
+C14,6.041,Mathematics & Theory,6,180,9,False,True,False,False,10,False,False,9,False,False
+C14,6.041,Mathematics & Theory,7,180,52,False,False,False,False,62,False,True,26,False,False
+C14,6.041,Mathematics & Theory,8,180,29,False,False,False,False,36,False,False,37,False,False
+C14,6.041,Mathematics & Theory,9,180,70,False,False,False,False,67,False,True,75,False,False
+C14,6.041,Mathematics & Theory,10,180,28,False,False,False,False,28,False,False,34,False,False
+C14,6.041,Mathematics & Theory,11,180,10,False,True,False,False,9,False,False,11,False,False
+C14,6.041,Mathematics & Theory,12,180,21,False,False,False,False,28,False,False,29,False,False
+C14,6.041,Mathematics & Theory,13,180,92,False,False,False,False,111,False,True,119,False,False
+C14,6.041,Mathematics & Theory,14,180,51,False,False,False,False,65,False,False,69,False,False
+C14,6.041,Mathematics & Theory,15,180,41,False,False,False,False,47,False,False,52,False,False
+C14,6.041,Mathematics & Theory,16,180,21,False,False,False,False,26,False,False,27,False,False
+C14,6.041,Mathematics & Theory,17,180,39,False,False,False,False,42,False,False,44,False,False
+C14,6.041,Mathematics & Theory,18,180,33,False,False,False,False,34,False,False,35,False,False
+C14,6.041,Mathematics & Theory,19,180,47,False,False,False,False,49,False,True,57,False,False
+C14,6.041,Mathematics & Theory,20,180,31,False,False,False,False,38,False,False,47,False,False
+C14,6.041,Mathematics & Theory,21,180,72,False,False,False,False,74,False,True,91,False,False
+C14,6.041,Mathematics & Theory,22,180,43,False,False,False,False,58,False,False,62,False,False
+C14,6.041,Mathematics & Theory,23,180,87,False,False,False,False,110,False,True,123,False,True
+C14,6.041,Mathematics & Theory,24,180,72,False,False,False,False,68,False,False,81,False,False
+C14,6.041,Mathematics & Theory,25,180,55,False,False,False,False,65,False,True,68,False,False
+C14,6.041,Mathematics & Theory,26,180,25,False,False,False,False,27,False,False,31,False,False
+C14,6.041,Mathematics & Theory,27,180,20,False,False,False,False,28,False,False,27,False,False
+C14,6.041,Mathematics & Theory,28,180,62,False,False,False,False,83,False,True,82,False,False
+C14,6.041,Mathematics & Theory,29,180,70,False,False,False,True,82,False,True,86,False,False
+C14,6.041,Mathematics & Theory,30,180,43,False,False,False,False,42,False,True,44,False,False
+C14,6.041,Mathematics & Theory,31,180,31,False,False,False,False,38,False,False,41,False,False
+C14,6.041,Mathematics & Theory,32,180,52,False,False,False,False,56,False,False,58,False,False
+C14,6.041,Mathematics & Theory,33,180,28,False,False,False,False,43,False,False,47,False,False
+C14,6.041,Mathematics & Theory,34,180,17,False,False,False,False,16,False,False,18,False,False
+C14,6.041,Mathematics & Theory,35,180,17,False,False,False,False,17,False,False,21,False,False
+C14,6.041,Mathematics & Theory,36,180,30,False,False,False,False,27,False,False,29,False,False
+C14,6.041,Mathematics & Theory,37,180,15,False,True,False,False,21,False,False,25,False,False
+C14,6.041,Mathematics & Theory,38,180,32,False,False,False,False,37,False,False,47,False,False
+C14,6.041,Mathematics & Theory,39,180,21,False,False,False,False,17,False,False,22,False,False
+C14,6.041,Mathematics & Theory,40,180,61,False,False,False,False,69,False,False,45,False,False
+C14,6.041,Mathematics & Theory,41,158,31,False,False,False,False,38,False,False,41,False,False
+C15,6.041,Mathematics & Theory,0,180,42,False,False,False,False,52,False,False,62,False,False
+C15,6.041,Mathematics & Theory,1,180,24,False,False,False,False,26,False,False,25,False,False
+C15,6.041,Mathematics & Theory,2,180,54,False,False,False,False,61,False,True,63,False,False
+C15,6.041,Mathematics & Theory,3,180,27,False,False,False,False,35,False,False,33,False,False
+C15,6.041,Mathematics & Theory,4,180,25,False,False,False,False,26,False,False,33,False,False
+C15,6.041,Mathematics & Theory,5,180,46,False,False,False,False,56,False,False,69,False,False
+C15,6.041,Mathematics & Theory,6,180,19,False,False,False,False,24,False,False,28,False,False
+C15,6.041,Mathematics & Theory,7,180,33,False,False,False,False,33,False,False,42,False,False
+C15,6.041,Mathematics & Theory,8,180,62,False,False,False,False,69,False,True,82,False,False
+C15,6.041,Mathematics & Theory,9,180,47,False,False,False,False,42,False,False,59,False,True
+C15,6.041,Mathematics & Theory,10,180,16,False,False,False,False,12,False,False,14,False,False
+C15,6.041,Mathematics & Theory,11,180,63,False,False,False,False,72,False,True,80,False,False
+C15,6.041,Mathematics & Theory,12,180,25,False,False,False,False,27,False,False,31,False,False
+C15,6.041,Mathematics & Theory,13,180,35,False,False,False,False,36,False,False,40,False,False
+C15,6.041,Mathematics & Theory,14,180,6,False,True,False,False,9,False,False,12,False,False
+C15,6.041,Mathematics & Theory,15,180,15,False,True,False,False,15,False,False,21,False,False
+C15,6.041,Mathematics & Theory,16,180,38,False,False,False,False,44,False,False,47,False,False
+C15,6.041,Mathematics & Theory,17,180,49,False,False,False,False,57,False,False,69,False,False
+C15,6.041,Mathematics & Theory,18,180,26,False,False,False,False,25,False,True,24,False,False
+C15,6.041,Mathematics & Theory,19,180,45,False,False,False,False,37,False,False,35,False,False
+C15,6.041,Mathematics & Theory,20,180,12,False,True,False,False,9,False,False,11,False,False
+C15,6.041,Mathematics & Theory,21,180,93,False,False,False,False,108,False,True,125,False,False
+C15,6.041,Mathematics & Theory,22,180,27,False,False,False,False,27,False,False,31,False,False
+C15,6.041,Mathematics & Theory,23,180,27,False,False,False,False,22,False,False,23,False,False
+C15,6.041,Mathematics & Theory,24,180,93,False,False,False,True,91,False,True,110,False,False
+C15,6.041,Mathematics & Theory,25,180,51,False,False,False,False,57,False,False,73,False,False
+C15,6.041,Mathematics & Theory,26,180,14,False,True,False,False,19,False,False,19,False,False
+C15,6.041,Mathematics & Theory,27,180,17,False,False,False,False,19,False,False,21,False,False
+C15,6.041,Mathematics & Theory,28,180,17,False,False,False,False,18,False,False,20,False,False
+C15,6.041,Mathematics & Theory,29,180,56,False,False,False,False,54,False,True,54,False,False
+C15,6.041,Mathematics & Theory,30,180,28,False,False,False,False,37,False,False,41,False,False
+C15,6.041,Mathematics & Theory,31,180,40,False,False,False,False,36,False,False,50,False,False
+C15,6.041,Mathematics & Theory,32,180,50,False,False,False,False,60,False,True,66,False,False
+C15,6.041,Mathematics & Theory,33,180,73,False,False,False,False,76,False,True,84,False,False
+C15,6.041,Mathematics & Theory,34,180,5,False,True,False,False,6,False,False,8,False,False
+C15,6.041,Mathematics & Theory,35,180,44,False,False,False,False,47,False,False,54,False,False
+C15,6.041,Mathematics & Theory,36,180,67,False,False,False,False,76,False,True,76,False,False
+C15,6.041,Mathematics & Theory,37,180,34,False,False,False,False,41,False,False,40,False,False
+C15,6.041,Mathematics & Theory,38,180,32,False,False,False,False,38,False,False,42,False,False
+C15,6.041,Mathematics & Theory,39,180,48,False,False,False,False,56,False,True,60,False,False
+C15,6.041,Mathematics & Theory,40,35,17,False,False,False,False,20,False,False,22,False,False
+C16,18.404J,Mathematics & Theory,0,180,59,False,False,True,False,65,False,True,67,False,False
+C16,18.404J,Mathematics & Theory,1,180,50,False,False,False,False,63,False,True,75,False,False
+C16,18.404J,Mathematics & Theory,2,180,34,False,False,False,False,41,False,False,48,False,False
+C16,18.404J,Mathematics & Theory,3,180,10,False,True,False,False,13,False,False,15,False,False
+C16,18.404J,Mathematics & Theory,4,180,58,False,False,False,False,65,False,True,71,False,False
+C16,18.404J,Mathematics & Theory,5,180,25,False,False,False,False,29,False,False,30,False,False
+C16,18.404J,Mathematics & Theory,6,180,44,False,False,False,False,48,False,False,52,False,False
+C16,18.404J,Mathematics & Theory,7,180,53,False,False,False,False,61,False,False,68,False,False
+C16,18.404J,Mathematics & Theory,8,180,29,False,False,False,False,42,False,True,42,False,False
+C16,18.404J,Mathematics & Theory,9,180,32,False,False,True,False,41,False,True,36,False,False
+C16,18.404J,Mathematics & Theory,10,180,27,False,False,False,False,36,False,False,37,False,False
+C16,18.404J,Mathematics & Theory,11,180,52,False,False,False,False,54,False,False,56,False,False
+C16,18.404J,Mathematics & Theory,12,180,11,False,True,False,False,11,False,False,13,False,False
+C16,18.404J,Mathematics & Theory,13,180,14,False,True,False,False,16,False,False,22,False,False
+C16,18.404J,Mathematics & Theory,14,180,24,False,False,False,False,37,False,False,31,False,False
+C16,18.404J,Mathematics & Theory,15,180,31,False,False,False,False,40,False,False,51,False,False
+C16,18.404J,Mathematics & Theory,16,180,36,False,False,False,False,36,False,True,37,False,False
+C16,18.404J,Mathematics & Theory,17,180,61,False,False,False,False,71,False,True,72,False,False
+C16,18.404J,Mathematics & Theory,18,180,40,False,False,False,False,50,False,False,52,False,False
+C16,18.404J,Mathematics & Theory,19,180,42,False,False,False,False,51,False,False,56,False,False
+C16,18.404J,Mathematics & Theory,20,180,41,False,False,False,False,46,False,True,45,False,False
+C16,18.404J,Mathematics & Theory,21,180,30,False,False,False,False,39,False,False,52,False,False
+C16,18.404J,Mathematics & Theory,22,180,52,False,False,False,False,61,False,False,69,False,False
+C16,18.404J,Mathematics & Theory,23,180,29,False,False,False,False,43,False,True,52,False,False
+C16,18.404J,Mathematics & Theory,24,180,17,False,False,False,False,20,False,False,25,False,False
+C16,18.404J,Mathematics & Theory,25,180,21,False,False,False,False,25,False,False,33,False,False
+C16,18.404J,Mathematics & Theory,26,180,38,False,False,False,False,43,False,False,42,False,False
+C16,18.404J,Mathematics & Theory,27,180,66,False,False,False,False,82,False,False,82,False,False
+C16,18.404J,Mathematics & Theory,28,180,42,False,False,False,False,37,False,False,38,False,False
+C16,18.404J,Mathematics & Theory,29,180,26,False,False,False,False,35,False,False,34,False,False
+C16,18.404J,Mathematics & Theory,30,180,22,False,False,False,False,30,False,False,28,False,False
+C16,18.404J,Mathematics & Theory,31,180,89,False,False,False,False,86,False,True,102,False,False
+C16,18.404J,Mathematics & Theory,32,180,69,False,False,False,False,78,False,False,81,False,False
+C16,18.404J,Mathematics & Theory,33,180,55,False,False,False,False,70,False,True,72,False,False
+C16,18.404J,Mathematics & Theory,34,180,26,False,False,False,False,30,False,False,32,False,False
+C16,18.404J,Mathematics & Theory,35,180,20,False,False,False,False,23,False,False,27,False,False
+C16,18.404J,Mathematics & Theory,36,180,12,False,True,False,False,16,False,False,16,False,False
+C16,18.404J,Mathematics & Theory,37,180,62,False,False,False,True,66,False,True,80,False,True
+C16,18.404J,Mathematics & Theory,38,180,71,False,False,False,False,92,False,True,105,False,False
+C16,18.404J,Mathematics & Theory,39,180,48,False,False,False,False,56,False,False,64,False,False
+C16,18.404J,Mathematics & Theory,40,180,94,False,False,False,False,97,False,False,108,False,False
+C16,18.404J,Mathematics & Theory,41,180,79,False,False,False,False,93,False,True,102,False,False
+C16,18.404J,Mathematics & Theory,42,180,50,False,False,False,False,54,False,False,56,False,False
+C16,18.404J,Mathematics & Theory,43,180,4,False,True,False,False,4,False,False,5,False,False
+C16,18.404J,Mathematics & Theory,44,180,101,False,False,False,False,123,False,True,132,False,False
+C16,18.404J,Mathematics & Theory,45,180,37,False,False,False,False,37,False,True,43,False,False
+C16,18.404J,Mathematics & Theory,46,180,9,False,True,False,False,12,False,False,12,False,False
+C16,18.404J,Mathematics & Theory,47,180,20,False,False,False,False,17,False,False,21,False,False
+C16,18.404J,Mathematics & Theory,48,180,19,False,False,False,False,23,False,False,24,False,False
+C16,18.404J,Mathematics & Theory,49,180,38,False,False,False,False,37,False,False,45,False,False
+C16,18.404J,Mathematics & Theory,50,180,37,False,False,False,False,53,False,False,46,False,False
+C16,18.404J,Mathematics & Theory,51,180,18,False,False,False,False,23,False,False,24,False,False
+C16,18.404J,Mathematics & Theory,52,180,20,False,False,False,True,25,False,True,27,False,True
+C16,18.404J,Mathematics & Theory,53,180,56,False,False,False,False,70,False,False,88,False,False
+C16,18.404J,Mathematics & Theory,54,180,38,False,False,True,False,39,False,False,52,False,False
+C16,18.404J,Mathematics & Theory,55,180,19,False,False,False,False,30,False,False,39,False,False
+C16,18.404J,Mathematics & Theory,56,14,13,False,True,False,False,16,False,False,18,False,False
+C17,18.404J,Mathematics & Theory,0,180,19,False,False,False,False,22,False,False,33,False,False
+C17,18.404J,Mathematics & Theory,1,180,12,False,True,False,False,18,False,False,21,False,False
+C17,18.404J,Mathematics & Theory,2,180,22,False,False,False,False,26,False,False,29,False,False
+C17,18.404J,Mathematics & Theory,3,180,27,False,False,False,False,31,False,False,33,False,False
+C17,18.404J,Mathematics & Theory,4,180,29,False,False,False,False,37,False,False,42,False,False
+C17,18.404J,Mathematics & Theory,5,180,44,False,False,False,False,65,False,True,68,False,False
+C17,18.404J,Mathematics & Theory,6,180,43,False,False,False,False,39,False,False,44,False,False
+C17,18.404J,Mathematics & Theory,7,180,55,False,False,False,False,60,False,False,59,False,False
+C17,18.404J,Mathematics & Theory,8,180,23,False,False,False,False,33,False,True,34,False,False
+C17,18.404J,Mathematics & Theory,9,180,28,False,False,False,False,31,False,True,36,False,False
+C17,18.404J,Mathematics & Theory,10,180,61,False,False,False,False,62,False,True,71,False,False
+C17,18.404J,Mathematics & Theory,11,180,10,False,True,True,False,11,False,False,13,False,False
+C17,18.404J,Mathematics & Theory,12,180,11,False,True,False,False,14,False,False,13,False,False
+C17,18.404J,Mathematics & Theory,13,180,63,False,False,False,False,69,False,True,70,False,False
+C17,18.404J,Mathematics & Theory,14,180,48,False,False,False,False,62,False,True,62,False,False
+C17,18.404J,Mathematics & Theory,15,180,60,False,False,False,False,74,False,True,84,False,False
+C17,18.404J,Mathematics & Theory,16,180,16,False,False,False,False,13,False,False,18,False,False
+C17,18.404J,Mathematics & Theory,17,180,5,False,True,False,False,4,False,False,7,False,False
+C17,18.404J,Mathematics & Theory,18,180,37,False,False,False,False,46,False,True,50,False,False
+C17,18.404J,Mathematics & Theory,19,180,33,False,False,False,False,38,False,True,38,False,False
+C17,18.404J,Mathematics & Theory,20,180,38,False,False,False,False,48,False,False,49,False,False
+C17,18.404J,Mathematics & Theory,21,180,41,False,False,False,False,35,False,True,35,False,False
+C17,18.404J,Mathematics & Theory,22,180,179,False,False,False,True,158,False,True,151,False,True
+C17,18.404J,Mathematics & Theory,23,180,107,False,False,False,False,131,False,True,127,False,False
+C17,18.404J,Mathematics & Theory,24,180,31,False,False,False,False,31,False,False,39,False,False
+C17,18.404J,Mathematics & Theory,25,180,29,False,False,False,False,26,False,False,26,False,False
+C17,18.404J,Mathematics & Theory,26,180,5,False,True,False,False,4,False,False,7,False,False
+C17,18.404J,Mathematics & Theory,27,180,47,False,False,False,False,49,False,False,55,False,False
+C17,18.404J,Mathematics & Theory,28,180,45,False,False,False,False,53,False,True,60,False,False
+C17,18.404J,Mathematics & Theory,29,180,45,False,False,False,False,52,False,True,60,False,False
+C17,18.404J,Mathematics & Theory,30,180,46,False,False,False,False,51,False,True,59,False,False
+C17,18.404J,Mathematics & Theory,31,180,17,False,False,False,False,22,False,False,23,False,False
+C17,18.404J,Mathematics & Theory,32,180,34,False,False,False,False,42,False,False,46,False,False
+C17,18.404J,Mathematics & Theory,33,180,41,False,False,False,False,52,False,False,55,False,False
+C17,18.404J,Mathematics & Theory,34,180,29,False,False,False,False,31,False,False,32,False,False
+C17,18.404J,Mathematics & Theory,35,180,16,False,False,False,False,26,False,True,27,False,False
+C17,18.404J,Mathematics & Theory,36,180,14,False,True,False,False,19,False,False,19,False,False
+C17,18.404J,Mathematics & Theory,37,180,180,False,False,True,False,430,False,True,215,False,False
+C17,18.404J,Mathematics & Theory,38,180,17,False,False,False,False,28,False,True,27,False,False
+C17,18.404J,Mathematics & Theory,39,180,45,False,False,False,False,61,False,False,71,False,False
+C17,18.404J,Mathematics & Theory,40,180,18,False,False,False,False,27,False,False,30,False,False
+C17,18.404J,Mathematics & Theory,41,180,12,False,True,False,False,17,False,False,20,False,False
+C17,18.404J,Mathematics & Theory,42,180,26,False,False,False,False,35,False,False,44,False,False
+C17,18.404J,Mathematics & Theory,43,180,28,False,False,False,False,39,False,False,40,False,False
+C17,18.404J,Mathematics & Theory,44,180,43,False,False,False,False,62,False,True,68,False,False
+C17,18.404J,Mathematics & Theory,45,180,47,False,False,False,False,54,False,True,57,False,False
+C17,18.404J,Mathematics & Theory,46,180,37,False,False,False,False,54,False,False,64,False,False
+C17,18.404J,Mathematics & Theory,47,180,19,False,False,False,False,21,False,False,22,False,False
+C17,18.404J,Mathematics & Theory,48,180,43,False,False,True,False,53,False,True,54,False,False
+C17,18.404J,Mathematics & Theory,49,180,14,False,True,False,False,17,False,False,21,False,False
+C17,18.404J,Mathematics & Theory,50,180,16,False,False,False,False,17,False,False,18,False,False
+C17,18.404J,Mathematics & Theory,51,180,43,False,False,False,False,52,False,False,59,False,False
+C17,18.404J,Mathematics & Theory,52,180,20,False,False,False,False,34,False,False,35,False,False
+C17,18.404J,Mathematics & Theory,53,180,48,False,False,False,False,57,False,False,71,False,False
+C17,18.404J,Mathematics & Theory,54,180,28,False,False,False,False,49,False,False,58,False,False
+C17,18.404J,Mathematics & Theory,55,180,24,False,False,False,False,32,False,False,32,False,False
+C17,18.404J,Mathematics & Theory,56,180,61,False,False,False,False,79,False,False,85,False,False
+C17,18.404J,Mathematics & Theory,57,180,50,False,False,False,False,51,False,False,53,False,False
+C17,18.404J,Mathematics & Theory,58,180,70,False,False,False,False,82,False,True,111,False,False
+C17,18.404J,Mathematics & Theory,59,180,18,False,False,False,False,23,False,False,26,False,False
+C17,18.404J,Mathematics & Theory,60,180,10,False,True,False,False,10,False,False,15,False,False
+C17,18.404J,Mathematics & Theory,61,172,28,False,False,False,False,36,False,True,45,False,False
+C18,18.404J,Mathematics & Theory,0,180,27,False,False,False,False,33,False,False,38,False,False
+C18,18.404J,Mathematics & Theory,1,180,51,False,False,False,False,63,False,False,82,False,False
+C18,18.404J,Mathematics & Theory,2,180,20,False,False,False,False,24,False,False,26,False,False
+C18,18.404J,Mathematics & Theory,3,180,46,False,False,False,False,54,False,False,59,False,False
+C18,18.404J,Mathematics & Theory,4,180,30,False,False,False,False,40,False,False,45,False,False
+C18,18.404J,Mathematics & Theory,5,180,21,False,False,False,False,22,False,False,24,False,False
+C18,18.404J,Mathematics & Theory,6,180,25,False,False,False,False,33,False,True,36,False,False
+C18,18.404J,Mathematics & Theory,7,180,27,False,False,False,False,30,False,False,34,False,False
+C18,18.404J,Mathematics & Theory,8,180,51,False,False,False,False,65,False,False,73,False,False
+C18,18.404J,Mathematics & Theory,9,180,44,False,False,False,False,44,False,False,46,False,False
+C18,18.404J,Mathematics & Theory,10,180,47,False,False,False,False,55,False,True,58,False,False
+C18,18.404J,Mathematics & Theory,11,180,22,False,False,False,False,23,False,False,28,False,False
+C18,18.404J,Mathematics & Theory,12,180,27,False,False,False,False,39,False,False,45,False,False
+C18,18.404J,Mathematics & Theory,13,180,38,False,False,False,False,44,False,False,45,False,False
+C18,18.404J,Mathematics & Theory,14,180,37,False,False,False,False,53,False,False,59,False,False
+C18,18.404J,Mathematics & Theory,15,180,15,False,True,False,False,17,False,False,19,False,False
+C18,18.404J,Mathematics & Theory,16,180,45,False,False,False,False,55,False,True,57,False,False
+C18,18.404J,Mathematics & Theory,17,180,180,False,False,True,True,195,False,True,208,False,False
+C18,18.404J,Mathematics & Theory,18,180,19,False,False,False,False,23,False,False,23,False,False
+C18,18.404J,Mathematics & Theory,19,180,75,False,False,False,False,104,False,False,114,False,False
+C18,18.404J,Mathematics & Theory,20,180,37,False,False,False,False,40,False,False,44,False,False
+C18,18.404J,Mathematics & Theory,21,180,65,False,False,False,False,77,False,False,91,False,False
+C18,18.404J,Mathematics & Theory,22,180,12,False,True,False,False,14,False,False,14,False,False
+C18,18.404J,Mathematics & Theory,23,180,43,False,False,False,False,49,False,True,47,False,False
+C18,18.404J,Mathematics & Theory,24,180,19,False,False,False,False,24,False,False,26,False,False
+C18,18.404J,Mathematics & Theory,25,180,40,False,False,False,False,51,False,False,63,False,False
+C18,18.404J,Mathematics & Theory,26,180,67,False,False,False,False,75,False,True,83,False,False
+C18,18.404J,Mathematics & Theory,27,180,36,False,False,False,False,39,False,False,41,False,False
+C18,18.404J,Mathematics & Theory,28,180,19,False,False,False,False,21,False,False,22,False,False
+C18,18.404J,Mathematics & Theory,29,180,56,False,False,False,False,64,False,False,73,False,False
+C18,18.404J,Mathematics & Theory,30,180,16,False,False,False,False,261,False,True,19,False,False
+C18,18.404J,Mathematics & Theory,31,180,50,False,False,False,False,59,False,False,66,False,False
+C18,18.404J,Mathematics & Theory,32,180,54,False,False,False,False,68,False,False,75,False,False
+C18,18.404J,Mathematics & Theory,33,180,35,False,False,False,False,42,False,False,46,False,False
+C18,18.404J,Mathematics & Theory,34,180,12,False,True,False,False,18,False,False,20,False,False
+C18,18.404J,Mathematics & Theory,35,180,50,False,False,False,False,70,False,False,70,False,False
+C18,18.404J,Mathematics & Theory,36,180,50,False,False,False,False,60,False,True,61,False,False
+C18,18.404J,Mathematics & Theory,37,180,23,False,False,False,False,29,False,False,32,False,False
+C18,18.404J,Mathematics & Theory,38,180,30,False,False,False,False,38,False,False,40,False,False
+C18,18.404J,Mathematics & Theory,39,180,58,False,False,False,False,72,False,False,76,False,False
+C18,18.404J,Mathematics & Theory,40,180,24,False,False,False,False,26,False,False,28,False,False
+C18,18.404J,Mathematics & Theory,41,180,21,False,False,False,False,18,False,False,21,False,False
+C18,18.404J,Mathematics & Theory,42,180,86,False,False,False,False,119,False,True,125,False,False
+C18,18.404J,Mathematics & Theory,43,180,28,False,False,False,False,38,False,False,35,False,False
+C18,18.404J,Mathematics & Theory,44,180,52,False,False,False,False,59,False,False,68,False,False
+C18,18.404J,Mathematics & Theory,45,180,21,False,False,False,False,27,False,False,32,False,False
+C18,18.404J,Mathematics & Theory,46,180,42,False,False,False,False,43,False,False,46,False,False
+C18,18.404J,Mathematics & Theory,47,180,25,False,False,False,False,28,False,False,31,False,False
+C18,18.404J,Mathematics & Theory,48,180,47,False,False,False,False,63,False,False,72,False,False
+C18,18.404J,Mathematics & Theory,49,180,48,False,False,False,False,54,False,False,60,False,False
+C18,18.404J,Mathematics & Theory,50,180,16,False,False,False,False,17,False,False,18,False,False
+C18,18.404J,Mathematics & Theory,51,180,50,False,False,False,False,50,False,False,54,False,False
+C18,18.404J,Mathematics & Theory,52,180,41,False,False,False,False,46,False,False,47,False,False
+C18,18.404J,Mathematics & Theory,53,180,73,False,False,True,False,79,False,False,83,False,False
+C18,18.404J,Mathematics & Theory,54,180,4,False,True,False,False,4,False,False,4,False,False
+C18,18.404J,Mathematics & Theory,55,180,31,False,False,False,False,33,False,False,36,False,False
+C18,18.404J,Mathematics & Theory,56,180,20,False,False,False,False,25,False,False,16,False,False
+C18,18.404J,Mathematics & Theory,57,180,52,False,False,True,False,66,False,False,70,False,False
+C18,18.404J,Mathematics & Theory,58,180,19,False,False,False,False,25,False,False,26,False,False
+C18,18.404J,Mathematics & Theory,59,113,20,False,False,False,False,24,False,False,24,False,False
+C19,18.404J,Mathematics & Theory,0,180,83,False,False,False,False,108,False,True,123,False,False
+C19,18.404J,Mathematics & Theory,1,180,19,False,False,False,False,24,False,False,25,False,False
+C19,18.404J,Mathematics & Theory,2,180,26,False,False,False,False,35,False,False,37,False,False
+C19,18.404J,Mathematics & Theory,3,180,30,False,False,False,False,38,False,False,37,False,False
+C19,18.404J,Mathematics & Theory,4,180,28,False,False,False,False,33,False,False,35,False,False
+C19,18.404J,Mathematics & Theory,5,180,58,False,False,False,False,77,False,True,84,False,False
+C19,18.404J,Mathematics & Theory,6,180,28,False,False,False,False,36,False,False,43,False,False
+C19,18.404J,Mathematics & Theory,7,180,24,False,False,False,False,28,False,False,32,False,False
+C19,18.404J,Mathematics & Theory,8,180,104,False,False,False,True,105,False,True,123,False,True
+C19,18.404J,Mathematics & Theory,9,180,9,False,True,False,False,8,False,False,8,False,False
+C19,18.404J,Mathematics & Theory,10,180,28,False,False,False,False,36,False,True,43,False,False
+C19,18.404J,Mathematics & Theory,11,180,9,False,True,False,False,9,False,False,11,False,False
+C19,18.404J,Mathematics & Theory,12,180,11,False,True,False,False,13,False,False,13,False,False
+C19,18.404J,Mathematics & Theory,13,180,7,False,True,False,False,7,False,False,6,False,False
+C19,18.404J,Mathematics & Theory,14,180,13,False,True,False,False,17,False,False,21,False,False
+C19,18.404J,Mathematics & Theory,15,180,14,False,True,False,False,18,False,False,18,False,False
+C19,18.404J,Mathematics & Theory,16,180,42,False,False,False,False,55,False,False,61,False,False
+C19,18.404J,Mathematics & Theory,17,180,29,False,False,False,False,36,False,False,38,False,False
+C19,18.404J,Mathematics & Theory,18,180,58,False,False,False,True,61,False,True,62,False,False
+C19,18.404J,Mathematics & Theory,19,180,34,False,False,False,False,36,False,False,44,False,False
+C19,18.404J,Mathematics & Theory,20,180,11,False,True,False,False,13,False,False,14,False,False
+C19,18.404J,Mathematics & Theory,21,180,39,False,False,False,False,51,False,False,56,False,False
+C19,18.404J,Mathematics & Theory,22,180,65,False,False,False,True,79,False,True,78,False,False
+C19,18.404J,Mathematics & Theory,23,180,24,False,False,False,False,23,False,False,27,False,False
+C19,18.404J,Mathematics & Theory,24,180,46,False,False,False,False,59,False,False,61,False,False
+C19,18.404J,Mathematics & Theory,25,180,40,False,False,False,False,47,False,False,56,False,True
+C19,18.404J,Mathematics & Theory,26,180,41,False,False,False,False,59,False,True,67,False,False
+C19,18.404J,Mathematics & Theory,27,180,25,False,False,False,False,29,False,False,34,False,False
+C19,18.404J,Mathematics & Theory,28,180,54,False,False,False,False,64,False,False,78,False,False
+C19,18.404J,Mathematics & Theory,29,180,73,False,False,False,True,84,False,True,87,False,True
+C19,18.404J,Mathematics & Theory,30,180,62,False,False,False,False,68,False,True,68,False,False
+C19,18.404J,Mathematics & Theory,31,180,33,False,False,False,False,44,False,False,52,False,False
+C19,18.404J,Mathematics & Theory,32,180,31,False,False,False,False,38,False,True,45,False,False
+C19,18.404J,Mathematics & Theory,33,180,180,False,False,True,True,378,False,True,232,False,True
+C19,18.404J,Mathematics & Theory,34,180,30,False,False,False,False,28,False,False,29,False,False
+C19,18.404J,Mathematics & Theory,35,180,11,False,True,False,False,12,False,False,10,False,False
+C19,18.404J,Mathematics & Theory,36,180,12,False,True,False,False,11,False,False,11,False,False
+C19,18.404J,Mathematics & Theory,37,180,61,False,False,False,False,79,False,True,84,False,False
+C19,18.404J,Mathematics & Theory,38,180,35,False,False,False,False,44,False,False,51,False,False
+C19,18.404J,Mathematics & Theory,39,180,75,False,False,False,False,80,False,True,88,False,False
+C19,18.404J,Mathematics & Theory,40,180,26,False,False,False,False,31,False,False,34,False,False
+C19,18.404J,Mathematics & Theory,41,180,47,False,False,False,True,48,False,True,51,False,True
+C19,18.404J,Mathematics & Theory,42,180,59,False,False,False,False,77,False,False,81,False,False
+C19,18.404J,Mathematics & Theory,43,180,39,False,False,False,False,48,False,False,55,False,False
+C19,18.404J,Mathematics & Theory,44,180,63,False,False,False,False,70,False,False,81,False,False
+C19,18.404J,Mathematics & Theory,45,180,31,False,False,False,False,40,False,False,44,False,False
+C19,18.404J,Mathematics & Theory,46,180,21,False,False,False,False,25,False,False,26,False,False
+C19,18.404J,Mathematics & Theory,47,180,27,False,False,False,False,37,False,False,36,False,False
+C19,18.404J,Mathematics & Theory,48,180,33,False,False,False,False,40,False,False,43,False,False
+C19,18.404J,Mathematics & Theory,49,180,52,False,False,False,False,69,False,False,74,False,False
+C19,18.404J,Mathematics & Theory,50,180,51,False,False,False,False,52,False,False,62,False,False
+C19,18.404J,Mathematics & Theory,51,180,60,False,False,False,False,67,False,False,72,False,False
+C19,18.404J,Mathematics & Theory,52,180,19,False,False,False,False,19,False,False,21,False,False
+C19,18.404J,Mathematics & Theory,53,180,18,False,False,False,False,22,False,False,26,False,False
+C19,18.404J,Mathematics & Theory,54,180,33,False,False,False,False,38,False,False,43,False,False
+C19,18.404J,Mathematics & Theory,55,180,29,False,False,False,False,37,False,False,39,False,False
+C19,18.404J,Mathematics & Theory,56,180,5,False,True,False,False,6,False,False,6,False,False
+C19,18.404J,Mathematics & Theory,57,180,55,False,False,False,False,72,False,False,76,False,False
+C19,18.404J,Mathematics & Theory,58,180,52,False,False,False,False,61,False,True,63,False,False
+C19,18.404J,Mathematics & Theory,59,180,62,False,False,False,False,82,False,True,86,False,False
+C19,18.404J,Mathematics & Theory,60,180,13,False,True,False,False,13,False,False,13,False,False
+C19,18.404J,Mathematics & Theory,61,180,36,False,False,False,False,37,False,True,48,False,False
+C19,18.404J,Mathematics & Theory,62,180,40,False,False,False,False,46,False,False,47,False,False
+C19,18.404J,Mathematics & Theory,63,180,40,False,False,False,False,46,False,False,49,False,False
+C19,18.404J,Mathematics & Theory,64,67,3,False,True,False,False,5,False,False,4,False,False
+C20,18.404J,Mathematics & Theory,0,180,17,False,False,False,False,21,False,False,24,False,False
+C20,18.404J,Mathematics & Theory,1,180,22,False,False,False,False,23,False,False,28,False,False
+C20,18.404J,Mathematics & Theory,2,180,63,False,False,False,False,74,False,True,70,False,False
+C20,18.404J,Mathematics & Theory,3,180,31,False,False,False,False,40,False,False,50,False,False
+C20,18.404J,Mathematics & Theory,4,180,51,False,False,False,False,42,False,False,67,False,False
+C20,18.404J,Mathematics & Theory,5,180,29,False,False,False,False,39,False,False,43,False,False
+C20,18.404J,Mathematics & Theory,6,180,14,False,True,False,False,19,False,True,21,False,False
+C20,18.404J,Mathematics & Theory,7,180,44,False,False,False,False,62,False,True,66,False,False
+C20,18.404J,Mathematics & Theory,8,180,45,False,False,False,False,55,False,False,70,False,False
+C20,18.404J,Mathematics & Theory,9,180,37,False,False,False,False,51,False,True,53,False,False
+C20,18.404J,Mathematics & Theory,10,180,42,False,False,False,False,54,False,True,64,False,False
+C20,18.404J,Mathematics & Theory,11,180,60,False,False,False,False,78,False,False,89,False,False
+C20,18.404J,Mathematics & Theory,12,180,61,False,False,False,False,73,False,False,86,False,False
+C20,18.404J,Mathematics & Theory,13,180,29,False,False,False,False,38,False,False,39,False,False
+C20,18.404J,Mathematics & Theory,14,180,23,False,False,False,False,28,False,False,34,False,False
+C20,18.404J,Mathematics & Theory,15,180,60,False,False,False,False,62,False,False,68,False,False
+C20,18.404J,Mathematics & Theory,16,180,12,False,True,False,False,15,False,False,15,False,False
+C20,18.404J,Mathematics & Theory,17,180,36,False,False,False,False,47,False,False,50,False,False
+C20,18.404J,Mathematics & Theory,18,180,44,False,False,False,False,49,False,False,56,False,False
+C20,18.404J,Mathematics & Theory,19,180,79,False,False,False,False,86,False,False,88,False,False
+C20,18.404J,Mathematics & Theory,20,180,33,False,False,False,False,38,False,True,34,False,False
+C20,18.404J,Mathematics & Theory,21,180,30,False,False,False,False,38,False,False,4,False,False
+C20,18.404J,Mathematics & Theory,22,180,13,False,True,False,False,18,False,False,16,False,False
+C20,18.404J,Mathematics & Theory,23,180,7,False,True,False,False,11,False,False,10,False,False
+C20,18.404J,Mathematics & Theory,24,180,30,False,False,False,False,30,False,False,31,False,False
+C20,18.404J,Mathematics & Theory,25,180,65,False,False,False,False,68,False,False,87,False,False
+C20,18.404J,Mathematics & Theory,26,180,41,False,False,False,False,46,False,False,51,False,False
+C20,18.404J,Mathematics & Theory,27,180,48,False,False,False,False,56,False,True,55,False,False
+C20,18.404J,Mathematics & Theory,28,180,21,False,False,False,False,23,False,False,25,False,False
+C20,18.404J,Mathematics & Theory,29,180,37,False,False,False,False,41,False,False,54,False,False
+C20,18.404J,Mathematics & Theory,30,180,46,False,False,False,False,40,False,False,47,False,False
+C20,18.404J,Mathematics & Theory,31,180,13,False,True,False,False,18,False,False,18,False,False
+C20,18.404J,Mathematics & Theory,32,180,95,False,False,False,False,108,False,True,105,False,False
+C20,18.404J,Mathematics & Theory,33,180,63,False,False,False,False,76,False,True,82,False,False
+C20,18.404J,Mathematics & Theory,34,180,26,False,False,False,False,23,False,False,24,False,False
+C20,18.404J,Mathematics & Theory,35,180,52,False,False,False,False,54,False,False,66,False,False
+C20,18.404J,Mathematics & Theory,36,180,57,False,False,False,False,66,False,False,67,False,False
+C20,18.404J,Mathematics & Theory,37,180,64,False,False,False,False,68,False,False,78,False,False
+C20,18.404J,Mathematics & Theory,38,180,34,False,False,False,False,39,False,False,45,False,False
+C20,18.404J,Mathematics & Theory,39,180,51,False,False,False,False,70,False,True,71,False,False
+C20,18.404J,Mathematics & Theory,40,180,12,False,True,False,False,16,False,False,17,False,False
+C20,18.404J,Mathematics & Theory,41,180,21,False,False,False,False,24,False,False,21,False,False
+C20,18.404J,Mathematics & Theory,42,180,35,False,False,False,False,40,False,False,46,False,False
+C20,18.404J,Mathematics & Theory,43,180,12,False,True,False,False,13,False,False,15,False,False
+C20,18.404J,Mathematics & Theory,44,180,13,False,True,False,False,10,False,False,10,False,False
+C20,18.404J,Mathematics & Theory,45,180,31,False,False,False,False,29,False,False,33,False,False
+C20,18.404J,Mathematics & Theory,46,180,6,False,True,False,False,5,False,False,5,False,False
+C20,18.404J,Mathematics & Theory,47,180,33,False,False,False,False,41,False,True,45,False,False
+C20,18.404J,Mathematics & Theory,48,180,23,False,False,False,False,19,False,False,23,False,False
+C20,18.404J,Mathematics & Theory,49,180,19,False,False,False,False,22,False,False,20,False,False
+C20,18.404J,Mathematics & Theory,50,180,38,False,False,False,False,43,False,False,46,False,False
+C20,18.404J,Mathematics & Theory,51,180,32,False,False,False,False,30,False,False,30,False,False
+C20,18.404J,Mathematics & Theory,52,180,49,False,False,False,False,55,False,False,68,False,False
+C20,18.404J,Mathematics & Theory,53,180,31,False,False,False,False,30,False,False,37,False,False
+C20,18.404J,Mathematics & Theory,54,180,57,False,False,False,False,74,False,False,82,False,False
+C20,18.404J,Mathematics & Theory,55,180,35,False,False,False,False,47,False,False,51,False,False
+C20,18.404J,Mathematics & Theory,56,180,27,False,False,False,False,23,False,False,27,False,False
+C20,18.404J,Mathematics & Theory,57,180,11,False,True,False,False,9,False,False,12,False,False
+C20,18.404J,Mathematics & Theory,58,180,41,False,False,False,False,53,False,False,56,False,False
+C20,18.404J,Mathematics & Theory,59,180,13,False,True,False,False,16,False,False,17,False,False
+C20,18.404J,Mathematics & Theory,60,180,10,False,True,False,False,13,False,False,15,False,False
+C20,18.404J,Mathematics & Theory,61,180,29,False,False,False,False,26,False,False,25,False,False
+C20,18.404J,Mathematics & Theory,62,180,22,False,False,False,False,30,False,False,33,False,False
+C20,18.404J,Mathematics & Theory,63,180,66,False,False,False,False,83,False,True,89,False,False
+C20,18.404J,Mathematics & Theory,64,173,35,False,False,False,False,34,False,False,34,False,False
+C21,RES.6-007,EE & Signal Processing,0,180,19,False,False,False,False,22,False,False,31,False,False
+C21,RES.6-007,EE & Signal Processing,1,180,38,False,False,False,False,49,False,False,54,False,False
+C21,RES.6-007,EE & Signal Processing,2,180,48,False,False,False,False,69,False,True,62,False,False
+C21,RES.6-007,EE & Signal Processing,3,180,12,False,True,False,False,18,False,False,20,False,False
+C21,RES.6-007,EE & Signal Processing,4,180,24,False,False,False,False,39,False,False,40,False,False
+C21,RES.6-007,EE & Signal Processing,5,180,104,False,False,False,True,73,False,True,115,False,True
+C21,RES.6-007,EE & Signal Processing,6,180,44,False,False,False,False,44,False,False,48,False,False
+C21,RES.6-007,EE & Signal Processing,7,180,58,False,False,False,False,72,False,True,74,False,False
+C21,RES.6-007,EE & Signal Processing,8,180,19,False,False,False,False,25,False,False,25,False,False
+C21,RES.6-007,EE & Signal Processing,9,180,38,False,False,False,False,53,False,False,55,False,False
+C21,RES.6-007,EE & Signal Processing,10,180,20,False,False,False,False,28,False,False,30,False,False
+C21,RES.6-007,EE & Signal Processing,11,180,33,False,False,False,False,30,False,True,31,False,False
+C21,RES.6-007,EE & Signal Processing,12,180,37,False,False,False,False,34,False,True,38,False,False
+C21,RES.6-007,EE & Signal Processing,13,180,12,False,True,False,False,18,False,False,24,False,False
+C21,RES.6-007,EE & Signal Processing,14,180,59,False,False,False,False,71,False,True,75,False,False
+C21,RES.6-007,EE & Signal Processing,15,180,44,False,False,False,False,44,False,False,45,False,False
+C21,RES.6-007,EE & Signal Processing,16,180,91,False,False,False,False,94,False,False,103,False,False
+C21,RES.6-007,EE & Signal Processing,17,180,33,False,False,False,False,30,False,False,33,False,False
+C21,RES.6-007,EE & Signal Processing,18,180,23,False,False,False,False,25,False,False,26,False,False
+C21,RES.6-007,EE & Signal Processing,19,180,50,False,False,False,True,61,False,True,62,False,True
+C21,RES.6-007,EE & Signal Processing,20,180,51,False,False,False,False,56,False,False,60,False,False
+C21,RES.6-007,EE & Signal Processing,21,180,51,False,False,False,False,61,False,False,61,False,False
+C21,RES.6-007,EE & Signal Processing,22,180,78,False,False,False,False,88,False,False,100,False,False
+C21,RES.6-007,EE & Signal Processing,23,180,47,False,False,False,False,59,False,False,65,False,False
+C21,RES.6-007,EE & Signal Processing,24,180,39,False,False,False,False,48,False,False,55,False,False
+C21,RES.6-007,EE & Signal Processing,25,180,62,False,False,False,False,69,False,True,78,False,False
+C21,RES.6-007,EE & Signal Processing,26,180,36,False,False,False,False,39,False,False,40,False,False
+C21,RES.6-007,EE & Signal Processing,27,180,77,False,False,False,False,80,False,False,475,False,False
+C21,RES.6-007,EE & Signal Processing,28,180,35,False,False,False,False,38,False,True,36,False,False
+C21,RES.6-007,EE & Signal Processing,29,180,21,False,False,False,False,19,False,False,20,False,False
+C21,RES.6-007,EE & Signal Processing,30,180,18,False,False,False,False,19,False,False,20,False,False
+C21,RES.6-007,EE & Signal Processing,31,180,18,False,False,False,False,20,False,False,21,False,False
+C21,RES.6-007,EE & Signal Processing,32,180,64,False,False,False,False,76,False,False,78,False,False
+C21,RES.6-007,EE & Signal Processing,33,180,27,False,False,False,False,28,False,False,31,False,False
+C21,RES.6-007,EE & Signal Processing,34,180,48,False,False,False,False,51,False,False,51,False,False
+C21,RES.6-007,EE & Signal Processing,35,132,46,False,False,False,False,57,False,False,62,False,False
+C22,RES.6-007,EE & Signal Processing,0,180,19,False,False,False,False,23,False,False,26,False,False
+C22,RES.6-007,EE & Signal Processing,1,180,52,False,False,False,False,49,False,False,54,False,False
+C22,RES.6-007,EE & Signal Processing,2,180,42,False,False,False,False,35,False,False,41,False,False
+C22,RES.6-007,EE & Signal Processing,3,180,44,False,False,False,False,51,False,True,60,False,False
+C22,RES.6-007,EE & Signal Processing,4,180,25,False,False,False,False,28,False,True,33,False,False
+C22,RES.6-007,EE & Signal Processing,5,180,29,False,False,False,False,37,False,False,35,False,False
+C22,RES.6-007,EE & Signal Processing,6,180,65,False,False,False,False,66,False,False,71,False,False
+C22,RES.6-007,EE & Signal Processing,7,180,30,False,False,False,False,33,False,False,40,False,False
+C22,RES.6-007,EE & Signal Processing,8,180,18,False,False,False,False,17,False,False,17,False,False
+C22,RES.6-007,EE & Signal Processing,9,180,8,False,True,False,False,9,False,False,7,False,False
+C22,RES.6-007,EE & Signal Processing,10,180,24,False,False,False,False,24,False,False,29,False,False
+C22,RES.6-007,EE & Signal Processing,11,180,25,False,False,False,False,23,False,False,27,False,False
+C22,RES.6-007,EE & Signal Processing,12,180,24,False,False,False,False,19,False,False,21,False,False
+C22,RES.6-007,EE & Signal Processing,13,180,29,False,False,False,False,26,False,False,33,False,False
+C22,RES.6-007,EE & Signal Processing,14,180,31,False,False,False,False,34,False,False,41,False,False
+C22,RES.6-007,EE & Signal Processing,15,180,52,False,False,False,False,55,False,True,55,False,False
+C22,RES.6-007,EE & Signal Processing,16,180,17,False,False,False,False,14,False,False,15,False,False
+C22,RES.6-007,EE & Signal Processing,17,180,11,False,True,False,False,8,False,False,9,False,False
+C22,RES.6-007,EE & Signal Processing,18,180,43,False,False,False,False,45,False,False,50,False,False
+C22,RES.6-007,EE & Signal Processing,19,180,18,False,False,False,False,21,False,False,20,False,False
+C22,RES.6-007,EE & Signal Processing,20,180,33,False,False,False,False,50,False,False,50,False,False
+C22,RES.6-007,EE & Signal Processing,21,180,13,False,True,False,False,17,False,False,20,False,False
+C22,RES.6-007,EE & Signal Processing,22,180,34,False,False,False,False,46,False,True,44,False,False
+C22,RES.6-007,EE & Signal Processing,23,180,8,False,True,False,False,12,False,False,14,False,False
+C22,RES.6-007,EE & Signal Processing,24,180,24,False,False,False,False,25,False,False,32,False,False
+C22,RES.6-007,EE & Signal Processing,25,180,68,False,False,False,False,69,False,False,72,False,False
+C22,RES.6-007,EE & Signal Processing,26,180,55,False,False,False,False,63,False,False,63,False,False
+C22,RES.6-007,EE & Signal Processing,27,180,22,False,False,False,False,20,False,False,23,False,False
+C22,RES.6-007,EE & Signal Processing,28,180,53,False,False,False,True,47,False,True,41,False,False
+C22,RES.6-007,EE & Signal Processing,29,180,39,False,False,False,False,39,False,True,42,False,False
+C22,RES.6-007,EE & Signal Processing,30,180,16,False,False,False,False,21,False,False,21,False,False
+C22,RES.6-007,EE & Signal Processing,31,180,17,False,False,False,False,23,False,False,23,False,False
+C22,RES.6-007,EE & Signal Processing,32,180,22,False,False,False,False,22,False,False,22,False,False
+C22,RES.6-007,EE & Signal Processing,33,179,21,False,False,False,False,17,False,False,19,False,False
+C23,RES.6-007,EE & Signal Processing,0,180,37,False,False,False,False,37,False,False,43,False,False
+C23,RES.6-007,EE & Signal Processing,1,180,49,False,False,False,False,65,False,False,75,False,False
+C23,RES.6-007,EE & Signal Processing,2,180,16,False,False,False,False,19,False,False,22,False,False
+C23,RES.6-007,EE & Signal Processing,3,180,52,False,False,False,False,57,False,True,64,False,False
+C23,RES.6-007,EE & Signal Processing,4,180,54,False,False,False,False,62,False,True,66,False,False
+C23,RES.6-007,EE & Signal Processing,5,180,23,False,False,False,False,28,False,False,36,False,False
+C23,RES.6-007,EE & Signal Processing,6,180,12,False,True,False,False,19,False,False,20,False,False
+C23,RES.6-007,EE & Signal Processing,7,180,40,False,False,False,False,53,False,True,55,False,False
+C23,RES.6-007,EE & Signal Processing,8,180,54,False,False,False,False,54,False,True,56,False,False
+C23,RES.6-007,EE & Signal Processing,9,180,49,False,False,False,False,51,False,True,59,False,False
+C23,RES.6-007,EE & Signal Processing,10,180,59,False,False,False,False,65,False,True,83,False,False
+C23,RES.6-007,EE & Signal Processing,11,180,21,False,False,False,False,25,False,False,29,False,False
+C23,RES.6-007,EE & Signal Processing,12,180,42,False,False,False,False,55,False,True,58,False,False
+C23,RES.6-007,EE & Signal Processing,13,180,17,False,False,False,False,14,False,False,14,False,False
+C23,RES.6-007,EE & Signal Processing,14,180,36,False,False,False,False,46,False,False,51,False,False
+C23,RES.6-007,EE & Signal Processing,15,180,11,False,True,False,False,13,False,False,17,False,False
+C23,RES.6-007,EE & Signal Processing,16,180,39,False,False,False,False,40,False,True,45,False,False
+C23,RES.6-007,EE & Signal Processing,17,180,30,False,False,False,False,38,False,False,40,False,False
+C23,RES.6-007,EE & Signal Processing,18,180,65,False,False,False,False,77,False,True,89,False,False
+C23,RES.6-007,EE & Signal Processing,19,180,64,False,False,False,False,68,False,True,79,False,False
+C23,RES.6-007,EE & Signal Processing,20,180,22,False,False,False,False,25,False,False,31,False,False
+C23,RES.6-007,EE & Signal Processing,21,180,19,False,False,False,False,17,False,False,19,False,False
+C23,RES.6-007,EE & Signal Processing,22,180,21,False,False,False,False,35,False,True,44,False,False
+C23,RES.6-007,EE & Signal Processing,23,180,12,False,True,False,False,14,False,False,12,False,False
+C23,RES.6-007,EE & Signal Processing,24,180,47,False,False,False,False,51,False,True,55,False,False
+C23,RES.6-007,EE & Signal Processing,25,180,52,False,False,False,False,53,False,False,61,False,False
+C23,RES.6-007,EE & Signal Processing,26,180,56,False,False,False,False,65,False,False,62,False,False
+C23,RES.6-007,EE & Signal Processing,27,180,64,False,False,False,False,76,False,True,84,False,False
+C23,RES.6-007,EE & Signal Processing,28,69,13,False,True,False,False,19,False,False,24,False,False
+C24,RES.6-007,EE & Signal Processing,0,180,17,False,False,False,False,22,False,False,28,False,False
+C24,RES.6-007,EE & Signal Processing,1,180,20,False,False,False,False,27,False,True,33,False,False
+C24,RES.6-007,EE & Signal Processing,2,180,44,False,False,False,False,55,False,True,66,False,False
+C24,RES.6-007,EE & Signal Processing,3,180,40,False,False,False,True,38,False,True,43,False,True
+C24,RES.6-007,EE & Signal Processing,4,180,15,False,True,False,False,18,False,False,18,False,False
+C24,RES.6-007,EE & Signal Processing,5,180,45,False,False,False,False,63,False,True,494,False,True
+C24,RES.6-007,EE & Signal Processing,6,180,42,False,False,False,True,55,False,True,61,False,True
+C24,RES.6-007,EE & Signal Processing,7,180,52,False,False,False,False,62,False,True,58,False,False
+C24,RES.6-007,EE & Signal Processing,8,180,19,False,False,False,False,26,False,False,28,False,False
+C24,RES.6-007,EE & Signal Processing,9,180,48,False,False,False,False,61,False,True,64,False,False
+C24,RES.6-007,EE & Signal Processing,10,180,36,False,False,False,False,49,False,False,53,False,False
+C24,RES.6-007,EE & Signal Processing,11,180,20,False,False,False,False,24,False,False,29,False,False
+C24,RES.6-007,EE & Signal Processing,12,180,41,False,False,False,False,45,False,False,47,False,False
+C24,RES.6-007,EE & Signal Processing,13,180,19,False,False,False,False,20,False,False,19,False,False
+C24,RES.6-007,EE & Signal Processing,14,180,39,False,False,False,True,37,False,False,35,False,False
+C24,RES.6-007,EE & Signal Processing,15,180,22,False,False,False,False,26,False,False,32,False,False
+C24,RES.6-007,EE & Signal Processing,16,180,38,False,False,False,False,48,False,False,67,False,False
+C24,RES.6-007,EE & Signal Processing,17,180,21,False,False,False,False,36,False,False,43,False,False
+C24,RES.6-007,EE & Signal Processing,18,180,30,False,False,False,False,43,False,False,49,False,False
+C24,RES.6-007,EE & Signal Processing,19,180,20,False,False,False,False,22,False,False,30,False,False
+C24,RES.6-007,EE & Signal Processing,20,180,27,False,False,False,False,34,False,False,33,False,False
+C24,RES.6-007,EE & Signal Processing,21,180,19,False,False,False,False,25,False,False,24,False,False
+C24,RES.6-007,EE & Signal Processing,22,180,47,False,False,False,False,61,False,True,66,False,False
+C24,RES.6-007,EE & Signal Processing,23,180,51,False,False,False,False,71,False,True,80,False,False
+C24,RES.6-007,EE & Signal Processing,24,180,46,False,False,False,False,66,False,True,64,False,True
+C24,RES.6-007,EE & Signal Processing,25,180,35,False,False,False,False,53,False,False,60,False,False
+C24,RES.6-007,EE & Signal Processing,26,180,49,False,False,False,False,69,False,True,66,False,False
+C24,RES.6-007,EE & Signal Processing,27,180,21,False,False,False,False,27,False,False,31,False,False
+C24,RES.6-007,EE & Signal Processing,28,180,20,False,False,False,False,22,False,False,24,False,False
+C24,RES.6-007,EE & Signal Processing,29,180,26,False,False,False,False,30,False,False,35,False,False
+C24,RES.6-007,EE & Signal Processing,30,180,54,False,False,False,False,60,False,True,63,False,False
+C24,RES.6-007,EE & Signal Processing,31,180,28,False,False,False,False,30,False,False,33,False,False
+C24,RES.6-007,EE & Signal Processing,32,180,64,False,False,False,False,75,False,True,72,False,False
+C24,RES.6-007,EE & Signal Processing,33,180,25,False,False,False,False,30,False,False,32,False,False
+C24,RES.6-007,EE & Signal Processing,34,171,31,False,False,False,False,41,False,False,49,False,False
+C25,RES.6-007,EE & Signal Processing,0,180,23,False,False,False,False,24,False,False,31,False,False
+C25,RES.6-007,EE & Signal Processing,1,180,39,False,False,False,False,41,False,False,44,False,False
+C25,RES.6-007,EE & Signal Processing,2,180,31,False,False,False,False,32,False,False,31,False,False
+C25,RES.6-007,EE & Signal Processing,3,180,19,False,False,False,False,21,False,False,21,False,False
+C25,RES.6-007,EE & Signal Processing,4,180,42,False,False,False,False,40,False,False,50,False,False
+C25,RES.6-007,EE & Signal Processing,5,180,40,False,False,False,False,40,False,False,44,False,False
+C25,RES.6-007,EE & Signal Processing,6,180,32,False,False,False,False,38,False,True,41,False,False
+C25,RES.6-007,EE & Signal Processing,7,180,55,False,False,False,False,67,False,True,67,False,False
+C25,RES.6-007,EE & Signal Processing,8,180,43,False,False,False,False,46,False,True,54,False,False
+C25,RES.6-007,EE & Signal Processing,9,180,56,False,False,False,False,52,False,True,68,False,False
+C25,RES.6-007,EE & Signal Processing,10,180,54,False,False,False,False,65,False,True,67,False,False
+C25,RES.6-007,EE & Signal Processing,11,180,49,False,False,False,False,54,False,False,61,False,False
+C25,RES.6-007,EE & Signal Processing,12,180,17,False,False,False,False,18,False,False,22,False,False
+C25,RES.6-007,EE & Signal Processing,13,180,27,False,False,False,False,30,False,True,35,False,False
+C25,RES.6-007,EE & Signal Processing,14,180,61,False,False,False,False,68,False,False,85,False,False
+C25,RES.6-007,EE & Signal Processing,15,180,59,False,False,False,False,70,False,True,80,False,False
+C25,RES.6-007,EE & Signal Processing,16,180,65,False,False,False,False,74,False,False,82,False,False
+C25,RES.6-007,EE & Signal Processing,17,180,28,False,False,False,False,30,False,False,33,False,False
+C25,RES.6-007,EE & Signal Processing,18,180,87,False,False,False,False,107,False,True,115,False,False
+C25,RES.6-007,EE & Signal Processing,19,180,46,False,False,False,False,54,False,False,59,False,False
+C25,RES.6-007,EE & Signal Processing,20,180,45,False,False,False,False,53,False,False,58,False,False
+C25,RES.6-007,EE & Signal Processing,21,180,36,False,False,False,False,45,False,False,48,False,False
+C25,RES.6-007,EE & Signal Processing,22,180,56,False,False,False,False,63,False,False,75,False,False
+C25,RES.6-007,EE & Signal Processing,23,180,24,False,False,False,False,27,False,False,22,False,False
+C25,RES.6-007,EE & Signal Processing,24,180,27,False,False,False,False,35,False,False,38,False,False
+C25,RES.6-007,EE & Signal Processing,25,180,41,False,False,False,False,47,False,False,53,False,False
+C25,RES.6-007,EE & Signal Processing,26,180,55,False,False,False,False,60,False,False,73,False,False
+C25,RES.6-007,EE & Signal Processing,27,180,29,False,False,False,False,29,False,False,32,False,False
+C25,RES.6-007,EE & Signal Processing,28,180,55,False,False,False,False,63,False,True,71,False,False
+C25,RES.6-007,EE & Signal Processing,29,180,53,False,False,False,False,70,False,True,77,False,False
+C25,RES.6-007,EE & Signal Processing,30,120,45,False,False,False,False,57,False,False,66,False,False
+C26,6.003,EE & Signal Processing,0,180,24,False,False,False,False,34,False,False,35,False,False
+C26,6.003,EE & Signal Processing,1,180,50,False,False,False,True,56,False,True,68,False,True
+C26,6.003,EE & Signal Processing,2,180,73,False,False,False,False,84,False,False,92,False,False
+C26,6.003,EE & Signal Processing,3,180,47,False,False,False,False,59,False,False,65,False,False
+C26,6.003,EE & Signal Processing,4,180,29,False,False,False,False,37,False,False,39,False,False
+C26,6.003,EE & Signal Processing,5,180,31,False,False,False,False,33,False,False,40,False,False
+C26,6.003,EE & Signal Processing,6,180,28,False,False,False,False,37,False,True,23,False,False
+C26,6.003,EE & Signal Processing,7,180,8,False,True,True,False,8,False,False,8,False,False
+C26,6.003,EE & Signal Processing,8,180,7,False,True,False,False,5,False,False,5,False,False
+C26,6.003,EE & Signal Processing,9,180,43,False,False,False,False,40,False,True,45,False,False
+C26,6.003,EE & Signal Processing,10,180,53,False,False,False,False,65,False,True,64,False,False
+C26,6.003,EE & Signal Processing,11,180,18,False,False,False,False,23,False,False,24,False,False
+C26,6.003,EE & Signal Processing,12,180,11,False,True,False,False,15,False,False,15,False,False
+C26,6.003,EE & Signal Processing,13,180,62,False,False,False,False,72,False,True,74,False,False
+C26,6.003,EE & Signal Processing,14,180,32,False,False,False,False,50,False,False,53,False,False
+C26,6.003,EE & Signal Processing,15,180,24,False,False,False,False,23,False,False,24,False,False
+C26,6.003,EE & Signal Processing,16,180,42,False,False,False,False,46,False,False,48,False,False
+C26,6.003,EE & Signal Processing,17,180,16,False,False,False,False,18,False,False,18,False,False
+C26,6.003,EE & Signal Processing,18,180,71,False,False,False,False,82,False,True,85,False,False
+C26,6.003,EE & Signal Processing,19,180,32,False,False,False,False,35,False,False,35,False,False
+C26,6.003,EE & Signal Processing,20,180,31,False,False,False,False,44,False,False,45,False,False
+C26,6.003,EE & Signal Processing,21,180,22,False,False,False,False,26,False,False,23,False,False
+C26,6.003,EE & Signal Processing,22,180,15,False,True,False,False,10,False,False,10,False,False
+C26,6.003,EE & Signal Processing,23,180,7,False,True,False,False,7,False,False,8,False,False
+C26,6.003,EE & Signal Processing,24,180,61,False,False,False,False,83,False,True,96,False,False
+C26,6.003,EE & Signal Processing,25,180,36,False,False,True,False,38,False,True,41,False,False
+C26,6.003,EE & Signal Processing,26,180,21,False,False,False,False,27,False,False,26,False,False
+C26,6.003,EE & Signal Processing,27,180,37,False,False,False,False,48,False,True,48,False,False
+C26,6.003,EE & Signal Processing,28,180,80,False,False,False,False,90,False,False,103,False,False
+C26,6.003,EE & Signal Processing,29,180,14,False,True,False,False,16,False,False,17,False,False
+C26,6.003,EE & Signal Processing,30,180,54,False,False,False,False,56,False,False,62,False,False
+C26,6.003,EE & Signal Processing,31,180,44,False,False,False,False,48,False,False,52,False,False
+C26,6.003,EE & Signal Processing,32,180,9,False,True,False,False,17,False,True,19,False,False
+C26,6.003,EE & Signal Processing,33,180,35,False,False,False,False,40,False,True,46,False,False
+C26,6.003,EE & Signal Processing,34,180,12,False,True,False,False,13,False,False,17,False,False
+C26,6.003,EE & Signal Processing,35,145,47,False,False,False,False,54,False,False,62,False,False
+C27,6.003,EE & Signal Processing,0,180,28,False,False,False,False,30,False,False,31,False,False
+C27,6.003,EE & Signal Processing,1,180,38,False,False,False,False,35,False,False,51,False,False
+C27,6.003,EE & Signal Processing,2,180,46,False,False,False,False,57,False,True,74,False,False
+C27,6.003,EE & Signal Processing,3,180,22,False,False,False,False,25,False,False,26,False,False
+C27,6.003,EE & Signal Processing,4,180,13,False,True,False,False,10,False,False,10,False,False
+C27,6.003,EE & Signal Processing,5,180,8,False,True,False,False,6,False,False,7,False,False
+C27,6.003,EE & Signal Processing,6,180,20,False,False,False,False,17,False,False,20,False,False
+C27,6.003,EE & Signal Processing,7,180,42,False,False,False,False,43,False,False,49,False,False
+C27,6.003,EE & Signal Processing,8,180,24,False,False,False,False,25,False,False,31,False,False
+C27,6.003,EE & Signal Processing,9,180,31,False,False,False,False,27,False,False,39,False,False
+C27,6.003,EE & Signal Processing,10,180,67,False,False,False,False,73,False,False,84,False,False
+C27,6.003,EE & Signal Processing,11,180,8,False,True,False,False,10,False,False,8,False,False
+C27,6.003,EE & Signal Processing,12,180,47,False,False,False,False,56,False,True,52,False,False
+C27,6.003,EE & Signal Processing,13,180,55,False,False,False,False,67,False,True,74,False,False
+C27,6.003,EE & Signal Processing,14,180,51,False,False,False,False,69,False,True,90,False,False
+C27,6.003,EE & Signal Processing,15,180,97,False,False,False,False,102,False,True,115,False,True
+C27,6.003,EE & Signal Processing,16,180,10,False,True,False,False,9,False,False,8,False,False
+C27,6.003,EE & Signal Processing,17,180,60,False,False,False,False,66,False,True,51,False,False
+C27,6.003,EE & Signal Processing,18,180,46,False,False,False,False,57,False,False,59,False,False
+C27,6.003,EE & Signal Processing,19,180,34,False,False,False,False,39,False,False,43,False,False
+C27,6.003,EE & Signal Processing,20,180,65,False,False,False,False,73,False,False,74,False,False
+C27,6.003,EE & Signal Processing,21,180,35,False,False,False,False,41,False,False,43,False,False
+C27,6.003,EE & Signal Processing,22,180,40,False,False,False,False,39,False,False,47,False,False
+C27,6.003,EE & Signal Processing,23,180,17,False,False,False,True,18,False,True,19,False,True
+C27,6.003,EE & Signal Processing,24,180,18,False,False,False,False,18,False,False,17,False,False
+C27,6.003,EE & Signal Processing,25,180,19,False,False,False,False,23,False,False,23,False,False
+C27,6.003,EE & Signal Processing,26,180,31,False,False,False,False,34,False,False,38,False,False
+C27,6.003,EE & Signal Processing,27,180,29,False,False,False,False,34,False,False,31,False,False
+C27,6.003,EE & Signal Processing,28,180,30,False,False,False,False,34,False,False,34,False,False
+C27,6.003,EE & Signal Processing,29,180,37,False,False,False,False,46,False,False,46,False,False
+C27,6.003,EE & Signal Processing,30,180,82,False,False,False,False,93,False,True,107,False,False
+C27,6.003,EE & Signal Processing,31,180,42,False,False,False,False,45,False,True,48,False,False
+C27,6.003,EE & Signal Processing,32,180,22,False,False,False,False,23,False,False,29,False,False
+C27,6.003,EE & Signal Processing,33,180,38,False,False,False,False,44,False,False,48,False,False
+C27,6.003,EE & Signal Processing,34,180,19,False,False,False,False,18,False,False,15,False,False
+C27,6.003,EE & Signal Processing,35,180,48,False,False,False,False,52,False,False,62,False,False
+C27,6.003,EE & Signal Processing,36,180,41,False,False,False,False,47,False,False,48,False,False
+C27,6.003,EE & Signal Processing,37,102,17,False,False,False,False,25,False,False,25,False,False
+C28,6.003,EE & Signal Processing,0,180,24,False,False,False,False,27,False,False,16,False,False
+C28,6.003,EE & Signal Processing,1,180,38,False,False,False,False,41,False,False,45,False,False
+C28,6.003,EE & Signal Processing,2,180,16,False,False,False,False,17,False,False,20,False,False
+C28,6.003,EE & Signal Processing,3,180,42,False,False,False,False,55,False,False,62,False,False
+C28,6.003,EE & Signal Processing,4,180,25,False,False,False,False,31,False,False,38,False,False
+C28,6.003,EE & Signal Processing,5,180,38,False,False,False,False,49,False,True,56,False,False
+C28,6.003,EE & Signal Processing,6,180,47,False,False,False,False,49,False,False,65,False,False
+C28,6.003,EE & Signal Processing,7,180,39,False,False,False,False,45,False,True,55,False,False
+C28,6.003,EE & Signal Processing,8,180,58,False,False,False,False,69,False,True,70,False,False
+C28,6.003,EE & Signal Processing,9,180,73,False,False,False,False,91,False,True,93,False,False
+C28,6.003,EE & Signal Processing,10,180,36,False,False,False,False,45,False,True,56,False,False
+C28,6.003,EE & Signal Processing,11,180,41,False,False,False,False,48,False,False,52,False,False
+C28,6.003,EE & Signal Processing,12,180,13,False,True,False,False,13,False,False,14,False,False
+C28,6.003,EE & Signal Processing,13,180,57,False,False,False,False,78,False,True,90,False,False
+C28,6.003,EE & Signal Processing,14,180,15,False,True,False,False,20,False,False,22,False,False
+C28,6.003,EE & Signal Processing,15,180,81,False,False,False,False,92,False,False,102,False,False
+C28,6.003,EE & Signal Processing,16,180,33,False,False,False,False,45,False,False,48,False,False
+C28,6.003,EE & Signal Processing,17,180,11,False,True,False,False,11,False,False,13,False,False
+C28,6.003,EE & Signal Processing,18,180,26,False,False,False,False,35,False,False,37,False,False
+C28,6.003,EE & Signal Processing,19,180,70,False,False,False,False,98,False,True,105,False,False
+C28,6.003,EE & Signal Processing,20,180,51,False,False,False,False,66,False,False,205,False,True
+C28,6.003,EE & Signal Processing,21,180,37,False,False,False,False,63,False,False,55,False,False
+C28,6.003,EE & Signal Processing,22,180,18,False,False,False,False,23,False,False,25,False,False
+C28,6.003,EE & Signal Processing,23,180,53,False,False,False,False,63,False,False,68,False,False
+C28,6.003,EE & Signal Processing,24,180,29,False,False,False,False,33,False,False,38,False,False
+C28,6.003,EE & Signal Processing,25,180,29,False,False,False,False,37,False,False,43,False,False
+C28,6.003,EE & Signal Processing,26,180,39,False,False,False,False,46,False,False,41,False,False
+C28,6.003,EE & Signal Processing,27,180,68,False,False,False,False,72,False,True,69,False,False
+C28,6.003,EE & Signal Processing,28,180,49,False,False,False,False,54,False,False,62,False,False
+C28,6.003,EE & Signal Processing,29,180,22,False,False,False,False,29,False,False,34,False,False
+C28,6.003,EE & Signal Processing,30,180,46,False,False,False,False,57,False,False,64,False,False
+C28,6.003,EE & Signal Processing,31,180,33,False,False,False,False,46,False,False,52,False,False
+C28,6.003,EE & Signal Processing,32,180,18,False,False,False,False,21,False,False,17,False,False
+C28,6.003,EE & Signal Processing,33,180,38,False,False,False,False,60,False,True,52,False,False
+C28,6.003,EE & Signal Processing,34,180,30,False,False,False,False,35,False,False,36,False,False
+C28,6.003,EE & Signal Processing,35,180,31,False,False,False,False,42,False,False,46,False,False
+C28,6.003,EE & Signal Processing,36,179,45,False,False,False,False,55,False,True,63,False,False
+C29,6.003,EE & Signal Processing,0,180,16,False,False,False,False,17,False,False,21,False,False
+C29,6.003,EE & Signal Processing,1,180,94,False,False,False,False,105,False,True,123,False,False
+C29,6.003,EE & Signal Processing,2,180,75,False,False,False,False,83,False,False,92,False,False
+C29,6.003,EE & Signal Processing,3,180,10,False,True,False,False,8,False,False,8,False,False
+C29,6.003,EE & Signal Processing,4,180,32,False,False,False,False,24,False,False,28,False,False
+C29,6.003,EE & Signal Processing,5,180,48,False,False,False,False,46,False,False,44,False,False
+C29,6.003,EE & Signal Processing,6,180,74,False,False,False,False,75,False,True,78,False,False
+C29,6.003,EE & Signal Processing,7,180,14,False,True,False,False,15,False,False,15,False,False
+C29,6.003,EE & Signal Processing,8,180,28,False,False,False,False,30,False,False,29,False,False
+C29,6.003,EE & Signal Processing,9,180,54,False,False,True,False,67,False,False,74,False,False
+C29,6.003,EE & Signal Processing,10,180,64,False,False,False,False,78,False,True,91,False,False
+C29,6.003,EE & Signal Processing,11,180,16,False,False,False,False,13,False,False,13,False,False
+C29,6.003,EE & Signal Processing,12,180,42,False,False,False,True,47,False,True,49,False,True
+C29,6.003,EE & Signal Processing,13,180,38,False,False,False,False,45,False,False,50,False,False
+C29,6.003,EE & Signal Processing,14,180,33,False,False,False,False,35,False,False,36,False,False
+C29,6.003,EE & Signal Processing,15,180,34,False,False,False,False,36,False,False,41,False,False
+C29,6.003,EE & Signal Processing,16,180,98,False,False,False,False,100,False,True,116,False,False
+C29,6.003,EE & Signal Processing,17,180,33,False,False,False,False,37,False,False,41,False,False
+C29,6.003,EE & Signal Processing,18,180,21,False,False,False,False,19,False,False,21,False,False
+C29,6.003,EE & Signal Processing,19,180,30,False,False,False,False,34,False,False,37,False,False
+C29,6.003,EE & Signal Processing,20,180,40,False,False,False,False,57,False,False,60,False,False
+C29,6.003,EE & Signal Processing,21,180,40,False,False,False,False,40,False,False,45,False,False
+C29,6.003,EE & Signal Processing,22,180,32,False,False,False,False,40,False,False,43,False,False
+C29,6.003,EE & Signal Processing,23,180,16,False,False,False,False,17,False,False,21,False,False
+C29,6.003,EE & Signal Processing,24,180,22,False,False,False,False,27,False,False,27,False,False
+C29,6.003,EE & Signal Processing,25,180,23,False,False,False,False,28,False,False,30,False,False
+C29,6.003,EE & Signal Processing,26,180,35,False,False,False,False,38,False,False,43,False,False
+C29,6.003,EE & Signal Processing,27,180,71,False,False,False,False,90,False,True,93,False,True
+C29,6.003,EE & Signal Processing,28,180,30,False,False,False,False,36,False,False,37,False,False
+C29,6.003,EE & Signal Processing,29,180,36,False,False,False,False,43,False,False,48,False,False
+C29,6.003,EE & Signal Processing,30,180,23,False,False,False,False,32,False,False,31,False,False
+C29,6.003,EE & Signal Processing,31,180,32,False,False,False,False,40,False,True,46,False,False
+C29,6.003,EE & Signal Processing,32,180,57,False,False,False,False,69,False,False,76,False,False
+C29,6.003,EE & Signal Processing,33,180,58,False,False,False,False,55,False,False,58,False,False
+C29,6.003,EE & Signal Processing,34,180,94,False,False,False,True,90,False,True,106,False,True
+C29,6.003,EE & Signal Processing,35,180,33,False,False,False,False,46,False,False,46,False,False
+C29,6.003,EE & Signal Processing,36,180,49,False,False,False,False,54,False,True,62,False,False
+C29,6.003,EE & Signal Processing,37,180,96,False,False,False,False,124,False,True,138,False,False
+C29,6.003,EE & Signal Processing,38,180,11,False,True,False,False,13,False,False,15,False,False
+C29,6.003,EE & Signal Processing,39,153,35,False,False,False,False,51,False,False,56,False,False
+C30,6.003,EE & Signal Processing,0,180,19,False,False,False,False,26,False,False,31,False,False
+C30,6.003,EE & Signal Processing,1,180,16,False,False,False,False,19,False,False,21,False,False
+C30,6.003,EE & Signal Processing,2,180,10,False,True,False,False,16,False,False,17,False,False
+C30,6.003,EE & Signal Processing,3,180,35,False,False,False,False,24,False,False,45,False,False
+C30,6.003,EE & Signal Processing,4,180,26,False,False,False,False,24,False,False,28,False,False
+C30,6.003,EE & Signal Processing,5,180,59,False,False,False,False,60,False,False,72,False,False
+C30,6.003,EE & Signal Processing,6,180,17,False,False,False,False,19,False,False,20,False,False
+C30,6.003,EE & Signal Processing,7,180,64,False,False,False,False,84,False,True,93,False,False
+C30,6.003,EE & Signal Processing,8,180,39,False,False,False,True,38,False,True,39,False,False
+C30,6.003,EE & Signal Processing,9,180,9,False,True,False,False,9,False,False,9,False,False
+C30,6.003,EE & Signal Processing,10,180,13,False,True,False,False,10,False,False,13,False,False
+C30,6.003,EE & Signal Processing,11,180,32,False,False,False,False,35,False,True,44,False,True
+C30,6.003,EE & Signal Processing,12,180,28,False,False,False,False,33,False,False,34,False,False
+C30,6.003,EE & Signal Processing,13,180,33,False,False,False,False,40,False,False,42,False,False
+C30,6.003,EE & Signal Processing,14,180,4,False,True,False,False,4,False,False,4,False,False
+C30,6.003,EE & Signal Processing,15,180,88,False,False,False,False,104,False,True,109,False,False
+C30,6.003,EE & Signal Processing,16,180,39,False,False,False,False,51,False,False,57,False,False
+C30,6.003,EE & Signal Processing,17,180,61,False,False,False,False,486,False,False,86,False,False
+C30,6.003,EE & Signal Processing,18,180,27,False,False,False,False,34,False,False,34,False,False
+C30,6.003,EE & Signal Processing,19,180,34,False,False,False,False,39,False,False,46,False,False
+C30,6.003,EE & Signal Processing,20,180,18,False,False,False,False,20,False,False,26,False,False
+C30,6.003,EE & Signal Processing,21,180,22,False,False,False,False,32,False,False,34,False,False
+C30,6.003,EE & Signal Processing,22,180,25,False,False,False,False,29,False,False,34,False,False
+C30,6.003,EE & Signal Processing,23,180,25,False,False,False,False,21,False,False,32,False,False
+C30,6.003,EE & Signal Processing,24,180,45,False,False,False,False,67,False,False,77,False,False
+C30,6.003,EE & Signal Processing,25,180,21,False,False,False,False,23,False,False,26,False,False
+C30,6.003,EE & Signal Processing,26,180,61,False,False,False,False,62,False,True,59,False,False
+C30,6.003,EE & Signal Processing,27,180,26,False,False,False,False,27,False,False,27,False,False
+C30,6.003,EE & Signal Processing,28,180,42,False,False,False,False,42,False,False,44,False,False
+C30,6.003,EE & Signal Processing,29,180,23,False,False,False,False,26,False,False,31,False,False
+C30,6.003,EE & Signal Processing,30,180,86,False,False,False,False,101,False,True,112,False,False
+C30,6.003,EE & Signal Processing,31,180,75,False,False,False,False,98,False,True,108,False,False
+C30,6.003,EE & Signal Processing,32,180,45,False,False,False,False,54,False,True,60,False,False
+C30,6.003,EE & Signal Processing,33,180,13,False,True,False,False,17,False,False,18,False,False
+C30,6.003,EE & Signal Processing,34,180,29,False,False,False,False,35,False,False,39,False,False
+C30,6.003,EE & Signal Processing,35,180,13,False,True,False,False,16,False,False,19,False,False
+C30,6.003,EE & Signal Processing,36,180,59,False,False,False,False,69,False,True,80,False,False
+C30,6.003,EE & Signal Processing,37,36,33,False,False,False,False,51,False,False,55,False,False

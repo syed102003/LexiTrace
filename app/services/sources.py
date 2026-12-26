@@ -2,21 +2,32 @@
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
+import importlib.util
 import ipaddress
 from pathlib import Path
 import re
 import shutil
 import socket
+import subprocess
+import sys
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 import urllib.error
 import urllib.request
 
 from ..config import ALLOWED_AUDIO_EXTENSIONS, ALLOWED_MEDIA_EXTENSIONS, ALLOWED_URL_SCHEMES, ALLOWED_VIDEO_EXTENSIONS
 
+def _find_yt_dlp_command() -> list[str] | None:
+    """Return executable command prefix for yt-dlp if available in PATH or active Python."""
+    exe = shutil.which("yt-dlp")
+    if exe:
+        return [exe]
+    if importlib.util.find_spec("yt_dlp") is not None:
+        return [sys.executable, "-m", "yt_dlp"]
+    return None
+
 YOUTUBE_ID_RE = re.compile(r"^[A-Za-z0-9_-]{6,20}$")
 GDRIVE_ID_RE = re.compile(r"^[A-Za-z0-9_-]{10,64}$")
 DRM_MANIFEST_EXTS = {".m3u8", ".mpd", ".ism", ".ismc"}
-
 
 @dataclass(frozen=True)
 class SourceDescriptor:
@@ -33,7 +44,6 @@ class SourceDescriptor:
     error_code: str = ""
     metadata: dict = field(default_factory=dict)
 
-
 @dataclass(frozen=True)
 class SourceRetrievalResult:
     descriptor: SourceDescriptor
@@ -43,7 +53,6 @@ class SourceRetrievalResult:
     file_size_bytes: int = 0
     content_type: str = ""
     error_message: str = ""
-
 
 def _is_unsafe_host(hostname: str, allow_loopback: bool = False) -> tuple[bool, str]:
     host = (hostname or "").strip().lower()
@@ -68,10 +77,8 @@ def _is_unsafe_host(hostname: str, allow_loopback: bool = False) -> tuple[bool, 
                 if (ip.is_private or ip.is_loopback or ip.is_link_local) and not (allow_loopback and ip.is_loopback):
                     return True, f"Resolved private IP ({addr}) for host {host} is not permitted."
         except OSError:
-            # DNS resolution failed or offline; let caller decide during retrieval rather than misclassifying offline.
             return False, ""
     return False, ""
-
 
 class SourceAdapter(ABC):
     """Abstract interface separating platform-specific URL parsing/retrieval from processing."""
@@ -90,7 +97,6 @@ class SourceAdapter(ABC):
     @abstractmethod
     def retrieve_media(self, descriptor: SourceDescriptor, dest_dir: Path, lecture_id: int) -> SourceRetrievalResult:
         """Attempt permitted media download or return an explicit, honest restriction/error."""
-
 
 class YouTubeSourceAdapter(SourceAdapter):
     adapter_id = "youtube_adapter_v1"
@@ -125,7 +131,7 @@ class YouTubeSourceAdapter(SourceAdapter):
                 accessibility_note="Could not identify a valid YouTube video ID from URL.",
             )
         norm = f"https://www.youtube.com/watch?v={vid}"
-        has_downloader = shutil.which("yt-dlp") is not None
+        has_downloader = _find_yt_dlp_command() is not None
         return SourceDescriptor(
             original_url=raw_url,
             normalized_url=norm,
@@ -138,7 +144,7 @@ class YouTubeSourceAdapter(SourceAdapter):
             has_video_track=True,
             error_code="" if has_downloader else "youtube_tool_unavailable",
             accessibility_note=(
-                "Permitted public YouTube adapter detected (only non-DRM, public streams allowed)."
+                "Permitted public YouTube adapter detected (only non-DRM, public streams allowed via yt-dlp)."
                 if has_downloader
                 else "YouTube URL recognized and normalized, but local media retrieval tool (yt-dlp) is not installed "
                 "and LexiTrace will never bypass bot/DRM/login protections. Upload downloaded public media directly or configure a worker."
@@ -153,13 +159,139 @@ class YouTubeSourceAdapter(SourceAdapter):
                 retrieval_status="blocked_or_unavailable",
                 error_message=descriptor.accessibility_note,
             )
+        cmd_prefix = _find_yt_dlp_command()
+        if cmd_prefix is None:
+            return SourceRetrievalResult(
+                descriptor=descriptor,
+                succeeded=False,
+                retrieval_status="tool_unavailable",
+                error_message="yt-dlp is not available in the active Python environment; upload local media directly.",
+            )
+
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        for stale in dest_dir.glob(f"yt_{lecture_id}_*"):
+            try:
+                stale.unlink()
+            except OSError:
+                pass
+
+        out_tmpl = str(dest_dir / f"yt_{lecture_id}_%(id)s.%(ext)s")
+        cmd = [
+            *cmd_prefix,
+            "--no-playlist",
+            "--no-progress",
+            "--newline",
+            "--restrict-filenames",
+            "--format",
+            "bestaudio[ext=m4a]/bestaudio[ext=webm]/bestaudio/best[ext=mp4]/best",
+            "--output",
+            out_tmpl,
+            descriptor.normalized_url,
+        ]
+        try:
+            proc = subprocess.run(
+                cmd,
+                capture_output=True,
+                text=True,
+                timeout=300,
+                check=False,
+            )
+        except subprocess.TimeoutExpired:
+            return SourceRetrievalResult(
+                descriptor=descriptor,
+                succeeded=False,
+                retrieval_status="download_timeout",
+                error_message="YouTube media retrieval timed out after 300 seconds.",
+            )
+        except Exception as exc:
+            return SourceRetrievalResult(
+                descriptor=descriptor,
+                succeeded=False,
+                retrieval_status="download_failed",
+                error_message=f"Failed to launch yt-dlp for public YouTube retrieval: {exc}",
+            )
+
+        combined_out = f"{proc.stdout or ''}\n{proc.stderr or ''}".strip()
+        lower_out = combined_out.lower()
+        if proc.returncode != 0:
+            if any(k in lower_out for k in ("drm", "widevine", "this video is protected")):
+                status = "drm_protected"
+                msg = "YouTube stream appears DRM-protected; LexiTrace will not bypass DRM protections."
+            elif any(
+                k in lower_out
+                for k in (
+                    "private video",
+                    "sign in",
+                    "login required",
+                    "members-only",
+                    "members only",
+                    "age-restricted",
+                    "confirm you're not a bot",
+                    "use --cookies",
+                )
+            ):
+                status = "access_restricted"
+                msg = (
+                    "YouTube requires authentication, private access, age/membership verification, or bot challenge; "
+                    "LexiTrace will not bypass platform protections."
+                )
+            elif any(k in lower_out for k in ("video unavailable", "unavailable", "removed", "does not exist", "terminated")):
+                status = "video_unavailable"
+                msg = "YouTube reported that this video is unavailable or has been removed."
+            elif any(k in lower_out for k in ("requested format is not available", "no video formats", "unsupported url")):
+                status = "unsupported_format"
+                msg = "No compatible public YouTube audio/video stream format was available."
+            else:
+                status = "download_failed"
+                tail = combined_out.splitlines()[-1][:240] if combined_out else f"exit code {proc.returncode}"
+                msg = f"yt-dlp failed to retrieve public YouTube media ({tail})."
+            return SourceRetrievalResult(
+                descriptor=descriptor,
+                succeeded=False,
+                retrieval_status=status,
+                error_message=msg,
+            )
+
+        candidates = [
+            p
+            for p in sorted(dest_dir.glob(f"yt_{lecture_id}_*"))
+            if p.is_file() and not p.name.endswith((".part", ".ytdl"))
+        ]
+        if not candidates:
+            return SourceRetrievalResult(
+                descriptor=descriptor,
+                succeeded=False,
+                retrieval_status="empty_response",
+                error_message="yt-dlp exited successfully but no downloaded media file was produced.",
+            )
+
+        downloaded = candidates[0]
+        ext = downloaded.suffix.lower()
+        size = downloaded.stat().st_size
+        if size <= 0:
+            return SourceRetrievalResult(
+                descriptor=descriptor,
+                succeeded=False,
+                retrieval_status="empty_response",
+                error_message="Downloaded YouTube media file was empty (0 bytes).",
+            )
+        if ext not in ALLOWED_MEDIA_EXTENSIONS:
+            return SourceRetrievalResult(
+                descriptor=descriptor,
+                succeeded=False,
+                retrieval_status="unsupported_format",
+                error_message=f"Downloaded YouTube format {ext!r} is not in supported media formats ({sorted(ALLOWED_MEDIA_EXTENSIONS)}).",
+            )
+
+        ctype = f"video/{ext.lstrip('.')}" if ext in ALLOWED_VIDEO_EXTENSIONS else f"audio/{ext.lstrip('.')}"
         return SourceRetrievalResult(
             descriptor=descriptor,
-            succeeded=False,
-            retrieval_status="tool_unavailable",
-            error_message="External YouTube download execution is disabled in Milestone 2; upload local media directly.",
+            succeeded=True,
+            retrieval_status="downloaded_yt_dlp",
+            local_media_path=downloaded,
+            file_size_bytes=size,
+            content_type=ctype,
         )
-
 
 class GoogleDriveSourceAdapter(SourceAdapter):
     adapter_id = "google_drive_adapter_v1"
@@ -258,7 +390,6 @@ class GoogleDriveSourceAdapter(SourceAdapter):
             retrieval_status="requires_manual_or_permitted_media_stream",
             error_message="Google Drive file requires explicit direct media verification before download.",
         )
-
 
 class UniversityLectureAdapter(SourceAdapter):
     adapter_id = "university_lecture_adapter_v1"
@@ -360,7 +491,6 @@ class UniversityLectureAdapter(SourceAdapter):
                 error_message=descriptor.accessibility_note,
             )
         return DirectMediaURLAdapter(allow_loopback=False).retrieve_media(descriptor, dest_dir, lecture_id)
-
 
 class DirectMediaURLAdapter(SourceAdapter):
     adapter_id = "direct_media_adapter_v1"
@@ -490,7 +620,6 @@ class DirectMediaURLAdapter(SourceAdapter):
                 error_message=f"Failed to retrieve media URL: {exc}",
             )
 
-
 class UnsupportedSourceAdapter(SourceAdapter):
     adapter_id = "unsupported_source_fallback"
     platform = "unsupported"
@@ -530,7 +659,6 @@ class UnsupportedSourceAdapter(SourceAdapter):
             retrieval_status=descriptor.error_code or "unsupported",
             error_message=descriptor.accessibility_note,
         )
-
 
 class SourceAdapterRegistry:
     """Routes validated URLs through modular platform adapters without touching model inference."""

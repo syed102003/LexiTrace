@@ -19,16 +19,42 @@ MIGRATION_COLUMNS: dict[str, tuple[tuple[str, str], ...]] = {
         ("retrieval_error", "TEXT NOT NULL DEFAULT ''"),
         ("normalized_audio_path", "TEXT NOT NULL DEFAULT ''"),
         ("stage_telemetry_json", "TEXT NOT NULL DEFAULT '{}'"),
+        ("selected_languages_json", "TEXT NOT NULL DEFAULT '[\"en\"]'"),
+        ("primary_language", "TEXT NOT NULL DEFAULT 'en'"),
+        ("note_template", "TEXT NOT NULL DEFAULT 'auto'"),
+        ("target_note_count", "INTEGER NOT NULL DEFAULT 5"),
+        ("processing_options_json", "TEXT NOT NULL DEFAULT '{}'"),
+        ("transcript_dirty", "INTEGER NOT NULL DEFAULT 0"),
+        ("hardware_profile_json", "TEXT NOT NULL DEFAULT '{}'"),
+        ("document_title", "TEXT NOT NULL DEFAULT ''"),
+        ("document_order_json", "TEXT NOT NULL DEFAULT '[]'"),
+        ("export_history_json", "TEXT NOT NULL DEFAULT '[]'"),
     ),
     "processing_jobs": (
         ("current_stage_num", "INTEGER NOT NULL DEFAULT 1"),
         ("stage_log_json", "TEXT NOT NULL DEFAULT '[]'"),
         ("remote_job_id", "TEXT NOT NULL DEFAULT ''"),
     ),
+    "transcript_segments": (
+        ("orig_start_sec", "REAL NOT NULL DEFAULT 0.0"),
+        ("orig_end_sec", "REAL NOT NULL DEFAULT 0.0"),
+        ("user_edited", "INTEGER NOT NULL DEFAULT 0"),
+    ),
     "lecture_notes": (
+        ("sort_order", "INTEGER NOT NULL DEFAULT 0"),
+        ("note_title", "TEXT NOT NULL DEFAULT ''"),
+        ("section_type", "TEXT NOT NULL DEFAULT 'topic'"),
+        ("content_html", "TEXT NOT NULL DEFAULT ''"),
+        ("is_ai_suggested", "INTEGER NOT NULL DEFAULT 1"),
+        ("needs_review", "INTEGER NOT NULL DEFAULT 0"),
+        ("translations_json", "TEXT NOT NULL DEFAULT '{}'"),
+        ("preserved_terms_json", "TEXT NOT NULL DEFAULT '[]'"),
         ("terminology_terms_json", "TEXT NOT NULL DEFAULT '[]'"),
         ("translation_metrics_json", "TEXT NOT NULL DEFAULT '{}'"),
         ("verification_state", "TEXT NOT NULL DEFAULT 'unreviewed_heuristic'"),
+    ),
+    "lecture_diagrams": (
+        ("suggestion_status", "TEXT NOT NULL DEFAULT 'accepted'"),
     ),
 }
 
@@ -71,3 +97,30 @@ def close_db(_exc=None) -> None:
     conn = g.pop("lexitrace_db", None)
     if conn is not None:
         conn.close()
+
+
+_FORBIDDEN_PERSISTED_SETTING_KEYS = ("token", "secret", "password", "auth")
+
+
+def get_app_setting(db_path: Path, key: str, default: str = "") -> str:
+    """Read a non-secret application setting from SQLite."""
+    with closing(connect_sqlite(db_path)) as conn:
+        row = conn.execute("SELECT value FROM app_settings WHERE key = ?", (key,)).fetchone()
+        return str(row["value"]) if row is not None else default
+
+
+def set_app_setting(db_path: Path, key: str, value: str) -> None:
+    """Persist a non-secret setting (never tokens or secrets) in SQLite."""
+    if any(tok in key.lower() for tok in _FORBIDDEN_PERSISTED_SETTING_KEYS):
+        raise ValueError(f"Refusing to persist secret-like setting key {key!r} to SQLite.")
+    now = utc_now_iso()
+    with closing(connect_sqlite(db_path)) as conn:
+        conn.execute(
+            """
+            INSERT INTO app_settings (key, value, updated_at)
+            VALUES (?, ?, ?)
+            ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at
+            """,
+            (key, value, now),
+        )
+        conn.commit()

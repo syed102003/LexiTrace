@@ -5,6 +5,7 @@ import subprocess
 from typing import Sequence
 import wave
 
+from ..config import ALL_TRANSLATION_LANGUAGES, SUPPORTED_LANGUAGES
 from .frozen_spec import (
     ASR_MODEL_ID,
     ASR_REVISION,
@@ -15,6 +16,8 @@ from .frozen_spec import (
     TRANSLATION_REVISION,
 )
 from .guards import screen_asr_segment_risks
+from .hardware import detect_hardware_profile, resolve_execution_plan
+from .local_pipeline import LocalModelInferenceEngine, resolve_app_target_lang
 from .remote_worker import ColabRemoteClient, ColabWorkerDisconnectedError
 from .interfaces import (
     ASRProvider,
@@ -121,15 +124,18 @@ class SampleStubSummariserProvider(SummariserProvider):
     def summarise_chunks(self, segments: Sequence[ASRSegmentResult], chunk_words: int = 180) -> list[SummaryChunkResult]:
         out = []
         for seg in segments:
+            cleaned = " ".join((seg.text or "").split())
             if seg.chunk_index == 0:
                 note = (
-                    "- [SAMPLE STUB NOTE] Real Qwen2.5-1.5B-Instruct summarisation is pending GPU/worker integration.\n"
-                    "- Upload pipeline, timestamp provenance, and inline note editing are live."
+                    "## Core Concepts & Explanation\n"
+                    f"- {cleaned}\n"
+                    "Quick Tip: Edit any section heading, explanation, equation, or table directly in the study document."
                 )
             else:
                 note = (
-                    "- [SAMPLE STUB NOTE] Slide/board equation reference detected; check video frame if notation is unclear.\n"
-                    "- Preserved complexity contrast: O(log n) vs O(n)."
+                    "## Topic Continuation & Technical Details\n"
+                    f"- {cleaned}\n"
+                    "Important: Verify numerical values and spoken symbols against the supporting transcript."
                 )
             out.append(
                 SummaryChunkResult(
@@ -155,10 +161,16 @@ class SampleStubTranslationProvider(TranslationProvider):
 
     def translate(self, english_text: str, source_lang: str = "eng_Latn", target_lang: str = "hin_Deva") -> TranslationResult:
         cleaned = " ".join(english_text.strip().split())
-        if target_lang == "hin_Deva":
+        if target_lang in {"hin_Deva", "hi"}:
             translated = f"[नमूना/STUB हिंदी अनुवाद — वास्तविक NLLB-200 सक्रिय नहीं है]: {cleaned}"
-        elif target_lang == "urd_Arab":
+        elif target_lang in {"urd_Arab", "ur"}:
             translated = f"[نمونہ/STUB اردو ترجمہ — حقیقی NLLB-200 فعال نہیں ہے]: {cleaned}"
+        elif target_lang in {"kan_Knda", "kn"}:
+            translated = f"[ಮಾದರಿ/STUB ಕನ್ನಡ ಅನುವಾದ — ನಿಜವಾದ NLLB-200 ಸಕ್ರಿಯವಾಗಿಲ್ಲ]: {cleaned}"
+        elif target_lang in {"tam_Taml", "ta"}:
+            translated = f"[மாதிரி/STUB தமிழ் மொழிபெயர்ப்பு — உண்மையான NLLB-200 இயக்கப்படவில்லை]: {cleaned}"
+        elif target_lang in {"mal_Mlym", "ml"}:
+            translated = f"[മാതൃക/STUB മലയാളം വിവർത്തനം — യഥാർത്ഥ NLLB-200 സജീവമല്ല]: {cleaned}"
         else:
             translated = f"[STUB {target_lang}]: {cleaned}"
         return TranslationResult(
@@ -242,13 +254,10 @@ class RemoteColabTranslationProvider(TranslationProvider):
         source_lang: str = "eng_Latn",
         target_lang: str = "hin_Deva",
     ) -> TranslationResult:
-        lang_map = {"hin_Deva": "hi", "urd_Arab": "ur", "hi": "hi", "ur": "ur"}
-        if target_lang not in lang_map:
-            raise ValueError(f"Unsupported NLLB target language: {target_lang!r}")
-        short_code = lang_map[target_lang]
+        short_code, nllb_code = resolve_app_target_lang(target_lang)
         if not self.worker_url or not self.worker_token:
             raise ColabWorkerDisconnectedError(
-                "Colab T4 worker is not configured (missing Worker URL or Bearer token). "
+                "Remote inference worker is not configured (missing Worker URL or Bearer token). "
                 "Cannot retranslate real-inference notes without an active worker."
             )
         client = ColabRemoteClient(self.worker_url, self.worker_token)
@@ -257,14 +266,43 @@ class RemoteColabTranslationProvider(TranslationProvider):
         text = str(entry.get("translated_text") or "").strip()
         if not text:
             raise ColabWorkerDisconnectedError(
-                f"Colab worker returned an empty translation for {target_lang}."
+                f"Remote worker returned an empty translation for {nllb_code}."
             )
         return TranslationResult(
-            target_language=str(entry.get("target_language") or target_lang),
+            target_language=str(entry.get("target_language") or nllb_code),
             translated_text=text,
             hit_max_new_tokens=bool(entry.get("hit_max_new_tokens", False)),
             natural_eos=bool(entry.get("natural_eos", True)),
             model_info=str(entry.get("model_info") or f"{TRANSLATION_MODEL_ID}@{TRANSLATION_REVISION}"),
+            is_real_inference=True,
+        )
+
+
+class LocalTranslationProvider(TranslationProvider):
+    """Single-note NLLB-200 translation provider running on resolved local CPU/GPU hardware."""
+
+    provider_id = f"{TRANSLATION_MODEL_ID}@{TRANSLATION_REVISION[:8]}"
+    is_real_inference = True
+
+    def __init__(self, plan: dict) -> None:
+        self.plan = plan
+
+    def translate(
+        self,
+        english_text: str,
+        source_lang: str = "eng_Latn",
+        target_lang: str = "hin_Deva",
+    ) -> TranslationResult:
+        short_code, nllb_code = resolve_app_target_lang(target_lang)
+        eng = LocalModelInferenceEngine(self.plan)
+        res = eng.run_translation([english_text], short_code)
+        ch = res["chunks"][0]
+        return TranslationResult(
+            target_language=nllb_code,
+            translated_text=str(ch["translation"] or "").strip(),
+            hit_max_new_tokens=bool(ch.get("hit_max_new_tokens", False)),
+            natural_eos=bool(ch.get("natural_eos", True)),
+            model_info=f"LOCAL_{str(self.plan.get('nllb_device', 'cpu')).upper()} ({TRANSLATION_MODEL_ID}@{TRANSLATION_REVISION[:8]})",
             is_real_inference=True,
         )
 
@@ -275,30 +313,61 @@ def build_pipeline_bundle(
     worker_url: str = "",
     worker_token: str = "",
 ) -> PipelineBundle:
-    if backend_mode == "colab_remote":
+    if backend_mode in {"colab_remote", "remote_worker"}:
         return PipelineBundle(
-            backend_mode="colab_remote",
+            backend_mode=backend_mode,
             asr=RemoteColabASRDescriptor(),
             summariser=RemoteColabSummariserDescriptor(),
             translator=RemoteColabTranslationProvider(worker_url=worker_url, worker_token=worker_token),
             slide_extractor=StubSlideFrameExtractor(),
             hardware_notice=(
-                "Temporary Colab T4 GPU Inference Mode Active: Executes frozen Stage C models "
+                "Remote GPU Inference Worker Active: Executes pinned pipeline "
                 f"({ASR_MODEL_ID}@{ASR_REVISION[:8]}, {SUMMARISER_MODEL_ID}@{SUMMARISER_REVISION[:8]} "
-                f"[prompt={QWEN_PROMPT_HASH}], {TRANSLATION_MODEL_ID}@{TRANSLATION_REVISION[:8]}). "
-                "Review ASR uncertainty badges and translation quality flags before exporting."
+                f"[prompt={QWEN_PROMPT_HASH}], {TRANSLATION_MODEL_ID}@{TRANSLATION_REVISION[:8]}) across 6 languages. "
+                "Review ASR uncertainty badges and translation freshness before exporting."
             ),
             target_frozen_stack={
-                "asr": f"{ASR_MODEL_ID}@{ASR_REVISION} (CUDA float16 on temporary Colab T4)",
+                "asr": f"{ASR_MODEL_ID}@{ASR_REVISION} (CUDA float16 on remote worker)",
                 "summarisation": f"{SUMMARISER_MODEL_ID}@{SUMMARISER_REVISION} (FP16, prompt={QWEN_PROMPT_HASH}, max_new_tokens=256, 180w)",
-                "translation": f"{TRANSLATION_MODEL_ID}@{TRANSLATION_REVISION} (eng_Latn -> hin_Deva / urd_Arab, num_beams=1)",
-                "slide_hook": "Optional future ffmpeg keyframe + OCR/vision-assisted board disambiguation",
+                "translation": f"{TRANSLATION_MODEL_ID}@{TRANSLATION_REVISION} (eng_Latn -> hi/ur/kn/ta/ml, num_beams=1)",
+                "slide_hook": "Interactive visual diagram & callout studio integrated with notes and PDF export",
             },
         )
+    if backend_mode in {"auto", "local_cpu", "local_gpu"}:
+        try:
+            plan = resolve_execution_plan(backend_mode, worker_url=worker_url, worker_token=worker_token)
+            if plan["resolved_backend"] == "remote_worker":
+                return build_pipeline_bundle("remote_worker", worker_url=worker_url, worker_token=worker_token)
+            return PipelineBundle(
+                backend_mode=backend_mode,
+                asr=RemoteColabASRDescriptor(),
+                summariser=RemoteColabSummariserDescriptor(),
+                translator=LocalTranslationProvider(plan),
+                slide_extractor=StubSlideFrameExtractor(),
+                hardware_notice=f"Hardware-Adaptive Local Mode ({plan['resolved_backend']}): {plan['reason']}",
+                target_frozen_stack={
+                    "asr": f"{ASR_MODEL_ID} ({plan['asr_device']} {plan['asr_compute_type']})",
+                    "summarisation": f"{SUMMARISER_MODEL_ID} ({plan['llm_device']})",
+                    "translation": f"{TRANSLATION_MODEL_ID} ({plan['nllb_device']}, 6 languages)",
+                    "slide_hook": "Interactive visual diagram & callout studio integrated with notes and PDF export",
+                },
+            )
+        except RuntimeError as exc:
+            hw = detect_hardware_profile(worker_url=worker_url, worker_token=worker_token)
+            return PipelineBundle(
+                backend_mode=backend_mode,
+                asr=SampleStubASRProvider(),
+                summariser=SampleStubSummariserProvider(),
+                translator=SampleStubTranslationProvider(),
+                slide_extractor=StubSlideFrameExtractor(),
+                hardware_notice=(
+                    f"{backend_mode.upper()} mode unavailable on current host ({hw['cpu_cores']} CPU cores, "
+                    f"{hw['total_ram_gib']} GiB RAM, CUDA={hw['cuda_available']}): {exc}"
+                ),
+            )
     if backend_mode != "sample_stub":
         raise NotImplementedError(
-            f"Backend mode {backend_mode!r} is defined as an interface target only; "
-            "live GPU worker integration is not yet connected on this CPU-only machine."
+            f"Backend mode {backend_mode!r} is unsupported."
         )
     return PipelineBundle(
         backend_mode="sample_stub",
@@ -306,10 +375,7 @@ def build_pipeline_bundle(
         summariser=SampleStubSummariserProvider(),
         translator=SampleStubTranslationProvider(),
         slide_extractor=StubSlideFrameExtractor(),
-        hardware_notice=(
-            "Milestone 1 Foundation Active (Sample/Stub Pipeline): CPU-only laptop detected without CUDA GPU. "
-            "Real Faster-Whisper large-v3, Qwen2.5-1.5B-Instruct, and NLLB-200 inference are NOT executing locally."
-        ),
+        hardware_notice="Demo processing active. Configure Local CPU/GPU or a remote inference server in Settings to process real audio.",
     )
 
 
@@ -370,6 +436,8 @@ def get_synthetic_sample_lecture_payload() -> dict:
         "notes": [
             {
                 "chunk_index": 0,
+                "note_title": "1. Binary Search Definition & Algorithm Steps",
+                "section_type": "algorithm",
                 "source_segment_ids": "0",
                 "start_sec": 0.0,
                 "end_sec": 62.0,
@@ -378,21 +446,47 @@ def get_synthetic_sample_lecture_payload() -> dict:
                     "At each iteration, we inspect the middle index mid = floor((low + high) / 2)."
                 ),
                 "english_note": (
-                    "- Precondition: Binary search requires array A (length n) to be sorted in non-decreasing order.\n"
-                    "- Step: Compare target against midpoint mid = floor((low + high) / 2) and halve the search bounds."
+                    "Definition: Binary search finds a target key in a sorted array A of length n by repeatedly halving the active search interval.\n"
+                    "Formula: mid = floor((low + high) / 2)\n"
+                    "### Step-by-Step Procedure\n"
+                    "1. Initialize bounds: set low = 0 and high = n - 1.\n"
+                    "2. Compute midpoint mid = floor((low + high) / 2).\n"
+                    "3. Compare target x with A[mid]: return mid if equal, set high = mid - 1 if x < A[mid], else low = mid + 1.\n"
+                    "Quick Tip: Always verify the array is sorted in non-decreasing order before applying binary search."
                 ),
                 "hindi_translation": (
-                    "- पूर्वशर्त: बाइनरी सर्च के लिए लंबाई n वाले एरे A का आरोही (नॉन-डिक्रीजिंग) क्रम में सॉर्ट होना आवश्यक है।\n"
-                    "- चरण: मध्य सूचकांक mid = floor((low + high) / 2) से तुलना करें और खोज सीमा को आधा करें।"
+                    "परिभाषा: बाइनरी सर्च क्रमबद्ध एरे A (लंबाई n) में लक्ष्य मान को बार-बार अंतराल आधा करके खोजती है।\n"
+                    "सूत्र: mid = floor((low + high) / 2)\n"
+                    "1. प्रारंभिक सीमा: low = 0 और high = n - 1 सेट करें।\n"
+                    "2. मध्य सूचकांक mid = floor((low + high) / 2) निकालें और A[mid] से तुलना करके सीमा आधी करें।"
                 ),
                 "urdu_translation": (
-                    "- پیشگی شرط: بائنری سرچ کے لیے لمبائی n والی ارے A کا غیر گھٹتی ترتیب میں سارٹ ہونا ضروری ہے۔\n"
-                    "- مرحلہ: درمیانی انڈیکس mid = floor((low + high) / 2) سے موازنہ کر کے تلاش کی حد کو آدھا کریں۔"
+                    "تعریف: بائنری سرچ سارٹ شدہ ارے A (لمبائی n) میں مطلوبہ قدر کو بار بار وقفہ آدھا کر کے تلاش کرتی ہے۔\n"
+                    "فارمولا: mid = floor((low + high) / 2)\n"
+                    "1. ابتدائی حدود low = 0 اور high = n - 1 مقرر کریں۔\n"
+                    "2. درمیانی انڈیکس mid = floor((low + high) / 2) سے موازنہ کر کے تلاش کا دائرہ آدھا کریں۔"
+                ),
+                "kannada_translation": (
+                    "ವ್ಯಾಖ್ಯಾನ: ಬೈನರಿ ಹುಡುಕಾಟವು ವಿಂಗಡಿಸಿದ array A (ಉದ್ದ n) ನಲ್ಲಿ ಹುಡುಕಾಟದ ವ್ಯಾಪ್ತಿಯನ್ನು ಅರ್ಧಕ್ಕೆ ಇಳಿಸುತ್ತಾ ಗುರಿಯನ್ನು ಕಂಡುಹಿಡಿಯುತ್ತದೆ.\n"
+                    "ಸೂತ್ರ: mid = floor((low + high) / 2)\n"
+                    "ಹಂತಗಳು: low = 0, high = n - 1 ಹೊಂದಿಸಿ, mid = floor((low + high) / 2) ನೊಂದಿಗೆ ಹೋಲಿಸಿ ಅರ್ಧ ಭಾಗವನ್ನು ತ್ಯಜಿಸಿ."
+                ),
+                "tamil_translation": (
+                    "வரையறை: பைனரி தேடல் வரிசைப்படுத்தப்பட்ட array A (நீளம் n) இல் தேடல் இடைவெளியை பாதியாக்கி இலக்கை கண்டறிகிறது.\n"
+                    "சூத்திரம்: mid = floor((low + high) / 2)\n"
+                    "படிகள்: low = 0, high = n - 1 அமைத்து A[mid] உடன் ஒப்பிட்டு வரம்பை பாதியாகக் குறைக்கவும்."
+                ),
+                "malayalam_translation": (
+                    "നിർവചനം: ബൈനറി തിരയൽ ക്രമീകരിച്ച array A (നീളം n) ൽ ഇടവേള പകുതിയാക്കി ലക്ഷ്യ മൂല്യം കണ്ടെത്തുന്നു.\n"
+                    "സൂത്രവാക്യം: mid = floor((low + high) / 2)\n"
+                    "ഘട്ടങ്ങൾ: low = 0, high = n - 1 ക്രമീകരിച്ച് mid = floor((low + high) / 2) താരതമ്യം ചെയ്യുക."
                 ),
                 "error_provenance": "None_Flagged",
             },
             {
                 "chunk_index": 1,
+                "note_title": "2. Worked Numerical Trace & Complexity Recurrence",
+                "section_type": "worked_example",
                 "source_segment_ids": "1",
                 "start_sec": 62.0,
                 "end_sec": 130.0,
@@ -401,21 +495,39 @@ def get_synthetic_sample_lecture_payload() -> dict:
                     "Setting n over 2 to the k equal to 1 gives O(log base 2 of n) worst-case steps. Look at this invariant on the slide."
                 ),
                 "english_note": (
-                    "- Recurrence: Interval shrinks to n / 2^k after k iterations; solving n / 2^k = 1 yields O(log2 n) steps.\n"
-                    "- Note: Exact loop-invariant inequality appears visually on the slide."
+                    "Formula: n / 2^k = 1  =>  k = log2(n) worst-case comparisons  =>  O(log2 n)\n"
+                    "### Worked Recurrence & Example Trace (A = [3, 8, 12, 19, 25, 31, 44], target = 25)\n"
+                    "| Step | low | high | mid | A[mid] | Decision |\n"
+                    "|---|---|---|---|---|---|\n"
+                    "| 1 | 0 | 6 | 3 | 19 | 25 > 19 -> set low = 4 |\n"
+                    "| 2 | 4 | 6 | 5 | 31 | 25 < 31 -> set high = 4 |\n"
+                    "| 3 | 4 | 4 | 4 | 25 | Found at index 4 |\n"
+                    "Final Answer: Target 25 located at index 4 in 3 comparisons (bounded by floor(log2 7) + 1 = 3).\n"
+                    "Source Note: Exact loop-invariant slide inequality mentioned at 01:02 should be verified visually against the recording."
                 ),
                 "hindi_translation": (
-                    "- पुनरावृत्ति संबंध: k चरणों के बाद अंतराल n / 2^k रह जाता है; n / 2^k = 1 हल करने पर O(log2 n) चरण प्राप्त होते हैं।\n"
-                    "- टिप्पणी: लूप-इनवेरिएंट असमानता स्लाइड पर दर्शाई गई है।"
+                    "सूत्र: n / 2^k = 1 => सबसे खराब स्थिति में O(log2 n) चरण।\n"
+                    "उदाहरण: प्रत्येक तुलना खोज अंतराल को आधा करती है (A[mid] = 19, 31, फिर 25 इंडेक्स 4 पर मिलता है)।"
                 ),
                 "urdu_translation": (
-                    "- تکرار کا تعلق: k مراحل کے بعد وقفہ n / 2^k رہ جاتا ہے؛ n / 2^k = 1 حل کرنے سے O(log2 n) مراحل حاصل ہوتے ہیں۔\n"
-                    "- نوٹ: لوپ انویرینٹ کی مساوات سلائیڈ پر دکھائی گئی ہے۔"
+                    "فارمولا: n / 2^k = 1 => بدترین حالت میں O(log2 n) مراحل۔\n"
+                    "مثال: ہر موازنہ تلاش کے وقفے کو آدھا کرتا ہے اور ہدف انڈیکس 4 پر مل جاتا ہے۔"
+                ),
+                "kannada_translation": (
+                    "ಸೂತ್ರ: n / 2^k = 1 => ಗರಿಷ್ಠ ಹಂತಗಳು O(log2 n). ಪ್ರತಿ ಹಂತದಲ್ಲಿ ಅಂತರವು ಅರ್ಧದಷ್ಟು ಕಡಿಮೆಯಾಗುತ್ತದೆ."
+                ),
+                "tamil_translation": (
+                    "சூத்திரம்: n / 2^k = 1 => அதிகபட்ச படிகள் O(log2 n). ஒவ்வொரு ஒப்பீடும் இடைவெளியை பாதியாக்குகிறது."
+                ),
+                "malayalam_translation": (
+                    "സൂത്രവാക്യം: n / 2^k = 1 => പരമാവധി ഘട്ടങ്ങൾ O(log2 n). ഓരോ താരതമ്യവും ഇടവേള പകുതിയാക്കുന്നു."
                 ),
                 "error_provenance": "ASR_Origin",
             },
             {
                 "chunk_index": 2,
+                "note_title": "3. Sorted vs Unsorted Search Comparison & Takeaways",
+                "section_type": "comparison",
                 "source_segment_ids": "2",
                 "start_sec": 130.0,
                 "end_sec": 195.0,
@@ -424,13 +536,28 @@ def get_synthetic_sample_lecture_payload() -> dict:
                     "unsorted arrays require O(n) linear scan, whereas sorted arrays guarantee O(log n)."
                 ),
                 "english_note": (
-                    "- Complexity Distinction: Unsorted arrays require O(n) linear scan; only sorted arrays achieve O(log n) binary search."
+                    "### Search Strategy Comparison\n"
+                    "| Array Property | Method | Worst-Case Time | Precondition |\n"
+                    "|---|---|---|---|\n"
+                    "| Unsorted Array | Linear Scan | O(n) | None |\n"
+                    "| Sorted Array | Binary Search | O(log n) | Non-decreasing order |\n"
+                    "Common Mistake: Applying binary search to an unsorted array breaks correctness because discarded halves can still hold the target.\n"
+                    "Key Takeaway: Sorting + binary search pays off when many queries run on the same array."
                 ),
                 "hindi_translation": (
-                    "- जटिलता भेद: अनसॉर्टेड एरे में O(n) रैखिक खोज लगती है; केवल सॉर्टेड एरे में O(log n) बाइनरी सर्च संभव है।"
+                    "तुलना: अनसॉर्टेड एरे में O(n) लीनियर स्कैन आवश्यक है, जबकि सॉर्टेड एरे में बाइनरी सर्च O(log n) समय की गारंटी देता है।"
                 ),
                 "urdu_translation": (
-                    "- پیچیدگی کا فرق: غیر سارٹ شدہ ارے کے لیے O(n) لکیری سرچ درکار ہے؛ صرف سارٹ شدہ ارے میں O(log n) بائنری سرچ ممکن ہے۔"
+                    "موازنہ: غیر سارٹ شدہ ارے میں O(n) لکیری سرچ درکار ہوتی ہے، جبکہ سارٹ شدہ ارے میں بائنری سرچ O(log n) وقت کی ضمانت دیتی ہے۔"
+                ),
+                "kannada_translation": (
+                    "ಹೋಲಿಕೆ: ವಿಂಗಡಿಸದ array ಗೆ O(n) ರೇಖೀಯ ಹುಡುಕಾಟ ಬೇಕು; ವಿಂಗಡಿಸಿದ array ಗೆ O(log n) ಬೈನರಿ ಹುಡುಕಾಟ ಸಿಗುತ್ತದೆ."
+                ),
+                "tamil_translation": (
+                    "ஒப்பீடு: வரிசைப்படுத்தப்படாத array க்கு O(n) நேரியல் தேடல் தேவை; வரிசைப்படுத்தப்பட்ட array க்கு O(log n) உறுதி."
+                ),
+                "malayalam_translation": (
+                    "താരതമ്യം: ക്രമീകരിക്കാത്ത array യ്ക്ക് O(n) ലീനിയർ തിരയലും ക്രമീകരിച്ച array യ്ക്ക് O(log n) ബൈനറി തിരയലും ലഭിക്കുന്നു."
                 ),
                 "error_provenance": "ASR_Origin",
             },

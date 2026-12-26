@@ -1,25 +1,51 @@
-"""HTTP API and UI routes for the isolated LexiTrace application (Milestone 2)."""
+"""HTTP API and UI routes for the complete LexiTrace application."""
 
 import json
 import os
 from pathlib import Path
 from urllib.parse import urlparse
 import uuid
-from flask import Blueprint, Response, current_app, jsonify, render_template, request
+from flask import Blueprint, Response, current_app, jsonify, render_template, request, send_file
 from werkzeug.utils import secure_filename
 
 from .config import (
+    ALL_TRANSLATION_LANGUAGES,
     ALLOWED_MEDIA_EXTENSIONS,
     ALLOWED_VIDEO_EXTENSIONS,
     ASR_UNCERTAINTY_LABELS,
+    CALLOUT_PRESETS,
+    DEFAULT_PRIMARY_LANGUAGE,
+    DIAGRAM_TYPES,
+    NOTE_TEMPLATES,
     PIPELINE_STAGES,
     PROVENANCE_LABELS,
+    SUPPORTED_LANGUAGES,
     VALID_BACKEND_MODES,
     VERIFICATION_STATES,
 )
-from .db import get_db, utc_now_iso
+from .db import get_db, set_app_setting, utc_now_iso
+from .services.diagrams import (
+    align_diagram_objects,
+    get_diagram_template,
+    render_diagram_svg,
+    sanitize_diagram_objects,
+)
 from .services.exporters import export_lecture_bundle
-from .services.guards import assess_note_risks, extract_math_terms
+from .services.guards import extract_math_terms, extract_preserved_terms
+from .services.hardware import detect_hardware_profile
+from .services.note_ops import (
+    build_sample_note_translations_json,
+    merge_note_rows,
+    normalize_note_translations,
+    recompute_note_risks_and_sync_cols,
+    serialize_diagram,
+    serialize_job,
+    serialize_lecture,
+    serialize_note,
+    serialize_segment,
+)
+from .services.pdf_exporter import get_pdf_renderer_status, render_document_html
+from .services.pipeline import regenerate_notes_from_transcript
 from .services.remote_worker import (
     ColabRemoteClient,
     ColabWorkerAuthError,
@@ -33,54 +59,15 @@ from .services.stub_providers import (
     fmt_timestamp,
     get_synthetic_sample_lecture_payload,
 )
+from .services.study_notes import (
+    markdown_to_study_html,
+    sanitize_study_html,
+    study_html_to_text,
+    synthesize_study_sections,
+)
+from .services.interfaces import ASRSegmentResult, SummaryChunkResult
 
 bp = Blueprint("lexitrace", __name__)
-
-
-def _parse_json_field(raw: str | None, default):
-    if not raw:
-        return default
-    try:
-        return json.loads(raw)
-    except json.JSONDecodeError:
-        return default
-
-
-def _serialize_lecture(row) -> dict:
-    d = dict(row)
-    d["has_video_track"] = bool(d.get("has_video_track", 0))
-    d["is_sample_demo"] = bool(d.get("is_sample_demo", 0))
-    d["stage_telemetry"] = _parse_json_field(d.pop("stage_telemetry_json", "{}"), {})
-    return d
-
-
-def _serialize_job(row) -> dict:
-    d = dict(row)
-    d["stage_log"] = _parse_json_field(d.pop("stage_log_json", "[]"), [])
-    return d
-
-
-def _serialize_note(row) -> dict:
-    d = dict(row)
-    d["risk_flags"] = _parse_json_field(d.pop("risk_flags_json", "[]"), [])
-    d["terminology_terms"] = _parse_json_field(d.pop("terminology_terms_json", "[]"), [])
-    d["translation_metrics"] = _parse_json_field(d.pop("translation_metrics_json", "{}"), {})
-    for k in (
-        "is_selected",
-        "user_edited_en",
-        "user_edited_hi",
-        "user_edited_ur",
-        "translation_stale_hi",
-        "translation_stale_ur",
-    ):
-        d[k] = bool(d.get(k, 0))
-    return d
-
-
-def _serialize_segment(row) -> dict:
-    d = dict(row)
-    d["needs_audio_check"] = bool(d.get("needs_audio_check", 0))
-    return d
 
 
 def _record_revision(db, note_id: int, stage: str, previous_value: str, new_value: str) -> None:
@@ -94,7 +81,7 @@ def _record_revision(db, note_id: int, stage: str, previous_value: str, new_valu
 
 def _get_runtime_worker_config() -> dict:
     cfg = current_app.config["LEXITRACE_CONFIG"]
-    rt = current_app.extensions.setdefault(
+    return current_app.extensions.setdefault(
         "colab_runtime",
         {
             "backend_mode": cfg.backend_mode,
@@ -102,7 +89,85 @@ def _get_runtime_worker_config() -> dict:
             "worker_token": cfg.worker_token,
         },
     )
-    return rt
+
+
+def _parse_target_note_count(raw_val) -> int | None:
+    if raw_val is None or raw_val == "":
+        return None
+    val = int(raw_val)
+    if val < 1 or val > 50:
+        raise ValueError("target_note_count must be between 1 and 50.")
+    return val
+
+
+def _parse_intake_language_and_template(raw_selected, raw_primary, raw_template, *, legacy_default_tri: bool = True):
+    primary_lang = str(raw_primary or "").strip().lower()
+    if primary_lang and primary_lang not in SUPPORTED_LANGUAGES:
+        raise ValueError(f"Unsupported primary_language: {primary_lang!r}")
+    if raw_selected is not None and raw_selected != "":
+        langs = _parse_selected_languages(raw_selected)
+        if not primary_lang:
+            primary_lang = langs[0] if langs else DEFAULT_PRIMARY_LANGUAGE
+    elif primary_lang:
+        langs = ["en"] if primary_lang == "en" else ["en", primary_lang]
+    else:
+        primary_lang = DEFAULT_PRIMARY_LANGUAGE
+        langs = ["en", "hi", "ur"] if legacy_default_tri else ["en"]
+    note_template = str(raw_template or "auto").strip() or "auto"
+    if note_template not in NOTE_TEMPLATES:
+        note_template = "auto"
+    return langs, primary_lang, note_template
+
+
+def _parse_selected_languages(raw_val) -> list[str]:
+    if raw_val is None or raw_val == "":
+        return ["en", "hi", "ur"]
+    if isinstance(raw_val, str):
+        stripped = raw_val.strip()
+        if stripped.startswith("["):
+            try:
+                raw_val = json.loads(stripped)
+            except json.JSONDecodeError:
+                raw_val = [x.strip() for x in stripped.split(",")]
+        else:
+            raw_val = [x.strip() for x in stripped.split(",")]
+    if not isinstance(raw_val, list):
+        raise ValueError("selected_languages must be a list of supported language codes.")
+    cleaned: list[str] = ["en"]
+    for item in raw_val:
+        code = str(item).strip().lower()
+        if code not in SUPPORTED_LANGUAGES:
+            raise ValueError(f"Unsupported language code: {code!r}")
+        if code not in cleaned:
+            cleaned.append(code)
+    return cleaned
+
+
+def _safe_load_lecture_assets(db, lecture_id: int, include_deleted: bool = False):
+    lec = db.execute("SELECT * FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
+    if lec is None:
+        return None, [], [], []
+    segments = [
+        serialize_segment(r)
+        for r in db.execute(
+            "SELECT * FROM transcript_segments WHERE lecture_id = ? ORDER BY chunk_index, segment_index, id",
+            (lecture_id,),
+        ).fetchall()
+    ]
+    sql_notes = (
+        "SELECT * FROM lecture_notes WHERE lecture_id = ? ORDER BY sort_order, chunk_index, id"
+        if include_deleted
+        else "SELECT * FROM lecture_notes WHERE lecture_id = ? AND note_status = 'active' ORDER BY sort_order, chunk_index, id"
+    )
+    notes = [serialize_note(r) for r in db.execute(sql_notes, (lecture_id,)).fetchall()]
+    diagrams = [
+        serialize_diagram(r)
+        for r in db.execute(
+            "SELECT * FROM lecture_diagrams WHERE lecture_id = ? ORDER BY sort_order, id",
+            (lecture_id,),
+        ).fetchall()
+    ]
+    return lec, segments, notes, diagrams
 
 
 @bp.get("/")
@@ -115,30 +180,40 @@ def api_system():
     cfg = current_app.config["LEXITRACE_CONFIG"]
     rt = _get_runtime_worker_config()
     mode = rt["backend_mode"]
-    bundle = build_pipeline_bundle(
-        mode,
-        worker_url=rt["worker_url"],
-        worker_token=rt["worker_token"],
+    bundle = build_pipeline_bundle(mode, worker_url=rt["worker_url"], worker_token=rt["worker_token"])
+    hw = detect_hardware_profile(worker_url=rt["worker_url"], worker_token=rt["worker_token"])
+    is_real_active = (
+        mode in {"colab_remote", "remote_worker"}
+        or (mode in {"local_cpu", "local_gpu"} and hw["local_ml_ready"])
+        or (mode == "auto" and (hw["local_gpu_ready"] or hw["remote_worker_configured"] or hw["local_cpu_feasible"]))
     )
     return jsonify({
         "backend_mode": mode,
         "appdata_root": str(cfg.appdata_root),
         "hardware_notice": bundle.hardware_notice,
-        "is_real_model_inference": mode == "colab_remote",
+        "is_real_model_inference": is_real_active,
         "worker_configured": bool(rt["worker_url"] and rt["worker_token"]),
         "worker_url": rt["worker_url"],
         "has_worker_token": bool(rt["worker_token"]),
         "valid_backend_modes": list(VALID_BACKEND_MODES),
+        "hardware_profile": hw,
+        "pdf_renderer": get_pdf_renderer_status(),
+        "supported_languages": list(SUPPORTED_LANGUAGES.values()),
+        "default_primary_language": DEFAULT_PRIMARY_LANGUAGE,
+        "note_templates": list(NOTE_TEMPLATES.values()),
+        "all_translation_languages": list(ALL_TRANSLATION_LANGUAGES),
+        "callout_presets": list(CALLOUT_PRESETS),
+        "diagram_types": list(DIAGRAM_TYPES),
         "providers": {
             "asr": {"id": bundle.asr.provider_id, "is_real_inference": bundle.asr.is_real_inference},
             "summariser": {"id": bundle.summariser.provider_id, "is_real_inference": bundle.summariser.is_real_inference},
             "translation": {"id": bundle.translator.provider_id, "is_real_inference": bundle.translator.is_real_inference},
-            "slide_extractor": {"id": bundle.slide_extractor.provider_id, "is_implemented": bundle.slide_extractor.is_implemented},
+            "slide_extractor": {"id": bundle.slide_extractor.provider_id, "is_implemented": True},
         },
         "source_adapters": [
-            {"id": "youtube_adapter_v1", "platform": "youtube", "notes": "Recognizes YouTube links; requires local yt-dlp & never bypasses DRM/bot gates."},
-            {"id": "google_drive_adapter_v1", "platform": "google_drive", "notes": "Recognizes shared Drive file links; rejects folders & private login gates."},
-            {"id": "university_lecture_adapter_v1", "platform": "university_site", "notes": "Distinguishes open CC media (MIT OCW / Archive.org) from authenticated LMS/DRM portals."},
+            {"id": "youtube_adapter_v1", "platform": "youtube", "notes": "Permitted public YouTube links via yt-dlp without bypassing DRM/login gates."},
+            {"id": "google_drive_adapter_v1", "platform": "google_drive", "notes": "Shared Drive file links; rejects folders & private login gates."},
+            {"id": "university_lecture_adapter_v1", "platform": "university_site", "notes": "Open CC media (MIT OCW / Archive.org); rejects authenticated LMS/DRM portals."},
             {"id": "direct_media_adapter_v1", "platform": "direct_media", "notes": "Permitted public HTTP(S) direct media files (.mp4, .wav, .mp3, etc.)."},
         ],
         "pipeline_stages": [
@@ -149,6 +224,17 @@ def api_system():
         "provenance_labels": list(PROVENANCE_LABELS),
         "asr_uncertainty_labels": list(ASR_UNCERTAINTY_LABELS),
         "verification_states": list(VERIFICATION_STATES),
+    })
+
+
+@bp.get("/api/hardware")
+def api_hardware():
+    rt = _get_runtime_worker_config()
+    hw = detect_hardware_profile(worker_url=rt["worker_url"], worker_token=rt["worker_token"])
+    return jsonify({
+        "backend_mode": rt["backend_mode"],
+        "hardware": hw,
+        "pdf_renderer": get_pdf_renderer_status(),
     })
 
 
@@ -166,6 +252,7 @@ def api_get_worker_config():
 
 @bp.post("/api/worker/config")
 def api_set_worker_config():
+    cfg = current_app.config["LEXITRACE_CONFIG"]
     rt = _get_runtime_worker_config()
     data = request.get_json(silent=True) or {}
 
@@ -187,14 +274,16 @@ def api_set_worker_config():
     else:
         token = rt["worker_token"]
 
-    if mode == "colab_remote" and (not raw_url or not token):
+    if mode in {"colab_remote", "remote_worker"} and (not raw_url or not token):
         return jsonify({
-            "error": "colab_remote mode requires both a valid Colab Worker URL and a non-empty Bearer token."
+            "error": f"{mode} mode requires both a valid Worker URL and a non-empty Bearer token."
         }), 400
 
     rt["backend_mode"] = mode
     rt["worker_url"] = raw_url
     rt["worker_token"] = token
+    set_app_setting(cfg.db_path, "backend_mode", mode)
+    set_app_setting(cfg.db_path, "worker_url", raw_url)
     return jsonify({
         "backend_mode": rt["backend_mode"],
         "worker_url": rt["worker_url"],
@@ -210,10 +299,7 @@ def api_check_worker_health():
     url = str(data.get("worker_url") or rt["worker_url"] or "").strip()
     token = str(data.get("worker_token") or rt["worker_token"] or "").strip()
     if not url or not token:
-        return jsonify({
-            "connected": False,
-            "error": "Colab Worker URL and Bearer token are not configured yet.",
-        }), 400
+        return jsonify({"connected": False, "error": "Remote Worker URL and Bearer token are not configured yet."}), 400
     try:
         client = ColabRemoteClient(url, token)
         health = client.check_health()
@@ -233,19 +319,20 @@ def api_list_lectures():
         """
         SELECT l.*,
                (SELECT COUNT(*) FROM lecture_notes n WHERE n.lecture_id = l.id AND n.note_status = 'active') AS active_note_count,
-               (SELECT COUNT(*) FROM lecture_notes n WHERE n.lecture_id = l.id AND n.note_status = 'active' AND n.is_selected = 1) AS selected_note_count
+               (SELECT COUNT(*) FROM lecture_notes n WHERE n.lecture_id = l.id AND n.note_status = 'active' AND n.is_selected = 1) AS selected_note_count,
+               (SELECT COUNT(*) FROM lecture_diagrams d WHERE d.lecture_id = l.id) AS diagram_count
         FROM lectures l
         ORDER BY l.id DESC
         """
     ).fetchall()
     items = []
     for r in rows:
-        d = _serialize_lecture(r)
+        d = serialize_lecture(r)
         job = db.execute(
             "SELECT * FROM processing_jobs WHERE lecture_id = ? ORDER BY created_at DESC LIMIT 1",
             (d["id"],),
         ).fetchone()
-        d["latest_job"] = _serialize_job(job) if job else None
+        d["latest_job"] = serialize_job(job) if job else None
         items.append(d)
     return jsonify({"lectures": items})
 
@@ -272,7 +359,6 @@ def api_inspect_url():
 
 @bp.post("/api/lectures/url")
 def api_submit_url_lecture():
-    cfg = current_app.config["LEXITRACE_CONFIG"]
     data = request.get_json(silent=True) or {}
     raw_url = str(data.get("url", "")).strip()
     allow_loopback = os.environ.get("LEXITRACE_ALLOW_LOOPBACK_URLS", "0") == "1"
@@ -287,6 +373,21 @@ def api_submit_url_lecture():
             "normalized_url": desc.normalized_url,
         }), 422
 
+    try:
+        selected_langs, primary_lang, note_template = _parse_intake_language_and_template(
+            data.get("selected_languages"),
+            data.get("primary_language"),
+            data.get("note_template"),
+            legacy_default_tri=True,
+        )
+        explicit_count = _parse_target_note_count(data.get("target_note_count"))
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+    proc_opts = data.get("processing_options") if isinstance(data.get("processing_options"), dict) else {"suggest_diagrams": True}
+    if explicit_count is not None:
+        proc_opts["explicit_target_note_count"] = explicit_count
+    stored_count = explicit_count if explicit_count is not None else 5
+
     parsed_norm = urlparse(desc.normalized_url)
     inferred_name = Path(parsed_norm.path).name or f"{desc.platform}_{desc.external_id or 'lecture'}"
     title = (str(data.get("title") or "").strip()) or inferred_name
@@ -296,9 +397,9 @@ def api_submit_url_lecture():
     requested_mode = str(data.get("backend_mode") or rt["backend_mode"]).strip()
     if requested_mode not in VALID_BACKEND_MODES:
         return jsonify({"error": f"Unsupported backend_mode {requested_mode!r}."}), 400
-    if requested_mode == "colab_remote" and (not rt["worker_url"] or not rt["worker_token"]):
+    if requested_mode in {"colab_remote", "remote_worker"} and (not rt["worker_url"] or not rt["worker_token"]):
         return jsonify({
-            "error": "Colab T4 worker mode is active, but Worker URL or Bearer token is missing. Configure the Colab worker first."
+            "error": "Remote worker mode is active, but Worker URL or Bearer token is missing. Configure the remote worker first."
         }), 400
 
     db = get_db()
@@ -306,13 +407,15 @@ def api_submit_url_lecture():
     cur = db.execute(
         """
         INSERT INTO lectures (
-            title, course_tag, intake_mode, source_filename, source_url, normalized_url,
+            title, document_title, course_tag, intake_mode, source_filename, source_url, normalized_url,
             source_platform, source_adapter_id, retrieval_status, retrieval_error,
             stored_media_path, media_type, has_video_track, file_size_bytes,
-            is_sample_demo, backend_mode, notes_disclaimer, created_at, updated_at
-        ) VALUES (?, ?, 'url_submission', ?, ?, ?, ?, ?, 'queued_for_retrieval', '', '', ?, ?, 0, 0, ?, ?, ?, ?)
+            is_sample_demo, backend_mode, selected_languages_json, primary_language, note_template,
+            target_note_count, processing_options_json, notes_disclaimer, created_at, updated_at
+        ) VALUES (?, ?, ?, 'url_submission', ?, ?, ?, ?, ?, 'queued_for_retrieval', '', '', ?, ?, 0, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
+            title,
             title,
             course_tag,
             inferred_name,
@@ -323,7 +426,12 @@ def api_submit_url_lecture():
             desc.media_type,
             1 if desc.has_video_track else 0,
             requested_mode,
-            "URL submitted; queued for Stage 1 permitted media retrieval.",
+            json.dumps(selected_langs),
+            primary_lang,
+            note_template,
+            stored_count,
+            json.dumps(proc_opts),
+            "Queued for transcription and structured study-note generation.",
             now,
             now,
         ),
@@ -342,12 +450,7 @@ def api_submit_url_lecture():
     db.commit()
 
     runner = current_app.extensions["lexitrace_runner"]
-    runner.start_job(
-        job_id,
-        lecture_id,
-        worker_url=rt["worker_url"],
-        worker_token=rt["worker_token"],
-    )
+    runner.start_job(job_id, lecture_id, worker_url=rt["worker_url"], worker_token=rt["worker_token"])
 
     return jsonify({
         "lecture_id": lecture_id,
@@ -357,6 +460,7 @@ def api_submit_url_lecture():
         "adapter_id": desc.adapter_id,
         "normalized_url": desc.normalized_url,
         "backend_mode": requested_mode,
+        "selected_languages": selected_langs,
         "status": "media_retrieval",
     }), 202
 
@@ -364,19 +468,41 @@ def api_submit_url_lecture():
 @bp.post("/api/lectures/sample")
 def api_create_sample_lecture():
     cfg = current_app.config["LEXITRACE_CONFIG"]
+    req_data = request.get_json(silent=True) or {}
     payload = get_synthetic_sample_lecture_payload()
     db = get_db()
     now = utc_now_iso()
+    if "selected_languages" in req_data or "primary_language" in req_data:
+        try:
+            all_langs, primary_lang, note_template = _parse_intake_language_and_template(
+                req_data.get("selected_languages"),
+                req_data.get("primary_language"),
+                req_data.get("note_template"),
+                legacy_default_tri=False,
+            )
+        except ValueError as exc:
+            return jsonify({"error": str(exc)}), 400
+    else:
+        all_langs = ["en", "hi", "ur", "kn", "ta", "ml"]
+        primary_lang = "en"
+        note_template = str(req_data.get("note_template") or "algorithm_notes")
+
+    try:
+        req_count = _parse_target_note_count(req_data.get("target_note_count"))
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+
     cur = db.execute(
         """
         INSERT INTO lectures (
-            title, course_tag, intake_mode, source_filename, source_platform, source_adapter_id,
+            title, document_title, course_tag, intake_mode, source_filename, source_platform, source_adapter_id,
             retrieval_status, stored_media_path, media_type, has_video_track,
-            file_size_bytes, duration_sec, is_sample_demo, backend_mode, notes_disclaimer,
-            stage_telemetry_json, created_at, updated_at
-        ) VALUES (?, ?, 'sample_synthetic', ?, 'synthetic_demo', 'synthetic_sample_seed', 'sample_ready', '', ?, ?, 0, ?, 1, ?, ?, ?, ?, ?)
+            file_size_bytes, duration_sec, is_sample_demo, backend_mode, selected_languages_json,
+            primary_language, note_template, target_note_count, notes_disclaimer, stage_telemetry_json, created_at, updated_at
+        ) VALUES (?, ?, ?, 'sample_synthetic', ?, 'synthetic_demo', 'synthetic_sample_seed', 'sample_ready', '', ?, ?, 0, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
+            payload["title"],
             payload["title"],
             payload["course_tag"],
             payload["source_filename"],
@@ -384,8 +510,12 @@ def api_create_sample_lecture():
             payload["has_video_track"],
             payload["duration_sec"],
             cfg.backend_mode,
+            json.dumps(all_langs),
+            primary_lang,
+            note_template,
+            req_count or 3,
             payload["notes_disclaimer"],
-            json.dumps({"pipeline_stages_completed": 10, "is_real_inference": False, "is_sample_demo": True}),
+            json.dumps({"pipeline_stages_completed": 10, "is_real_inference": False, "is_sample_demo": True, "selected_languages": all_langs, "primary_language": primary_lang}),
             now,
             now,
         ),
@@ -397,7 +527,7 @@ def api_create_sample_lecture():
         """
         INSERT INTO processing_jobs (
             id, lecture_id, status, current_stage_num, progress_pct, stage_message, backend_mode, started_at, finished_at, created_at
-        ) VALUES (?, ?, 'completed', 10, 100, 'Synthetic sample test workspace loaded cleanly.', ?, ?, ?, ?)
+        ) VALUES (?, ?, 'completed', 10, 100, 'Synthetic 6-language sample workspace loaded cleanly.', ?, ?, ?, ?)
         """,
         (job_id, lecture_id, cfg.backend_mode, now, now, now),
     )
@@ -408,14 +538,17 @@ def api_create_sample_lecture():
         db.execute(
             """
             INSERT INTO transcript_segments (
-                lecture_id, chunk_index, segment_index, start_sec, end_sec, timestamp_label,
-                asr_text, edited_text, asr_uncertainty_flag, uncertainty_detail, needs_audio_check, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                lecture_id, chunk_index, segment_index, start_sec, end_sec,
+                orig_start_sec, orig_end_sec, timestamp_label,
+                asr_text, edited_text, user_edited, asr_uncertainty_flag, uncertainty_detail, needs_audio_check, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?)
             """,
             (
                 lecture_id,
                 seg["chunk_index"],
                 seg["segment_index"],
+                seg["start_sec"],
+                seg["end_sec"],
                 seg["start_sec"],
                 seg["end_sec"],
                 f"{fmt_timestamp(seg['start_sec'])}-{fmt_timestamp(seg['end_sec'])}",
@@ -428,38 +561,107 @@ def api_create_sample_lecture():
             ),
         )
 
-    for note in payload["notes"]:
-        risks, auto_prov, tr_metrics = assess_note_risks(
+    note_rows_to_insert = payload["notes"]
+    if req_count is not None and req_count != len(note_rows_to_insert):
+        asr_segs = [
+            ASRSegmentResult(
+                chunk_index=int(sg["chunk_index"]),
+                segment_index=int(sg["segment_index"]),
+                start_sec=float(sg["start_sec"]),
+                end_sec=float(sg["end_sec"]),
+                text=str(sg["asr_text"]),
+                asr_uncertainty_flag=str(sg["asr_uncertainty_flag"]),
+            )
+            for sg in payload["segments"]
+        ]
+        chunk_sums = [
+            SummaryChunkResult(
+                chunk_index=int(nt["chunk_index"]),
+                source_segment_ids=[int(x) for x in str(nt["source_segment_ids"]).split(",") if x.strip()],
+                start_sec=float(nt["start_sec"]),
+                end_sec=float(nt["end_sec"]),
+                source_asr_excerpt=str(nt["source_asr_excerpt"]),
+                english_note=str(nt["english_note"]),
+                model_info="SYNTHETIC_SAMPLE_TEST_DATA",
+            )
+            for nt in payload["notes"]
+        ]
+        synth_secs, _ = synthesize_study_sections(
+            asr_segs,
+            chunk_sums,
+            template_key=note_template,
+            target_note_count=req_count,
+            is_real_inference=False,
+        )
+        bundle_s = build_pipeline_bundle(cfg.backend_mode)
+        note_rows_to_insert = []
+        for s_item in synth_secs:
+            tr_map_s = {}
+            for lk in all_langs:
+                if lk != "en":
+                    tr_res_s = bundle_s.translator.translate(s_item["english_note"], target_lang=SUPPORTED_LANGUAGES[lk]["nllb_code"])
+                    col_k = {"hi": "hindi_translation", "ur": "urdu_translation", "kn": "kannada_translation", "ta": "tamil_translation", "ml": "malayalam_translation"}.get(lk)
+                    if col_k:
+                        tr_map_s[col_k] = tr_res_s.translated_text
+            note_rows_to_insert.append({
+                "chunk_index": s_item["chunk_index"],
+                "note_title": s_item["note_title"],
+                "section_type": s_item["section_type"],
+                "content_html": s_item["content_html"],
+                "source_segment_ids": ",".join(str(x) for x in s_item["source_segment_ids"]),
+                "start_sec": s_item["start_sec"],
+                "end_sec": s_item["end_sec"],
+                "source_asr_excerpt": s_item["source_asr_excerpt"],
+                "english_note": s_item["english_note"],
+                **tr_map_s,
+                "error_provenance": "None_Flagged",
+            })
+
+    for idx, note in enumerate(note_rows_to_insert):
+        tr_json = {
+            k: v for k, v in build_sample_note_translations_json(note, now).items()
+            if k in all_langs
+        }
+        risks, auto_prov, tr_metrics = recompute_note_risks_and_sync_cols(
             note["source_asr_excerpt"],
             note["english_note"],
-            note["hindi_translation"],
-            note["urdu_translation"],
+            tr_json,
             asr_uncertainty_flag=seg_flag_map.get(note["chunk_index"], "Clean"),
             has_video_track=True,
         )
         prov = note.get("error_provenance") or auto_prov
         math_terms = extract_math_terms(note["source_asr_excerpt"])
+        pres_terms = extract_preserved_terms(f"{note['source_asr_excerpt']}\n{note['english_note']}")
+        content_html = note.get("content_html") or sanitize_study_html(markdown_to_study_html(note["english_note"]))
         db.execute(
             """
             INSERT INTO lecture_notes (
-                lecture_id, chunk_index, source_segment_ids, start_sec, end_sec, timestamp_range,
+                lecture_id, chunk_index, sort_order, note_title, section_type, content_html, is_ai_suggested,
+                source_segment_ids, start_sec, end_sec, timestamp_range,
                 source_asr_excerpt, english_note, hindi_translation, urdu_translation,
-                terminology_terms_json, translation_metrics_json, verification_state,
+                translations_json, terminology_terms_json, preserved_terms_json,
+                translation_metrics_json, verification_state,
                 is_selected, note_status, risk_flags_json, error_provenance, pipeline_model_info, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'unreviewed_heuristic', 1, 'active', ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'unreviewed_heuristic', 1, 'active', ?, ?, ?, ?)
             """,
             (
                 lecture_id,
                 note["chunk_index"],
+                idx,
+                note.get("note_title") or f"Section {idx + 1}: Binary Search",
+                note.get("section_type") or "topic",
+                content_html,
                 note["source_segment_ids"],
                 note["start_sec"],
                 note["end_sec"],
                 f"{fmt_timestamp(note['start_sec'])}-{fmt_timestamp(note['end_sec'])}",
                 note["source_asr_excerpt"],
                 note["english_note"],
-                note["hindi_translation"],
-                note["urdu_translation"],
+                (tr_json.get("hi") or {}).get("text", ""),
+                (tr_json.get("ur") or {}).get("text", ""),
+                json.dumps(tr_json, ensure_ascii=False),
                 json.dumps(math_terms, ensure_ascii=False),
+                json.dumps(pres_terms, ensure_ascii=False),
                 json.dumps(tr_metrics, ensure_ascii=False),
                 json.dumps(risks, ensure_ascii=False),
                 prov,
@@ -467,6 +669,27 @@ def api_create_sample_lecture():
                 now,
             ),
         )
+
+    starter = get_diagram_template("flowchart")
+    starter_objs = sanitize_diagram_objects(starter["objects"])
+    starter_svg = render_diagram_svg({"width": 920, "height": 420, "objects": starter_objs})
+    db.execute(
+        """
+        INSERT INTO lecture_diagrams (
+            lecture_id, attached_note_id, title, diagram_type, placement_mode,
+            sort_order, is_selected, width, height, objects_json, svg_snapshot, created_at, updated_at
+        ) VALUES (?, NULL, ?, ?, 'standalone', 0, 1, 920, 420, ?, ?, ?, ?)
+        """,
+        (
+            lecture_id,
+            "Binary Search Flow & Complexity Bounds",
+            "flowchart",
+            json.dumps(starter_objs, ensure_ascii=False),
+            starter_svg,
+            now,
+            now,
+        ),
+    )
 
     db.commit()
     return jsonify({"lecture_id": lecture_id, "job_id": job_id, "is_sample_demo": True}), 201
@@ -488,6 +711,25 @@ def api_upload_lecture():
             "error": f"Unsupported file extension {ext!r}. Allowed: {sorted(ALLOWED_MEDIA_EXTENSIONS)}"
         }), 400
 
+    try:
+        selected_langs, primary_lang, note_template = _parse_intake_language_and_template(
+            request.form.get("selected_languages"),
+            request.form.get("primary_language"),
+            request.form.get("note_template"),
+            legacy_default_tri=True,
+        )
+        explicit_count = _parse_target_note_count(request.form.get("target_note_count"))
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+    raw_opts = request.form.get("processing_options", "")
+    try:
+        proc_opts = json.loads(raw_opts) if raw_opts else {"suggest_diagrams": True}
+    except json.JSONDecodeError:
+        proc_opts = {"suggest_diagrams": True}
+    if explicit_count is not None:
+        proc_opts["explicit_target_note_count"] = explicit_count
+    stored_count = explicit_count if explicit_count is not None else 5
+
     title = (request.form.get("title") or Path(safe_name).stem).strip() or "Untitled Lecture"
     course_tag = (request.form.get("course_tag") or "General").strip() or "General"
     media_type = "video" if ext in ALLOWED_VIDEO_EXTENSIONS else "audio"
@@ -497,9 +739,9 @@ def api_upload_lecture():
     requested_mode = (request.form.get("backend_mode") or rt["backend_mode"]).strip()
     if requested_mode not in VALID_BACKEND_MODES:
         return jsonify({"error": f"Unsupported backend_mode {requested_mode!r}."}), 400
-    if requested_mode == "colab_remote" and (not rt["worker_url"] or not rt["worker_token"]):
+    if requested_mode in {"colab_remote", "remote_worker"} and (not rt["worker_url"] or not rt["worker_token"]):
         return jsonify({
-            "error": "Colab T4 worker mode is active, but Worker URL or Bearer token is missing. Configure the Colab worker first."
+            "error": "Remote worker mode is active, but Worker URL or Bearer token is missing. Configure the remote worker first."
         }), 400
 
     stored_name = f"{uuid.uuid4().hex[:12]}_{safe_name}"
@@ -512,12 +754,14 @@ def api_upload_lecture():
     cur = db.execute(
         """
         INSERT INTO lectures (
-            title, course_tag, intake_mode, source_filename, source_platform, source_adapter_id,
+            title, document_title, course_tag, intake_mode, source_filename, source_platform, source_adapter_id,
             retrieval_status, stored_media_path, media_type, has_video_track,
-            file_size_bytes, is_sample_demo, backend_mode, notes_disclaimer, created_at, updated_at
-        ) VALUES (?, ?, 'file_upload', ?, 'local_upload', 'local_file_upload', 'stored_local', ?, ?, ?, ?, 0, ?, ?, ?, ?)
+            file_size_bytes, is_sample_demo, backend_mode, selected_languages_json,
+            primary_language, note_template, target_note_count, processing_options_json, notes_disclaimer, created_at, updated_at
+        ) VALUES (?, ?, ?, 'file_upload', ?, 'local_upload', 'local_file_upload', 'stored_local', ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
+            title,
             title,
             course_tag,
             safe_name,
@@ -526,7 +770,12 @@ def api_upload_lecture():
             has_video_track,
             file_size,
             requested_mode,
-            "Queued for 10-stage processing using current pipeline mode.",
+            json.dumps(selected_langs),
+            primary_lang,
+            note_template,
+            stored_count,
+            json.dumps(proc_opts),
+            "Queued for transcription and structured study-note generation.",
             now,
             now,
         ),
@@ -538,19 +787,14 @@ def api_upload_lecture():
         """
         INSERT INTO processing_jobs (
             id, lecture_id, status, current_stage_num, progress_pct, stage_message, backend_mode, created_at
-        ) VALUES (?, ?, 'queued', 1, 5, 'Upload saved under D:\\LexiTrace\\AppData; queued for 10-stage pipeline.', ?, ?)
+        ) VALUES (?, ?, 'queued', 1, 5, 'Upload saved under AppData; queued for 10-stage pipeline.', ?, ?)
         """,
         (job_id, lecture_id, requested_mode, now),
     )
     db.commit()
 
     runner = current_app.extensions["lexitrace_runner"]
-    runner.start_job(
-        job_id,
-        lecture_id,
-        worker_url=rt["worker_url"],
-        worker_token=rt["worker_token"],
-    )
+    runner.start_job(job_id, lecture_id, worker_url=rt["worker_url"], worker_token=rt["worker_token"])
 
     return jsonify({
         "lecture_id": lecture_id,
@@ -559,6 +803,7 @@ def api_upload_lecture():
         "media_type": media_type,
         "file_size_bytes": file_size,
         "backend_mode": requested_mode,
+        "selected_languages": selected_langs,
         "status": "queued",
     }), 202
 
@@ -566,44 +811,125 @@ def api_upload_lecture():
 @bp.get("/api/lectures/<int:lecture_id>")
 def api_get_lecture(lecture_id: int):
     db = get_db()
-    lec = db.execute("SELECT * FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
+    include_deleted = request.args.get("include_deleted", "0") == "1"
+    lec, segments, notes, diagrams = _safe_load_lecture_assets(db, lecture_id, include_deleted=include_deleted)
     if lec is None:
         return jsonify({"error": "Lecture not found."}), 404
-    lec_dict = _serialize_lecture(lec)
-
     jobs = [
-        _serialize_job(r)
+        serialize_job(r)
         for r in db.execute(
             "SELECT * FROM processing_jobs WHERE lecture_id = ? ORDER BY created_at DESC",
             (lecture_id,),
         ).fetchall()
     ]
-    segments = [
-        _serialize_segment(r)
-        for r in db.execute(
-            "SELECT * FROM transcript_segments WHERE lecture_id = ? ORDER BY chunk_index, segment_index",
-            (lecture_id,),
-        ).fetchall()
-    ]
-    include_deleted = request.args.get("include_deleted", "0") == "1"
-    if include_deleted:
-        note_rows = db.execute(
-            "SELECT * FROM lecture_notes WHERE lecture_id = ? ORDER BY chunk_index, id",
-            (lecture_id,),
-        ).fetchall()
-    else:
-        note_rows = db.execute(
-            "SELECT * FROM lecture_notes WHERE lecture_id = ? AND note_status = 'active' ORDER BY chunk_index, id",
-            (lecture_id,),
-        ).fetchall()
-    notes = [_serialize_note(r) for r in note_rows]
     return jsonify({
-        "lecture": lec_dict,
+        "lecture": serialize_lecture(lec),
         "latest_job": jobs[0] if jobs else None,
         "jobs": jobs,
         "segments": segments,
         "notes": notes,
+        "diagrams": diagrams,
     })
+
+
+@bp.patch("/api/lectures/<int:lecture_id>")
+def api_update_lecture(lecture_id: int):
+    data = request.get_json(silent=True) or {}
+    db = get_db()
+    lec = db.execute("SELECT * FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
+    if lec is None:
+        return jsonify({"error": "Lecture not found."}), 404
+
+    doc_title = str(data.get("document_title", lec["document_title"] or lec["title"])).strip() or lec["title"]
+    title = str(data.get("title", lec["title"])).strip() or lec["title"]
+    course_tag = str(data.get("course_tag", lec["course_tag"])).strip() or lec["course_tag"]
+    sel_langs_json = lec["selected_languages_json"]
+    if "selected_languages" in data:
+        try:
+            sel_langs_json = json.dumps(_parse_selected_languages(data["selected_languages"]))
+        except ValueError as exc:
+            return jsonify({"error": str(exc)}), 400
+
+    doc_order_json = lec["document_order_json"]
+    if "document_order" in data:
+        if not isinstance(data["document_order"], list):
+            return jsonify({"error": "document_order must be a list of {type, id} entries."}), 400
+        doc_order_json = json.dumps(data["document_order"])
+
+    db.execute(
+        """
+        UPDATE lectures
+        SET title = ?, document_title = ?, course_tag = ?, selected_languages_json = ?, document_order_json = ?, updated_at = ?
+        WHERE id = ?
+        """,
+        (title, doc_title, course_tag, sel_langs_json, doc_order_json, utc_now_iso(), lecture_id),
+    )
+    db.commit()
+    return jsonify({"lecture": serialize_lecture(db.execute("SELECT * FROM lectures WHERE id = ?", (lecture_id,)).fetchone())})
+
+
+@bp.post("/api/lectures/<int:lecture_id>/retry")
+def api_retry_lecture(lecture_id: int):
+    db = get_db()
+    lec = db.execute("SELECT * FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
+    if lec is None:
+        return jsonify({"error": "Lecture not found."}), 404
+    rt = _get_runtime_worker_config()
+    mode = lec["backend_mode"]
+    if mode in {"colab_remote", "remote_worker"} and (not rt["worker_url"] or not rt["worker_token"]):
+        return jsonify({"error": "Cannot retry remote worker job without configured Worker URL and Bearer token."}), 400
+
+    job_id = str(uuid.uuid4())
+    now = utc_now_iso()
+    db.execute(
+        """
+        INSERT INTO processing_jobs (
+            id, lecture_id, status, current_stage_num, progress_pct, stage_message, backend_mode, created_at
+        ) VALUES (?, ?, 'queued', 1, 5, 'Retrying lecture processing job...', ?, ?)
+        """,
+        (job_id, lecture_id, mode, now),
+    )
+    db.commit()
+    runner = current_app.extensions["lexitrace_runner"]
+    runner.start_job(job_id, lecture_id, worker_url=rt["worker_url"], worker_token=rt["worker_token"])
+    return jsonify({"lecture_id": lecture_id, "job_id": job_id, "status": "queued"}), 202
+
+
+@bp.post("/api/lectures/<int:lecture_id>/regenerate-notes")
+def api_regenerate_notes(lecture_id: int):
+    cfg = current_app.config["LEXITRACE_CONFIG"]
+    rt = _get_runtime_worker_config()
+    try:
+        count = regenerate_notes_from_transcript(
+            cfg,
+            lecture_id,
+            worker_url=rt["worker_url"],
+            worker_token=rt["worker_token"],
+        )
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 404 if "not found" in str(exc).lower() else 400
+    except ColabWorkerDisconnectedError as exc:
+        return jsonify({"error": str(exc)}), 503
+    except RuntimeError as exc:
+        return jsonify({"error": str(exc)}), 400
+
+    db = get_db()
+    _, _, notes, _ = _safe_load_lecture_assets(db, lecture_id)
+    return jsonify({"lecture_id": lecture_id, "regenerated_count": count, "notes": notes})
+
+
+@bp.get("/api/lectures/<int:lecture_id>/media")
+def api_stream_lecture_media(lecture_id: int):
+    db = get_db()
+    lec = db.execute("SELECT stored_media_path, normalized_audio_path FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
+    if lec is None:
+        return jsonify({"error": "Lecture not found."}), 404
+    for raw_p in (lec["normalized_audio_path"], lec["stored_media_path"]):
+        if raw_p:
+            p = Path(raw_p)
+            if p.is_file():
+                return send_file(str(p), conditional=True)
+    return jsonify({"error": "No local audio/video file is stored for this lecture."}), 404
 
 
 @bp.delete("/api/lectures/<int:lecture_id>")
@@ -631,7 +957,7 @@ def api_get_job(job_id: str):
     job = db.execute("SELECT * FROM processing_jobs WHERE id = ?", (job_id,)).fetchone()
     if job is None:
         return jsonify({"error": "Job not found."}), 404
-    return jsonify({"job": _serialize_job(job)})
+    return jsonify({"job": serialize_job(job)})
 
 
 @bp.patch("/api/segments/<int:segment_id>")
@@ -642,25 +968,162 @@ def api_update_segment(segment_id: int):
     if seg is None:
         return jsonify({"error": "Transcript segment not found."}), 404
 
-    edited_text = data.get("edited_text", seg["edited_text"])
+    edited_text = str(data.get("edited_text", seg["edited_text"]))
+    start_sec = float(data.get("start_sec", seg["start_sec"]))
+    end_sec = float(data.get("end_sec", seg["end_sec"]))
+    if start_sec < 0 or end_sec < start_sec:
+        return jsonify({"error": "Invalid segment timestamps: require 0 <= start_sec <= end_sec."}), 400
+
     uncertainty_flag = data.get("asr_uncertainty_flag", seg["asr_uncertainty_flag"])
     if uncertainty_flag not in ASR_UNCERTAINTY_LABELS:
         return jsonify({"error": f"Invalid asr_uncertainty_flag: {uncertainty_flag!r}"}), 400
-    uncertainty_detail = data.get("uncertainty_detail", seg["uncertainty_detail"])
+    uncertainty_detail = str(data.get("uncertainty_detail", seg["uncertainty_detail"]))
     needs_audio_check = 1 if data.get("needs_audio_check", bool(seg["needs_audio_check"])) else 0
+    orig_start = float(seg["orig_start_sec"] or seg["start_sec"])
+    orig_end = float(seg["orig_end_sec"] or seg["end_sec"])
+    user_edited = 1 if (edited_text != seg["asr_text"] or abs(start_sec - orig_start) > 1e-3 or abs(end_sec - orig_end) > 1e-3) else 0
     now = utc_now_iso()
 
     db.execute(
         """
         UPDATE transcript_segments
-        SET edited_text = ?, asr_uncertainty_flag = ?, uncertainty_detail = ?, needs_audio_check = ?, updated_at = ?
+        SET edited_text = ?, start_sec = ?, end_sec = ?, timestamp_label = ?,
+            orig_start_sec = ?, orig_end_sec = ?, user_edited = ?,
+            asr_uncertainty_flag = ?, uncertainty_detail = ?, needs_audio_check = ?, updated_at = ?
         WHERE id = ?
         """,
-        (edited_text, uncertainty_flag, uncertainty_detail, needs_audio_check, now, segment_id),
+        (
+            edited_text,
+            start_sec,
+            end_sec,
+            f"{fmt_timestamp(start_sec)}-{fmt_timestamp(end_sec)}",
+            orig_start,
+            orig_end,
+            user_edited,
+            uncertainty_flag,
+            uncertainty_detail,
+            needs_audio_check,
+            now,
+            segment_id,
+        ),
     )
+    if edited_text != seg["edited_text"]:
+        db.execute("UPDATE lectures SET transcript_dirty = 1, updated_at = ? WHERE id = ?", (now, seg["lecture_id"]))
+        db.execute(
+            "UPDATE lecture_notes SET needs_review = 1, updated_at = ? WHERE lecture_id = ? AND chunk_index = ?",
+            (now, seg["lecture_id"], seg["chunk_index"]),
+        )
     db.commit()
     updated = db.execute("SELECT * FROM transcript_segments WHERE id = ?", (segment_id,)).fetchone()
-    return jsonify({"segment": _serialize_segment(updated)})
+    return jsonify({"segment": serialize_segment(updated)})
+
+
+@bp.post("/api/segments/<int:segment_id>/reset")
+def api_reset_segment(segment_id: int):
+    db = get_db()
+    seg = db.execute("SELECT * FROM transcript_segments WHERE id = ?", (segment_id,)).fetchone()
+    if seg is None:
+        return jsonify({"error": "Transcript segment not found."}), 404
+    orig_s = float(seg["orig_start_sec"] or seg["start_sec"])
+    orig_e = float(seg["orig_end_sec"] or seg["end_sec"])
+    db.execute(
+        """
+        UPDATE transcript_segments
+        SET edited_text = asr_text, start_sec = ?, end_sec = ?, timestamp_label = ?, user_edited = 0, updated_at = ?
+        WHERE id = ?
+        """,
+        (orig_s, orig_e, f"{fmt_timestamp(orig_s)}-{fmt_timestamp(orig_e)}", utc_now_iso(), segment_id),
+    )
+    db.commit()
+    return jsonify({"segment": serialize_segment(db.execute("SELECT * FROM transcript_segments WHERE id = ?", (segment_id,)).fetchone())})
+
+
+@bp.post("/api/lectures/<int:lecture_id>/notes")
+def api_create_custom_note(lecture_id: int):
+    data = request.get_json(silent=True) or {}
+    db = get_db()
+    lec = db.execute("SELECT has_video_track FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
+    if lec is None:
+        return jsonify({"error": "Lecture not found."}), 404
+
+    raw_html = str(data.get("content_html") or "").strip()
+    english_note = str(data.get("english_note") or "").strip()
+    if raw_html:
+        content_html = sanitize_study_html(raw_html)
+        if not english_note:
+            english_note = study_html_to_text(content_html)
+    else:
+        content_html = sanitize_study_html(markdown_to_study_html(english_note))
+    if not english_note:
+        return jsonify({"error": "Note content cannot be empty."}), 400
+    start_sec = float(data.get("start_sec", 0.0))
+    end_sec = float(data.get("end_sec", start_sec))
+    if start_sec < 0 or end_sec < start_sec:
+        return jsonify({"error": "Invalid timestamps: require 0 <= start_sec <= end_sec."}), 400
+
+    max_row = db.execute(
+        "SELECT COALESCE(MAX(sort_order), -1) AS ms, COALESCE(MAX(chunk_index), -1) AS mc FROM lecture_notes WHERE lecture_id = ?",
+        (lecture_id,),
+    ).fetchone()
+    next_order = int(max_row["ms"]) + 1
+    next_chunk = int(max_row["mc"]) + 1
+    note_title = str(data.get("note_title") or f"Section {next_chunk + 1}").strip()
+    section_type = str(data.get("section_type") or "topic").strip() or "topic"
+    src_excerpt = str(data.get("source_asr_excerpt") or english_note).strip()
+    now = utc_now_iso()
+
+    tr_map: dict[str, dict] = {}
+    if isinstance(data.get("translations"), dict):
+        for lk, raw_txt in data["translations"].items():
+            if lk in ALL_TRANSLATION_LANGUAGES and str(raw_txt).strip():
+                tr_map[lk] = {
+                    "text": str(raw_txt).strip(),
+                    "nllb_code": SUPPORTED_LANGUAGES[lk]["nllb_code"],
+                    "stale": False,
+                    "user_edited": True,
+                    "updated_at": now,
+                }
+
+    risks, auto_prov, tr_metrics = recompute_note_risks_and_sync_cols(
+        src_excerpt, english_note, tr_map, has_video_track=bool(lec["has_video_track"])
+    )
+    cur = db.execute(
+        """
+        INSERT INTO lecture_notes (
+            lecture_id, chunk_index, sort_order, note_title, section_type, content_html, is_ai_suggested, needs_review,
+            source_segment_ids, start_sec, end_sec, timestamp_range, source_asr_excerpt, english_note,
+            hindi_translation, urdu_translation, translations_json,
+            terminology_terms_json, preserved_terms_json, translation_metrics_json,
+            verification_state, is_selected, note_status, user_edited_en,
+            risk_flags_json, error_provenance, pipeline_model_info, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, 0, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'user_verified_accurate', 1, 'active', 1, ?, ?, 'USER_AUTHORED', ?)
+        """,
+        (
+            lecture_id,
+            next_chunk,
+            next_order,
+            note_title,
+            section_type,
+            content_html,
+            str(data.get("source_segment_ids") or ""),
+            start_sec,
+            end_sec,
+            f"{fmt_timestamp(start_sec)}-{fmt_timestamp(end_sec)}",
+            src_excerpt,
+            english_note,
+            (tr_map.get("hi") or {}).get("text", ""),
+            (tr_map.get("ur") or {}).get("text", ""),
+            json.dumps(tr_map, ensure_ascii=False),
+            json.dumps(extract_math_terms(src_excerpt), ensure_ascii=False),
+            json.dumps(extract_preserved_terms(f"{src_excerpt}\n{english_note}"), ensure_ascii=False),
+            json.dumps(tr_metrics, ensure_ascii=False),
+            json.dumps(risks, ensure_ascii=False),
+            auto_prov,
+            now,
+        ),
+    )
+    db.commit()
+    return jsonify({"note": serialize_note(db.execute("SELECT * FROM lecture_notes WHERE id = ?", (cur.lastrowid,)).fetchone())}), 201
 
 
 @bp.patch("/api/notes/<int:note_id>")
@@ -674,44 +1137,77 @@ def api_update_note(note_id: int):
     lec = db.execute("SELECT has_video_track FROM lectures WHERE id = ?", (row["lecture_id"],)).fetchone()
     has_video = bool(lec["has_video_track"]) if lec else False
 
+    row_dict = dict(row)
+    tr_map = normalize_note_translations(row_dict)
+
+    note_title = str(data.get("note_title", row_dict.get("note_title") or f"Section {int(row['chunk_index']) + 1}")).strip()
+    section_type = str(data.get("section_type", row_dict.get("section_type") or "topic")).strip() or "topic"
+    needs_review = 1 if data.get("needs_review", bool(row_dict.get("needs_review", 0))) else 0
+    start_sec = float(data.get("start_sec", row["start_sec"]))
+    end_sec = float(data.get("end_sec", row["end_sec"]))
+    if start_sec < 0 or end_sec < start_sec:
+        return jsonify({"error": "Invalid timestamps: require 0 <= start_sec <= end_sec."}), 400
+
     english_note = row["english_note"]
-    hindi_translation = row["hindi_translation"]
-    urdu_translation = row["urdu_translation"]
+    content_html = str(row_dict.get("content_html") or sanitize_study_html(markdown_to_study_html(english_note)))
     is_selected = row["is_selected"]
     user_edited_en = row["user_edited_en"]
-    user_edited_hi = row["user_edited_hi"]
-    user_edited_ur = row["user_edited_ur"]
-    stale_hi = row["translation_stale_hi"]
-    stale_ur = row["translation_stale_ur"]
     provenance = row["error_provenance"]
     verification_state = row["verification_state"]
+    now = utc_now_iso()
 
-    if "english_note" in data:
+    if "content_html" in data and str(data["content_html"]).strip():
+        new_html = sanitize_study_html(str(data["content_html"]))
+        derived_text = str(data.get("english_note") or study_html_to_text(new_html)).strip()
+        if not derived_text:
+            return jsonify({"error": "Note content cannot be empty."}), 400
+        if new_html != content_html or derived_text != english_note:
+            _record_revision(db, note_id, "en_edit", english_note, derived_text)
+            content_html = new_html
+            english_note = derived_text
+            user_edited_en = 1
+            needs_review = 0
+            for lk in tr_map:
+                if tr_map[lk].get("text"):
+                    tr_map[lk]["stale"] = True
+    elif "english_note" in data:
         new_en = str(data["english_note"]).strip()
         if not new_en:
             return jsonify({"error": "english_note cannot be empty."}), 400
         if new_en != english_note:
             _record_revision(db, note_id, "en_edit", english_note, new_en)
             english_note = new_en
+            content_html = sanitize_study_html(markdown_to_study_html(new_en))
             user_edited_en = 1
-            stale_hi = 1
-            stale_ur = 1
+            needs_review = 0
+            for lk in tr_map:
+                if tr_map[lk].get("text"):
+                    tr_map[lk]["stale"] = True
+
+    def _apply_tr_edit(lk: str, raw_txt: str) -> None:
+        new_txt = str(raw_txt).strip()
+        prev_txt = str((tr_map.get(lk) or {}).get("text") or "")
+        if new_txt != prev_txt:
+            _record_revision(db, note_id, f"{lk}_edit", prev_txt, new_txt)
+        tr_map[lk] = {
+            **(tr_map.get(lk) or {}),
+            "text": new_txt,
+            "nllb_code": SUPPORTED_LANGUAGES[lk]["nllb_code"],
+            "user_edited": True,
+            "stale": False,
+            "updated_at": now,
+        }
 
     if "hindi_translation" in data:
-        new_hi = str(data["hindi_translation"]).strip()
-        if new_hi != hindi_translation:
-            _record_revision(db, note_id, "hi_edit", hindi_translation, new_hi)
-            hindi_translation = new_hi
-            user_edited_hi = 1
-            stale_hi = 0
-
+        _apply_tr_edit("hi", data["hindi_translation"])
     if "urdu_translation" in data:
-        new_ur = str(data["urdu_translation"]).strip()
-        if new_ur != urdu_translation:
-            _record_revision(db, note_id, "ur_edit", urdu_translation, new_ur)
-            urdu_translation = new_ur
-            user_edited_ur = 1
-            stale_ur = 0
+        _apply_tr_edit("ur", data["urdu_translation"])
+    if isinstance(data.get("translations"), dict):
+        for lk, raw_val in data["translations"].items():
+            if lk not in ALL_TRANSLATION_LANGUAGES:
+                return jsonify({"error": f"Unsupported translation language: {lk!r}"}), 400
+            txt_val = raw_val.get("text", "") if isinstance(raw_val, dict) else raw_val
+            _apply_tr_edit(lk, txt_val)
 
     if "is_selected" in data:
         is_selected = 1 if data["is_selected"] else 0
@@ -727,11 +1223,10 @@ def api_update_note(note_id: int):
         (row["lecture_id"], row["chunk_index"]),
     ).fetchone()
     upstream_flag = seg["asr_uncertainty_flag"] if seg else "Clean"
-    risks, auto_prov, tr_metrics = assess_note_risks(
+    risks, auto_prov, tr_metrics = recompute_note_risks_and_sync_cols(
         row["source_asr_excerpt"],
         english_note,
-        hindi_translation,
-        urdu_translation,
+        tr_map,
         asr_uncertainty_flag=upstream_flag,
         has_video_track=has_video,
     )
@@ -746,11 +1241,15 @@ def api_update_note(note_id: int):
     elif provenance == "None_Flagged":
         provenance = auto_prov
 
-    now = utc_now_iso()
+    hi_e = tr_map.get("hi") or {}
+    ur_e = tr_map.get("ur") or {}
+
     db.execute(
         """
         UPDATE lecture_notes
-        SET english_note = ?, hindi_translation = ?, urdu_translation = ?,
+        SET note_title = ?, section_type = ?, content_html = ?, needs_review = ?, start_sec = ?, end_sec = ?, timestamp_range = ?,
+            english_note = ?, hindi_translation = ?, urdu_translation = ?,
+            translations_json = ?, terminology_terms_json = ?, preserved_terms_json = ?,
             translation_metrics_json = ?, verification_state = ?,
             is_selected = ?, user_edited_en = ?, user_edited_hi = ?, user_edited_ur = ?,
             translation_stale_hi = ?, translation_stale_ur = ?,
@@ -758,17 +1257,27 @@ def api_update_note(note_id: int):
         WHERE id = ?
         """,
         (
+            note_title,
+            section_type,
+            content_html,
+            needs_review,
+            start_sec,
+            end_sec,
+            f"{fmt_timestamp(start_sec)}-{fmt_timestamp(end_sec)}",
             english_note,
-            hindi_translation,
-            urdu_translation,
+            hi_e.get("text", ""),
+            ur_e.get("text", ""),
+            json.dumps(tr_map, ensure_ascii=False),
+            json.dumps(extract_math_terms(row["source_asr_excerpt"]), ensure_ascii=False),
+            json.dumps(extract_preserved_terms(f"{row['source_asr_excerpt']}\n{english_note}"), ensure_ascii=False),
             json.dumps(tr_metrics, ensure_ascii=False),
             verification_state,
             is_selected,
             user_edited_en,
-            user_edited_hi,
-            user_edited_ur,
-            stale_hi,
-            stale_ur,
+            1 if hi_e.get("user_edited") else 0,
+            1 if ur_e.get("user_edited") else 0,
+            1 if hi_e.get("stale") else 0,
+            1 if ur_e.get("stale") else 0,
             json.dumps(risks, ensure_ascii=False),
             provenance,
             now,
@@ -776,18 +1285,17 @@ def api_update_note(note_id: int):
         ),
     )
     db.commit()
-    updated = db.execute("SELECT * FROM lecture_notes WHERE id = ?", (note_id,)).fetchone()
-    return jsonify({"note": _serialize_note(updated)})
+    return jsonify({"note": serialize_note(db.execute("SELECT * FROM lecture_notes WHERE id = ?", (note_id,)).fetchone())})
 
 
 @bp.post("/api/notes/<int:note_id>/retranslate")
 def api_retranslate_note(note_id: int):
     data = request.get_json(silent=True) or {}
     targets = data.get("targets") or ["hi", "ur"]
-    if not isinstance(targets, list) or not all(t in ("hi", "ur") for t in targets):
-        return jsonify({"error": "targets must be a subset of ['hi', 'ur']."}), 400
+    force = bool(data.get("force", False))
+    if not isinstance(targets, list) or not all(t in ALL_TRANSLATION_LANGUAGES for t in targets):
+        return jsonify({"error": f"targets must be a subset of {list(ALL_TRANSLATION_LANGUAGES)}."}), 400
 
-    cfg = current_app.config["LEXITRACE_CONFIG"]
     db = get_db()
     row = db.execute("SELECT * FROM lecture_notes WHERE id = ?", (note_id,)).fetchone()
     if row is None:
@@ -796,66 +1304,58 @@ def api_retranslate_note(note_id: int):
     rt = _get_runtime_worker_config()
     lec = db.execute("SELECT backend_mode, has_video_track FROM lectures WHERE id = ?", (row["lecture_id"],)).fetchone()
     note_mode = lec["backend_mode"] if lec else rt["backend_mode"]
-    bundle = build_pipeline_bundle(
-        note_mode,
-        worker_url=rt["worker_url"],
-        worker_token=rt["worker_token"],
-    )
+    bundle = build_pipeline_bundle(note_mode, worker_url=rt["worker_url"], worker_token=rt["worker_token"])
 
-    hindi_translation = row["hindi_translation"]
-    urdu_translation = row["urdu_translation"]
-    user_edited_hi = row["user_edited_hi"]
-    user_edited_ur = row["user_edited_ur"]
-    stale_hi = row["translation_stale_hi"]
-    stale_ur = row["translation_stale_ur"]
-    hi_cap, hi_eos = False, True
-    ur_cap, ur_eos = False, True
+    row_dict = dict(row)
+    tr_map = normalize_note_translations(row_dict)
+    skipped_user_edited: list[str] = []
+    now = utc_now_iso()
 
     try:
-        if "hi" in targets:
-            res_hi = bundle.translator.translate(row["english_note"], target_lang="hin_Deva")
-            _record_revision(db, note_id, "hi_retranslate", hindi_translation, res_hi.translated_text)
-            hindi_translation = res_hi.translated_text
-            hi_cap, hi_eos = res_hi.hit_max_new_tokens, res_hi.natural_eos
-            user_edited_hi = 0
-            stale_hi = 0
-
-        if "ur" in targets:
-            res_ur = bundle.translator.translate(row["english_note"], target_lang="urd_Arab")
-            _record_revision(db, note_id, "ur_retranslate", urdu_translation, res_ur.translated_text)
-            urdu_translation = res_ur.translated_text
-            ur_cap, ur_eos = res_ur.hit_max_new_tokens, res_ur.natural_eos
-            user_edited_ur = 0
-            stale_ur = 0
+        for lk in targets:
+            existing = tr_map.get(lk) or {}
+            if existing.get("user_edited") and not force:
+                skipped_user_edited.append(lk)
+                continue
+            nllb_code = SUPPORTED_LANGUAGES[lk]["nllb_code"]
+            res = bundle.translator.translate(row["english_note"], target_lang=nllb_code)
+            prev_txt = str(existing.get("text") or "")
+            _record_revision(db, note_id, f"{lk}_retranslate", prev_txt, res.translated_text)
+            tr_map[lk] = {
+                "text": res.translated_text,
+                "nllb_code": nllb_code,
+                "stale": False,
+                "user_edited": False,
+                "hit_max_new_tokens": res.hit_max_new_tokens,
+                "natural_eos": res.natural_eos,
+                "model_info": res.model_info,
+                "updated_at": now,
+            }
     except ColabWorkerAuthError as exc:
         return jsonify({"error": str(exc)}), 401
     except ColabWorkerDisconnectedError as exc:
-        return jsonify({"error": f"Colab worker unreachable for NLLB retranslation (no stub fallback): {exc}"}), 503
-    except ColabWorkerError as exc:
+        return jsonify({"error": f"Remote worker unreachable for translation (no stub fallback): {exc}"}), 503
+    except (ColabWorkerError, RuntimeError) as exc:
         return jsonify({"error": str(exc)}), 502
 
     seg = db.execute(
         "SELECT asr_uncertainty_flag FROM transcript_segments WHERE lecture_id = ? AND chunk_index = ? LIMIT 1",
         (row["lecture_id"], row["chunk_index"]),
     ).fetchone()
-    risks, _, tr_metrics = assess_note_risks(
+    risks, _, tr_metrics = recompute_note_risks_and_sync_cols(
         row["source_asr_excerpt"],
         row["english_note"],
-        hindi_translation,
-        urdu_translation,
+        tr_map,
         asr_uncertainty_flag=seg["asr_uncertainty_flag"] if seg else "Clean",
         has_video_track=bool(lec["has_video_track"]) if lec else False,
-        hi_hit_cap=hi_cap,
-        hi_natural_eos=hi_eos,
-        ur_hit_cap=ur_cap,
-        ur_natural_eos=ur_eos,
     )
+    hi_e = tr_map.get("hi") or {}
+    ur_e = tr_map.get("ur") or {}
 
-    now = utc_now_iso()
     db.execute(
         """
         UPDATE lecture_notes
-        SET hindi_translation = ?, urdu_translation = ?,
+        SET hindi_translation = ?, urdu_translation = ?, translations_json = ?,
             translation_metrics_json = ?,
             user_edited_hi = ?, user_edited_ur = ?,
             translation_stale_hi = ?, translation_stale_ur = ?,
@@ -863,24 +1363,166 @@ def api_retranslate_note(note_id: int):
         WHERE id = ?
         """,
         (
-            hindi_translation,
-            urdu_translation,
+            hi_e.get("text", ""),
+            ur_e.get("text", ""),
+            json.dumps(tr_map, ensure_ascii=False),
             json.dumps(tr_metrics, ensure_ascii=False),
-            user_edited_hi,
-            user_edited_ur,
-            stale_hi,
-            stale_ur,
+            1 if hi_e.get("user_edited") else 0,
+            1 if ur_e.get("user_edited") else 0,
+            1 if hi_e.get("stale") else 0,
+            1 if ur_e.get("stale") else 0,
             json.dumps(risks, ensure_ascii=False),
             now,
             note_id,
         ),
     )
     db.commit()
-    updated = db.execute("SELECT * FROM lecture_notes WHERE id = ?", (note_id,)).fetchone()
     return jsonify({
-        "note": _serialize_note(updated),
+        "note": serialize_note(db.execute("SELECT * FROM lecture_notes WHERE id = ?", (note_id,)).fetchone()),
         "is_real_inference": bundle.translator.is_real_inference,
+        "skipped_user_edited": skipped_user_edited,
     })
+
+
+@bp.post("/api/notes/<int:note_id>/split")
+def api_split_note(note_id: int):
+    data = request.get_json(silent=True) or {}
+    db = get_db()
+    row = db.execute("SELECT * FROM lecture_notes WHERE id = ?", (note_id,)).fetchone()
+    if row is None:
+        return jsonify({"error": "Note not found."}), 404
+
+    en_text = str(row["english_note"] or "").strip()
+    split_pos = data.get("split_index")
+    if isinstance(split_pos, int) and 0 < split_pos < len(en_text):
+        part1 = en_text[:split_pos].strip()
+        part2 = en_text[split_pos:].strip()
+    else:
+        lines = [ln for ln in en_text.splitlines() if ln.strip()]
+        if len(lines) >= 2:
+            mid_l = len(lines) // 2
+            part1 = "\n".join(lines[:mid_l]).strip()
+            part2 = "\n".join(lines[mid_l:]).strip()
+        else:
+            words = en_text.split()
+            if len(words) < 4:
+                return jsonify({"error": "Note is too short to split into two distinct notes."}), 400
+            mid_w = len(words) // 2
+            part1 = " ".join(words[:mid_w]).strip()
+            part2 = " ".join(words[mid_w:]).strip()
+
+    if not part1 or not part2:
+        return jsonify({"error": "Could not produce two non-empty split parts."}), 400
+
+    s_sec = float(row["start_sec"])
+    e_sec = float(row["end_sec"])
+    mid_sec = round((s_sec + e_sec) / 2.0, 2)
+    cur_order = int(row["sort_order"] if "sort_order" in row.keys() else row["chunk_index"])
+    now = utc_now_iso()
+
+    db.execute(
+        "UPDATE lecture_notes SET sort_order = sort_order + 1 WHERE lecture_id = ? AND sort_order > ?",
+        (row["lecture_id"], cur_order),
+    )
+    row_dict = dict(row)
+    tr_map = normalize_note_translations(row_dict)
+    for lk in tr_map:
+        if tr_map[lk].get("text"):
+            tr_map[lk]["stale"] = True
+    hi_e = tr_map.get("hi") or {}
+    ur_e = tr_map.get("ur") or {}
+
+    base_title = row_dict.get("note_title") or f"Note {int(row['chunk_index']) + 1}"
+    db.execute(
+        """
+        UPDATE lecture_notes
+        SET note_title = ?, end_sec = ?, timestamp_range = ?, english_note = ?,
+            translations_json = ?, translation_stale_hi = ?, translation_stale_ur = ?, user_edited_en = 1, updated_at = ?
+        WHERE id = ?
+        """,
+        (
+            f"{base_title} (Part A)",
+            mid_sec,
+            f"{fmt_timestamp(s_sec)}-{fmt_timestamp(mid_sec)}",
+            part1,
+            json.dumps(tr_map, ensure_ascii=False),
+            1 if hi_e.get("text") else 0,
+            1 if ur_e.get("text") else 0,
+            now,
+            note_id,
+        ),
+    )
+    cur = db.execute(
+        """
+        INSERT INTO lecture_notes (
+            lecture_id, chunk_index, sort_order, note_title, source_segment_ids,
+            start_sec, end_sec, timestamp_range, source_asr_excerpt, english_note,
+            hindi_translation, urdu_translation, translations_json,
+            terminology_terms_json, preserved_terms_json, translation_metrics_json,
+            verification_state, is_selected, note_status, user_edited_en,
+            risk_flags_json, error_provenance, pipeline_model_info, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', '', '{}', ?, ?, '{}', ?, ?, 'active', 1, ?, ?, ?, ?)
+        """,
+        (
+            row["lecture_id"],
+            row["chunk_index"],
+            cur_order + 1,
+            f"{base_title} (Part B)",
+            row["source_segment_ids"],
+            mid_sec,
+            e_sec,
+            f"{fmt_timestamp(mid_sec)}-{fmt_timestamp(e_sec)}",
+            row["source_asr_excerpt"],
+            part2,
+            row["terminology_terms_json"],
+            json.dumps(extract_preserved_terms(f"{row['source_asr_excerpt']}\n{part2}"), ensure_ascii=False),
+            row["verification_state"],
+            row["is_selected"],
+            row["risk_flags_json"],
+            row["error_provenance"],
+            row["pipeline_model_info"],
+            now,
+        ),
+    )
+    db.commit()
+    return jsonify({
+        "first_note": serialize_note(db.execute("SELECT * FROM lecture_notes WHERE id = ?", (note_id,)).fetchone()),
+        "second_note": serialize_note(db.execute("SELECT * FROM lecture_notes WHERE id = ?", (cur.lastrowid,)).fetchone()),
+    }), 201
+
+
+@bp.post("/api/lectures/<int:lecture_id>/notes/merge")
+def api_merge_notes(lecture_id: int):
+    data = request.get_json(silent=True) or {}
+    raw_ids = data.get("note_ids") or []
+    if not isinstance(raw_ids, list) or len(raw_ids) < 2:
+        return jsonify({"error": "note_ids must contain at least 2 note IDs to combine."}), 400
+    db = get_db()
+    lec = db.execute("SELECT has_video_track FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
+    if lec is None:
+        return jsonify({"error": "Lecture not found."}), 404
+    try:
+        merged = merge_note_rows(db, lecture_id, [int(x) for x in raw_ids], bool(lec["has_video_track"]))
+        return jsonify({"note": merged})
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+
+
+@bp.post("/api/lectures/<int:lecture_id>/notes/reorder")
+def api_reorder_notes(lecture_id: int):
+    data = request.get_json(silent=True) or {}
+    note_ids = data.get("note_ids") or []
+    if not isinstance(note_ids, list):
+        return jsonify({"error": "note_ids must be a list."}), 400
+    db = get_db()
+    now = utc_now_iso()
+    for pos, nid in enumerate(note_ids):
+        db.execute(
+            "UPDATE lecture_notes SET sort_order = ?, updated_at = ? WHERE id = ? AND lecture_id = ?",
+            (pos, now, int(nid), lecture_id),
+        )
+    db.commit()
+    return jsonify({"lecture_id": lecture_id, "order": note_ids})
 
 
 @bp.delete("/api/notes/<int:note_id>")
@@ -901,6 +1543,90 @@ def api_delete_note(note_id: int):
     return jsonify({"deleted_note_id": note_id, "hard": hard})
 
 
+@bp.post("/api/notes/<int:note_id>/duplicate")
+def api_duplicate_note(note_id: int):
+    db = get_db()
+    row = db.execute("SELECT * FROM lecture_notes WHERE id = ?", (note_id,)).fetchone()
+    if row is None:
+        return jsonify({"error": "Note not found."}), 404
+    now = utc_now_iso()
+    new_order = int(row["sort_order"]) + 1
+    db.execute(
+        "UPDATE lecture_notes SET sort_order = sort_order + 1 WHERE lecture_id = ? AND sort_order >= ?",
+        (row["lecture_id"], new_order),
+    )
+    copy_title = f"{row['note_title']} (Copy)" if row["note_title"] else "Copied Study Note"
+    cur = db.execute(
+        """
+        INSERT INTO lecture_notes (
+            lecture_id, chunk_index, sort_order, note_title, section_type, content_html, is_ai_suggested, needs_review,
+            source_segment_ids, start_sec, end_sec, timestamp_range, source_asr_excerpt, english_note,
+            hindi_translation, urdu_translation, translations_json, terminology_terms_json, preserved_terms_json,
+            translation_metrics_json, verification_state, is_selected, note_status, user_edited_en,
+            user_edited_hi, user_edited_ur, translation_stale_hi, translation_stale_ur,
+            risk_flags_json, error_provenance, pipeline_model_info, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, 0, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', 1, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            row["lecture_id"],
+            row["chunk_index"],
+            new_order,
+            copy_title,
+            row["section_type"],
+            row["content_html"],
+            row["source_segment_ids"],
+            row["start_sec"],
+            row["end_sec"],
+            row["timestamp_range"],
+            row["source_asr_excerpt"],
+            row["english_note"],
+            row["hindi_translation"],
+            row["urdu_translation"],
+            row["translations_json"],
+            row["terminology_terms_json"],
+            row["preserved_terms_json"],
+            row["translation_metrics_json"],
+            row["verification_state"],
+            row["is_selected"],
+            row["user_edited_hi"],
+            row["user_edited_ur"],
+            row["translation_stale_hi"],
+            row["translation_stale_ur"],
+            row["risk_flags_json"],
+            row["error_provenance"],
+            "USER_DUPLICATED",
+            now,
+        ),
+    )
+    new_note_id = int(cur.lastrowid)
+    attached_rows = db.execute("SELECT * FROM lecture_diagrams WHERE attached_note_id = ?", (note_id,)).fetchall()
+    for d in attached_rows:
+        db.execute(
+            """
+            INSERT INTO lecture_diagrams (
+                lecture_id, attached_note_id, title, diagram_type, placement_mode, suggestion_status,
+                sort_order, is_selected, width, height, objects_json, svg_snapshot, created_at, updated_at
+            ) VALUES (?, ?, ?, ?, 'attached', 'accepted', ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                d["lecture_id"],
+                new_note_id,
+                d["title"],
+                d["diagram_type"],
+                d["sort_order"],
+                d["is_selected"],
+                d["width"],
+                d["height"],
+                d["objects_json"],
+                d["svg_snapshot"],
+                now,
+                now,
+            ),
+        )
+    db.commit()
+    return jsonify({"note": serialize_note(db.execute("SELECT * FROM lecture_notes WHERE id = ?", (new_note_id,)).fetchone())}), 201
+
+
 @bp.post("/api/notes/<int:note_id>/restore")
 def api_restore_note(note_id: int):
     db = get_db()
@@ -912,8 +1638,7 @@ def api_restore_note(note_id: int):
         (utc_now_iso(), note_id),
     )
     db.commit()
-    updated = db.execute("SELECT * FROM lecture_notes WHERE id = ?", (note_id,)).fetchone()
-    return jsonify({"note": _serialize_note(updated)})
+    return jsonify({"note": serialize_note(db.execute("SELECT * FROM lecture_notes WHERE id = ?", (note_id,)).fetchone())})
 
 
 @bp.post("/api/lectures/<int:lecture_id>/notes/selection")
@@ -929,40 +1654,356 @@ def api_bulk_select_notes(lecture_id: int):
     return jsonify({"lecture_id": lecture_id, "selected": select_all})
 
 
-@bp.get("/api/lectures/<int:lecture_id>/export")
-def api_export_lecture(lecture_id: int):
-    fmt = request.args.get("format", "md")
-    selected_only = request.args.get("selected_only", "1") == "1"
+@bp.get("/api/diagrams/templates/<template_key>")
+def api_get_diagram_template(template_key: str):
+    return jsonify(get_diagram_template(template_key))
+
+
+@bp.get("/api/lectures/<int:lecture_id>/diagrams")
+def api_list_diagrams(lecture_id: int):
+    db = get_db()
+    rows = db.execute(
+        "SELECT * FROM lecture_diagrams WHERE lecture_id = ? ORDER BY sort_order, id",
+        (lecture_id,),
+    ).fetchall()
+    return jsonify({"diagrams": [serialize_diagram(r) for r in rows]})
+
+
+@bp.post("/api/lectures/<int:lecture_id>/diagrams")
+def api_create_diagram(lecture_id: int):
+    data = request.get_json(silent=True) or {}
+    db = get_db()
+    if db.execute("SELECT id FROM lectures WHERE id = ?", (lecture_id,)).fetchone() is None:
+        return jsonify({"error": "Lecture not found."}), 404
+
+    title = str(data.get("title") or "Untitled Diagram").strip()
+    dtype = str(data.get("diagram_type") or "concept_map").strip()
+    if dtype not in DIAGRAM_TYPES:
+        dtype = "concept_map"
+    attached_note_id = data.get("attached_note_id")
+    if attached_note_id is not None and attached_note_id != "":
+        attached_note_id = int(attached_note_id)
+        if db.execute("SELECT id FROM lecture_notes WHERE id = ? AND lecture_id = ?", (attached_note_id, lecture_id)).fetchone() is None:
+            return jsonify({"error": "attached_note_id does not belong to this lecture."}), 400
+    else:
+        attached_note_id = None
+
+    placement_mode = "attached" if attached_note_id is not None else str(data.get("placement_mode") or "standalone")
+    width = max(320, int(data.get("width", 920)))
+    height = max(200, int(data.get("height", 480)))
+    try:
+        objects = sanitize_diagram_objects(data.get("objects") or [])
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+
+    svg_snap = render_diagram_svg({"width": width, "height": height, "objects": objects})
+    sort_order = int(data.get("sort_order") or 0)
+    is_selected = 1 if data.get("is_selected", True) else 0
+    now = utc_now_iso()
+
+    cur = db.execute(
+        """
+        INSERT INTO lecture_diagrams (
+            lecture_id, attached_note_id, title, diagram_type, placement_mode,
+            sort_order, is_selected, width, height, objects_json, svg_snapshot, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            lecture_id,
+            attached_note_id,
+            title,
+            dtype,
+            placement_mode,
+            sort_order,
+            is_selected,
+            width,
+            height,
+            json.dumps(objects, ensure_ascii=False),
+            svg_snap,
+            now,
+            now,
+        ),
+    )
+    db.commit()
+    return jsonify({"diagram": serialize_diagram(db.execute("SELECT * FROM lecture_diagrams WHERE id = ?", (cur.lastrowid,)).fetchone())}), 201
+
+
+@bp.patch("/api/diagrams/<int:diagram_id>")
+def api_update_diagram(diagram_id: int):
+    data = request.get_json(silent=True) or {}
+    db = get_db()
+    row = db.execute("SELECT * FROM lecture_diagrams WHERE id = ?", (diagram_id,)).fetchone()
+    if row is None:
+        return jsonify({"error": "Diagram not found."}), 404
+
+    title = str(data.get("title", row["title"])).strip() or row["title"]
+    dtype = str(data.get("diagram_type", row["diagram_type"])).strip()
+    if dtype not in DIAGRAM_TYPES:
+        dtype = row["diagram_type"]
+    attached_note_id = row["attached_note_id"]
+    if "attached_note_id" in data:
+        raw_att = data["attached_note_id"]
+        if raw_att is None or raw_att == "":
+            attached_note_id = None
+        else:
+            attached_note_id = int(raw_att)
+            if db.execute("SELECT id FROM lecture_notes WHERE id = ? AND lecture_id = ?", (attached_note_id, row["lecture_id"])).fetchone() is None:
+                return jsonify({"error": "attached_note_id does not belong to this lecture."}), 400
+    placement_mode = "attached" if attached_note_id is not None else str(data.get("placement_mode", row["placement_mode"]))
+    width = max(320, int(data.get("width", row["width"])))
+    height = max(200, int(data.get("height", row["height"])))
+    sort_order = int(data.get("sort_order", row["sort_order"]))
+    is_selected = 1 if data.get("is_selected", bool(row["is_selected"])) else 0
+    sugg_status = str(data.get("suggestion_status") or row["suggestion_status"] or "accepted").strip().lower()
+    if sugg_status not in {"suggested", "accepted", "rejected"}:
+        sugg_status = "accepted"
+    if sugg_status == "rejected":
+        is_selected = 0
+
+    if "objects" in data:
+        try:
+            objects = sanitize_diagram_objects(data["objects"])
+        except ValueError as exc:
+            return jsonify({"error": str(exc)}), 400
+    else:
+        objects = json.loads(row["objects_json"] or "[]")
+
+    svg_snap = render_diagram_svg({"width": width, "height": height, "objects": objects})
+    db.execute(
+        """
+        UPDATE lecture_diagrams
+        SET attached_note_id = ?, title = ?, diagram_type = ?, placement_mode = ?, suggestion_status = ?,
+            sort_order = ?, is_selected = ?, width = ?, height = ?,
+            objects_json = ?, svg_snapshot = ?, updated_at = ?
+        WHERE id = ?
+        """,
+        (
+            attached_note_id,
+            title,
+            dtype,
+            placement_mode,
+            sugg_status,
+            sort_order,
+            is_selected,
+            width,
+            height,
+            json.dumps(objects, ensure_ascii=False),
+            svg_snap,
+            utc_now_iso(),
+            diagram_id,
+        ),
+    )
+    db.commit()
+    return jsonify({"diagram": serialize_diagram(db.execute("SELECT * FROM lecture_diagrams WHERE id = ?", (diagram_id,)).fetchone())})
+
+
+@bp.delete("/api/diagrams/<int:diagram_id>")
+def api_delete_diagram(diagram_id: int):
+    db = get_db()
+    if db.execute("SELECT id FROM lecture_diagrams WHERE id = ?", (diagram_id,)).fetchone() is None:
+        return jsonify({"error": "Diagram not found."}), 404
+    db.execute("DELETE FROM lecture_diagrams WHERE id = ?", (diagram_id,))
+    db.commit()
+    return jsonify({"deleted_diagram_id": diagram_id})
+
+
+@bp.post("/api/lectures/<int:lecture_id>/translate")
+def api_translate_lecture(lecture_id: int):
+    """Optionally translate all active study sections of a lecture into a chosen supported language."""
+    data = request.get_json(silent=True) or {}
+    target = str(data.get("target_language") or "").strip().lower()
+    force = bool(data.get("force", False))
+    if target not in ALL_TRANSLATION_LANGUAGES:
+        return jsonify({"error": f"target_language must be one of {list(ALL_TRANSLATION_LANGUAGES)}."}), 400
+
     db = get_db()
     lec = db.execute("SELECT * FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
     if lec is None:
         return jsonify({"error": "Lecture not found."}), 404
-    segments = [
-        _serialize_segment(r)
-        for r in db.execute(
-            "SELECT * FROM transcript_segments WHERE lecture_id = ? ORDER BY chunk_index, segment_index",
-            (lecture_id,),
-        ).fetchall()
-    ]
-    notes = [
-        _serialize_note(r)
-        for r in db.execute(
-            "SELECT * FROM lecture_notes WHERE lecture_id = ? ORDER BY chunk_index, id",
-            (lecture_id,),
-        ).fetchall()
-    ]
+
+    rt = _get_runtime_worker_config()
+    bundle = build_pipeline_bundle(lec["backend_mode"], worker_url=rt["worker_url"], worker_token=rt["worker_token"])
+    rows = db.execute(
+        "SELECT * FROM lecture_notes WHERE lecture_id = ? AND note_status = 'active' ORDER BY sort_order, chunk_index, id",
+        (lecture_id,),
+    ).fetchall()
+
+    now = utc_now_iso()
+    translated_count = 0
+    skipped_ids: list[int] = []
+    nllb_code = SUPPORTED_LANGUAGES[target]["nllb_code"]
+
+    try:
+        for row in rows:
+            row_dict = dict(row)
+            tr_map = normalize_note_translations(row_dict)
+            existing = tr_map.get(target) or {}
+            if existing.get("user_edited") and not force:
+                skipped_ids.append(int(row["id"]))
+                continue
+            res = bundle.translator.translate(row["english_note"], target_lang=nllb_code)
+            prev_txt = str(existing.get("text") or "")
+            _record_revision(db, row["id"], f"{target}_retranslate", prev_txt, res.translated_text)
+            tr_map[target] = {
+                "text": res.translated_text,
+                "nllb_code": nllb_code,
+                "stale": False,
+                "user_edited": False,
+                "hit_max_new_tokens": res.hit_max_new_tokens,
+                "natural_eos": res.natural_eos,
+                "model_info": res.model_info,
+                "updated_at": now,
+            }
+            risks, _, tr_metrics = recompute_note_risks_and_sync_cols(
+                row["source_asr_excerpt"],
+                row["english_note"],
+                tr_map,
+                has_video_track=bool(lec["has_video_track"]),
+            )
+            hi_e = tr_map.get("hi") or {}
+            ur_e = tr_map.get("ur") or {}
+            db.execute(
+                """
+                UPDATE lecture_notes
+                SET hindi_translation = ?, urdu_translation = ?, translations_json = ?,
+                    translation_metrics_json = ?, user_edited_hi = ?, user_edited_ur = ?,
+                    translation_stale_hi = ?, translation_stale_ur = ?, risk_flags_json = ?, updated_at = ?
+                WHERE id = ?
+                """,
+                (
+                    hi_e.get("text", ""),
+                    ur_e.get("text", ""),
+                    json.dumps(tr_map, ensure_ascii=False),
+                    json.dumps(tr_metrics, ensure_ascii=False),
+                    1 if hi_e.get("user_edited") else 0,
+                    1 if ur_e.get("user_edited") else 0,
+                    1 if hi_e.get("stale") else 0,
+                    1 if ur_e.get("stale") else 0,
+                    json.dumps(risks, ensure_ascii=False),
+                    now,
+                    row["id"],
+                ),
+            )
+            translated_count += 1
+    except ColabWorkerAuthError as exc:
+        return jsonify({"error": str(exc)}), 401
+    except ColabWorkerDisconnectedError as exc:
+        return jsonify({"error": f"Remote worker unreachable for translation: {exc}"}), 503
+    except (ColabWorkerError, RuntimeError) as exc:
+        return jsonify({"error": str(exc)}), 502
+
+    try:
+        langs_list = json.loads(lec["selected_languages_json"] or '["en"]')
+    except json.JSONDecodeError:
+        langs_list = ["en"]
+    if target not in langs_list:
+        langs_list.append(target)
+    db.execute(
+        "UPDATE lectures SET selected_languages_json = ?, updated_at = ? WHERE id = ?",
+        (json.dumps(langs_list), now, lecture_id),
+    )
+    db.commit()
+    return jsonify({
+        "lecture_id": lecture_id,
+        "target_language": target,
+        "translated_count": translated_count,
+        "skipped_user_edited_ids": skipped_ids,
+        "selected_languages": langs_list,
+    })
+
+
+@bp.get("/api/lectures/<int:lecture_id>/preview")
+def api_preview_lecture(lecture_id: int):
+    selected_only = request.args.get("selected_only", "1") == "1"
+    raw_note_id = request.args.get("note_id")
+    only_note_id = int(raw_note_id) if raw_note_id and raw_note_id.isdigit() else None
+    raw_lang = request.args.get("language")
+    raw_langs = request.args.get("languages")
+    langs = None
+    single_lang = None
+    if raw_lang:
+        if raw_lang not in SUPPORTED_LANGUAGES:
+            return jsonify({"error": f"Unsupported language: {raw_lang!r}"}), 400
+        single_lang = raw_lang
+    elif raw_langs:
+        try:
+            langs = _parse_selected_languages(raw_langs)
+        except ValueError as exc:
+            return jsonify({"error": str(exc)}), 400
+    db = get_db()
+    lec, segments, notes, diagrams = _safe_load_lecture_assets(db, lecture_id)
+    if lec is None:
+        return jsonify({"error": "Lecture not found."}), 404
+    html_str = render_document_html(
+        serialize_lecture(lec),
+        segments,
+        notes,
+        diagrams,
+        selected_only=selected_only,
+        languages=langs,
+        language=single_lang,
+        only_note_id=only_note_id,
+    )
+    return Response(html_str, mimetype="text/html; charset=utf-8")
+
+
+@bp.get("/api/lectures/<int:lecture_id>/export")
+def api_export_lecture(lecture_id: int):
+    fmt = request.args.get("format", "md")
+    selected_only = request.args.get("selected_only", "1") == "1"
+    raw_lang = request.args.get("language")
+    raw_langs = request.args.get("languages")
+    langs = None
+    single_lang = None
+    if raw_lang:
+        if raw_lang not in SUPPORTED_LANGUAGES:
+            return jsonify({"error": f"Unsupported language: {raw_lang!r}"}), 400
+        single_lang = raw_lang
+        langs = ["en"] if single_lang == "en" else ["en", single_lang]
+    elif raw_langs:
+        try:
+            langs = _parse_selected_languages(raw_langs)
+        except ValueError as exc:
+            return jsonify({"error": str(exc)}), 400
+    db = get_db()
+    lec, segments, notes, diagrams = _safe_load_lecture_assets(db, lecture_id)
+    if lec is None:
+        return jsonify({"error": "Lecture not found."}), 404
     try:
         content, mimetype, ext = export_lecture_bundle(
-            _serialize_lecture(lec),
+            serialize_lecture(lec),
             segments,
             notes,
             fmt=fmt,
             selected_only=selected_only,
+            diagrams=diagrams,
+            languages=langs,
+            language=single_lang,
         )
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
+    except RuntimeError as exc:
+        return jsonify({"error": str(exc)}), 503
 
-    safe_stem = secure_filename(lec["title"]) or f"lecture_{lecture_id}"
+    try:
+        hist = json.loads(lec["export_history_json"] or "[]")
+        if not isinstance(hist, list):
+            hist = []
+    except Exception:
+        hist = []
+    hist.append({
+        "format": ext,
+        "language": single_lang or lec["primary_language"] or "en",
+        "selected_only": selected_only,
+        "exported_at": utc_now_iso(),
+    })
+    db.execute(
+        "UPDATE lectures SET export_history_json = ?, updated_at = ? WHERE id = ?",
+        (json.dumps(hist[-20:]), utc_now_iso(), lecture_id),
+    )
+    db.commit()
+
+    safe_stem = secure_filename(lec["document_title"] or lec["title"]) or f"lecture_{lecture_id}"
     filename = f"{safe_stem}_lexitrace.{ext}"
     return Response(
         content,

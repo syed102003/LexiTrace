@@ -1,0 +1,2537 @@
+{
+  "manifest_version": "1.0",
+  "created_at": "2026-12-20",
+  "stage": "Phase2_StageC",
+  "selection_design": "Design B \u2014 6 MIT OCW courses x 5 primary lectures per course = 30 primary (+ 1 pre-verified reserve)",
+  "source_audit": {
+    "file": "C:\\Users\\user\\.gemini\\antigravity\\brain\\51778bdc-e932-4896-b36c-63cb1abb0c32\\scratch\\mit_ocw\\pool\\design_b_30_audit.json",
+    "sha256": "978313268bbf73f2d7683c231f258260445a37b059591b6af45e14cf0491b597",
+    "live_http_verification_date": "2026-12-20",
+    "live_http_assets_checked": 155,
+    "live_http_200_ok": 155
+  },
+  "licensing_and_attribution": {
+    "license_name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source_repositories": [
+      "MIT OpenCourseWare (https://ocw.mit.edu/)",
+      "Internet Archive MIT OCW Video Collections (https://archive.org/)"
+    ],
+    "required_attribution_note": "Credit MIT OpenCourseWare, the respective course faculty authors, link each official OCW course/resource URL and CC BY-NC-SA 4.0, and clearly state modifications. No MIT endorsement or MIT logo use is permitted. ShareAlike (SA) and Non-Commercial (NC) terms govern distributed derivative transcripts, summaries, and translations; raw MP4/slide assets remain local for research unless audited slide-by-slide for third-party content.",
+    "course_attributions": {
+      "6.0001": "Ana Bell, Eric Grimson, John Guttag \u2014 MIT 6.0001 (Fall 2016), MIT OpenCourseWare",
+      "6.0002": "John Guttag, Eric Grimson, Ana Bell \u2014 MIT 6.0002 (Fall 2016), MIT OpenCourseWare",
+      "6.041": "John Tsitsiklis \u2014 MIT 6.041 (Fall 2010), MIT OpenCourseWare",
+      "18.404J": "Michael Sipser \u2014 MIT 18.404J (Fall 2020), MIT OpenCourseWare",
+      "RES.6-007": "Alan V. Oppenheim \u2014 MIT RES.6-007 (Spring 2011), MIT OpenCourseWare",
+      "6.003": "Dennis Freeman \u2014 MIT 6.003 (Fall 2011), MIT OpenCourseWare"
+    },
+    "caption_provenance_note": "MIT OCW VTT captions and transcript PDFs are accessibility transcripts, NOT domain-expert gold references; audio verification is required."
+  },
+  "partition_exclusion": {
+    "phase1_baseline": [
+      "L01 (YouTube LYVQXwT-odY)"
+    ],
+    "phase2_pilot_mcif_st": [
+      "myfXyntFYL",
+      "vrydRuOXbT",
+      "OiqEWDVtWk",
+      "rxrToXvRyM",
+      "JhbtCwcsWY"
+    ],
+    "phase2_stage_a_calibration": [
+      "6.0002 L04"
+    ],
+    "phase2_stage_b_development": [
+      "6.034 L05",
+      "18.065 L06",
+      "RES.6-008 L10",
+      "8.04 L01"
+    ],
+    "overlap_count": 0
+  },
+  "summary": {
+    "primary_count": 30,
+    "reserve_count": 1,
+    "total_entries": 31,
+    "primary_totals": {
+      "duration_sec": 95892,
+      "duration_min": 1598.2,
+      "duration_hours": 26.64,
+      "mean_duration_min": 53.27,
+      "min_duration_min": 35.68,
+      "max_duration_min": 83.03,
+      "words": 221891,
+      "mp4_size_bytes": 3682147837,
+      "mp4_size_mb": 3682.15,
+      "mp4_size_gb": 3.68,
+      "mp4_size_gib": 3.4293
+    },
+    "reserve_swap_totals_if_l15_used": {
+      "duration_sec": 96324,
+      "duration_min": 1605.4,
+      "duration_hours": 26.76,
+      "words": 221755,
+      "mp4_size_bytes": 3698883524,
+      "mp4_size_gb": 3.7
+    },
+    "by_course": {
+      "6.0001": {
+        "primary_count": 5,
+        "lecture_ids": [
+          "C01",
+          "C02",
+          "C03",
+          "C04",
+          "C05"
+        ],
+        "lecture_numbers": [
+          2,
+          4,
+          6,
+          9,
+          12
+        ],
+        "duration_sec": 13697,
+        "duration_min": 228.28,
+        "duration_hours": 3.8,
+        "words": 37791,
+        "mp4_size_bytes": 539486109,
+        "mp4_size_mb": 539.49
+      },
+      "6.0002": {
+        "primary_count": 5,
+        "lecture_ids": [
+          "C06",
+          "C07",
+          "C08",
+          "C09",
+          "C10"
+        ],
+        "lecture_numbers": [
+          2,
+          5,
+          8,
+          11,
+          14
+        ],
+        "duration_sec": 14659,
+        "duration_min": 244.32,
+        "duration_hours": 4.07,
+        "words": 33295,
+        "mp4_size_bytes": 571128361,
+        "mp4_size_mb": 571.13
+      },
+      "6.041": {
+        "primary_count": 5,
+        "lecture_ids": [
+          "C11",
+          "C12",
+          "C13",
+          "C14",
+          "C15"
+        ],
+        "lecture_numbers": [
+          3,
+          8,
+          13,
+          18,
+          23
+        ],
+        "duration_sec": 14950,
+        "duration_min": 249.17,
+        "duration_hours": 4.15,
+        "words": 35243,
+        "mp4_size_bytes": 575026269,
+        "mp4_size_mb": 575.03
+      },
+      "18.404J": {
+        "primary_count": 5,
+        "lecture_ids": [
+          "C16",
+          "C17",
+          "C18",
+          "C19",
+          "C20"
+        ],
+        "lecture_numbers": [
+          3,
+          8,
+          14,
+          19,
+          24
+        ],
+        "duration_sec": 23293,
+        "duration_min": 388.22,
+        "duration_hours": 6.47,
+        "words": 52934,
+        "mp4_size_bytes": 868094711,
+        "mp4_size_mb": 868.09
+      },
+      "RES.6-007": {
+        "primary_count": 5,
+        "lecture_ids": [
+          "C21",
+          "C22",
+          "C23",
+          "C24",
+          "C25"
+        ],
+        "lecture_numbers": [
+          4,
+          9,
+          14,
+          19,
+          24
+        ],
+        "duration_sec": 13910,
+        "duration_min": 231.83,
+        "duration_hours": 3.86,
+        "words": 28449,
+        "mp4_size_bytes": 536902927,
+        "mp4_size_mb": 536.9
+      },
+      "6.003": {
+        "primary_count": 5,
+        "lecture_ids": [
+          "C26",
+          "C27",
+          "C28",
+          "C29",
+          "C30"
+        ],
+        "lecture_numbers": [
+          3,
+          8,
+          13,
+          18,
+          23
+        ],
+        "duration_sec": 15383,
+        "duration_min": 256.38,
+        "duration_hours": 4.27,
+        "words": 34179,
+        "mp4_size_bytes": 591509460,
+        "mp4_size_mb": 591.51
+      }
+    },
+    "by_domain_group": {
+      "CS & Data Science": {
+        "primary_count": 10,
+        "courses": [
+          "6.0001",
+          "6.0002"
+        ],
+        "duration_sec": 28356,
+        "duration_min": 472.6,
+        "duration_hours": 7.88,
+        "words": 71086,
+        "mp4_size_bytes": 1110614470,
+        "mp4_size_mb": 1110.61,
+        "mp4_size_gb": 1.11
+      },
+      "Mathematics & Theory": {
+        "primary_count": 10,
+        "courses": [
+          "18.404J",
+          "6.041"
+        ],
+        "duration_sec": 38243,
+        "duration_min": 637.38,
+        "duration_hours": 10.62,
+        "words": 88177,
+        "mp4_size_bytes": 1443120980,
+        "mp4_size_mb": 1443.12,
+        "mp4_size_gb": 1.44
+      },
+      "EE & Signal Processing": {
+        "primary_count": 10,
+        "courses": [
+          "6.003",
+          "RES.6-007"
+        ],
+        "duration_sec": 29293,
+        "duration_min": 488.22,
+        "duration_hours": 8.14,
+        "words": 62628,
+        "mp4_size_bytes": 1128412387,
+        "mp4_size_mb": 1128.41,
+        "mp4_size_gb": 1.13
+      }
+    },
+    "planning_discrepancy_correction": {
+      "note": "Earlier planning table (mit_ocw_rec_848.txt Sec. 4) reported RES.6-007 row as 3.98 h (239.0 m) / 28,313 words (L15 reserve) paired with 537.0 MB (L14 primary), while Domain 3 Subtotal and Grand Total used L14 primary.",
+      "corrected_res_6_007_primary_l14": {
+        "duration_min": 231.83,
+        "duration_hours": 3.86,
+        "words": 28449,
+        "mp4_size_mb": 536.9
+      }
+    }
+  },
+  "lectures": [
+    {
+      "lecture_id": "C01",
+      "slug": "C01_6.0001_L02",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "6.0001",
+      "course_title": "Introduction to Computer Science and Programming in Python",
+      "term": "Fall 2016",
+      "domain": "CS / Programming",
+      "domain_group": "CS & Data Science",
+      "lec_num": 2,
+      "lecture_title": "Lecture 2: Branching and Iteration",
+      "attribution": "Ana Bell, Eric Grimson, John Guttag \u2014 MIT 6.0001 (Fall 2016), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-2-branching-and-iteration/",
+      "mp4_url": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_02_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "103139956",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/8a169eb715615fa0b797f83ff9d20ab8_0jljZRnHwOI.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/d733a4c1bffb18f632d314f93db7cf96_0jljZRnHwOI.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec2/",
+      "slide_file_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/ba2947b25b1580e4a84df0ec5dbe5cdd_MIT6_0001F16_Lec2.pdf",
+      "dur": "00:43:22",
+      "duration_sec": 2602,
+      "duration_min": 43.37,
+      "cues": 847,
+      "words": 6487,
+      "inaud": 4,
+      "aud_inaud": 4,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 4,
+      "board_kw": 0,
+      "mp4_size_bytes": 103139956,
+      "mp4_size_mb": 103.14,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "81952",
+          "final_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-2-branching-and-iteration/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "103139956",
+          "final_url": "https://dn720006.ca.archive.org/0/items/MIT6.0001F16/MIT6_0001F16_Lecture_02_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "59973",
+          "final_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/8a169eb715615fa0b797f83ff9d20ab8_0jljZRnHwOI.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "54882",
+          "final_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/d733a4c1bffb18f632d314f93db7cf96_0jljZRnHwOI.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "715048",
+          "final_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/ba2947b25b1580e4a84df0ec5dbe5cdd_MIT6_0001F16_Lec2.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C02",
+      "slug": "C02_6.0001_L04",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "6.0001",
+      "course_title": "Introduction to Computer Science and Programming in Python",
+      "term": "Fall 2016",
+      "domain": "CS / Programming",
+      "domain_group": "CS & Data Science",
+      "lec_num": 4,
+      "lecture_title": "Lecture 4: Decomposition, Abstraction, and Functions",
+      "attribution": "Ana Bell, Eric Grimson, John Guttag \u2014 MIT 6.0001 (Fall 2016), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-4-decomposition-abstraction-and-functions/",
+      "mp4_url": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_04_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "97241238",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/89d4f8a478a957b49244641cb53d1cf8_MjbuarJ7SE0.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/2cd211c4c7f47153bbc413099ae2d2e1_MjbuarJ7SE0.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec4/",
+      "slide_file_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/6ba59859535f1566dd57a7279aeba5d1_MIT6_0001F16_Lec4.pdf",
+      "dur": "00:41:00",
+      "duration_sec": 2460,
+      "duration_min": 41.0,
+      "cues": 824,
+      "words": 6353,
+      "inaud": 0,
+      "aud_inaud": 0,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 8,
+      "board_kw": 0,
+      "mp4_size_bytes": 97241238,
+      "mp4_size_mb": 97.24,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "82113",
+          "final_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-4-decomposition-abstraction-and-functions/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "97241238",
+          "final_url": "https://dn720006.ca.archive.org/0/items/MIT6.0001F16/MIT6_0001F16_Lecture_04_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "59482",
+          "final_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/89d4f8a478a957b49244641cb53d1cf8_MjbuarJ7SE0.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "56399",
+          "final_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/2cd211c4c7f47153bbc413099ae2d2e1_MjbuarJ7SE0.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "1116080",
+          "final_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/6ba59859535f1566dd57a7279aeba5d1_MIT6_0001F16_Lec4.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C03",
+      "slug": "C03_6.0001_L06",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "6.0001",
+      "course_title": "Introduction to Computer Science and Programming in Python",
+      "term": "Fall 2016",
+      "domain": "CS / Programming",
+      "domain_group": "CS & Data Science",
+      "lec_num": 6,
+      "lecture_title": "Lecture 6: Recursion and Dictionaries",
+      "attribution": "Ana Bell, Eric Grimson, John Guttag \u2014 MIT 6.0001 (Fall 2016), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-6-recursion-and-dictionaries/",
+      "mp4_url": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_06_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "113029812",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/47cee8b93c70579083a51a57875b4107_WPSeyjX1-4s.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/ddf5ad40384181a5a3d9ae2b64ca366b_WPSeyjX1-4s.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec6/",
+      "slide_file_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/876348c652c5353daccc96e1b7d577bb_MIT6_0001F16_Lec6.pdf",
+      "dur": "00:48:13",
+      "duration_sec": 2893,
+      "duration_min": 48.22,
+      "cues": 1071,
+      "words": 8958,
+      "inaud": 1,
+      "aud_inaud": 0,
+      "non_aud_inaud": 1,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 0,
+      "board_kw": 0,
+      "mp4_size_bytes": 113029812,
+      "mp4_size_mb": 113.03,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "81909",
+          "final_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-6-recursion-and-dictionaries/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "113029812",
+          "final_url": "https://dn720006.ca.archive.org/0/items/MIT6.0001F16/MIT6_0001F16_Lecture_06_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "79249",
+          "final_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/47cee8b93c70579083a51a57875b4107_WPSeyjX1-4s.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "74534",
+          "final_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/ddf5ad40384181a5a3d9ae2b64ca366b_WPSeyjX1-4s.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "1360409",
+          "final_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/876348c652c5353daccc96e1b7d577bb_MIT6_0001F16_Lec6.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C04",
+      "slug": "C04_6.0001_L09",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "6.0001",
+      "course_title": "Introduction to Computer Science and Programming in Python",
+      "term": "Fall 2016",
+      "domain": "CS / Programming",
+      "domain_group": "CS & Data Science",
+      "lec_num": 9,
+      "lecture_title": "Lecture 9: Python Classes and Inheritance",
+      "attribution": "Ana Bell, Eric Grimson, John Guttag \u2014 MIT 6.0001 (Fall 2016), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-9-python-classes-and-inheritance/",
+      "mp4_url": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_09_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "111445916",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/aed16ab8ac985193be54b211502f6790_FlGjISF3l78.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/a8263388f8f67a79f4eafecbc3a69198_FlGjISF3l78.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec9/",
+      "slide_file_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/2dd6c75e7b4bd6bd135078e6f3701201_MIT6_0001F16_Lec9.pdf",
+      "dur": "00:47:19",
+      "duration_sec": 2839,
+      "duration_min": 47.32,
+      "cues": 924,
+      "words": 7212,
+      "inaud": 1,
+      "aud_inaud": 1,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 15,
+      "board_kw": 0,
+      "mp4_size_bytes": 111445916,
+      "mp4_size_mb": 111.45,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "81991",
+          "final_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-9-python-classes-and-inheritance/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "111445916",
+          "final_url": "https://dn720006.ca.archive.org/0/items/MIT6.0001F16/MIT6_0001F16_Lecture_09_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "67496",
+          "final_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/aed16ab8ac985193be54b211502f6790_FlGjISF3l78.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "62784",
+          "final_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/a8263388f8f67a79f4eafecbc3a69198_FlGjISF3l78.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "1637733",
+          "final_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/2dd6c75e7b4bd6bd135078e6f3701201_MIT6_0001F16_Lec9.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C05",
+      "slug": "C05_6.0001_L12",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "6.0001",
+      "course_title": "Introduction to Computer Science and Programming in Python",
+      "term": "Fall 2016",
+      "domain": "CS / Programming",
+      "domain_group": "CS & Data Science",
+      "lec_num": 12,
+      "lecture_title": "Lecture 12: Searching and Sorting",
+      "attribution": "Ana Bell, Eric Grimson, John Guttag \u2014 MIT 6.0001 (Fall 2016), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-12-searching-and-sorting/",
+      "mp4_url": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_12_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "114629187",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/42d52f1c18495cef94a343364b38c7aa_6LOwPhPDwVc.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/1d65ba61fcc2bd84c648e07109f620c1_6LOwPhPDwVc.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec12/",
+      "slide_file_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/6425d0dabb1cea1a076b8c46c0ae2da6_MIT6_0001F16_Lec12.pdf",
+      "dur": "00:48:23",
+      "duration_sec": 2903,
+      "duration_min": 48.38,
+      "cues": 1198,
+      "words": 8781,
+      "inaud": 3,
+      "aud_inaud": 0,
+      "non_aud_inaud": 3,
+      "qmarks": 0,
+      "playback_tags": 2,
+      "slide_kw": 0,
+      "board_kw": 0,
+      "mp4_size_bytes": 114629187,
+      "mp4_size_mb": 114.63,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "81931",
+          "final_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-12-searching-and-sorting/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "114629187",
+          "final_url": "https://dn801204.us.archive.org/0/items/MIT6.0001F16/MIT6_0001F16_Lecture_12_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "82323",
+          "final_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/42d52f1c18495cef94a343364b38c7aa_6LOwPhPDwVc.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "78617",
+          "final_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/1d65ba61fcc2bd84c648e07109f620c1_6LOwPhPDwVc.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "2464442",
+          "final_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/6425d0dabb1cea1a076b8c46c0ae2da6_MIT6_0001F16_Lec12.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C06",
+      "slug": "C06_6.0002_L02",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "6.0002",
+      "course_title": "Introduction to Computational Thinking and Data Science",
+      "term": "Fall 2016",
+      "domain": "CS / Data Science & ML",
+      "domain_group": "CS & Data Science",
+      "lec_num": 2,
+      "lecture_title": "Lecture 2: Optimization Problems",
+      "attribution": "John Guttag, Eric Grimson, Ana Bell \u2014 MIT 6.0002 (Fall 2016), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-2-optimization-problems/",
+      "mp4_url": "https://archive.org/download/MIT6.0002F16/MIT6_0002F16_lec02_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "112345825",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/872b808a53775fef91a224c9097a4fd9_uK5yvoXnkSk.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/338a65426e11000653a16758d8f9609a_uK5yvoXnkSk.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec2/",
+      "slide_file_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/3edc8db04a770f3da51086320c8fe4da_MIT6_0002F16_lec2.pdf",
+      "dur": "00:47:53",
+      "duration_sec": 2873,
+      "duration_min": 47.88,
+      "cues": 749,
+      "words": 5845,
+      "inaud": 1,
+      "aud_inaud": 1,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 1,
+      "board_kw": 0,
+      "mp4_size_bytes": 112345825,
+      "mp4_size_mb": 112.35,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "69620",
+          "final_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-2-optimization-problems/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "112345825",
+          "final_url": "https://dn710702.ca.archive.org/0/items/MIT6.0002F16/MIT6_0002F16_lec02_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "54158",
+          "final_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/872b808a53775fef91a224c9097a4fd9_uK5yvoXnkSk.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "55656",
+          "final_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/338a65426e11000653a16758d8f9609a_uK5yvoXnkSk.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "590292",
+          "final_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/3edc8db04a770f3da51086320c8fe4da_MIT6_0002F16_lec2.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C07",
+      "slug": "C07_6.0002_L05",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "6.0002",
+      "course_title": "Introduction to Computational Thinking and Data Science",
+      "term": "Fall 2016",
+      "domain": "CS / Data Science & ML",
+      "domain_group": "CS & Data Science",
+      "lec_num": 5,
+      "lecture_title": "Lecture 5: Random Walks",
+      "attribution": "John Guttag, Eric Grimson, Ana Bell \u2014 MIT 6.0002 (Fall 2016), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-5-random-walks/",
+      "mp4_url": "https://archive.org/download/MIT6.0002F16/MIT6_0002F16_lec05_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "114951163",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/5044d4e030c55242ba24395be426ea82_6wUD_gp5WeE.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/03bf169bf222218a135955bf39ee3b2e_6wUD_gp5WeE.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec5/",
+      "slide_file_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/508a9076aebfc7d597dde836255182c7_MIT6_0002F16_lec5.pdf",
+      "dur": "00:49:11",
+      "duration_sec": 2951,
+      "duration_min": 49.18,
+      "cues": 815,
+      "words": 6199,
+      "inaud": 0,
+      "aud_inaud": 0,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 5,
+      "board_kw": 0,
+      "mp4_size_bytes": 114951163,
+      "mp4_size_mb": 114.95,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "69528",
+          "final_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-5-random-walks/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "114951163",
+          "final_url": "https://dn710702.ca.archive.org/0/items/MIT6.0002F16/MIT6_0002F16_lec05_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "57892",
+          "final_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/5044d4e030c55242ba24395be426ea82_6wUD_gp5WeE.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "60234",
+          "final_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/03bf169bf222218a135955bf39ee3b2e_6wUD_gp5WeE.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "823811",
+          "final_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/508a9076aebfc7d597dde836255182c7_MIT6_0002F16_lec5.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C08",
+      "slug": "C08_6.0002_L08",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "6.0002",
+      "course_title": "Introduction to Computational Thinking and Data Science",
+      "term": "Fall 2016",
+      "domain": "CS / Data Science & ML",
+      "domain_group": "CS & Data Science",
+      "lec_num": 8,
+      "lecture_title": "Lecture 8: Sampling and Standard Error",
+      "attribution": "John Guttag, Eric Grimson, Ana Bell \u2014 MIT 6.0002 (Fall 2016), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-8-sampling-and-standard-error/",
+      "mp4_url": "https://archive.org/download/MIT6.0002F16/MIT6_0002F16_lec08_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "108665585",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/4f622d3309645cefafc357f5151b33bc_soZv_KKax3E.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/2b524c63c8236d001970e454a3707bf9_soZv_KKax3E.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec8/",
+      "slide_file_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/02f2ed5e44be5415b2cba8175c924092_MIT6_0002F16_lec8.pdf",
+      "dur": "00:46:37",
+      "duration_sec": 2797,
+      "duration_min": 46.62,
+      "cues": 772,
+      "words": 5661,
+      "inaud": 0,
+      "aud_inaud": 0,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 1,
+      "board_kw": 0,
+      "mp4_size_bytes": 108665585,
+      "mp4_size_mb": 108.67,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "69663",
+          "final_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-8-sampling-and-standard-error/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "108665585",
+          "final_url": "https://dn710702.ca.archive.org/0/items/MIT6.0002F16/MIT6_0002F16_lec08_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "55075",
+          "final_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/4f622d3309645cefafc357f5151b33bc_soZv_KKax3E.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "55234",
+          "final_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/2b524c63c8236d001970e454a3707bf9_soZv_KKax3E.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "1371033",
+          "final_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/02f2ed5e44be5415b2cba8175c924092_MIT6_0002F16_lec8.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C09",
+      "slug": "C09_6.0002_L11",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "6.0002",
+      "course_title": "Introduction to Computational Thinking and Data Science",
+      "term": "Fall 2016",
+      "domain": "CS / Data Science & ML",
+      "domain_group": "CS & Data Science",
+      "lec_num": 11,
+      "lecture_title": "Lecture 11: Introduction to Machine Learning",
+      "attribution": "John Guttag, Eric Grimson, Ana Bell \u2014 MIT 6.0002 (Fall 2016), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-11-introduction-to-machine-learning/",
+      "mp4_url": "https://archive.org/download/MIT6.0002F16/MIT6_0002F16_lec11_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "120832563",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/7164106d893f546f85048b859c487883_h0e2HAPTGF4.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/c74647368fed9529ffc97b943424233e_h0e2HAPTGF4.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec11/",
+      "slide_file_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/4c4fc506075a8502ccc5191583d22882_MIT6_0002F16_lec11.pdf",
+      "dur": "00:51:22",
+      "duration_sec": 3082,
+      "duration_min": 51.37,
+      "cues": 1280,
+      "words": 9587,
+      "inaud": 0,
+      "aud_inaud": 0,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 2,
+      "board_kw": 0,
+      "mp4_size_bytes": 120832563,
+      "mp4_size_mb": 120.83,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "69766",
+          "final_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-11-introduction-to-machine-learning/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "120832563",
+          "final_url": "https://dn710702.ca.archive.org/0/items/MIT6.0002F16/MIT6_0002F16_lec11_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "91038",
+          "final_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/7164106d893f546f85048b859c487883_h0e2HAPTGF4.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "81152",
+          "final_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/c74647368fed9529ffc97b943424233e_h0e2HAPTGF4.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "1141890",
+          "final_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/4c4fc506075a8502ccc5191583d22882_MIT6_0002F16_lec11.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C10",
+      "slug": "C10_6.0002_L14",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "6.0002",
+      "course_title": "Introduction to Computational Thinking and Data Science",
+      "term": "Fall 2016",
+      "domain": "CS / Data Science & ML",
+      "domain_group": "CS & Data Science",
+      "lec_num": 14,
+      "lecture_title": "Lecture 14: Classification and Statistical Sins",
+      "attribution": "John Guttag, Eric Grimson, Ana Bell \u2014 MIT 6.0002 (Fall 2016), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-14-classification-and-statistical-sins/",
+      "mp4_url": "https://archive.org/download/MIT6.0002F16/MIT6_0002F16_lec14_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "114333225",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/c39bf448235e5ae09a089715e8c1ef18_K2SC-WPdT6k.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/d131f5cfbd1c1234acef86bbbb1b9656_K2SC-WPdT6k.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec14/",
+      "slide_file_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/b9d60f4ecb325e4648f9cf0379419338_MIT6_0002F16_lec14.pdf",
+      "dur": "00:49:16",
+      "duration_sec": 2956,
+      "duration_min": 49.27,
+      "cues": 820,
+      "words": 6003,
+      "inaud": 5,
+      "aud_inaud": 4,
+      "non_aud_inaud": 1,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 3,
+      "board_kw": 0,
+      "mp4_size_bytes": 114333225,
+      "mp4_size_mb": 114.33,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "69775",
+          "final_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-14-classification-and-statistical-sins/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "114333225",
+          "final_url": "https://dn710702.ca.archive.org/0/items/MIT6.0002F16/MIT6_0002F16_lec14_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "58137",
+          "final_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/c39bf448235e5ae09a089715e8c1ef18_K2SC-WPdT6k.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "64497",
+          "final_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/d131f5cfbd1c1234acef86bbbb1b9656_K2SC-WPdT6k.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "830060",
+          "final_url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/b9d60f4ecb325e4648f9cf0379419338_MIT6_0002F16_lec14.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C11",
+      "slug": "C11_6.041_L03",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "6.041",
+      "course_title": "Probabilistic Systems Analysis and Applied Probability",
+      "term": "Fall 2010",
+      "domain": "Mathematics / Probability",
+      "domain_group": "Mathematics & Theory",
+      "lec_num": 3,
+      "lecture_title": "Lecture 3: Independence",
+      "attribution": "John Tsitsiklis \u2014 MIT 6.041 (Fall 2010), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-3-independence/",
+      "mp4_url": "http://www.archive.org/download/MIT6.041F10/MIT6_041F11_lec03_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "107260672",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/d7e5056c99e8588ab50c18d75fe3d7ae_19Ql_Q3l0GA.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/419fe5dd65c8c11fdbd24971ead3f83a_19Ql_Q3l0GA.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/mit6_041f10_l03/",
+      "slide_file_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/b200b6217af1cd5dbea8c659ebbf046a_MIT6_041F10_L03.pdf",
+      "dur": "00:46:28",
+      "duration_sec": 2788,
+      "duration_min": 46.47,
+      "cues": 855,
+      "words": 6465,
+      "inaud": 4,
+      "aud_inaud": 4,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 0,
+      "board_kw": 0,
+      "mp4_size_bytes": 107260672,
+      "mp4_size_mb": 107.26,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "72521",
+          "final_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-3-independence/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "107260672",
+          "final_url": "https://dn711104.ca.archive.org/0/items/MIT6.041F10/MIT6_041F11_lec03_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "62772",
+          "final_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/d7e5056c99e8588ab50c18d75fe3d7ae_19Ql_Q3l0GA.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "58852",
+          "final_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/419fe5dd65c8c11fdbd24971ead3f83a_19Ql_Q3l0GA.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "340322",
+          "final_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/b200b6217af1cd5dbea8c659ebbf046a_MIT6_041F10_L03.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C12",
+      "slug": "C12_6.041_L08",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "6.041",
+      "course_title": "Probabilistic Systems Analysis and Applied Probability",
+      "term": "Fall 2010",
+      "domain": "Mathematics / Probability",
+      "domain_group": "Mathematics & Theory",
+      "lec_num": 8,
+      "lecture_title": "Lecture 8: Continuous Random Variables",
+      "attribution": "John Tsitsiklis \u2014 MIT 6.041 (Fall 2010), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-8-continuous-random-variables/",
+      "mp4_url": "http://www.archive.org/download/MIT6.041F10/MIT6_041F11_lec08_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "116435996",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/4017ba29144e5fdd987963dae92006c9_mHfn_7ym6to.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/38d3b9902b014854fb64736d8829c3d0_mHfn_7ym6to.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/mit6_041f10_l08/",
+      "slide_file_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/3a9ed254a0700f2c4f45bd16cb802fa9_MIT6_041F10_L08.pdf",
+      "dur": "00:50:28",
+      "duration_sec": 3028,
+      "duration_min": 50.47,
+      "cues": 959,
+      "words": 7246,
+      "inaud": 0,
+      "aud_inaud": 0,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 0,
+      "board_kw": 0,
+      "mp4_size_bytes": 116435996,
+      "mp4_size_mb": 116.44,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "72654",
+          "final_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-8-continuous-random-variables/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "116435996",
+          "final_url": "https://dn711104.ca.archive.org/0/items/MIT6.041F10/MIT6_041F11_lec08_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "69402",
+          "final_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/4017ba29144e5fdd987963dae92006c9_mHfn_7ym6to.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "65276",
+          "final_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/38d3b9902b014854fb64736d8829c3d0_mHfn_7ym6to.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "440883",
+          "final_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/3a9ed254a0700f2c4f45bd16cb802fa9_MIT6_041F10_L08.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C13",
+      "slug": "C13_6.041_L13",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "6.041",
+      "course_title": "Probabilistic Systems Analysis and Applied Probability",
+      "term": "Fall 2010",
+      "domain": "Mathematics / Probability",
+      "domain_group": "Mathematics & Theory",
+      "lec_num": 13,
+      "lecture_title": "Lecture 13: Bernoulli Process",
+      "attribution": "John Tsitsiklis \u2014 MIT 6.041 (Fall 2010), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-13-bernoulli-process/",
+      "mp4_url": "http://www.archive.org/download/MIT6.041F10/MIT6_041F11_lec13_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "117542797",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/26226eddee3351d2a19e749d1004c011_gMTiAeE0NCw.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/760e8ecd13adf7e542f49fec317c00eb_gMTiAeE0NCw.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/mit6_041f10_l13/",
+      "slide_file_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/b7c698f937ccd172c2bcfe24503c3e3e_MIT6_041F10_L13.pdf",
+      "dur": "00:50:56",
+      "duration_sec": 3056,
+      "duration_min": 50.93,
+      "cues": 899,
+      "words": 6975,
+      "inaud": 1,
+      "aud_inaud": 0,
+      "non_aud_inaud": 1,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 1,
+      "board_kw": 0,
+      "mp4_size_bytes": 117542797,
+      "mp4_size_mb": 117.54,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "72632",
+          "final_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-13-bernoulli-process/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "117542797",
+          "final_url": "https://dn711104.ca.archive.org/0/items/MIT6.041F10/MIT6_041F11_lec13_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "65751",
+          "final_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/26226eddee3351d2a19e749d1004c011_gMTiAeE0NCw.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "61172",
+          "final_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/760e8ecd13adf7e542f49fec317c00eb_gMTiAeE0NCw.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "551929",
+          "final_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/b7c698f937ccd172c2bcfe24503c3e3e_MIT6_041F10_L13.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C14",
+      "slug": "C14_6.041_L18",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "6.041",
+      "course_title": "Probabilistic Systems Analysis and Applied Probability",
+      "term": "Fall 2010",
+      "domain": "Mathematics / Probability",
+      "domain_group": "Mathematics & Theory",
+      "lec_num": 18,
+      "lecture_title": "Lecture 18: Markov Chains III",
+      "attribution": "John Tsitsiklis \u2014 MIT 6.041 (Fall 2010), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-18-markov-chains-iii/",
+      "mp4_url": "http://www.archive.org/download/MIT6.041F10/MIT6_041F11_lec18_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "119538784",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/b2f905b0cb9f572497d655d318770daf_HIMxdWDLEK8.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/35eb033b3db5017540e18f1a94e0a139_HIMxdWDLEK8.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/mit6_041f10_l18/",
+      "slide_file_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/5e411812d2aa2b34818a6df5ff0338b3_MIT6_041F10_L18.pdf",
+      "dur": "00:51:48",
+      "duration_sec": 3108,
+      "duration_min": 51.8,
+      "cues": 895,
+      "words": 7412,
+      "inaud": 0,
+      "aud_inaud": 0,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 2,
+      "board_kw": 0,
+      "mp4_size_bytes": 119538784,
+      "mp4_size_mb": 119.54,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "72593",
+          "final_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-18-markov-chains-iii/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "119538784",
+          "final_url": "https://dn711104.ca.archive.org/0/items/MIT6.041F10/MIT6_041F11_lec18_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "67295",
+          "final_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/b2f905b0cb9f572497d655d318770daf_HIMxdWDLEK8.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "61659",
+          "final_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/35eb033b3db5017540e18f1a94e0a139_HIMxdWDLEK8.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "458168",
+          "final_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/5e411812d2aa2b34818a6df5ff0338b3_MIT6_041F10_L18.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C15",
+      "slug": "C15_6.041_L23",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "6.041",
+      "course_title": "Probabilistic Systems Analysis and Applied Probability",
+      "term": "Fall 2010",
+      "domain": "Mathematics / Probability",
+      "domain_group": "Mathematics & Theory",
+      "lec_num": 23,
+      "lecture_title": "Lecture 23: Classical Statistical Inference I",
+      "attribution": "John Tsitsiklis \u2014 MIT 6.041 (Fall 2010), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-23-classical-statistical-inference-i/",
+      "mp4_url": "http://www.archive.org/download/MIT6.041F10/MIT6_041F11_lec23_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "114248020",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/d6ef025b517b5d6e8a52e8e85dbbc3b2_4UJc0S8APm4.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/6883e5b39179fb4559f2e2e1240ea1ce_4UJc0S8APm4.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/mit6_041f10_l23/",
+      "slide_file_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/bb20611c21f46de01a15e9f7149b827a_MIT6_041F10_L23.pdf",
+      "dur": "00:49:30",
+      "duration_sec": 2970,
+      "duration_min": 49.5,
+      "cues": 967,
+      "words": 7145,
+      "inaud": 0,
+      "aud_inaud": 0,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 1,
+      "board_kw": 0,
+      "mp4_size_bytes": 114248020,
+      "mp4_size_mb": 114.25,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "72714",
+          "final_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-23-classical-statistical-inference-i/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "114248020",
+          "final_url": "https://dn711104.ca.archive.org/0/items/MIT6.041F10/MIT6_041F11_lec23_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "70037",
+          "final_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/d6ef025b517b5d6e8a52e8e85dbbc3b2_4UJc0S8APm4.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "67460",
+          "final_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/6883e5b39179fb4559f2e2e1240ea1ce_4UJc0S8APm4.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "443471",
+          "final_url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/bb20611c21f46de01a15e9f7149b827a_MIT6_041F10_L23.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C16",
+      "slug": "C16_18.404J_L03",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "18.404J",
+      "course_title": "Theory of Computation",
+      "term": "Fall 2020",
+      "domain": "Mathematics / Theoretical CS",
+      "domain_group": "Mathematics & Theory",
+      "lec_num": 3,
+      "lecture_title": "Lecture 3: Regular Pumping Lemma, Finite Automata \u2192 Regular Expressions, CFGs",
+      "attribution": "Michael Sipser \u2014 MIT 18.404J (Fall 2020), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/regular-pumping-lemma-finite-automata-2192-regular-expressions-cfgs/",
+      "mp4_url": "https://archive.org/download/MIT18.404F20/MIT18_404F20_lec03_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "156924917",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/198849bbce9951cba630ac4faca25686_KAySmSEGc9U.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/5e1fd0dfb8d0d45a2bde948aec38b4d9_KAySmSEGc9U.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/mit18_404f20_lec3-1/",
+      "slide_file_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/a77711ed3d212bf472f3485883a121e0_MIT18_404f20_lec3.pdf",
+      "dur": "01:09:48",
+      "duration_sec": 4188,
+      "duration_min": 69.8,
+      "cues": 1280,
+      "words": 9920,
+      "inaud": 0,
+      "aud_inaud": 0,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 3,
+      "board_kw": 1,
+      "mp4_size_bytes": 156924917,
+      "mp4_size_mb": 156.92,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "73335",
+          "final_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/regular-pumping-lemma-finite-automata-2192-regular-expressions-cfgs/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "156924917",
+          "final_url": "https://dn720305.ca.archive.org/0/items/MIT18.404F20/MIT18_404F20_lec03_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "91699",
+          "final_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/198849bbce9951cba630ac4faca25686_KAySmSEGc9U.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "84986",
+          "final_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/5e1fd0dfb8d0d45a2bde948aec38b4d9_KAySmSEGc9U.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "496184",
+          "final_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/a77711ed3d212bf472f3485883a121e0_MIT18_404f20_lec3.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C17",
+      "slug": "C17_18.404J_L08",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "18.404J",
+      "course_title": "Theory of Computation",
+      "term": "Fall 2020",
+      "domain": "Mathematics / Theoretical CS",
+      "domain_group": "Mathematics & Theory",
+      "lec_num": 8,
+      "lecture_title": "Lecture 8: Undecidability",
+      "attribution": "Michael Sipser \u2014 MIT 18.404J (Fall 2020), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-8-undecidability/",
+      "mp4_url": "https://archive.org/download/MIT18.404F20/MIT18_404F20_lec08_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "171841220",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/c2b26760fd3153f988d1bcaa68f5e439_3PzuSPQPEU4.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/ee8ea0832eeac91d9fdc5e20d19f9e22_3PzuSPQPEU4.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/mit18_404f20_lec8-1/",
+      "slide_file_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/3ab8452b4b29eb28a1416e4a1575323c_MIT18_404f20_lec8.pdf",
+      "dur": "01:16:48",
+      "duration_sec": 4608,
+      "duration_min": 76.8,
+      "cues": 1445,
+      "words": 10996,
+      "inaud": 0,
+      "aud_inaud": 0,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 11,
+      "board_kw": 0,
+      "mp4_size_bytes": 171841220,
+      "mp4_size_mb": 171.84,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "73402",
+          "final_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-8-undecidability/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "171841220",
+          "final_url": "https://dn720305.ca.archive.org/0/items/MIT18.404F20/MIT18_404F20_lec08_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "103711",
+          "final_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/c2b26760fd3153f988d1bcaa68f5e439_3PzuSPQPEU4.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "93035",
+          "final_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/ee8ea0832eeac91d9fdc5e20d19f9e22_3PzuSPQPEU4.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "521726",
+          "final_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/3ab8452b4b29eb28a1416e4a1575323c_MIT18_404f20_lec8.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C18",
+      "slug": "C18_18.404J_L14",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "18.404J",
+      "course_title": "Theory of Computation",
+      "term": "Fall 2020",
+      "domain": "Mathematics / Theoretical CS",
+      "domain_group": "Mathematics & Theory",
+      "lec_num": 14,
+      "lecture_title": "Lecture 14: P and NP, SAT, Poly-Time Reducibility",
+      "attribution": "Michael Sipser \u2014 MIT 18.404J (Fall 2020), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-14-p-and-np-sat-poly-time-reducibility/",
+      "mp4_url": "https://archive.org/download/MIT18.404F20/MIT18_404F20_lec14_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "176702944",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/9de000fde14f5dffaffb00bc0102bdcd_1VhnDdQsELo.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/1f8c07520728f22bf88196d3f138be69_1VhnDdQsELo.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/mit18_404f20_lec14-1/",
+      "slide_file_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/45e2fd621349cfd7c9faf93a6ba134a3_MIT18_404f20_lec14.pdf",
+      "dur": "01:19:09",
+      "duration_sec": 4749,
+      "duration_min": 79.15,
+      "cues": 1362,
+      "words": 10172,
+      "inaud": 0,
+      "aud_inaud": 0,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 9,
+      "board_kw": 0,
+      "mp4_size_bytes": 176702944,
+      "mp4_size_mb": 176.7,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "73609",
+          "final_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-14-p-and-np-sat-poly-time-reducibility/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "176702944",
+          "final_url": "https://dn720305.ca.archive.org/0/items/MIT18.404F20/MIT18_404F20_lec14_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "98127",
+          "final_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/9de000fde14f5dffaffb00bc0102bdcd_1VhnDdQsELo.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "89598",
+          "final_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/1f8c07520728f22bf88196d3f138be69_1VhnDdQsELo.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "505474",
+          "final_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/45e2fd621349cfd7c9faf93a6ba134a3_MIT18_404f20_lec14.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C19",
+      "slug": "C19_18.404J_L19",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "18.404J",
+      "course_title": "Theory of Computation",
+      "term": "Fall 2020",
+      "domain": "Mathematics / Theoretical CS",
+      "domain_group": "Mathematics & Theory",
+      "lec_num": 19,
+      "lecture_title": "Lecture 19: Games, Generalized Geography",
+      "attribution": "Michael Sipser \u2014 MIT 18.404J (Fall 2020), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-19-games-generalized-geography/",
+      "mp4_url": "https://archive.org/download/MIT18.404F20/MIT18_404F20_lec19_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "178222789",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/046793fe1d7159d6b6bdf79c74bd7119_4dFPVJrNLDs.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/f6fda10316b3a876b0329e53a7f84f35_4dFPVJrNLDs.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/mit18_404f20_lec19-1/",
+      "slide_file_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/fd9c1b8656c7def498dcf662f6750d87_MIT18_404f20_lec19.pdf",
+      "dur": "01:19:26",
+      "duration_sec": 4766,
+      "duration_min": 79.43,
+      "cues": 1352,
+      "words": 10741,
+      "inaud": 1,
+      "aud_inaud": 0,
+      "non_aud_inaud": 1,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 4,
+      "board_kw": 0,
+      "mp4_size_bytes": 178222789,
+      "mp4_size_mb": 178.22,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "73066",
+          "final_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-19-games-generalized-geography/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "178222789",
+          "final_url": "https://dn720305.ca.archive.org/0/items/MIT18.404F20/MIT18_404F20_lec19_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "98940",
+          "final_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/046793fe1d7159d6b6bdf79c74bd7119_4dFPVJrNLDs.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "92096",
+          "final_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/f6fda10316b3a876b0329e53a7f84f35_4dFPVJrNLDs.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "398246",
+          "final_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/fd9c1b8656c7def498dcf662f6750d87_MIT18_404f20_lec19.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C20",
+      "slug": "C20_18.404J_L24",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "18.404J",
+      "course_title": "Theory of Computation",
+      "term": "Fall 2020",
+      "domain": "Mathematics / Theoretical CS",
+      "domain_group": "Mathematics & Theory",
+      "lec_num": 24,
+      "lecture_title": "Lecture 24: Probabilistic Computation (cont.)",
+      "attribution": "Michael Sipser \u2014 MIT 18.404J (Fall 2020), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-24-probabilistic-computation-cont/",
+      "mp4_url": "https://archive.org/download/MIT18.404F20/MIT18_404F20_lec24_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "184402841",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/97dd8e81073d5ede9a2052d36c1b90d9_7J1HD9rqEB4.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/ae0db7c1390dd06b3680649a1d4b3606_7J1HD9rqEB4.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/mit18_404f20_lec24-1/",
+      "slide_file_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/cbfe4302bc8bfa4dca3c3bfcfd4661a8_MIT18_404f20_lec24.pdf",
+      "dur": "01:23:02",
+      "duration_sec": 4982,
+      "duration_min": 83.03,
+      "cues": 1457,
+      "words": 11105,
+      "inaud": 0,
+      "aud_inaud": 0,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 4,
+      "board_kw": 0,
+      "mp4_size_bytes": 184402841,
+      "mp4_size_mb": 184.4,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "73488",
+          "final_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-24-probabilistic-computation-cont/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "184402841",
+          "final_url": "https://dn720305.ca.archive.org/0/items/MIT18.404F20/MIT18_404F20_lec24_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "104026",
+          "final_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/97dd8e81073d5ede9a2052d36c1b90d9_7J1HD9rqEB4.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "101630",
+          "final_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/ae0db7c1390dd06b3680649a1d4b3606_7J1HD9rqEB4.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "518343",
+          "final_url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/cbfe4302bc8bfa4dca3c3bfcfd4661a8_MIT18_404f20_lec24.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C21",
+      "slug": "C21_RES.6-007_L04",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "RES.6-007",
+      "course_title": "Signals and Systems",
+      "term": "Spring 2011",
+      "domain": "EE / Signal Processing (Studio)",
+      "domain_group": "EE & Signal Processing",
+      "lec_num": 4,
+      "lecture_title": "Lecture 4: Convolution",
+      "attribution": "Alan V. Oppenheim \u2014 MIT RES.6-007 (Spring 2011), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-4-convolution/",
+      "mp4_url": "http://www.archive.org/download/MITRES.6.007S11/MITRES_6-007S11lec04_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "120685436",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/da62d9b9ee5a531d81d5c6e0d8aebe68_vyke3vF4Nk.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/5e5e87d50ad1e1bfef082524e90ffb08_vyke3vF4Nk.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/mitres_6_007s11_lec04-1/",
+      "slide_file_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/27da9a018e92fc06d2cf1fbce5cd3e71_MITRES_6_007S11_lec04.pdf",
+      "dur": "00:52:13",
+      "duration_sec": 3133,
+      "duration_min": 52.22,
+      "cues": 735,
+      "words": 5769,
+      "inaud": 0,
+      "aud_inaud": 0,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 1,
+      "slide_kw": 7,
+      "board_kw": 0,
+      "mp4_size_bytes": 120685436,
+      "mp4_size_mb": 120.69,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "64487",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-4-convolution/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "120685436",
+          "final_url": "https://dn710800.ca.archive.org/0/items/MITRES.6.007S11/MITRES_6-007S11lec04_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "55024",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/da62d9b9ee5a531d81d5c6e0d8aebe68_vyke3vF4Nk.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "62284",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/5e5e87d50ad1e1bfef082524e90ffb08_vyke3vF4Nk.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "358266",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/27da9a018e92fc06d2cf1fbce5cd3e71_MITRES_6_007S11_lec04.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C22",
+      "slug": "C22_RES.6-007_L09",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "RES.6-007",
+      "course_title": "Signals and Systems",
+      "term": "Spring 2011",
+      "domain": "EE / Signal Processing (Studio)",
+      "domain_group": "EE & Signal Processing",
+      "lec_num": 9,
+      "lecture_title": "Lecture 9: Fourier Transform Properties",
+      "attribution": "Alan V. Oppenheim \u2014 MIT RES.6-007 (Spring 2011), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-9-fourier-transform-properties/",
+      "mp4_url": "http://www.archive.org/download/MITRES.6.007S11/MITRES_6-007S11lec09_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "114247555",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/f08a548e5d965743b492eba8712d1a70_D1WF9YKqf3o.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/c5eeaf57a5d0c100b0f8c0cbdb470d39_D1WF9YKqf3o.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/mitres_6_007s11_lec09-1/",
+      "slide_file_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/403577752d3007ed4ea30e8c61cf90d7_MITRES_6_007S11_lec09.pdf",
+      "dur": "00:49:23",
+      "duration_sec": 2963,
+      "duration_min": 49.38,
+      "cues": 716,
+      "words": 5909,
+      "inaud": 0,
+      "aud_inaud": 0,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 0,
+      "board_kw": 0,
+      "mp4_size_bytes": 114247555,
+      "mp4_size_mb": 114.25,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "64870",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-9-fourier-transform-properties/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "114247555",
+          "final_url": "https://dn710800.ca.archive.org/0/items/MITRES.6.007S11/MITRES_6-007S11lec09_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "56112",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/f08a548e5d965743b492eba8712d1a70_D1WF9YKqf3o.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "65319",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/c5eeaf57a5d0c100b0f8c0cbdb470d39_D1WF9YKqf3o.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "606517",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/403577752d3007ed4ea30e8c61cf90d7_MITRES_6_007S11_lec09.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C23",
+      "slug": "C23_RES.6-007_L14",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "RES.6-007",
+      "course_title": "Signals and Systems",
+      "term": "Spring 2011",
+      "domain": "EE / Signal Processing (Studio)",
+      "domain_group": "EE & Signal Processing",
+      "lec_num": 14,
+      "lecture_title": "Lecture 14: Demonstration of Amplitude Modulation",
+      "attribution": "Alan V. Oppenheim \u2014 MIT RES.6-007 (Spring 2011), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-14-demonstration-of-amplitude-modulation/",
+      "mp4_url": "http://www.archive.org/download/MITRES.6.007S11/MITRES_6-007S11lec14_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "82951682",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/8e8c5641b89b55a19a591ffad7077066_KT3yNuY_FPM.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/68dde7192bbc7f25afb5de5d259f0781_KT3yNuY_FPM.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/mitres_6_007s11_lec14-1/",
+      "slide_file_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/440890ad828f2ae54b340f449e24eda3_MITRES_6_007S11_lec14.pdf",
+      "dur": "00:35:41",
+      "duration_sec": 2141,
+      "duration_min": 35.68,
+      "cues": 691,
+      "words": 5224,
+      "inaud": 0,
+      "aud_inaud": 0,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 0,
+      "board_kw": 0,
+      "mp4_size_bytes": 82951682,
+      "mp4_size_mb": 82.95,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "64959",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-14-demonstration-of-amplitude-modulation/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "82951682",
+          "final_url": "https://dn710800.ca.archive.org/0/items/MITRES.6.007S11/MITRES_6-007S11lec14_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "50499",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/8e8c5641b89b55a19a591ffad7077066_KT3yNuY_FPM.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "62675",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/68dde7192bbc7f25afb5de5d259f0781_KT3yNuY_FPM.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "548103",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/440890ad828f2ae54b340f449e24eda3_MITRES_6_007S11_lec14.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C24",
+      "slug": "C24_RES.6-007_L19",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "RES.6-007",
+      "course_title": "Signals and Systems",
+      "term": "Spring 2011",
+      "domain": "EE / Signal Processing (Studio)",
+      "domain_group": "EE & Signal Processing",
+      "lec_num": 19,
+      "lecture_title": "Lecture 19: Discrete-Time Sampling",
+      "attribution": "Alan V. Oppenheim \u2014 MIT RES.6-007 (Spring 2011), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-19-discrete-time-sampling/",
+      "mp4_url": "http://www.archive.org/download/MITRES.6.007S11/MITRES_6-007S11lec19_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "114667324",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/f04e67c702fc5e56bad5012b65d0422e_mmkOAMOw73U.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/bf0dfcb1a3f63a4fa5c900dd1278a221_mmkOAMOw73U.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/mitres_6_007s11_lec19-1/",
+      "slide_file_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/8c33a4bc0939fa291cf78a6ca55b1e7a_MITRES_6_007S11_lec19.pdf",
+      "dur": "00:49:22",
+      "duration_sec": 2962,
+      "duration_min": 49.37,
+      "cues": 756,
+      "words": 6208,
+      "inaud": 0,
+      "aud_inaud": 0,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 0,
+      "board_kw": 0,
+      "mp4_size_bytes": 114667324,
+      "mp4_size_mb": 114.67,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "64585",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-19-discrete-time-sampling/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "114667324",
+          "final_url": "https://dn710800.ca.archive.org/0/items/MITRES.6.007S11/MITRES_6-007S11lec19_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "58489",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/f04e67c702fc5e56bad5012b65d0422e_mmkOAMOw73U.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "64889",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/bf0dfcb1a3f63a4fa5c900dd1278a221_mmkOAMOw73U.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "591026",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/8c33a4bc0939fa291cf78a6ca55b1e7a_MITRES_6_007S11_lec19.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C25",
+      "slug": "C25_RES.6-007_L24",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "RES.6-007",
+      "course_title": "Signals and Systems",
+      "term": "Spring 2011",
+      "domain": "EE / Signal Processing (Studio)",
+      "domain_group": "EE & Signal Processing",
+      "lec_num": 24,
+      "lecture_title": "Lecture 24: Butterworth Filters",
+      "attribution": "Alan V. Oppenheim \u2014 MIT RES.6-007 (Spring 2011), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-24-butterworth-filters/",
+      "mp4_url": "http://www.archive.org/download/MITRES.6.007S11/MITRES_6-007S11lec24_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "104350930",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/ae3cee0b6a535c3ea89e1e7b0313135b_4Q1fWMxVDZY.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/bcf728ede01966f95c3057a1d09dba40_4Q1fWMxVDZY.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/mitres_6_007s11_lec24-1/",
+      "slide_file_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/6ffe3f6c387555a8db26f1f3bbaddfb5_MITRES_6_007S11_lec24.pdf",
+      "dur": "00:45:11",
+      "duration_sec": 2711,
+      "duration_min": 45.18,
+      "cues": 637,
+      "words": 5339,
+      "inaud": 0,
+      "aud_inaud": 0,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 0,
+      "board_kw": 0,
+      "mp4_size_bytes": 104350930,
+      "mp4_size_mb": 104.35,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "64607",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-24-butterworth-filters/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "104350930",
+          "final_url": "https://dn710800.ca.archive.org/0/items/MITRES.6.007S11/MITRES_6-007S11lec24_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "49987",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/ae3cee0b6a535c3ea89e1e7b0313135b_4Q1fWMxVDZY.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "59177",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/bcf728ede01966f95c3057a1d09dba40_4Q1fWMxVDZY.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "436206",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/6ffe3f6c387555a8db26f1f3bbaddfb5_MITRES_6_007S11_lec24.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C26",
+      "slug": "C26_6.003_L03",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "6.003",
+      "course_title": "Signals and Systems",
+      "term": "Fall 2011",
+      "domain": "EE / Signal Processing (Classroom)",
+      "domain_group": "EE & Signal Processing",
+      "lec_num": 3,
+      "lecture_title": "Lecture 3: Feedback, Poles, and Fundamental Modes",
+      "attribution": "Dennis Freeman \u2014 MIT 6.003 (Fall 2011), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/lecture-3-feedback-poles-and-fundamental-modes/",
+      "mp4_url": "http://www.archive.org/download/MIT6.003F11/MIT6_003F11_lec03_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "118160715",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/e414461b8483533abf1445a2188a4ef4_K3OFb7RlbVE.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/95b30078bb96eaee3912cd77529068e5_K3OFb7RlbVE.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/mit6_003f11_lec03/",
+      "slide_file_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/a65484c58642de196c089e74434a7ed8_MIT6_003F11_lec03.pdf",
+      "dur": "00:51:16",
+      "duration_sec": 3076,
+      "duration_min": 51.27,
+      "cues": 936,
+      "words": 6516,
+      "inaud": 12,
+      "aud_inaud": 12,
+      "non_aud_inaud": 0,
+      "qmarks": 3,
+      "playback_tags": 0,
+      "slide_kw": 3,
+      "board_kw": 2,
+      "mp4_size_bytes": 118160715,
+      "mp4_size_mb": 118.16,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "65353",
+          "final_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/lecture-3-feedback-poles-and-fundamental-modes/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "118160715",
+          "final_url": "https://dn710806.ca.archive.org/0/items/MIT6.003F11/MIT6_003F11_lec03_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "64531",
+          "final_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/e414461b8483533abf1445a2188a4ef4_K3OFb7RlbVE.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "62388",
+          "final_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/95b30078bb96eaee3912cd77529068e5_K3OFb7RlbVE.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "1065985",
+          "final_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/a65484c58642de196c089e74434a7ed8_MIT6_003F11_lec03.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C27",
+      "slug": "C27_6.003_L08",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "6.003",
+      "course_title": "Signals and Systems",
+      "term": "Fall 2011",
+      "domain": "EE / Signal Processing (Classroom)",
+      "domain_group": "EE & Signal Processing",
+      "lec_num": 8,
+      "lecture_title": "Lecture 8: Convolution",
+      "attribution": "Dennis Freeman \u2014 MIT 6.003 (Fall 2011), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/lecture-8-convolution/",
+      "mp4_url": "http://www.archive.org/download/MIT6.003F11/MIT6_003F11_lec08_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "123778155",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/d15acd3c1f48534f81d5622db34db115_w1Z2FX8rQc0.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/9da2f48cf2e15b9dab6dc259444c369b_w1Z2FX8rQc0.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/mit6_003f11_lec08/",
+      "slide_file_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/3c5d1ec5efbca4bcf46cdf5a1cca3518_MIT6_003F11_lec08.pdf",
+      "dur": "00:53:37",
+      "duration_sec": 3217,
+      "duration_min": 53.62,
+      "cues": 863,
+      "words": 6642,
+      "inaud": 10,
+      "aud_inaud": 9,
+      "non_aud_inaud": 1,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 0,
+      "board_kw": 0,
+      "mp4_size_bytes": 123778155,
+      "mp4_size_mb": 123.78,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "65153",
+          "final_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/lecture-8-convolution/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "123778155",
+          "final_url": "https://dn710806.ca.archive.org/0/items/MIT6.003F11/MIT6_003F11_lec08_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "62123",
+          "final_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/d15acd3c1f48534f81d5622db34db115_w1Z2FX8rQc0.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "59157",
+          "final_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/9da2f48cf2e15b9dab6dc259444c369b_w1Z2FX8rQc0.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "2090244",
+          "final_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/3c5d1ec5efbca4bcf46cdf5a1cca3518_MIT6_003F11_lec08.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C28",
+      "slug": "C28_6.003_L13",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "6.003",
+      "course_title": "Signals and Systems",
+      "term": "Fall 2011",
+      "domain": "EE / Signal Processing (Classroom)",
+      "domain_group": "EE & Signal Processing",
+      "lec_num": 13,
+      "lecture_title": "Lecture 13: Continuous-Time (CT) Feedback and Control, Part 2",
+      "attribution": "Dennis Freeman \u2014 MIT 6.003 (Fall 2011), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/lecture-13-continuous-time-ct-feedback-and-control-part-2/",
+      "mp4_url": "http://www.archive.org/download/MIT6.003F11/MIT6_003F11_lec13_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "112467439",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/ca727b30e05558b4b83bbbe338d49649_gxgV_oOG7Zc.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/17978607bd9e9c1d8adc909b838c693b_gxgV_oOG7Zc.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/mit6_003f11_lec13/",
+      "slide_file_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/43225bd796f8a82c15e6969162f84ee3_MIT6_003F11_lec13.pdf",
+      "dur": "00:48:42",
+      "duration_sec": 2922,
+      "duration_min": 48.7,
+      "cues": 1003,
+      "words": 6996,
+      "inaud": 13,
+      "aud_inaud": 8,
+      "non_aud_inaud": 4,
+      "qmarks": 0,
+      "playback_tags": 2,
+      "slide_kw": 2,
+      "board_kw": 0,
+      "mp4_size_bytes": 112467439,
+      "mp4_size_mb": 112.47,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "65481",
+          "final_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/lecture-13-continuous-time-ct-feedback-and-control-part-2/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "112467439",
+          "final_url": "https://dn710806.ca.archive.org/0/items/MIT6.003F11/MIT6_003F11_lec13_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "68759",
+          "final_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/ca727b30e05558b4b83bbbe338d49649_gxgV_oOG7Zc.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "67493",
+          "final_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/17978607bd9e9c1d8adc909b838c693b_gxgV_oOG7Zc.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "805560",
+          "final_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/43225bd796f8a82c15e6969162f84ee3_MIT6_003F11_lec13.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C29",
+      "slug": "C29_6.003_L18",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "6.003",
+      "course_title": "Signals and Systems",
+      "term": "Fall 2011",
+      "domain": "EE / Signal Processing (Classroom)",
+      "domain_group": "EE & Signal Processing",
+      "lec_num": 18,
+      "lecture_title": "Lecture 18: Discrete-Time (DT) Fourier Representations",
+      "attribution": "Dennis Freeman \u2014 MIT 6.003 (Fall 2011), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/lecture-18-discrete-time-dt-fourier-representations/",
+      "mp4_url": "http://www.archive.org/download/MIT6.003F11/MIT6_003F11_lec18_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "119172435",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/707b71b494935c879f21adcc0c35e01f_3D51nqZ-97Q.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/77ac2160d71360f9b7169ff32cb1645b_3D51nqZ-97Q.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/mit6_003f11_lec18/",
+      "slide_file_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/51713137a4b20db4c4b18e31f16f93ab_MIT6_003F11_lec18.pdf",
+      "dur": "00:51:37",
+      "duration_sec": 3097,
+      "duration_min": 51.62,
+      "cues": 1006,
+      "words": 7356,
+      "inaud": 18,
+      "aud_inaud": 13,
+      "non_aud_inaud": 5,
+      "qmarks": 2,
+      "playback_tags": 0,
+      "slide_kw": 1,
+      "board_kw": 0,
+      "mp4_size_bytes": 119172435,
+      "mp4_size_mb": 119.17,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "65429",
+          "final_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/lecture-18-discrete-time-dt-fourier-representations/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "119172435",
+          "final_url": "https://dn710806.ca.archive.org/0/items/MIT6.003F11/MIT6_003F11_lec18_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "71070",
+          "final_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/707b71b494935c879f21adcc0c35e01f_3D51nqZ-97Q.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "71494",
+          "final_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/77ac2160d71360f9b7169ff32cb1645b_3D51nqZ-97Q.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "2436768",
+          "final_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/51713137a4b20db4c4b18e31f16f93ab_MIT6_003F11_lec18.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C30",
+      "slug": "C30_6.003_L23",
+      "role": "primary",
+      "reserve_for": null,
+      "code": "6.003",
+      "course_title": "Signals and Systems",
+      "term": "Fall 2011",
+      "domain": "EE / Signal Processing (Classroom)",
+      "domain_group": "EE & Signal Processing",
+      "lec_num": 23,
+      "lecture_title": "Lecture 23: Modulation, Part 1",
+      "attribution": "Dennis Freeman \u2014 MIT 6.003 (Fall 2011), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/lecture-23-modulation-part-1/",
+      "mp4_url": "http://www.archive.org/download/MIT6.003F11/MIT6_003F11_lec23_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "117930716",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/a7b72b2b51195ec597cff96a53ba402f_OT04cEdpK-M.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/81ecf59fd505edfd962fc3db6f893b9a_OT04cEdpK-M.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/mit6_003f11_lec23/",
+      "slide_file_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/08c6a7bc7e56eda548248c354886dc37_MIT6_003F11_lec23.pdf",
+      "dur": "00:51:11",
+      "duration_sec": 3071,
+      "duration_min": 51.18,
+      "cues": 903,
+      "words": 6669,
+      "inaud": 15,
+      "aud_inaud": 14,
+      "non_aud_inaud": 1,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 0,
+      "board_kw": 0,
+      "mp4_size_bytes": 117930716,
+      "mp4_size_mb": 117.93,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "65197",
+          "final_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/lecture-23-modulation-part-1/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "117930716",
+          "final_url": "https://dn710806.ca.archive.org/0/items/MIT6.003F11/MIT6_003F11_lec23_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "64886",
+          "final_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/a7b72b2b51195ec597cff96a53ba402f_OT04cEdpK-M.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "64902",
+          "final_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/81ecf59fd505edfd962fc3db6f893b9a_OT04cEdpK-M.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "853844",
+          "final_url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/08c6a7bc7e56eda548248c354886dc37_MIT6_003F11_lec23.pdf"
+        }
+      }
+    },
+    {
+      "lecture_id": "C_RES_01",
+      "slug": "C_RES_01_RES.6-007_L15",
+      "role": "reserve",
+      "reserve_for": "C23",
+      "code": "RES.6-007",
+      "course_title": "Signals and Systems",
+      "term": "Spring 2011",
+      "domain": "EE / Signal Processing (Studio)",
+      "domain_group": "EE & Signal Processing",
+      "lec_num": 15,
+      "lecture_title": "Lecture 15: Discrete-Time Modulation",
+      "attribution": "Alan V. Oppenheim \u2014 MIT RES.6-007 (Spring 2011), MIT OpenCourseWare",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_name": "CC BY-NC-SA 4.0",
+      "res_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-15-discrete-time-modulation/",
+      "mp4_url": "http://www.archive.org/download/MITRES.6.007S11/MITRES_6-007S11lec15_300k.mp4",
+      "mp4_head": {
+        "status": 200,
+        "length": "99687369",
+        "type": "video/mp4"
+      },
+      "vtt_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/e06da856a4a35916904b1d8687572fd7_GrnYlDAsmuA.vtt",
+      "tr_pdf_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/be9d41f5a16eabb013cae3946cf99ec6_GrnYlDAsmuA.pdf",
+      "slide_page": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/mitres_6_007s11_lec15-1/",
+      "slide_file_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/c0f6454b25a3207af3ada5d540227db8_MITRES_6_007S11_lec15.pdf",
+      "dur": "00:42:53",
+      "duration_sec": 2573,
+      "duration_min": 42.88,
+      "cues": 618,
+      "words": 5088,
+      "inaud": 0,
+      "aud_inaud": 0,
+      "non_aud_inaud": 0,
+      "qmarks": 0,
+      "playback_tags": 0,
+      "slide_kw": 0,
+      "board_kw": 0,
+      "mp4_size_bytes": 99687369,
+      "mp4_size_mb": 99.69,
+      "http_verification_2026_12_20": {
+        "res": {
+          "status": 200,
+          "type": "text/html",
+          "length": "64593",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-15-discrete-time-modulation/"
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "length": "99687369",
+          "final_url": "https://dn710800.ca.archive.org/0/items/MITRES.6.007S11/MITRES_6-007S11lec15_300k.mp4"
+        },
+        "vtt": {
+          "status": 200,
+          "type": "text/vtt",
+          "length": "48481",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/e06da856a4a35916904b1d8687572fd7_GrnYlDAsmuA.vtt"
+        },
+        "pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "56692",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/be9d41f5a16eabb013cae3946cf99ec6_GrnYlDAsmuA.pdf"
+        },
+        "slide": {
+          "status": 200,
+          "type": "application/pdf",
+          "length": "409758",
+          "final_url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/c0f6454b25a3207af3ada5d540227db8_MITRES_6_007S11_lec15.pdf"
+        }
+      }
+    }
+  ]
+}

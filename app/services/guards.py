@@ -67,6 +67,18 @@ def extract_math_terms(text: str) -> list[str]:
     return sorted({m.strip() for m in EQUATION_SYMBOL_RE.findall(text) if m.strip()})
 
 
+ACRONYM_OR_TERM_RE = re.compile(r"\b(?:[A-Z]{2,}[A-Za-z0-9_-]*|[A-Z][a-z]+_[A-Za-z0-9]+)\b")
+
+
+def extract_preserved_terms(text: str) -> list[str]:
+    """Extract equations, numeric factors, acronyms, and technical identifiers to track across translations."""
+    terms: set[str] = set()
+    terms.update(extract_math_terms(text))
+    terms.update(extract_numeric_tokens(text))
+    terms.update(m.strip() for m in ACRONYM_OR_TERM_RE.findall(text) if len(m.strip()) >= 2)
+    return sorted(terms)
+
+
 def check_contrast_polarity_risk(source_text: str, candidate_text: str) -> list[str]:
     """Detect dropped negation cues or antonym polarity flips (C20 regression pattern)."""
     reasons: list[str] = []
@@ -213,6 +225,7 @@ def assess_note_risks(
     hi_natural_eos: bool = True,
     ur_hit_cap: bool = False,
     ur_natural_eos: bool = True,
+    extra_translations: dict[str, dict] | None = None,
 ) -> tuple[list[dict], str, dict]:
     """Stages 4, 6 & 8 combined heuristic safeguards returning (flags, provenance, translation_metrics)."""
     flags: list[dict] = []
@@ -348,6 +361,40 @@ def assess_note_risks(
             )
             origins.add(origin_tag)
 
+    all_metrics: dict[str, dict] = {"hi": hi_metrics, "ur": ur_metrics}
+    if extra_translations:
+        for lk, item in extra_translations.items():
+            if lk in {"hi", "ur"} or not isinstance(item, dict):
+                continue
+            l_txt = item.get("text")
+            if l_txt is None:
+                continue
+            em = analyze_translation_surface_metrics(
+                str(l_txt),
+                hit_max_new_tokens=bool(item.get("hit_max_new_tokens", False)),
+                natural_eos=bool(item.get("natural_eos", True)),
+            )
+            all_metrics[lk] = em
+            tag_u = lk.upper()
+            st_name = f"Translation_{tag_u}"
+            orig_tag = f"Translation_Origin_{tag_u}"
+            if em.get("is_empty"):
+                add_flag(f"empty_translation_{lk}", st_name, "warning", f"{tag_u} translation is empty.")
+                origins.add(orig_tag)
+                continue
+            if em.get("potential_truncation"):
+                add_flag(f"potential_truncation_{lk}", st_name, "warning", f"{tag_u} hit generation cap or lacked EOS.")
+                origins.add(orig_tag)
+            if em.get("is_short_le15w"):
+                add_flag(f"short_translation_watch_{lk}", st_name, "info", f"Short {tag_u} output ({em['word_count']}w <= 15).")
+            if em.get("has_repetition_loop"):
+                add_flag(f"repetition_loop_{lk}", st_name, "warning", f"Repetition pattern detected in {tag_u} output.")
+                origins.add(orig_tag)
+            t_nums = set(extract_numeric_tokens(str(l_txt)))
+            if en_nums and en_nums != t_nums:
+                add_flag(f"numeric_drift_{lk}", st_name, "warning", f"Numeric tokens differ EN->{tag_u} (EN={sorted(en_nums)}, {tag_u}={sorted(t_nums)}).")
+                origins.add(orig_tag)
+
     if len(origins) > 1:
         provenance = "Multiple_Compounded"
     elif len(origins) == 1:
@@ -355,4 +402,4 @@ def assess_note_risks(
     else:
         provenance = "None_Flagged"
 
-    return flags, provenance, {"hi": hi_metrics, "ur": ur_metrics}
+    return flags, provenance, all_metrics

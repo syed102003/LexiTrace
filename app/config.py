@@ -10,7 +10,137 @@ ALLOWED_AUDIO_EXTENSIONS = {".wav", ".mp3", ".m4a", ".ogg", ".flac", ".aac"}
 ALLOWED_VIDEO_EXTENSIONS = {".mp4", ".mkv", ".webm", ".mov"}
 ALLOWED_MEDIA_EXTENSIONS = ALLOWED_AUDIO_EXTENSIONS | ALLOWED_VIDEO_EXTENSIONS
 ALLOWED_URL_SCHEMES = {"http", "https"}
-VALID_BACKEND_MODES = ("sample_stub", "colab_remote")
+VALID_BACKEND_MODES = (
+    "sample_stub",
+    "auto",
+    "local_cpu",
+    "local_gpu",
+    "remote_worker",
+    "colab_remote",
+)
+
+SUPPORTED_LANGUAGES: dict[str, dict[str, str]] = {
+    "en": {
+        "key": "en",
+        "name": "English",
+        "native_name": "English",
+        "nllb_code": "eng_Latn",
+        "dir": "ltr",
+        "script": "Latin",
+    },
+    "hi": {
+        "key": "hi",
+        "name": "Hindi",
+        "native_name": "हिन्दी",
+        "nllb_code": "hin_Deva",
+        "dir": "ltr",
+        "script": "Devanagari",
+    },
+    "ur": {
+        "key": "ur",
+        "name": "Urdu",
+        "native_name": "اردو",
+        "nllb_code": "urd_Arab",
+        "dir": "rtl",
+        "script": "Arabic",
+    },
+    "kn": {
+        "key": "kn",
+        "name": "Kannada",
+        "native_name": "ಕನ್ನಡ",
+        "nllb_code": "kan_Knda",
+        "dir": "ltr",
+        "script": "Kannada",
+    },
+    "ta": {
+        "key": "ta",
+        "name": "Tamil",
+        "native_name": "தமிழ்",
+        "nllb_code": "tam_Taml",
+        "dir": "ltr",
+        "script": "Tamil",
+    },
+    "ml": {
+        "key": "ml",
+        "name": "Malayalam",
+        "native_name": "മലയാളം",
+        "nllb_code": "mal_Mlym",
+        "dir": "ltr",
+        "script": "Malayalam",
+    },
+}
+
+DEFAULT_PRIMARY_LANGUAGE = "en"
+DEFAULT_TRANSLATION_LANGUAGES = ("hi", "ur")
+ALL_TRANSLATION_LANGUAGES = ("hi", "ur", "kn", "ta", "ml")
+
+NOTE_TEMPLATES: dict[str, dict[str, str]] = {
+    "auto": {
+        "key": "auto",
+        "label": "Auto-Detect Best Structure",
+        "description": "Adapts sections automatically to theory, numerical solutions, algorithms, or mixed lectures.",
+    },
+    "general": {
+        "key": "general",
+        "label": "General Study Notes",
+        "description": "Clear topic headings, definitions, explanations, examples, and key takeaways.",
+    },
+    "detailed_theory": {
+        "key": "detailed_theory",
+        "label": "Detailed Theory Notes",
+        "description": "Deep conceptual definitions, principles, comparisons, examples, and exam caveats.",
+    },
+    "numerical_solutions": {
+        "key": "numerical_solutions",
+        "label": "Numerical Solutions",
+        "description": "Problem statements, given values, formulas, step-by-step calculations, tables, and final answers.",
+    },
+    "algorithm_notes": {
+        "key": "algorithm_notes",
+        "label": "Algorithm Notes",
+        "description": "Purpose, inputs/outputs, step-by-step procedure, trace examples, and supported complexity notes.",
+    },
+    "exam_revision": {
+        "key": "exam_revision",
+        "label": "Exam Revision Notes",
+        "description": "High-yield definitions, key differences, quick tips, common mistakes, and revision checklist.",
+    },
+    "formula_sheet": {
+        "key": "formula_sheet",
+        "label": "Formula & Concept Sheet",
+        "description": "Core equations, symbol definitions, units, assumptions, and quick reference callouts.",
+    },
+    "concept_map": {
+        "key": "concept_map",
+        "label": "Concept Map / Visual Notes",
+        "description": "Topic hierarchy paired with editable concept maps, process flows, and comparison blocks.",
+    },
+}
+
+CALLOUT_PRESETS = (
+    "Quick Tip",
+    "Important",
+    "Remember",
+    "Key Concept",
+    "Warning",
+    "Example",
+    "Definition",
+    "Exam Tip",
+    "Formula",
+    "Note",
+)
+
+DIAGRAM_TYPES = (
+    "concept_map",
+    "flowchart",
+    "process",
+    "hierarchy",
+    "comparison",
+    "cause_effect",
+    "step_by_step",
+    "relationship",
+    "annotation",
+)
 
 PROVENANCE_LABELS = (
     "None_Flagged",
@@ -39,18 +169,17 @@ VERIFICATION_STATES = (
 )
 
 PIPELINE_STAGES = (
-    (1, "media_retrieval", "Media retrieval / upload validation"),
-    (2, "audio_extraction", "Audio extraction & 16 kHz mono normalization"),
-    (3, "asr_transcription", "ASR transcription (Faster-Whisper large-v3 reference)"),
-    (4, "transcript_reliability", "Transcript reliability & speech-gap checks"),
-    (5, "english_summarisation", "English summarisation (Qwen2.5-1.5B-Instruct reference)"),
-    (6, "concept_integrity", "Concept, numeric/unit & polarity integrity checks"),
-    (7, "translation_hi_ur", "Hindi & Urdu translation (NLLB-200-600M reference)"),
-    (8, "translation_quality", "Hindi & Urdu translation quality & truncation checks"),
-    (9, "user_review", "Ready for user review, editing & provenance sign-off"),
-    (10, "export", "Markdown / JSON / TXT export ready"),
+    (1, "media_retrieval", "Uploading and validating lecture recording"),
+    (2, "audio_extraction", "Preparing lecture audio stream"),
+    (3, "asr_transcription", "Transcribing lecture speech"),
+    (4, "transcript_reliability", "Checking transcript clarity & gaps"),
+    (5, "english_summarisation", "Understanding lecture structure & organising topics"),
+    (6, "concept_integrity", "Generating structured study notes, formulas & tables"),
+    (7, "translation_hi_ur", "Applying selected study language"),
+    (8, "translation_quality", "Checking technical terms & numerical accuracy"),
+    (9, "user_review", "Preparing editable study document"),
+    (10, "export", "Document & PDF export ready"),
 )
-
 
 @dataclass(frozen=True)
 class AppConfig:
@@ -62,7 +191,7 @@ class AppConfig:
     backend_mode: str = "sample_stub"
     worker_url: str = ""
     worker_token: str = ""
-    max_upload_bytes: int = 1024 * 1024 * 1024  # 1 GiB
+    max_upload_bytes: int = 1024 * 1024 * 1024
     job_step_delay_sec: float = 0.15
 
     @classmethod

@@ -1,3 +1,5 @@
+flask>=3.0.0
+werkzeug>=3.0.0
 faster-whisper
 transformers
 torch
@@ -5,3 +7,5 @@ sentencepiece
 accelerate
 pyyaml
 yt-dlp
+gunicorn>=22.0.0; platform_system != "Windows"
+waitress>=3.0.0; platform_system == "Windows"

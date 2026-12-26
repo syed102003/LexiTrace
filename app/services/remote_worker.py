@@ -12,7 +12,7 @@ import urllib.parse
 import urllib.request
 import uuid
 
-from .frozen_spec import NLLB_TARGETS
+from ..config import ALL_TRANSLATION_LANGUAGES
 
 
 class ColabWorkerError(RuntimeError):
@@ -159,7 +159,7 @@ class ColabRemoteClient:
         if not audio_path.is_file():
             raise FileNotFoundError(f"Audio file not found for worker upload: {audio_path}")
         for lang in target_languages:
-            if lang not in NLLB_TARGETS:
+            if lang not in ALL_TRANSLATION_LANGUAGES:
                 raise ValueError(f"Unsupported target language: {lang}")
 
         boundary = f"----LexiTraceBoundary{uuid.uuid4().hex}"
@@ -286,7 +286,7 @@ class ColabRemoteTranslationProvider:
     def translate_note(self, english_text: str, lang_code: str) -> str:
         """Return real NLLB translation for ``hi`` or ``ur`` from the active worker."""
         target = lang_code.strip().lower()
-        if target not in NLLB_TARGETS:
+        if target not in ALL_TRANSLATION_LANGUAGES:
             raise ValueError(f"Unsupported translation language: {lang_code}")
         payload = self.client.translate_note(english_text, targets=(target,))
         translations = payload.get("translations") or {}

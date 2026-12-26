@@ -1,0 +1,5 @@
+flask>=3.0.0
+werkzeug>=3.0.0
+yt-dlp>=2025.1.0
+gunicorn>=22.0.0; platform_system != "Windows"
+waitress>=3.0.0; platform_system == "Windows"

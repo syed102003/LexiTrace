@@ -7,16 +7,19 @@ import json
 import math
 from pathlib import Path
 import struct
+import subprocess
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 import wave
 from werkzeug.serving import make_server
 
 from app import create_app
 from app.colab_worker.worker_server import create_worker_app
 from app.config import AppConfig
-from app.db import connect_sqlite
+from app.db import connect_sqlite, set_app_setting
+from app.services.sources import YouTubeSourceAdapter
 from app.services.frozen_spec import (
     ASR_MODEL_ID,
     ASR_REVISION,
@@ -30,7 +33,6 @@ from app.services.frozen_spec import (
     chunk_asr_words,
     compute_chunks_sha256,
 )
-
 
 def _write_test_wav(path: Path, seconds: float = 18.0, sample_rate: int = 16000) -> None:
     """Create a valid 16 kHz mono PCM WAV with an audible speech-like gap between 5s and 10s."""
@@ -47,7 +49,6 @@ def _write_test_wav(path: Path, seconds: float = 18.0, sample_rate: int = 16000)
             val = int(5000 * math.sin(2.0 * math.pi * 440.0 * t_sec)) if audible else 0
             parts.append(struct.pack("<h", val))
         w.writeframes(b"".join(parts))
-
 
 class MockFrozenEngine:
     """Deterministic local mock of FrozenColabPipelineEngine matching exact Colab T4 schemas."""
@@ -153,7 +154,6 @@ class MockFrozenEngine:
             "timings": {"model_load_sec": 0.1, "inference_sec": 0.15},
             "chunks": out_chunks,
         }
-
 
 class ColabWorkerIntegrationTests(unittest.TestCase):
     TOKEN = "test-lexitrace-worker-token-2026"
@@ -300,7 +300,6 @@ class ColabWorkerIntegrationTests(unittest.TestCase):
         self.assertIn("hi", notes[0]["translation_metrics"])
         self.assertIn("word_count", notes[0]["translation_metrics"]["hi"])
 
-        # Edit English note 0 and verify individual NLLB retranslation routes through HTTP worker
         note_id = notes[0]["id"]
         patch_res = self.client.patch(
             f"/api/notes/{note_id}",
@@ -317,14 +316,12 @@ class ColabWorkerIntegrationTests(unittest.TestCase):
         self.assertIn("हिंदी अनुवाद", rt_json["note"]["hindi_translation"])
         self.assertIn("اردو ترجمہ", rt_json["note"]["urdu_translation"])
 
-        # Stopping worker makes retranslation fail honestly with 503 (never falls back to stub)
         self.worker_server.shutdown()
         self.worker_server.server_close()
         retrans_down = self.client.post(f"/api/notes/{note_id}/retranslate", json={"targets": ["hi"]})
         self.assertEqual(retrans_down.status_code, 503)
 
     def test_05_worker_disconnect_marks_job_interrupted_without_stub_fallback(self) -> None:
-        # Shut down worker before uploading while colab_remote is active -> must mark interrupted, NEVER stub
         self.worker_server.shutdown()
         self.worker_server.server_close()
 
@@ -362,6 +359,142 @@ class ColabWorkerIntegrationTests(unittest.TestCase):
             row = conn.execute("SELECT status FROM processing_jobs WHERE id = ?", (job_id,)).fetchone()
             self.assertEqual(row["status"], "interrupted")
 
+    def test_06_youtube_yt_dlp_retrieval_handoff_and_error_cases(self) -> None:
+        cfg_res = self.client.post(
+            "/api/worker/config",
+            json={
+                "backend_mode": "colab_remote",
+                "worker_url": self.worker_url,
+                "worker_token": self.TOKEN,
+            },
+        )
+        self.assertEqual(cfg_res.status_code, 200)
+
+        captured_cmds: list[list[str]] = []
+
+        def fake_yt_dlp_success(cmd, **kwargs):
+            captured_cmds.append(list(cmd))
+            out_idx = cmd.index("--output") + 1
+            out_path = Path(cmd[out_idx].replace("%(id)s", "4RixMPF4xis").replace("%(ext)s", "wav"))
+            _write_test_wav(out_path, seconds=18.0)
+            return subprocess.CompletedProcess(cmd, 0, stdout="100% downloaded", stderr="")
+
+        with patch("app.services.sources._find_yt_dlp_command", return_value=["yt-dlp"]), patch(
+            "app.services.sources.subprocess.run", side_effect=fake_yt_dlp_success
+        ):
+            insp = self.client.post(
+                "/api/lectures/inspect-url",
+                json={"url": "https://www.youtube.com/watch?v=4RixMPF4xis"},
+            ).get_json()
+            self.assertEqual(insp["platform"], "youtube")
+            self.assertTrue(insp["is_permitted_attempt"])
+
+            sub = self.client.post(
+                "/api/lectures/url",
+                json={"url": "https://www.youtube.com/watch?v=4RixMPF4xis", "title": "AI vs ML Lecture"},
+            )
+            self.assertEqual(sub.status_code, 202)
+            sub_json = sub.get_json()
+            self.assertEqual(sub_json["backend_mode"], "colab_remote")
+
+            runner = self.app.extensions["lexitrace_runner"]
+            self.assertTrue(runner.wait_for_job(sub_json["job_id"], timeout=15.0))
+
+        self.assertEqual(len(captured_cmds), 1)
+        self.assertIn("--no-playlist", captured_cmds[0])
+        self.assertNotIn("--cookies-from-browser", captured_cmds[0])
+
+        detail = self.client.get(f"/api/lectures/{sub_json['lecture_id']}").get_json()
+        self.assertEqual(detail["lecture"]["backend_mode"], "colab_remote")
+        self.assertEqual(detail["lecture"]["retrieval_status"], "downloaded_yt_dlp")
+        self.assertEqual(detail["latest_job"]["status"], "completed")
+        self.assertTrue(detail["lecture"]["stage_telemetry"]["is_real_inference"])
+        self.assertEqual(len(detail["notes"]), 2)
+
+        sys_after = self.client.get("/api/system").get_json()
+        self.assertEqual(sys_after["backend_mode"], "colab_remote")
+        self.assertEqual(sys_after["worker_url"], self.worker_url)
+        self.assertTrue(sys_after["has_worker_token"])
+
+        adapter = YouTubeSourceAdapter()
+        desc = adapter.inspect_and_normalize(
+            "https://www.youtube.com/watch?v=4RixMPF4xis",
+            __import__("urllib.parse").parse.urlparse("https://www.youtube.com/watch?v=4RixMPF4xis"),
+        )
+        from dataclasses import replace
+
+        perm_desc = replace(desc, is_supported=True, is_permitted_attempt=True)
+
+        for stderr_msg, expected_status in (
+            ("ERROR: Private video. Sign in if you've been granted access", "access_restricted"),
+            ("ERROR: This video uses Widevine DRM protection", "drm_protected"),
+            ("ERROR: Video unavailable", "video_unavailable"),
+            ("ERROR: Requested format is not available", "unsupported_format"),
+        ):
+            with patch("app.services.sources._find_yt_dlp_command", return_value=["yt-dlp"]), patch(
+                "app.services.sources.subprocess.run",
+                return_value=subprocess.CompletedProcess(["yt-dlp"], 1, stdout="", stderr=stderr_msg),
+            ):
+                res = adapter.retrieve_media(perm_desc, self.root / "yt_err", 99)
+                self.assertFalse(res.succeeded)
+                self.assertEqual(res.retrieval_status, expected_status)
+
+        with patch("app.services.sources._find_yt_dlp_command", return_value=["yt-dlp"]), patch(
+            "app.services.sources.subprocess.run",
+            side_effect=subprocess.TimeoutExpired(["yt-dlp"], 300),
+        ):
+            res_to = adapter.retrieve_media(perm_desc, self.root / "yt_err", 100)
+            self.assertFalse(res_to.succeeded)
+            self.assertEqual(res_to.retrieval_status, "download_timeout")
+
+    def test_07_colab_config_persists_across_reload_without_token_leak(self) -> None:
+        with self.assertRaises(ValueError):
+            set_app_setting(self.cfg.db_path, "worker_token", "should-never-save")
+
+        save_res = self.client.post(
+            "/api/worker/config",
+            json={
+                "backend_mode": "colab_remote",
+                "worker_url": self.worker_url,
+                "worker_token": self.TOKEN,
+            },
+        )
+        self.assertEqual(save_res.status_code, 200)
+
+        reloaded_app = create_app(self.cfg)
+        reloaded_app.config["TESTING"] = True
+        reloaded_client = reloaded_app.test_client()
+
+        sys_reloaded = reloaded_client.get("/api/system").get_json()
+        self.assertEqual(sys_reloaded["backend_mode"], "colab_remote")
+        self.assertEqual(sys_reloaded["worker_url"], self.worker_url)
+        self.assertFalse(sys_reloaded["has_worker_token"])
+        self.assertFalse(sys_reloaded["worker_configured"])
+        self.assertNotIn(self.TOKEN, json.dumps(sys_reloaded))
+
+        with closing(connect_sqlite(self.cfg.db_path)) as conn:
+            rows = dict(conn.execute("SELECT key, value FROM app_settings").fetchall())
+        self.assertEqual(rows.get("backend_mode"), "colab_remote")
+        self.assertEqual(rows.get("worker_url"), self.worker_url)
+        self.assertFalse(any("token" in k.lower() for k in rows))
+        self.assertNotIn(self.TOKEN, json.dumps(rows))
+
+        no_tok_url = reloaded_client.post(
+            "/api/lectures/url",
+            json={"url": "https://www.youtube.com/watch?v=4RixMPF4xis"},
+        )
+        self.assertEqual(no_tok_url.status_code, 400)
+        self.assertIn("token", no_tok_url.get_json()["error"].lower())
+
+        html = reloaded_client.get("/").get_data(as_text=True)
+        self.assertNotIn(self.TOKEN, html)
+        js_src = (Path(__file__).resolve().parents[1] / "static" / "app.js").read_text(encoding="utf-8")
+        self.assertNotIn("localStorage", js_src)
+        self.assertNotIn("sessionStorage", js_src)
+
+        sample = reloaded_client.post("/api/lectures/sample")
+        self.assertEqual(sample.status_code, 201)
+        self.assertTrue(sample.get_json()["is_sample_demo"])
 
 if __name__ == "__main__":
     unittest.main()

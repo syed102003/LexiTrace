@@ -22,6 +22,16 @@ CREATE TABLE IF NOT EXISTS lectures (
     backend_mode TEXT NOT NULL DEFAULT 'sample_stub',
     notes_disclaimer TEXT NOT NULL DEFAULT '',
     stage_telemetry_json TEXT NOT NULL DEFAULT '{}',
+    selected_languages_json TEXT NOT NULL DEFAULT '["en"]',
+    primary_language TEXT NOT NULL DEFAULT 'en',
+    note_template TEXT NOT NULL DEFAULT 'auto',
+    target_note_count INTEGER NOT NULL DEFAULT 5,
+    processing_options_json TEXT NOT NULL DEFAULT '{}',
+    transcript_dirty INTEGER NOT NULL DEFAULT 0,
+    hardware_profile_json TEXT NOT NULL DEFAULT '{}',
+    document_title TEXT NOT NULL DEFAULT '',
+    document_order_json TEXT NOT NULL DEFAULT '[]',
+    export_history_json TEXT NOT NULL DEFAULT '[]',
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
 );
@@ -50,9 +60,12 @@ CREATE TABLE IF NOT EXISTS transcript_segments (
     segment_index INTEGER NOT NULL,
     start_sec REAL NOT NULL,
     end_sec REAL NOT NULL,
+    orig_start_sec REAL NOT NULL DEFAULT 0.0,
+    orig_end_sec REAL NOT NULL DEFAULT 0.0,
     timestamp_label TEXT NOT NULL,
     asr_text TEXT NOT NULL,
     edited_text TEXT NOT NULL,
+    user_edited INTEGER NOT NULL DEFAULT 0,
     asr_uncertainty_flag TEXT NOT NULL DEFAULT 'Clean',
     uncertainty_detail TEXT NOT NULL DEFAULT '',
     needs_audio_check INTEGER NOT NULL DEFAULT 0,
@@ -64,6 +77,12 @@ CREATE TABLE IF NOT EXISTS lecture_notes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     lecture_id INTEGER NOT NULL,
     chunk_index INTEGER NOT NULL,
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    note_title TEXT NOT NULL DEFAULT '',
+    section_type TEXT NOT NULL DEFAULT 'topic',
+    content_html TEXT NOT NULL DEFAULT '',
+    is_ai_suggested INTEGER NOT NULL DEFAULT 1,
+    needs_review INTEGER NOT NULL DEFAULT 0,
     source_segment_ids TEXT NOT NULL DEFAULT '',
     start_sec REAL NOT NULL DEFAULT 0.0,
     end_sec REAL NOT NULL DEFAULT 0.0,
@@ -72,7 +91,9 @@ CREATE TABLE IF NOT EXISTS lecture_notes (
     english_note TEXT NOT NULL,
     hindi_translation TEXT NOT NULL DEFAULT '',
     urdu_translation TEXT NOT NULL DEFAULT '',
+    translations_json TEXT NOT NULL DEFAULT '{}',
     terminology_terms_json TEXT NOT NULL DEFAULT '[]',
+    preserved_terms_json TEXT NOT NULL DEFAULT '[]',
     translation_metrics_json TEXT NOT NULL DEFAULT '{}',
     verification_state TEXT NOT NULL DEFAULT 'unreviewed_heuristic',
     is_selected INTEGER NOT NULL DEFAULT 1,
@@ -99,6 +120,33 @@ CREATE TABLE IF NOT EXISTS note_revisions (
     FOREIGN KEY (note_id) REFERENCES lecture_notes(id) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS lecture_diagrams (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    lecture_id INTEGER NOT NULL,
+    attached_note_id INTEGER,
+    title TEXT NOT NULL DEFAULT 'Untitled Diagram',
+    diagram_type TEXT NOT NULL DEFAULT 'concept_map',
+    placement_mode TEXT NOT NULL DEFAULT 'standalone',
+    suggestion_status TEXT NOT NULL DEFAULT 'accepted',
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    is_selected INTEGER NOT NULL DEFAULT 1,
+    width INTEGER NOT NULL DEFAULT 920,
+    height INTEGER NOT NULL DEFAULT 480,
+    objects_json TEXT NOT NULL DEFAULT '[]',
+    svg_snapshot TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    FOREIGN KEY (lecture_id) REFERENCES lectures(id) ON DELETE CASCADE,
+    FOREIGN KEY (attached_note_id) REFERENCES lecture_notes(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS app_settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_jobs_lecture ON processing_jobs(lecture_id);
 CREATE INDEX IF NOT EXISTS idx_segments_lecture ON transcript_segments(lecture_id, chunk_index, segment_index);
-CREATE INDEX IF NOT EXISTS idx_notes_lecture ON lecture_notes(lecture_id, note_status, chunk_index);
+CREATE INDEX IF NOT EXISTS idx_notes_lecture ON lecture_notes(lecture_id, note_status, sort_order, chunk_index);
+CREATE INDEX IF NOT EXISTS idx_diagrams_lecture ON lecture_diagrams(lecture_id, sort_order, id);

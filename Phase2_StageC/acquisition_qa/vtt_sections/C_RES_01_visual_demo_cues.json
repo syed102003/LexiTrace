@@ -1,0 +1,552 @@
+[
+  {
+    "cue_id": 70,
+    "start": "00:04:50.740",
+    "end": "00:04:55.000",
+    "start_sec": 290.74,
+    "end_sec": 295.0,
+    "speaker": "PROFESSOR",
+    "raw_text": "And the modulation property tells us that the spectrum of",
+    "text": "And the modulation property tells us that the spectrum of"
+  },
+  {
+    "cue_id": 74,
+    "start": "00:05:06.200",
+    "end": "00:05:09.480",
+    "start_sec": 306.2,
+    "end_sec": 309.48,
+    "speaker": "PROFESSOR",
+    "raw_text": "modulating spectrum, as I've indicated here.",
+    "text": "modulating spectrum, as I've indicated here."
+  },
+  {
+    "cue_id": 82,
+    "start": "00:05:37.610",
+    "end": "00:05:41.260",
+    "start_sec": 337.61,
+    "end_sec": 341.26,
+    "speaker": "PROFESSOR",
+    "raw_text": "All right, so we have, then, the spectrum of",
+    "text": "All right, so we have, then, the spectrum of"
+  },
+  {
+    "cue_id": 85,
+    "start": "00:05:46.130",
+    "end": "00:05:50.160",
+    "start_sec": 346.13,
+    "end_sec": 350.16,
+    "speaker": "PROFESSOR",
+    "raw_text": "carrier, then it's spectrum is an impulse train, and that",
+    "text": "carrier, then it's spectrum is an impulse train, and that"
+  },
+  {
+    "cue_id": 90,
+    "start": "00:06:06.500",
+    "end": "00:06:10.000",
+    "start_sec": 366.5,
+    "end_sec": 370.0,
+    "speaker": "PROFESSOR",
+    "raw_text": "So this then is the spectrum of the carrier signal.",
+    "text": "So this then is the spectrum of the carrier signal."
+  },
+  {
+    "cue_id": 91,
+    "start": "00:06:10.000",
+    "end": "00:06:12.440",
+    "start_sec": 370.0,
+    "end_sec": 372.44,
+    "speaker": "PROFESSOR",
+    "raw_text": "This is the spectrum of the input signal.",
+    "text": "This is the spectrum of the input signal."
+  },
+  {
+    "cue_id": 92,
+    "start": "00:06:12.440",
+    "end": "00:06:15.730",
+    "start_sec": 372.44,
+    "end_sec": 375.73,
+    "speaker": "PROFESSOR",
+    "raw_text": "The periodic convolution of these two is the spectrum the",
+    "text": "The periodic convolution of these two is the spectrum the"
+  },
+  {
+    "cue_id": 94,
+    "start": "00:06:17.360",
+    "end": "00:06:22.940",
+    "start_sec": 377.36,
+    "end_sec": 382.94,
+    "speaker": "PROFESSOR",
+    "raw_text": "And the result is, then, this spectrum shifted to a center",
+    "text": "And the result is, then, this spectrum shifted to a center"
+  },
+  {
+    "cue_id": 97,
+    "start": "00:06:34.120",
+    "end": "00:06:39.940",
+    "start_sec": 394.12,
+    "end_sec": 399.94,
+    "speaker": "PROFESSOR",
+    "raw_text": "a straightforward shift of the spectrum so that what occurred",
+    "text": "a straightforward shift of the spectrum so that what occurred"
+  },
+  {
+    "cue_id": 102,
+    "start": "00:06:55.600",
+    "end": "00:06:58.930",
+    "start_sec": 415.6,
+    "end_sec": 418.93,
+    "speaker": "PROFESSOR",
+    "raw_text": "essentially, just shifting the spectrum back.",
+    "text": "essentially, just shifting the spectrum back."
+  },
+  {
+    "cue_id": 112,
+    "start": "00:07:44.160",
+    "end": "00:07:47.300",
+    "start_sec": 464.16,
+    "end_sec": 467.3,
+    "speaker": "PROFESSOR",
+    "raw_text": "that will get us back to the original spectrum that we",
+    "text": "that will get us back to the original spectrum that we"
+  },
+  {
+    "cue_id": 118,
+    "start": "00:08:00.040",
+    "end": "00:08:01.470",
+    "start_sec": 480.04,
+    "end_sec": 481.47,
+    "speaker": "PROFESSOR",
+    "raw_text": "shifting the spectrum.",
+    "text": "shifting the spectrum."
+  },
+  {
+    "cue_id": 120,
+    "start": "00:08:05.960",
+    "end": "00:08:10.710",
+    "start_sec": 485.96,
+    "end_sec": 490.71,
+    "speaker": "PROFESSOR",
+    "raw_text": "the original modulated carrier and that shifts the spectrum",
+    "text": "the original modulated carrier and that shifts the spectrum"
+  },
+  {
+    "cue_id": 127,
+    "start": "00:08:26.190",
+    "end": "00:08:31.460",
+    "start_sec": 506.19,
+    "end_sec": 511.46,
+    "speaker": "PROFESSOR",
+    "raw_text": "And again, as we look at the spectra, I will choose a phase",
+    "text": "And again, as we look at the spectra, I will choose a phase"
+  },
+  {
+    "cue_id": 134,
+    "start": "00:08:52.320",
+    "end": "00:08:56.960",
+    "start_sec": 532.32,
+    "end_sec": 536.96,
+    "speaker": "PROFESSOR",
+    "raw_text": "And so if we consider a modulated spectrum, that is",
+    "text": "And so if we consider a modulated spectrum, that is"
+  },
+  {
+    "cue_id": 135,
+    "start": "00:08:56.960",
+    "end": "00:09:01.510",
+    "start_sec": 536.96,
+    "end_sec": 541.51,
+    "speaker": "PROFESSOR",
+    "raw_text": "the spectrum of x of n, something of the type that I",
+    "text": "the spectrum of x of n, something of the type that I"
+  },
+  {
+    "cue_id": 136,
+    "start": "00:09:01.510",
+    "end": "00:09:09.430",
+    "start_sec": 541.51,
+    "end_sec": 549.43,
+    "speaker": "PROFESSOR",
+    "raw_text": "indicate here, and the spectrum of the carrier, now,",
+    "text": "indicate here, and the spectrum of the carrier, now,"
+  },
+  {
+    "cue_id": 140,
+    "start": "00:09:22.070",
+    "end": "00:09:26.440",
+    "start_sec": 562.07,
+    "end_sec": 566.44,
+    "speaker": "PROFESSOR",
+    "raw_text": "spectrum with this spectrum gives us a replication of x of",
+    "text": "spectrum with this spectrum gives us a replication of x of"
+  },
+  {
+    "cue_id": 147,
+    "start": "00:09:52.590",
+    "end": "00:09:56.800",
+    "start_sec": 592.59,
+    "end_sec": 596.8,
+    "speaker": "PROFESSOR",
+    "raw_text": "the spectrum around, plus the carrier frequency and a",
+    "text": "the spectrum around, plus the carrier frequency and a"
+  },
+  {
+    "cue_id": 148,
+    "start": "00:09:56.800",
+    "end": "00:09:59.450",
+    "start_sec": 596.8,
+    "end_sec": 599.45,
+    "speaker": "PROFESSOR",
+    "raw_text": "replication of the spectrum around minus the carrier",
+    "text": "replication of the spectrum around minus the carrier"
+  },
+  {
+    "cue_id": 163,
+    "start": "00:10:53.010",
+    "end": "00:11:00.320",
+    "start_sec": 653.01,
+    "end_sec": 660.32,
+    "speaker": "PROFESSOR",
+    "raw_text": "here, the spectrum of the input signal is, as I had just",
+    "text": "here, the spectrum of the input signal is, as I had just"
+  },
+  {
+    "cue_id": 164,
+    "start": "00:11:00.320",
+    "end": "00:11:04.040",
+    "start_sec": 660.32,
+    "end_sec": 664.04,
+    "speaker": "PROFESSOR",
+    "raw_text": "developed, a replication of the original spectrum around",
+    "text": "developed, a replication of the original spectrum around"
+  },
+  {
+    "cue_id": 166,
+    "start": "00:11:09.760",
+    "end": "00:11:14.410",
+    "start_sec": 669.76,
+    "end_sec": 674.41,
+    "speaker": "PROFESSOR",
+    "raw_text": "When this is, again, convolved with the spectrum of the",
+    "text": "When this is, again, convolved with the spectrum of the"
+  },
+  {
+    "cue_id": 168,
+    "start": "00:11:18.860",
+    "end": "00:11:25.650",
+    "start_sec": 678.86,
+    "end_sec": 685.65,
+    "speaker": "PROFESSOR",
+    "raw_text": "spectrum, first around zero frequency, as I indicate here,",
+    "text": "spectrum, first around zero frequency, as I indicate here,"
+  },
+  {
+    "cue_id": 173,
+    "start": "00:11:42.610",
+    "end": "00:11:48.360",
+    "start_sec": 702.61,
+    "end_sec": 708.36,
+    "speaker": "PROFESSOR",
+    "raw_text": "can see, by extracting this part of the spectrum with a",
+    "text": "can see, by extracting this part of the spectrum with a"
+  },
+  {
+    "cue_id": 175,
+    "start": "00:11:51.780",
+    "end": "00:11:54.810",
+    "start_sec": 711.78,
+    "end_sec": 714.81,
+    "speaker": "PROFESSOR",
+    "raw_text": "spectrum associated with the original signal.",
+    "text": "spectrum associated with the original signal."
+  },
+  {
+    "cue_id": 187,
+    "start": "00:12:44.650",
+    "end": "00:12:49.070",
+    "start_sec": 764.65,
+    "end_sec": 769.07,
+    "speaker": "PROFESSOR",
+    "raw_text": "portion of the spectrum, which is around zero frequency, as I",
+    "text": "portion of the spectrum, which is around zero frequency, as I"
+  },
+  {
+    "cue_id": 188,
+    "start": "00:12:49.070",
+    "end": "00:12:55.220",
+    "start_sec": 769.07,
+    "end_sec": 775.22,
+    "speaker": "PROFESSOR",
+    "raw_text": "indicate in the spectrum below and the result, then, that",
+    "text": "indicate in the spectrum below and the result, then, that"
+  },
+  {
+    "cue_id": 190,
+    "start": "00:12:59.730",
+    "end": "00:13:06.020",
+    "start_sec": 779.73,
+    "end_sec": 786.02,
+    "speaker": "PROFESSOR",
+    "raw_text": "recovered the original spectrum, x of omega, which is",
+    "text": "recovered the original spectrum, x of omega, which is"
+  },
+  {
+    "cue_id": 191,
+    "start": "00:13:06.020",
+    "end": "00:13:09.390",
+    "start_sec": 786.02,
+    "end_sec": 789.39,
+    "speaker": "PROFESSOR",
+    "raw_text": "the spectrum that we started with.",
+    "text": "the spectrum that we started with."
+  },
+  {
+    "cue_id": 277,
+    "start": "00:18:51.950",
+    "end": "00:19:01.090",
+    "start_sec": 1131.95,
+    "end_sec": 1141.09,
+    "speaker": "PROFESSOR",
+    "raw_text": "then if we have the original spectra and the spectrum of",
+    "text": "then if we have the original spectra and the spectrum of"
+  },
+  {
+    "cue_id": 278,
+    "start": "00:19:01.090",
+    "end": "00:19:06.100",
+    "start_sec": 1141.09,
+    "end_sec": 1146.1,
+    "speaker": "PROFESSOR",
+    "raw_text": "the carrier signal, the spectrum of the carrier signal",
+    "text": "the carrier signal, the spectrum of the carrier signal"
+  },
+  {
+    "cue_id": 279,
+    "start": "00:19:06.100",
+    "end": "00:19:10.690",
+    "start_sec": 1146.1,
+    "end_sec": 1150.69,
+    "speaker": "PROFESSOR",
+    "raw_text": "convolved with this spectrum will then, in effect, shift",
+    "text": "convolved with this spectrum will then, in effect, shift"
+  },
+  {
+    "cue_id": 282,
+    "start": "00:19:19.410",
+    "end": "00:19:23.260",
+    "start_sec": 1159.41,
+    "end_sec": 1163.26,
+    "speaker": "PROFESSOR",
+    "raw_text": "of that spectrum so that what happened in low frequencies",
+    "text": "of that spectrum so that what happened in low frequencies"
+  },
+  {
+    "cue_id": 291,
+    "start": "00:19:56.990",
+    "end": "00:20:00.640",
+    "start_sec": 1196.99,
+    "end_sec": 1200.64,
+    "speaker": "PROFESSOR",
+    "raw_text": "spectrum is shifted back to where it belongs.",
+    "text": "spectrum is shifted back to where it belongs."
+  },
+  {
+    "cue_id": 294,
+    "start": "00:20:08.780",
+    "end": "00:20:13.660",
+    "start_sec": 1208.78,
+    "end_sec": 1213.66,
+    "speaker": "PROFESSOR",
+    "raw_text": "So if we just compare this spectrum with the original",
+    "text": "So if we just compare this spectrum with the original"
+  },
+  {
+    "cue_id": 295,
+    "start": "00:20:13.660",
+    "end": "00:20:18.240",
+    "start_sec": 1213.66,
+    "end_sec": 1218.24,
+    "speaker": "PROFESSOR",
+    "raw_text": "spectrum at the top, what we can see is that, in effect,",
+    "text": "spectrum at the top, what we can see is that, in effect,"
+  },
+  {
+    "cue_id": 296,
+    "start": "00:20:18.240",
+    "end": "00:20:23.690",
+    "start_sec": 1218.24,
+    "end_sec": 1223.69,
+    "speaker": "PROFESSOR",
+    "raw_text": "what we've done is to extract a portion of the spectrum",
+    "text": "what we've done is to extract a portion of the spectrum"
+  },
+  {
+    "cue_id": 345,
+    "start": "00:23:38.950",
+    "end": "00:23:45.010",
+    "start_sec": 1418.95,
+    "end_sec": 1425.01,
+    "speaker": "PROFESSOR",
+    "raw_text": "And what we want to look at is the analysis, but let me,",
+    "text": "And what we want to look at is the analysis, but let me,"
+  },
+  {
+    "cue_id": 385,
+    "start": "00:26:03.370",
+    "end": "00:26:11.240",
+    "start_sec": 1563.37,
+    "end_sec": 1571.24,
+    "speaker": "PROFESSOR",
+    "raw_text": "what we end up with is a replication of this spectrum",
+    "text": "what we end up with is a replication of this spectrum"
+  },
+  {
+    "cue_id": 388,
+    "start": "00:26:19.260",
+    "end": "00:26:23.200",
+    "start_sec": 1579.26,
+    "end_sec": 1583.2,
+    "speaker": "PROFESSOR",
+    "raw_text": "So we can see that this spectrum is replicated at each",
+    "text": "So we can see that this spectrum is replicated at each"
+  },
+  {
+    "cue_id": 401,
+    "start": "00:27:15.870",
+    "end": "00:27:19.700",
+    "start_sec": 1635.87,
+    "end_sec": 1639.7,
+    "speaker": "PROFESSOR",
+    "raw_text": "replicate the spectrum the frequency domain, there's no",
+    "text": "replicate the spectrum the frequency domain, there's no"
+  },
+  {
+    "cue_id": 460,
+    "start": "00:31:13.230",
+    "end": "00:31:19.270",
+    "start_sec": 1873.23,
+    "end_sec": 1879.27,
+    "speaker": "PROFESSOR",
+    "raw_text": "And notice that, in this modulated output spectrum, the",
+    "text": "And notice that, in this modulated output spectrum, the"
+  },
+  {
+    "cue_id": 469,
+    "start": "00:31:50.590",
+    "end": "00:31:55.360",
+    "start_sec": 1910.59,
+    "end_sec": 1915.36,
+    "speaker": "PROFESSOR",
+    "raw_text": "Looking back once more at the spectrum of the output, notice",
+    "text": "Looking back once more at the spectrum of the output, notice"
+  },
+  {
+    "cue_id": 500,
+    "start": "00:33:59.050",
+    "end": "00:34:03.510",
+    "start_sec": 2039.05,
+    "end_sec": 2043.51,
+    "speaker": "PROFESSOR",
+    "raw_text": "OK well, let's look at the analysis of that.",
+    "text": "OK well, let's look at the analysis of that."
+  },
+  {
+    "cue_id": 501,
+    "start": "00:34:03.510",
+    "end": "00:34:15.010",
+    "start_sec": 2043.51,
+    "end_sec": 2055.01,
+    "speaker": "PROFESSOR",
+    "raw_text": "And so now, what we're talking about, is a spectrum that",
+    "text": "And so now, what we're talking about, is a spectrum that"
+  },
+  {
+    "cue_id": 502,
+    "start": "00:34:15.010",
+    "end": "00:34:20.840",
+    "start_sec": 2055.01,
+    "end_sec": 2060.84,
+    "speaker": "PROFESSOR",
+    "raw_text": "consists of the result of the spectrum we talked about",
+    "text": "consists of the result of the spectrum we talked about"
+  },
+  {
+    "cue_id": 506,
+    "start": "00:34:32.000",
+    "end": "00:34:36.210",
+    "start_sec": 2072.0,
+    "end_sec": 2076.21,
+    "speaker": "PROFESSOR",
+    "raw_text": "And so as we look at the spectrum of the modulated",
+    "text": "And so as we look at the spectrum of the modulated"
+  },
+  {
+    "cue_id": 512,
+    "start": "00:34:52.170",
+    "end": "00:34:59.090",
+    "start_sec": 2092.17,
+    "end_sec": 2099.09,
+    "speaker": "PROFESSOR",
+    "raw_text": "And the resulting output of the modulator has a spectrum",
+    "text": "And the resulting output of the modulator has a spectrum"
+  },
+  {
+    "cue_id": 513,
+    "start": "00:34:59.090",
+    "end": "00:35:04.060",
+    "start_sec": 2099.09,
+    "end_sec": 2104.06,
+    "speaker": "PROFESSOR",
+    "raw_text": "which is this original spectrum, again, replicated",
+    "text": "which is this original spectrum, again, replicated"
+  },
+  {
+    "cue_id": 522,
+    "start": "00:35:40.670",
+    "end": "00:35:45.070",
+    "start_sec": 2140.67,
+    "end_sec": 2145.07,
+    "speaker": "PROFESSOR",
+    "raw_text": "portion of the spectrum by low pass filtering, in fact, would",
+    "text": "portion of the spectrum by low pass filtering, in fact, would"
+  },
+  {
+    "cue_id": 526,
+    "start": "00:36:00.060",
+    "end": "00:36:04.140",
+    "start_sec": 2160.06,
+    "end_sec": 2164.14,
+    "speaker": "PROFESSOR",
+    "raw_text": "spectrum that looked something more like this.",
+    "text": "spectrum that looked something more like this."
+  },
+  {
+    "cue_id": 560,
+    "start": "00:38:31.960",
+    "end": "00:38:37.910",
+    "start_sec": 2311.96,
+    "end_sec": 2317.91,
+    "speaker": "PROFESSOR",
+    "raw_text": "have an original signal and we have its spectrum.",
+    "text": "have an original signal and we have its spectrum."
+  },
+  {
+    "cue_id": 563,
+    "start": "00:38:45.400",
+    "end": "00:38:49.840",
+    "start_sec": 2325.4,
+    "end_sec": 2329.84,
+    "speaker": "PROFESSOR",
+    "raw_text": "samples of the original waveform, the spectrum of that",
+    "text": "samples of the original waveform, the spectrum of that"
+  },
+  {
+    "cue_id": 566,
+    "start": "00:38:59.110",
+    "end": "00:39:03.500",
+    "start_sec": 2339.11,
+    "end_sec": 2343.5,
+    "speaker": "PROFESSOR",
+    "raw_text": "extract this part of the spectrum, then, after the low",
+    "text": "extract this part of the spectrum, then, after the low"
+  }
+]

@@ -1,631 +1,1481 @@
-const state = {
-  system: null,
-  lectures: [],
-  currentLectureId: null,
-  currentData: null,
-  pollTimer: null,
-};
+(function () {
+  "use strict";
 
-function showToast(msg) {
-  const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.hidden = false;
-  clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => { el.hidden = true; }, 3400);
-}
-
-async function api(url, options = {}) {
-  const res = await fetch(url, options);
-  const contentType = res.headers.get("content-type") || "";
-  if (!contentType.includes("application/json")) {
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res;
-  }
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
-  return data;
-}
-
-function escapeHtml(text) {
-  const div = document.createElement("div");
-  div.textContent = text == null ? "" : String(text);
-  return div.innerHTML;
-}
-
-async function loadSystem() {
-  state.system = await api("/api/system");
-  const banner = document.getElementById("systemBanner");
-  if (state.system.backend_mode === "colab_remote") {
-    banner.textContent = state.system.worker_configured
-      ? "COLAB_REMOTE — Connected Config Ready (Faster-Whisper + Qwen2.5-1.5B + NLLB-200 on T4)"
-      : "COLAB_REMOTE — Worker URL / Token Missing (Configure before submitting)";
-  } else {
-    banner.textContent = "SAMPLE_STUB — Offline UI/Pipeline Demo (Real CUDA models inactive on local CPU)";
-  }
-  const modeSel = document.getElementById("workerBackendMode");
-  const urlIn = document.getElementById("workerUrlInput");
-  if (modeSel) modeSel.value = state.system.backend_mode;
-  if (urlIn && state.system.worker_url) urlIn.value = state.system.worker_url;
-  renderArchitecturePanel();
-}
-
-function renderArchitecturePanel() {
-  const panel = document.getElementById("architecturePanel");
-  if (!state.system) return;
-  const s = state.system;
-  const stackRows = Object.entries(s.target_frozen_stack)
-    .map(([k, v]) => `<li><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</li>`)
-    .join("");
-  const adapterRows = (s.source_adapters || [])
-    .map(a => `<li><code>${escapeHtml(a.id)}</code> (<strong>${escapeHtml(a.platform)}</strong>): ${escapeHtml(a.notes)}</li>`)
-    .join("");
-  const stageRows = (s.pipeline_stages || [])
-    .map(st => `<li>Stage ${st.stage_num}: <code>${escapeHtml(st.key)}</code> &mdash; ${escapeHtml(st.label)}</li>`)
-    .join("");
-  panel.innerHTML = `
-    <h2>10-Stage Architecture, Replaceable Interfaces &amp; Source Adapters</h2>
-    <p class="disclaimer">${escapeHtml(s.hardware_notice)}</p>
-    <p><strong>AppData Storage:</strong> <code>${escapeHtml(s.appdata_root)}</code></p>
-    <div>
-      <strong>Source Intake Adapters (Decoupled from Inference):</strong>
-      <ul>${adapterRows}</ul>
-    </div>
-    <div>
-      <strong>10 Distinct Processing Stages:</strong>
-      <ol>${stageRows}</ol>
-    </div>
-    <div>
-      <strong>Frozen Research Reference Stack (Target Integration):</strong>
-      <ul>${stackRows}</ul>
-    </div>
-    <p class="hint">All automated flags carry <code>classification_type="heuristic_warning"</code> and remain distinct from user/benchmark <code>confirmed_error</code> verification.</p>
-  `;
-}
-
-async function refreshLectures(selectId = null) {
-  const data = await api("/api/lectures");
-  state.lectures = data.lectures || [];
-  renderLectureList();
-  if (selectId !== null) {
-    await openLecture(selectId);
-  } else if (state.currentLectureId && state.lectures.some(l => l.id === state.currentLectureId)) {
-    await openLecture(state.currentLectureId);
-  }
-}
-
-function renderLectureList() {
-  const list = document.getElementById("lectureList");
-  if (!state.lectures.length) {
-    list.innerHTML = `<li class="empty-state">No lectures yet. Upload audio/video, paste a permitted link, or load the Sample Test Lecture.</li>`;
-    return;
-  }
-  list.innerHTML = state.lectures.map(l => {
-    const active = l.id === state.currentLectureId ? "active" : "";
-    const jobStatus = l.latest_job ? l.latest_job.status : "unknown";
-    const badge = l.is_sample_demo
-      ? `<span class="pill pill-warning">SAMPLE</span>`
-      : `<span class="pill pill-neutral">${escapeHtml(l.source_platform || l.media_type)}</span>`;
-    return `
-      <li class="lecture-item ${active}" data-lecture-id="${l.id}">
-        <div class="lecture-item-title">${escapeHtml(l.title)}</div>
-        <div class="lecture-item-meta">
-          ${badge}
-          <span>${escapeHtml(l.course_tag)}</span>
-          <span>&bull; ${l.active_note_count} notes</span>
-          <span>&bull; ${escapeHtml(jobStatus)}</span>
-        </div>
-      </li>
-    `;
-  }).join("");
-
-  list.querySelectorAll(".lecture-item").forEach(el => {
-    el.addEventListener("click", () => openLecture(Number(el.dataset.lectureId)));
-  });
-}
-
-async function openLecture(lectureId) {
-  state.currentLectureId = lectureId;
-  renderLectureList();
-  const includeDeleted = document.getElementById("showDeletedToggle").checked ? "1" : "0";
-  const data = await api(`/api/lectures/${lectureId}?include_deleted=${includeDeleted}`);
-  state.currentData = data;
-
-  document.getElementById("emptyWorkspace").hidden = true;
-  document.getElementById("lectureWorkspace").hidden = false;
-
-  const lec = data.lecture;
-  document.getElementById("wsTitle").textContent = lec.title;
-  document.getElementById("wsCourse").textContent = lec.course_tag;
-  document.getElementById("wsPlatformBadge").textContent = `${lec.intake_mode} • ${lec.source_platform}`;
-  document.getElementById("wsSampleBadge").hidden = !lec.is_sample_demo;
-  const modeBadge = document.getElementById("wsBackendBadge");
-  const isReal = Boolean(lec.stage_telemetry?.is_real_inference);
-  modeBadge.textContent = isReal ? `${lec.backend_mode} (REAL T4)` : lec.backend_mode;
-  const durTxt = lec.duration_sec ? `${lec.duration_sec.toFixed(1)}s` : "duration pending";
-  document.getElementById("wsFileMeta").textContent = `${lec.source_filename} (${durTxt})`;
-
-  const urlEl = document.getElementById("wsSourceUrl");
-  if (lec.normalized_url || lec.source_url) {
-    urlEl.textContent = `Source URL: ${lec.normalized_url || lec.source_url} (${lec.retrieval_status})`;
-    urlEl.hidden = false;
-  } else {
-    urlEl.hidden = true;
-  }
-
-  const disc = lec.retrieval_error
-    ? `Retrieval error (${lec.retrieval_status}): ${lec.retrieval_error}`
-    : (lec.notes_disclaimer || "");
-  document.getElementById("wsDisclaimer").textContent = disc;
-  document.getElementById("wsDisclaimer").hidden = !disc;
-
-  document.getElementById("tabNotesCount").textContent = data.notes.length;
-  document.getElementById("tabSegsCount").textContent = data.segments.length;
-
-  renderNotes(data.notes);
-  renderSegments(data.segments, lec.stage_telemetry?.speech_gap_audit);
-
-  if (data.latest_job && !["completed", "failed", "interrupted"].includes(data.latest_job.status)) {
-    startJobPolling(data.latest_job.id, lectureId);
-  }
-}
-
-function renderNotes(notes) {
-  const container = document.getElementById("notesContainer");
-  if (!notes.length) {
-    container.innerHTML = `<div class="panel empty-state">No active notes generated for this lecture. Check Job Progress if retrieval failed or wait for completion.</div>`;
-    return;
-  }
-
-  const provOptions = state.system?.provenance_labels || ["None_Flagged"];
-  const verStates = state.system?.verification_states || ["unreviewed_heuristic", "confirmed_error", "user_verified_accurate"];
-
-  container.innerHTML = notes.map(n => {
-    const deletedCls = n.note_status === "deleted" ? "deleted" : "";
-    const riskBadges = (n.risk_flags || []).map(f => {
-      const cls = f.severity === "warning" ? "pill-warning" : "pill-info";
-      return `<span class="pill ${cls}" title="${escapeHtml(f.message)}">[Heuristic] ${escapeHtml(f.stage)}: ${escapeHtml(f.code)}</span>`;
-    }).join("");
-
-    const provSelect = provOptions.map(p => `<option value="${escapeHtml(p)}" ${n.error_provenance === p ? "selected" : ""}>${escapeHtml(p)}</option>`).join("");
-    const verSelect = verStates.map(v => `<option value="${escapeHtml(v)}" ${n.verification_state === v ? "selected" : ""}>${escapeHtml(v)}</option>`).join("");
-
-    const hiMet = n.translation_metrics?.hi || {};
-    const urMet = n.translation_metrics?.ur || {};
-    const hiMetaTxt = hiMet.word_count !== undefined ? `${hiMet.word_count}w${hiMet.potential_truncation ? " • CAP_HIT" : ""}` : "";
-    const urMetaTxt = urMet.word_count !== undefined ? `${urMet.word_count}w${urMet.potential_truncation ? " • CAP_HIT" : ""}` : "";
-
-    const actionButtons = n.note_status === "deleted"
-      ? `<button type="button" class="btn btn-small btn-secondary" data-restore="${n.id}">Restore Note</button>
-         <button type="button" class="btn btn-small btn-danger-outline" data-hard-delete="${n.id}">Purge Permanently</button>`
-      : `<button type="button" class="btn btn-small btn-outline" data-retranslate-both="${n.id}">Retranslate Both</button>
-         <button type="button" class="btn btn-small btn-danger-outline" data-delete="${n.id}">Delete</button>`;
-
-    return `
-      <article class="note-card ${deletedCls}" data-note-id="${n.id}">
-        <div class="note-card-head">
-          <div class="toolbar-group">
-            <label class="checkbox-inline">
-              <input type="checkbox" class="note-select-cb" data-select-note="${n.id}" ${n.is_selected ? "checked" : ""} ${n.note_status === "deleted" ? "disabled" : ""} />
-              <strong>Note ${n.chunk_index + 1}</strong>
-            </label>
-            <span class="pill pill-neutral">${escapeHtml(n.timestamp_range || "00:00:00")}</span>
-            ${n.note_status === "deleted" ? `<span class="pill pill-danger">DELETED</span>` : ""}
-          </div>
-          <div class="toolbar-group">
-            <label class="checkbox-inline">
-              <span>Status:</span>
-              <select class="ver-select" data-ver-note="${n.id}">${verSelect}</select>
-            </label>
-            <label class="checkbox-inline">
-              <span>Provenance:</span>
-              <select class="prov-select" data-prov-note="${n.id}">${provSelect}</select>
-            </label>
-            ${actionButtons}
-          </div>
-        </div>
-
-        ${riskBadges ? `<div class="risk-strip">${riskBadges}</div>` : ""}
-
-        <details class="source-drawer">
-          <summary>Source ASR Excerpt (Chunk ${n.chunk_index} &bull; Segments ${escapeHtml(n.source_segment_ids)})</summary>
-          <p>${escapeHtml(n.source_asr_excerpt)}</p>
-        </details>
-
-        <div class="note-grid">
-          <div class="lang-pane">
-            <div class="lang-pane-head">
-              <span>English Note ${n.user_edited_en ? '<span class="pill pill-info">Edited</span>' : ""}</span>
-              <button type="button" class="btn btn-small btn-primary" data-save-en="${n.id}">Save EN</button>
-            </div>
-            <textarea class="en-input" data-en-input="${n.id}">${escapeHtml(n.english_note)}</textarea>
-          </div>
-
-          <div class="lang-pane">
-            <div class="lang-pane-head">
-              <span>Hindi (hin_Deva) ${hiMetaTxt ? `<span class="muted">(${escapeHtml(hiMetaTxt)})</span>` : ""} ${n.translation_stale_hi ? '<span class="pill pill-danger">Stale</span>' : ""}</span>
-              <div class="lang-actions">
-                <button type="button" class="btn btn-small" data-retranslate-hi="${n.id}">Retranslate HI</button>
-                <button type="button" class="btn btn-small btn-outline" data-save-hi="${n.id}">Save HI</button>
-              </div>
-            </div>
-            <textarea class="hindi-box" lang="hi" data-hi-input="${n.id}">${escapeHtml(n.hindi_translation)}</textarea>
-          </div>
-
-          <div class="lang-pane">
-            <div class="lang-pane-head">
-              <span>Urdu (urd_Arab &bull; RTL) ${urMetaTxt ? `<span class="muted">(${escapeHtml(urMetaTxt)})</span>` : ""} ${n.translation_stale_ur ? '<span class="pill pill-danger">Stale</span>' : ""}</span>
-              <div class="lang-actions">
-                <button type="button" class="btn btn-small" data-retranslate-ur="${n.id}">Retranslate UR</button>
-                <button type="button" class="btn btn-small btn-outline" data-save-ur="${n.id}">Save UR</button>
-              </div>
-            </div>
-            <textarea class="rtl-box" dir="rtl" lang="ur" data-ur-input="${n.id}">${escapeHtml(n.urdu_translation)}</textarea>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join("");
-
-  container.querySelectorAll("[data-select-note]").forEach(cb => {
-    cb.addEventListener("change", () => patchNote(Number(cb.dataset.selectNote), { is_selected: cb.checked }, "Selection updated"));
-  });
-  container.querySelectorAll("[data-prov-note]").forEach(sel => {
-    sel.addEventListener("change", () => patchNote(Number(sel.dataset.provNote), { error_provenance: sel.value }, "Error provenance saved"));
-  });
-  container.querySelectorAll("[data-ver-note]").forEach(sel => {
-    sel.addEventListener("change", () => patchNote(Number(sel.dataset.verNote), { verification_state: sel.value }, "Verification state updated"));
-  });
-  container.querySelectorAll("[data-save-en]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const id = Number(btn.dataset.saveEn);
-      const val = container.querySelector(`[data-en-input="${id}"]`).value;
-      patchNote(id, { english_note: val }, "English note saved (HI/UR marked stale)");
-    });
-  });
-  container.querySelectorAll("[data-save-hi]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const id = Number(btn.dataset.saveHi);
-      patchNote(id, { hindi_translation: container.querySelector(`[data-hi-input="${id}"]`).value }, "Hindi translation saved");
-    });
-  });
-  container.querySelectorAll("[data-save-ur]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const id = Number(btn.dataset.saveUr);
-      patchNote(id, { urdu_translation: container.querySelector(`[data-ur-input="${id}"]`).value }, "Urdu translation saved");
-    });
-  });
-  container.querySelectorAll("[data-retranslate-hi]").forEach(btn => btn.addEventListener("click", () => retranslateNote(Number(btn.dataset.retranslateHi), ["hi"])));
-  container.querySelectorAll("[data-retranslate-ur]").forEach(btn => btn.addEventListener("click", () => retranslateNote(Number(btn.dataset.retranslateUr), ["ur"])));
-  container.querySelectorAll("[data-retranslate-both]").forEach(btn => btn.addEventListener("click", () => retranslateNote(Number(btn.dataset.retranslateBoth), ["hi", "ur"])));
-  container.querySelectorAll("[data-delete]").forEach(btn => btn.addEventListener("click", async () => {
-    await api(`/api/notes/${Number(btn.dataset.delete)}`, { method: "DELETE" });
-    showToast("Note moved to deleted");
-    await openLecture(state.currentLectureId);
-  }));
-  container.querySelectorAll("[data-restore]").forEach(btn => btn.addEventListener("click", async () => {
-    await api(`/api/notes/${Number(btn.dataset.restore)}/restore`, { method: "POST" });
-    showToast("Note restored");
-    await openLecture(state.currentLectureId);
-  }));
-  container.querySelectorAll("[data-hard-delete]").forEach(btn => btn.addEventListener("click", async () => {
-    await api(`/api/notes/${Number(btn.dataset.hardDelete)}?hard=1`, { method: "DELETE" });
-    showToast("Note permanently deleted");
-    await openLecture(state.currentLectureId);
-  }));
-}
-
-async function patchNote(noteId, payload, msg) {
-  try {
-    await api(`/api/notes/${noteId}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    showToast(msg);
-    await refreshLectures(state.currentLectureId);
-  } catch (err) {
-    showToast(err.message);
-  }
-}
-
-async function retranslateNote(noteId, targets) {
-  try {
-    await api(`/api/notes/${noteId}/retranslate`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ targets }),
-    });
-    showToast(`Retranslated (${targets.join(", ").toUpperCase()})`);
-    await openLecture(state.currentLectureId);
-  } catch (err) {
-    showToast(err.message);
-  }
-}
-
-function renderSegments(segments, gapAudit = null) {
-  const covBanner = document.getElementById("speechCoverageBanner");
-  if (gapAudit?.coverage_disclaimer) {
-    covBanner.innerHTML = `<p class="hint"><strong>Speech Coverage Note:</strong> ${escapeHtml(gapAudit.coverage_disclaimer)} (Audible inter-segment gaps detected: ${gapAudit.gap_count || 0})</p>`;
-  }
-  const container = document.getElementById("segmentsContainer");
-  if (!segments.length) {
-    container.innerHTML = `<div class="panel empty-state">No transcript segments yet.</div>`;
-    return;
-  }
-  const flags = state.system?.asr_uncertainty_labels || ["Clean"];
-  container.innerHTML = segments.map(s => {
-    const opts = flags.map(f => `<option value="${escapeHtml(f)}" ${s.asr_uncertainty_flag === f ? "selected" : ""}>${escapeHtml(f)}</option>`).join("");
-    const flagCls = s.asr_uncertainty_flag === "Clean" ? "pill-neutral" : "pill-warning";
-    return `
-      <div class="panel">
-        <div class="note-card-head">
-          <div class="toolbar-group">
-            <strong>Segment ${s.segment_index + 1} (Chunk ${s.chunk_index})</strong>
-            <span class="pill pill-info">${escapeHtml(s.timestamp_label)}</span>
-            <span class="pill ${flagCls}">${escapeHtml(s.asr_uncertainty_flag)}</span>
-          </div>
-          <div class="toolbar-group">
-            <select data-seg-flag="${s.id}">${opts}</select>
-            <label class="checkbox-inline">
-              <input type="checkbox" data-seg-check="${s.id}" ${s.needs_audio_check ? "checked" : ""} />
-              <span>Needs audio check</span>
-            </label>
-            <button type="button" class="btn btn-small btn-primary" data-save-seg="${s.id}">Save Correction</button>
-          </div>
-        </div>
-        ${s.uncertainty_detail ? `<p class="hint">${escapeHtml(s.uncertainty_detail)}</p>` : ""}
-        <details class="source-drawer">
-          <summary>Raw Unedited ASR Text</summary>
-          <p>${escapeHtml(s.asr_text)}</p>
-        </details>
-        <textarea data-seg-text="${s.id}">${escapeHtml(s.edited_text)}</textarea>
-      </div>
-    `;
-  }).join("");
-
-  container.querySelectorAll("[data-save-seg]").forEach(btn => {
-    btn.addEventListener("click", async () => {
-      const id = Number(btn.dataset.saveSeg);
-      const edited_text = container.querySelector(`[data-seg-text="${id}"]`).value;
-      const asr_uncertainty_flag = container.querySelector(`[data-seg-flag="${id}"]`).value;
-      const needs_audio_check = container.querySelector(`[data-seg-check="${id}"]`).checked;
-      await api(`/api/segments/${id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ edited_text, asr_uncertainty_flag, needs_audio_check }),
-      });
-      showToast("Transcript segment saved");
-      await openLecture(state.currentLectureId);
-    });
-  });
-}
-
-function startJobPolling(jobId, lectureId) {
-  clearInterval(state.pollTimer);
-  const panel = document.getElementById("jobPanel");
-  const errBox = document.getElementById("jobErrorBox");
-  panel.hidden = false;
-  errBox.hidden = true;
-
-  const pollOnce = async () => {
-    const data = await api(`/api/jobs/${jobId}`);
-    const j = data.job;
-    document.getElementById("jobStatusPill").textContent = `${j.status} (${j.current_stage_num || 1}/10)`;
-    document.getElementById("jobProgressPct").textContent = `${j.progress_pct}%`;
-    document.getElementById("jobProgressBar").style.width = `${j.progress_pct}%`;
-    document.getElementById("jobStageMsg").textContent = j.stage_message || "";
-    if (j.error_message) {
-      errBox.textContent = j.error_message;
-      errBox.hidden = false;
-    }
-    if (["completed", "failed", "interrupted"].includes(j.status)) {
-      clearInterval(state.pollTimer);
-      if (j.status === "completed") {
-        showToast("10-stage job completed");
-      } else if (j.status === "interrupted") {
-        showToast("Colab worker disconnected — job marked interrupted cleanly");
-      } else {
-        showToast("Job stopped with intake or worker error");
-      }
-      await refreshLectures(lectureId);
-    }
+  const LANG_META = {
+    en: { name: "English", dir: "ltr", flag: "EN" },
+    hi: { name: "Hindi", dir: "ltr", flag: "हिन्दी" },
+    ur: { name: "Urdu", dir: "rtl", flag: "اردو" },
+    kn: { name: "Kannada", dir: "ltr", flag: "ಕನ್ನಡ" },
+    ta: { name: "Tamil", dir: "ltr", flag: "தமிழ்" },
+    ml: { name: "Malayalam", dir: "ltr", flag: "മലയാളം" },
   };
 
-  pollOnce();
-  state.pollTimer = setInterval(pollOnce, 400);
-}
+  const state = {
+    system: null,
+    hardware: null,
+    lectures: [],
+    currentLectureId: null,
+    bundle: null,
+    activeNoteId: null,
+    activeDocLanguage: "en",
+    pollTimer: null,
+    showDeleted: false,
+    focusedEditorEl: null,
+    autosaveTimers: {},
+    unsavedDrafts: {},
+    diagramEditor: null,
+    searchQuery: "",
+    courseFilter: "",
+    previewHidden: false,
+    previewExpanded: false,
+    previewScope: "note",
+    targetNoteCountMode: "5",
+    pendingIntake: null,
+  };
 
-document.querySelectorAll(".intake-tab").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".intake-tab").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    const mode = btn.dataset.intake;
-    document.getElementById("uploadForm").hidden = mode !== "upload";
-    document.getElementById("urlForm").hidden = mode !== "url";
-  });
-});
+  const el = (id) => document.getElementById(id);
 
-document.getElementById("inspectUrlBtn").addEventListener("click", async () => {
-  const url = document.getElementById("urlInput").value.trim();
-  const box = document.getElementById("urlInspectResult");
-  try {
-    const res = await api("/api/lectures/inspect-url", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ url }),
+  function esc(str) {
+    return String(str ?? "").replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  }
+
+  function showToast(msg, isError = false) {
+    const t = el("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.className = "toast show" + (isError ? " error" : "");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => {
+      t.className = "toast";
+    }, 3600);
+  }
+
+  async function api(url, opts = {}) {
+    const headers = opts.body instanceof FormData ? {} : { "Content-Type": "application/json" };
+    const res = await fetch(url, { ...opts, headers: { ...headers, ...(opts.headers || {}) } });
+    const text = await res.text();
+    let data = {};
+    try {
+      data = text ? JSON.parse(text) : {};
+    } catch {
+      data = { error: text || res.statusText };
+    }
+    if (!res.ok) throw new Error(data.error || data.message || `Request failed (${res.status})`);
+    return data;
+  }
+
+  function fmtSec(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const hrs = Math.floor(s / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    const rem = s % 60;
+    if (hrs > 0) return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+  }
+
+  function friendlyJobStatus(rawStatus) {
+    const map = {
+      queued: "Queued",
+      media_retrieval: "Fetching Source",
+      audio_extraction: "Preparing Audio",
+      asr_transcription: "Transcribing",
+      transcript_reliability: "Checking Transcript",
+      english_summarisation: "Organising Topics",
+      concept_integrity: "Generating Study Notes",
+      translation_hi_ur: "Translating",
+      translation_quality: "Finalising",
+      completed: "Ready",
+      failed: "Needs Attention",
+    };
+    return map[rawStatus] || rawStatus || "Ready";
+  }
+
+  function draftKey(lectureId, noteId) {
+    return `${lectureId}:${noteId}`;
+  }
+
+  function getSelectedTargetNoteCount() {
+    if (state.targetNoteCountMode === "custom") {
+      const raw = Number(el("customNoteCountInput")?.value || 8);
+      if (Number.isFinite(raw)) return Math.max(1, Math.min(50, Math.round(raw)));
+      return 8;
+    }
+    const val = Number(state.targetNoteCountMode || 5);
+    return Number.isFinite(val) ? Math.max(1, Math.min(50, val)) : 5;
+  }
+
+  function resetIntakeWizard() {
+    state.pendingIntake = null;
+    if (el("intakeSourceStep")) el("intakeSourceStep").hidden = false;
+    if (el("intakeConfigStep")) el("intakeConfigStep").hidden = true;
+    if (el("selectedFileLabel")) el("selectedFileLabel").textContent = "Supported: MP4, MP3, WAV, M4A, WebM";
+    if (el("uploadFile")) el("uploadFile").value = "";
+    if (el("uploadTitle")) el("uploadTitle").value = "";
+    if (el("urlInput")) el("urlInput").value = "";
+    if (el("urlTitle")) el("urlTitle").value = "";
+    if (el("urlInspectResult")) el("urlInspectResult").hidden = true;
+  }
+
+  function showNewLectureScreen() {
+    state.currentLectureId = null;
+    state.activeNoteId = null;
+    resetIntakeWizard();
+    if (el("newLectureScreen")) el("newLectureScreen").hidden = false;
+    if (el("lectureWorkspace")) el("lectureWorkspace").hidden = true;
+    if (el("transcriptDrawer")) el("transcriptDrawer").hidden = true;
+    renderLectureList();
+  }
+
+  function seekAudio(seconds) {
+    const drawer = el("transcriptDrawer");
+    if (drawer) drawer.hidden = false;
+    const player = el("lectureAudioPlayer");
+    if (!player || !player.src) {
+      showToast("Opened supporting transcript drawer.");
+      return;
+    }
+    player.currentTime = Math.max(0, Number(seconds) || 0);
+    player.play().catch(() => {});
+  }
+
+  async function loadSystemInfo() {
+    try {
+      const [sys, hw] = await Promise.all([api("/api/system"), api("/api/hardware")]);
+      state.system = sys;
+      state.hardware = hw.hardware || hw;
+
+      const banner = el("systemBanner");
+      if (banner) {
+        const mode = sys.backend_mode || "sample_stub";
+        banner.textContent = sys.is_real_model_inference
+          ? "AI Ready"
+          : mode === "sample_stub"
+          ? "Interactive Demo Mode"
+          : `Mode: ${mode}`;
+      }
+      const pdfBadge = el("pdfStatusBadge");
+      const pdfInfo = sys.pdf_renderer || {};
+      if (pdfBadge) {
+        pdfBadge.textContent = pdfInfo.available ? "PDF Export Ready" : "PDF Unavailable";
+      }
+      renderHardwareDiagnostics(state.hardware);
+    } catch {
+    }
+  }
+
+  function renderHardwareDiagnostics(hw = {}) {
+    const body = el("hardwareDiagnosticsBody");
+    if (!body) return;
+    const pkgs = hw.packages || {};
+    const warnings = Array.isArray(hw.warnings) ? hw.warnings : [];
+    body.innerHTML = `
+      <div><strong>Platform:</strong> ${esc(hw.platform || "Unknown")} (${esc(hw.cpu_cores ?? "-")} cores, ${esc(hw.avail_ram_gib ?? "?")} / ${esc(hw.total_ram_gib ?? "?")} GiB RAM)</div>
+      <div><strong>GPU:</strong> ${hw.cuda_available ? `${esc(hw.gpu_name)} (${hw.vram_gib} GiB VRAM)` : "None detected (CPU / Remote Colab Worker supported)"}</div>
+      <div><strong>Local AI Packages:</strong> torch=${Boolean(pkgs.torch)}, faster-whisper=${Boolean(pkgs.faster_whisper)}, transformers=${Boolean(pkgs.transformers)}</div>
+      ${warnings.length ? `<div class="muted" style="margin-top:4px;">${warnings.map(esc).join(" ")}</div>` : ""}
+    `;
+  }
+
+  async function loadWorkerConfig() {
+    try {
+      const cfg = await api("/api/worker/config");
+      if (el("workerBackendMode")) el("workerBackendMode").value = cfg.backend_mode || "sample_stub";
+      if (el("workerUrlInput")) el("workerUrlInput").value = cfg.worker_url || "";
+      if (el("workerTokenInput")) {
+        el("workerTokenInput").value = "";
+        el("workerTokenInput").placeholder = cfg.has_worker_token
+          ? "Token configured in runtime memory (enter new token to replace)"
+          : "Optional Bearer token";
+      }
+    } catch {
+    }
+  }
+
+  async function refreshLectures(selectId = null) {
+    const res = await api("/api/lectures");
+    state.lectures = res.lectures || [];
+    populateCourseFilter();
+    renderLectureList();
+
+    if (selectId && state.lectures.some((l) => Number(l.id) === Number(selectId))) {
+      await openLecture(selectId);
+    } else if (state.currentLectureId && state.lectures.some((l) => Number(l.id) === Number(state.currentLectureId))) {
+      await openLecture(state.currentLectureId);
+    } else if (!state.lectures.length) {
+      showNewLectureScreen();
+    }
+  }
+
+  function populateCourseFilter() {
+    const sel = el("courseFilterSelect");
+    if (!sel) return;
+    const prev = sel.value;
+    const courses = [...new Set(state.lectures.map((l) => l.course_tag || "General"))].sort();
+    sel.innerHTML = `<option value="">All Courses</option>` + courses.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    sel.value = courses.includes(prev) ? prev : "";
+  }
+
+  function renderLectureList() {
+    const list = el("lectureList");
+    if (!list) return;
+    const q = state.searchQuery.trim().toLowerCase();
+    const course = state.courseFilter;
+    const filtered = state.lectures.filter((l) => {
+      if (course && (l.course_tag || "General") !== course) return false;
+      if (q) {
+        const hay = `${l.title || ""} ${l.document_title || ""} ${l.course_tag || ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
     });
-    box.hidden = false;
-    box.textContent = `[${res.platform} • ${res.adapter_id}] ${res.is_supported && res.is_permitted_attempt ? "PERMITTED: " : "UNSUPPORTED / RESTRICTED: "}${res.accessibility_note}`;
-  } catch (err) {
-    box.hidden = false;
-    box.textContent = err.message;
-  }
-});
 
-document.getElementById("urlForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const box = document.getElementById("urlInspectResult");
-  const btn = document.getElementById("submitUrlBtn");
-  btn.disabled = true;
-  try {
-    const res = await api("/api/lectures/url", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        url: document.getElementById("urlInput").value.trim(),
-        title: document.getElementById("urlTitle").value.trim(),
-        course_tag: document.getElementById("urlCourse").value.trim() || "General",
-      }),
+    if (!filtered.length) {
+      list.innerHTML = `<li class="muted small" style="padding:8px;">No matching lectures.</li>`;
+      return;
+    }
+
+    list.innerHTML = filtered
+      .map((l) => {
+        const active = Number(l.id) === Number(state.currentLectureId) ? " active" : "";
+        const st = l.latest_job?.status || l.retrieval_status || "completed";
+        const pillCls = st === "completed" ? "badge-success" : st === "failed" ? "badge-danger" : "badge-amber";
+        return `
+          <li class="lecture-item${active}" data-lecture-id="${l.id}">
+            <div class="lecture-item-top">
+              <strong>${esc(l.document_title || l.title)}</strong>
+              <span class="badge ${pillCls}">${esc(friendlyJobStatus(st))}</span>
+            </div>
+            <div class="muted small">${esc(l.course_tag || "General")} &middot; ${l.duration_sec ? fmtSec(l.duration_sec) : "Study Notes"}</div>
+          </li>
+        `;
+      })
+      .join("");
+
+    list.querySelectorAll("[data-lecture-id]").forEach((node) => {
+      node.addEventListener("click", () => openLecture(Number(node.dataset.lectureId)));
     });
-    box.hidden = true;
-    showToast(`URL queued via ${res.platform} adapter`);
-    document.getElementById("urlForm").reset();
-    document.getElementById("urlCourse").value = "General";
-    await refreshLectures(res.lecture_id);
-    startJobPolling(res.job_id, res.lecture_id);
-  } catch (err) {
-    box.hidden = false;
-    box.textContent = err.message;
-    showToast(err.message);
-  } finally {
-    btn.disabled = false;
   }
-});
 
-document.getElementById("uploadForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const fileInput = document.getElementById("uploadFile");
-  if (!fileInput.files.length) return;
-  const fd = new FormData();
-  fd.append("file", fileInput.files[0]);
-  fd.append("title", document.getElementById("uploadTitle").value);
-  fd.append("course_tag", document.getElementById("uploadCourse").value);
-  const btn = document.getElementById("uploadBtn");
-  btn.disabled = true;
-  try {
-    const res = await api("/api/lectures/upload", { method: "POST", body: fd });
-    showToast(`Uploaded '${res.title}' (10-stage job queued)`);
-    document.getElementById("uploadForm").reset();
-    document.getElementById("uploadCourse").value = "General";
-    await refreshLectures(res.lecture_id);
-    startJobPolling(res.job_id, res.lecture_id);
-  } catch (err) {
-    showToast(err.message);
-  } finally {
-    btn.disabled = false;
+  async function flushPendingNoteSave(noteId) {
+    if (!state.currentLectureId || !noteId) return;
+    const key = draftKey(state.currentLectureId, noteId);
+    if (state.autosaveTimers[key]) {
+      clearTimeout(state.autosaveTimers[key]);
+      delete state.autosaveTimers[key];
+    }
+    const draft = state.unsavedDrafts[key];
+    if (!draft) return;
+    const payload = {};
+    if (draft.note_title !== undefined) payload.note_title = draft.note_title;
+    if (draft.content_html !== undefined) payload.content_html = draft.content_html;
+    if (!Object.keys(payload).length) return;
+    try {
+      const res = await api(`/api/notes/${noteId}`, { method: "PATCH", body: JSON.stringify(payload) });
+      delete state.unsavedDrafts[key];
+      syncLocalNoteRecord(res.note);
+      if (el("autosaveStatus")) el("autosaveStatus").textContent = "All changes saved";
+    } catch {
+    }
   }
-});
 
-document.getElementById("loadSampleBtn").addEventListener("click", async () => {
-  try {
-    const res = await api("/api/lectures/sample", { method: "POST" });
-    showToast("Sample test lecture loaded");
-    await refreshLectures(res.lecture_id);
-  } catch (err) {
-    showToast(err.message);
+  function syncLocalNoteRecord(updatedNote) {
+    if (!updatedNote || !state.bundle) return;
+    const notes = state.bundle.notes || [];
+    const idx = notes.findIndex((n) => Number(n.id) === Number(updatedNote.id));
+    if (idx >= 0) notes[idx] = updatedNote;
   }
-});
 
-document.getElementById("testWorkerBtn").addEventListener("click", async () => {
-  const box = document.getElementById("workerHealthBox");
-  const worker_url = document.getElementById("workerUrlInput").value.trim();
-  const worker_token = document.getElementById("workerTokenInput").value.trim();
-  box.hidden = false;
-  box.textContent = "Probing Colab worker /health...";
-  try {
-    const data = await api("/api/worker/health", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ worker_url, worker_token }),
+  async function openLecture(lectureId) {
+    if (state.currentLectureId && Number(state.currentLectureId) !== Number(lectureId) && state.activeNoteId) {
+      await flushPendingNoteSave(state.activeNoteId);
+    }
+    const isNewLecture = Number(state.currentLectureId) !== Number(lectureId);
+    state.currentLectureId = Number(lectureId);
+    renderLectureList();
+    try {
+      const inc = state.showDeleted ? "1" : "0";
+      const data = await api(`/api/lectures/${lectureId}?include_deleted=${inc}`);
+      state.bundle = data;
+      if (isNewLecture) {
+        state.activeDocLanguage = data.lecture.primary_language || "en";
+        state.activeNoteId = null;
+      }
+      const notes = getVisibleNotes(data);
+      if (!notes.some((n) => Number(n.id) === Number(state.activeNoteId))) {
+        state.activeNoteId = notes.length ? Number(notes[0].id) : null;
+      }
+      renderWorkspace(data);
+    } catch (err) {
+      showToast(`Could not load lecture: ${err.message}`, true);
+    }
+  }
+
+  function getVisibleNotes(data = state.bundle) {
+    const notes = data?.notes || [];
+    return notes.filter((n) => (state.showDeleted ? true : n.note_status !== "deleted"));
+  }
+
+  function updateJobPanel(job, lecture) {
+    const panel = el("jobPanel");
+    if (!panel) return;
+    if (!job || job.status === "completed") {
+      panel.hidden = true;
+      clearTimeout(state.pollTimer);
+      return;
+    }
+    panel.hidden = false;
+    const status = job.status || "queued";
+    if (el("jobStatusPill")) {
+      el("jobStatusPill").textContent = friendlyJobStatus(status);
+      el("jobStatusPill").className = "badge " + (status === "failed" ? "badge-danger" : "badge-amber");
+    }
+    const pct = Math.max(0, Math.min(100, Number(job.progress_pct ?? 0)));
+    if (el("jobProgressPct")) el("jobProgressPct").textContent = `${pct}%`;
+    if (el("jobProgressBar")) el("jobProgressBar").style.width = `${pct}%`;
+    if (el("jobStageMsg")) el("jobStageMsg").textContent = job.stage_message || "Generating structured study notes...";
+
+    const errBox = el("jobErrorBox");
+    if (errBox) {
+      if (job.error_message) {
+        errBox.hidden = false;
+        errBox.textContent = job.error_message;
+      } else {
+        errBox.hidden = true;
+      }
+    }
+    if (el("retryJobBtn")) el("retryJobBtn").hidden = status !== "failed";
+
+    clearTimeout(state.pollTimer);
+    if (status !== "completed" && status !== "failed") {
+      state.pollTimer = setTimeout(() => {
+        if (Number(state.currentLectureId) === Number(lecture.id)) openLecture(lecture.id);
+      }, 1500);
+    }
+  }
+
+  function updatePreviewLayoutClasses() {
+    const split = el("workspaceSplit");
+    const pane = el("livePreviewPane");
+    const toggleBtn = el("togglePreviewPaneBtn");
+    const expandBtn = el("expandPreviewBtn");
+    if (split) {
+      split.classList.toggle("preview-hidden", state.previewHidden);
+      split.classList.toggle("preview-expanded", !state.previewHidden && state.previewExpanded);
+    }
+    if (pane) pane.hidden = state.previewHidden;
+    if (toggleBtn) toggleBtn.textContent = state.previewHidden ? "Show Preview" : "Hide Preview";
+    if (expandBtn) expandBtn.textContent = state.previewExpanded ? "Standard" : "Expand";
+  }
+
+  function renderWorkspace(data) {
+    const lecture = data.lecture;
+    const notes = data.notes || [];
+    const diagrams = data.diagrams || [];
+    const visibleNotes = getVisibleNotes(data);
+    const activeNotesCount = notes.filter((n) => n.note_status !== "deleted").length;
+
+    if (el("newLectureScreen")) el("newLectureScreen").hidden = true;
+    if (el("lectureWorkspace")) el("lectureWorkspace").hidden = false;
+
+    if (el("wsCourse")) el("wsCourse").textContent = lecture.course_tag || "General";
+    if (el("wsNoteCountPill")) {
+      const targetStr = lecture.target_note_count ? ` / Target ${lecture.target_note_count}` : "";
+      el("wsNoteCountPill").textContent = `${activeNotesCount} Note${activeNotesCount === 1 ? "" : "s"}${targetStr}`;
+    }
+    if (el("wsSampleBadge")) el("wsSampleBadge").hidden = !lecture.is_sample_demo;
+    if (el("wsTitle")) el("wsTitle").textContent = lecture.document_title || lecture.title || "Study Notes";
+    if (el("wsFileMeta")) {
+      const langName = LANG_META[state.activeDocLanguage]?.name || state.activeDocLanguage;
+      el("wsFileMeta").textContent = `${fmtSec(lecture.duration_sec)} · Viewing in ${langName}`;
+    }
+
+    if (el("activeDocLanguage")) el("activeDocLanguage").value = state.activeDocLanguage;
+    if (el("exportLangSelect")) el("exportLangSelect").value = state.activeDocLanguage;
+    if (el("docTitleInput")) el("docTitleInput").value = lecture.document_title || lecture.title || "";
+    if (el("transcriptDirtyBanner")) el("transcriptDirtyBanner").hidden = !lecture.transcript_dirty;
+
+    const audioWrap = el("audioPlayerWrap");
+    const audioPlayer = el("lectureAudioPlayer");
+    if (audioWrap && audioPlayer) {
+      if (lecture.normalized_audio_path || lecture.stored_media_path) {
+        audioWrap.hidden = false;
+        const targetSrc = `/api/lectures/${lecture.id}/media`;
+        if (audioPlayer.getAttribute("src") !== targetSrc) audioPlayer.src = targetSrc;
+      } else {
+        audioWrap.hidden = true;
+        audioPlayer.removeAttribute("src");
+      }
+    }
+
+    updateJobPanel(data.latest_job, lecture);
+    updatePreviewLayoutClasses();
+    renderNoteRail(visibleNotes, diagrams);
+    renderActiveNote(data, visibleNotes);
+    renderLivePreview(data);
+    renderSegments(data);
+    renderExportHistory(lecture.export_history || []);
+
+    if (state.diagramEditor) {
+      state.diagramEditor.setLectureContext({ lectureId: lecture.id, notes, diagrams });
+    }
+  }
+
+  function renderNoteRail(visibleNotes, diagrams) {
+    const list = el("noteNavList");
+    if (!list) return;
+    if (!visibleNotes.length) {
+      list.innerHTML = `<p class="muted small" style="padding:8px;">No study notes yet. Click <strong>+ Add Note</strong>.</p>`;
+      return;
+    }
+
+    const activeOnlyIds = visibleNotes.filter((n) => n.note_status !== "deleted").map((n) => Number(n.id));
+
+    list.innerHTML = visibleNotes
+      .map((note, idx) => {
+        const isDeleted = note.note_status === "deleted";
+        const isSelected = Number(note.id) === Number(state.activeNoteId);
+        const attachedCount = diagrams.filter(
+          (d) => Number(d.attached_note_id) === Number(note.id) && d.suggestion_status !== "rejected"
+        ).length;
+        const activeIdx = activeOnlyIds.indexOf(Number(note.id));
+        const noteNumLabel = isDeleted ? "Deleted" : `Note ${activeIdx + 1}`;
+        return `
+          <div class="note-nav-item${isSelected ? " active" : ""}${isDeleted ? " deleted" : ""}" data-select-note="${note.id}" role="button" tabindex="0">
+            <div class="note-nav-top">
+              <span class="badge ${isSelected ? "badge-amber" : "badge-neutral"}">${noteNumLabel}</span>
+              <div class="row-actions" style="gap:3px;">
+                ${attachedCount ? `<span class="badge badge-success" title="Attached diagrams">${attachedCount} diag</span>` : ""}
+                ${note.needs_review ? `<span class="badge badge-warn" title="Transcript edited — review note">!</span>` : ""}
+                ${
+                  !isDeleted
+                    ? `
+                      <button type="button" class="btn-icon" data-rail-move="${note.id}" data-dir="up" title="Move Up" ${activeIdx <= 0 ? "disabled" : ""}>&uarr;</button>
+                      <button type="button" class="btn-icon" data-rail-move="${note.id}" data-dir="down" title="Move Down" ${activeIdx < 0 || activeIdx >= activeOnlyIds.length - 1 ? "disabled" : ""}>&darr;</button>
+                    `
+                    : ""
+                }
+              </div>
+            </div>
+            <div style="font-size:13px;font-weight:600;line-height:1.3;">${esc(note.note_title || `Note ${idx + 1}`)}</div>
+            <div class="muted small">${esc(note.timestamp_range || fmtSec(note.start_sec))}</div>
+          </div>
+        `;
+      })
+      .join("");
+
+    list.querySelectorAll("[data-select-note]").forEach((card) => {
+      card.addEventListener("click", async (e) => {
+        if (e.target.closest("[data-rail-move]")) return;
+        const nextId = Number(card.dataset.selectNote);
+        if (Number(state.activeNoteId) === nextId) return;
+        if (state.activeNoteId) await flushPendingNoteSave(state.activeNoteId);
+        state.activeNoteId = nextId;
+        const visible = getVisibleNotes();
+        renderNoteRail(visible, state.bundle?.diagrams || []);
+        renderActiveNote(state.bundle, visible);
+        renderLivePreview(state.bundle);
+      });
     });
-    const hw = data.health?.hardware || {};
-    box.textContent = `ONLINE: gpu=${data.health?.gpu_available ? hw.gpu_name || "CUDA" : "CPU"} | ASR+Qwen+NLLB revisions verified.`;
-  } catch (err) {
-    box.textContent = `WORKER DISCONNECTED / ERROR: ${err.message}`;
-  }
-});
 
-document.getElementById("workerConfigForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const box = document.getElementById("workerHealthBox");
-  const backend_mode = document.getElementById("workerBackendMode").value;
-  const worker_url = document.getElementById("workerUrlInput").value.trim();
-  const worker_token = document.getElementById("workerTokenInput").value.trim();
-  try {
-    const payload = { backend_mode, worker_url };
-    if (worker_token) payload.worker_token = worker_token;
-    await api("/api/worker/config", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+    list.querySelectorAll("[data-rail-move]").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        const id = Number(btn.dataset.railMove);
+        const dir = btn.dataset.dir;
+        const order = getVisibleNotes()
+          .filter((n) => n.note_status !== "deleted")
+          .map((n) => Number(n.id));
+        const pos = order.indexOf(id);
+        const swap = dir === "up" ? pos - 1 : pos + 1;
+        if (pos < 0 || swap < 0 || swap >= order.length) return;
+        [order[pos], order[swap]] = [order[swap], order[pos]];
+        try {
+          await api(`/api/lectures/${state.currentLectureId}/notes/reorder`, {
+            method: "POST",
+            body: JSON.stringify({ note_ids: order }),
+          });
+          await openLecture(state.currentLectureId);
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
     });
-    box.hidden = false;
-    box.textContent = `Saved runtime mode: ${backend_mode}`;
-    await loadSystem();
-    showToast(`Backend mode updated to ${backend_mode}`);
-  } catch (err) {
-    box.hidden = false;
-    box.textContent = err.message;
-    showToast(err.message);
   }
-});
 
-document.getElementById("refreshLecturesBtn").addEventListener("click", () => refreshLectures());
-document.getElementById("showDeletedToggle").addEventListener("change", () => {
-  if (state.currentLectureId) openLecture(state.currentLectureId);
-});
+  function renderActiveNote(data, visibleNotes) {
+    const container = el("activeNoteContainer");
+    if (!container || !data) return;
 
-document.getElementById("selectAllBtn").addEventListener("click", async () => {
-  if (!state.currentLectureId) return;
-  await api(`/api/lectures/${state.currentLectureId}/notes/selection`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ select_all: true }),
-  });
-  await refreshLectures(state.currentLectureId);
-});
+    const note = visibleNotes.find((n) => Number(n.id) === Number(state.activeNoteId)) || visibleNotes[0];
+    if (!note) {
+      container.innerHTML = `<div class="active-note-card"><p class="muted" style="text-align:center;margin:28px 0;">Select a note on the left or click <strong>+ Add Note</strong> to start writing study notes.</p></div>`;
+      return;
+    }
+    state.activeNoteId = Number(note.id);
 
-document.getElementById("deselectAllBtn").addEventListener("click", async () => {
-  if (!state.currentLectureId) return;
-  await api(`/api/lectures/${state.currentLectureId}/notes/selection`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ select_all: false }),
-  });
-  await refreshLectures(state.currentLectureId);
-});
+    const isDeleted = note.note_status === "deleted";
+    const activeIndex = visibleNotes.filter((n) => n.note_status !== "deleted").findIndex((n) => Number(n.id) === Number(note.id));
+    const displayNum = activeIndex >= 0 ? `Note ${activeIndex + 1}` : "Deleted Note";
 
-document.querySelectorAll("[data-export]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    if (!state.currentLectureId) return;
-    const fmt = btn.dataset.export;
-    const selOnly = document.getElementById("exportSelectedOnly").checked ? "1" : "0";
-    window.location.href = `/api/lectures/${state.currentLectureId}/export?format=${fmt}&selected_only=${selOnly}`;
-  });
-});
+    const diagrams = (data.diagrams || []).filter(
+      (d) => Number(d.attached_note_id) === Number(note.id) && d.suggestion_status !== "rejected"
+    );
 
-document.getElementById("deleteLectureBtn").addEventListener("click", async () => {
-  if (!state.currentLectureId) return;
-  await api(`/api/lectures/${state.currentLectureId}`, { method: "DELETE" });
-  state.currentLectureId = null;
-  document.getElementById("lectureWorkspace").hidden = true;
-  document.getElementById("emptyWorkspace").hidden = false;
-  showToast("Lecture deleted");
-  await refreshLectures();
-});
+    const lang = state.activeDocLanguage || "en";
+    const langMeta = LANG_META[lang] || { name: lang, dir: "ltr" };
+    const trObj = lang !== "en" ? ((note.translations || {})[lang] || {}) : null;
 
-document.querySelectorAll(".tab").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-    btn.classList.add("active");
-    const target = btn.dataset.tab;
-    document.getElementById("tabNotes").hidden = target !== "notes";
-    document.getElementById("tabTranscript").hidden = target !== "transcript";
-    document.getElementById("tabArchitecture").hidden = target !== "architecture";
-  });
-});
+    const dKey = draftKey(data.lecture.id, note.id);
+    const savedDraft = state.unsavedDrafts[dKey] || null;
+    const initialTitle = savedDraft?.note_title ?? note.note_title ?? displayNum;
+    const initialHtml = savedDraft?.content_html ?? note.content_html ?? "";
 
-(async () => {
-  await loadSystem();
-  await refreshLectures();
+    const translationBlock =
+      lang !== "en"
+        ? `
+          <div class="section-tr-box">
+            <div class="section-tr-head">
+              <div class="row-actions wrap">
+                <strong>${esc(langMeta.name)} Study Notes</strong>
+                ${
+                  trObj?.stale
+                    ? `<span class="badge badge-warn">Outdated — English Edited</span>`
+                    : trObj?.text
+                    ? `<span class="badge badge-success">Synced</span>`
+                    : `<span class="badge badge-neutral">Not Translated Yet</span>`
+                }
+                ${trObj?.user_edited ? `<span class="badge badge-amber">Edited &amp; Protected</span>` : ""}
+              </div>
+              <div class="row-actions wrap">
+                <button type="button" class="btn btn-xs btn-secondary" data-retranslate="${note.id}" data-lang="${lang}">Translate Note</button>
+                <button type="button" class="btn btn-xs btn-secondary" data-force-retranslate="${note.id}" data-lang="${lang}">Force Overwrite</button>
+                <button type="button" class="btn btn-xs btn-primary" data-save-tr="${note.id}" data-lang="${lang}">Save ${esc(langMeta.name)}</button>
+              </div>
+            </div>
+            <textarea
+              class="tr-textarea ${langMeta.dir === "rtl" ? "rtl-text" : ""}"
+              rows="6"
+              dir="${langMeta.dir}"
+              lang="${lang}"
+              data-note-tr="${note.id}"
+              placeholder="Click Translate Note or write your ${esc(langMeta.name)} study notes..."
+            >${esc(trObj?.text || "")}</textarea>
+          </div>
+        `
+        : "";
+
+    const diagramsSection = `
+      <div class="note-diagrams-box">
+        <div class="note-diagrams-head">
+          <div>
+            <strong>Diagrams Attached to This Note (${diagrams.length})</strong>
+            <span class="muted small"> &middot; Rendered inline inside this note and exported PDF</span>
+          </div>
+          <button type="button" class="btn btn-small btn-secondary" data-open-diag-for-note="${note.id}" ${isDeleted ? "disabled" : ""}>+ Create Diagram for Note</button>
+        </div>
+        ${
+          diagrams.length
+            ? diagrams
+                .map((d) => {
+                  const isSuggested = d.suggestion_status === "suggested";
+                  return `
+                    <div class="attached-diag-card${isSuggested ? " suggested" : ""}">
+                      <div class="attached-diag-head">
+                        <div class="row-actions wrap">
+                          <strong>${esc(d.title)}</strong>
+                          <span class="badge badge-neutral">${esc(d.diagram_type || "diagram")}</span>
+                          ${isSuggested ? `<span class="badge badge-warn">AI Suggested</span>` : `<span class="badge badge-success">Attached</span>`}
+                        </div>
+                        <div class="row-actions wrap">
+                          ${
+                            isSuggested
+                              ? `<button type="button" class="btn btn-xs btn-primary" data-diag-decision="${d.id}" data-status="accepted">Accept</button>`
+                              : ""
+                          }
+                          <button type="button" class="btn btn-xs btn-secondary" data-edit-attached-diag="${d.id}">Edit in Studio</button>
+                          ${
+                            isSuggested
+                              ? `<button type="button" class="btn btn-xs btn-danger-outline" data-diag-decision="${d.id}" data-status="rejected">Reject</button>`
+                              : `<button type="button" class="btn btn-xs btn-danger-outline" data-delete-diag="${d.id}">Remove</button>`
+                          }
+                        </div>
+                      </div>
+                      <div class="svg-wrap">${d.svg_snapshot || ""}</div>
+                    </div>
+                  `;
+                })
+                .join("")
+            : `<p class="muted small" style="margin:2px 0;">No visual diagrams attached to this note yet. Click <strong>+ Create Diagram for Note</strong> to draw flowcharts, graphs, memory layouts, or callouts.</p>`
+        }
+      </div>
+    `;
+
+    container.innerHTML = `
+      <article class="active-note-card ${isDeleted ? "deleted" : ""}" id="active-note-${note.id}" data-note-id="${note.id}">
+        <div class="sec-header-row">
+          <div class="sec-title-wrap">
+            <input type="checkbox" data-note-select="${note.id}" ${note.is_selected ? "checked" : ""} ${isDeleted ? "disabled" : ""} title="Include in PDF export" />
+            <span class="badge badge-amber">${esc(displayNum)}</span>
+            <input type="text" class="sec-title-input" data-note-title="${note.id}" value="${esc(initialTitle)}" ${isDeleted ? "disabled" : ""} />
+          </div>
+          <div class="sec-controls">
+            <span class="timestamp-pill" data-seek-sec="${note.start_sec}" title="Open transcript & jump audio">${esc(note.timestamp_range || fmtSec(note.start_sec))}</span>
+            ${note.user_edited_en ? `<span class="badge badge-info">Edited</span>` : ""}
+            ${note.needs_review ? `<span class="badge badge-warn">Needs Review</span>` : ""}
+            <button type="button" class="btn btn-xs btn-secondary" data-dup-note="${note.id}" ${isDeleted ? "disabled" : ""}>Duplicate</button>
+            <button type="button" class="btn btn-xs btn-secondary" data-split-note="${note.id}" ${isDeleted ? "disabled" : ""}>Split</button>
+            <button type="button" class="btn btn-xs btn-primary" data-save-note-html="${note.id}" ${isDeleted ? "disabled" : ""}>Save</button>
+            ${
+              isDeleted
+                ? `<button type="button" class="btn btn-xs btn-primary" data-restore-note="${note.id}">Restore</button>`
+                : `<button type="button" class="btn btn-xs btn-danger-outline" data-delete-note="${note.id}">Delete</button>`
+            }
+          </div>
+        </div>
+
+        <div class="study-rich-body" contenteditable="${isDeleted ? "false" : "true"}" data-rich-note="${note.id}">${initialHtml}</div>
+
+        ${translationBlock}
+        ${diagramsSection}
+      </article>
+    `;
+
+    wireActiveNoteHandlers(container, note, data.lecture.id);
+    state.focusedEditorEl = container.querySelector(`[data-rich-note="${note.id}"]`);
+  }
+
+  function wireActiveNoteHandlers(container, note, lectureId) {
+    const noteId = Number(note.id);
+    const key = draftKey(lectureId, noteId);
+    const titleEl = container.querySelector(`[data-note-title="${noteId}"]`);
+    const bodyEl = container.querySelector(`[data-rich-note="${noteId}"]`);
+
+    const scheduleAutosave = () => {
+      const currentTitle = titleEl?.value?.trim() || note.note_title;
+      const currentHtml = bodyEl?.innerHTML ?? note.content_html;
+      state.unsavedDrafts[key] = { note_title: currentTitle, content_html: currentHtml };
+      note.note_title = currentTitle;
+      note.content_html = currentHtml;
+
+      renderLivePreview(state.bundle);
+      const navItem = document.querySelector(`[data-select-note="${noteId}"]`);
+      if (navItem) {
+        const titleNode = navItem.children[1];
+        if (titleNode) titleNode.textContent = currentTitle;
+      }
+
+      if (el("autosaveStatus")) el("autosaveStatus").textContent = "Saving...";
+      clearTimeout(state.autosaveTimers[key]);
+      state.autosaveTimers[key] = setTimeout(async () => {
+        try {
+          const res = await api(`/api/notes/${noteId}`, {
+            method: "PATCH",
+            body: JSON.stringify({ note_title: currentTitle, content_html: currentHtml }),
+          });
+          delete state.unsavedDrafts[key];
+          syncLocalNoteRecord(res.note);
+          if (el("autosaveStatus")) el("autosaveStatus").textContent = "All changes saved";
+          if (state.previewScope === "full") refreshFullPreviewFrame();
+        } catch {
+          if (el("autosaveStatus")) el("autosaveStatus").textContent = "Save pending";
+        }
+      }, 650);
+    };
+
+    titleEl?.addEventListener("input", scheduleAutosave);
+    bodyEl?.addEventListener("focus", () => {
+      state.focusedEditorEl = bodyEl;
+    });
+    bodyEl?.addEventListener("input", scheduleAutosave);
+
+    container.querySelector(`[data-save-note-html="${noteId}"]`)?.addEventListener("click", async () => {
+      clearTimeout(state.autosaveTimers[key]);
+      const payload = {
+        note_title: titleEl?.value?.trim() || note.note_title,
+        content_html: bodyEl?.innerHTML ?? note.content_html,
+      };
+      try {
+        await api(`/api/notes/${noteId}`, { method: "PATCH", body: JSON.stringify(payload) });
+        delete state.unsavedDrafts[key];
+        if (el("autosaveStatus")) el("autosaveStatus").textContent = "All changes saved";
+        showToast("Study note saved.");
+        await openLecture(lectureId);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    container.querySelector(`[data-note-select="${noteId}"]`)?.addEventListener("change", async (e) => {
+      const checked = Boolean(e.target.checked);
+      await api(`/api/notes/${noteId}`, { method: "PATCH", body: JSON.stringify({ is_selected: checked }) });
+      note.is_selected = checked;
+      showToast(checked ? "Included in PDF export." : "Excluded from PDF export.");
+      renderLivePreview(state.bundle);
+    });
+
+    container.querySelectorAll("[data-seek-sec]").forEach((s) =>
+      s.addEventListener("click", () => seekAudio(s.dataset.seekSec))
+    );
+
+    container.querySelector(`[data-dup-note="${noteId}"]`)?.addEventListener("click", async () => {
+      await flushPendingNoteSave(noteId);
+      try {
+        const res = await api(`/api/notes/${noteId}/duplicate`, { method: "POST", body: JSON.stringify({}) });
+        state.activeNoteId = Number(res.note?.id || noteId);
+        showToast("Note duplicated.");
+        await openLecture(lectureId);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    container.querySelector(`[data-split-note="${noteId}"]`)?.addEventListener("click", async () => {
+      await flushPendingNoteSave(noteId);
+      try {
+        await api(`/api/notes/${noteId}/split`, { method: "POST", body: JSON.stringify({}) });
+        showToast("Note split into two sections.");
+        await openLecture(lectureId);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    container.querySelector(`[data-delete-note="${noteId}"]`)?.addEventListener("click", async () => {
+      try {
+        await api(`/api/notes/${noteId}`, { method: "DELETE" });
+        showToast("Note moved to deleted view.");
+        await openLecture(lectureId);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    container.querySelector(`[data-restore-note="${noteId}"]`)?.addEventListener("click", async () => {
+      try {
+        await api(`/api/notes/${noteId}/restore`, { method: "POST" });
+        state.activeNoteId = noteId;
+        showToast("Note restored.");
+        await openLecture(lectureId);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    const trTextarea = container.querySelector(`[data-note-tr="${noteId}"]`);
+    trTextarea?.addEventListener("input", () => {
+      const lang = state.activeDocLanguage;
+      if (lang && lang !== "en") {
+        note.translations = note.translations || {};
+        note.translations[lang] = { ...(note.translations[lang] || {}), text: trTextarea.value };
+        renderLivePreview(state.bundle);
+      }
+    });
+
+    container.querySelector(`[data-save-tr="${noteId}"]`)?.addEventListener("click", async (e) => {
+      const lang = e.currentTarget.dataset.lang;
+      const textVal = trTextarea?.value ?? "";
+      await api(`/api/notes/${noteId}`, { method: "PATCH", body: JSON.stringify({ translations: { [lang]: textVal } }) });
+      showToast(`Saved ${LANG_META[lang]?.name || lang} translation.`);
+      await openLecture(lectureId);
+    });
+
+    const runRetranslate = async (lang, force) => {
+      try {
+        const res = await api(`/api/notes/${noteId}/retranslate`, {
+          method: "POST",
+          body: JSON.stringify({ targets: [lang], force }),
+        });
+        if (!force && (res.skipped_user_edited || []).includes(lang)) {
+          showToast("Manual translation protected. Use Force Overwrite to replace it.");
+        } else {
+          showToast(`Updated ${LANG_META[lang]?.name || lang} note.`);
+        }
+        await openLecture(lectureId);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    };
+    container.querySelector(`[data-retranslate="${noteId}"]`)?.addEventListener("click", (e) => runRetranslate(e.currentTarget.dataset.lang, false));
+    container.querySelector(`[data-force-retranslate="${noteId}"]`)?.addEventListener("click", (e) => runRetranslate(e.currentTarget.dataset.lang, true));
+
+    container.querySelector(`[data-open-diag-for-note="${noteId}"]`)?.addEventListener("click", () => {
+      openDiagramStudioForNote(note, null);
+    });
+
+    container.querySelectorAll("[data-edit-attached-diag]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const d = (state.bundle?.diagrams || []).find((x) => Number(x.id) === Number(btn.dataset.editAttachedDiag));
+        if (d) openDiagramStudioForNote(note, d);
+      });
+    });
+
+    container.querySelectorAll("[data-diag-decision]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const diagId = Number(btn.dataset.diagDecision);
+        const status = btn.dataset.status;
+        try {
+          await api(`/api/diagrams/${diagId}`, {
+            method: "PATCH",
+            body: JSON.stringify({ suggestion_status: status }),
+          });
+          showToast(status === "accepted" ? "Diagram accepted into note and PDF." : "Diagram suggestion dismissed.");
+          await openLecture(lectureId);
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
+    });
+
+    container.querySelectorAll("[data-delete-diag]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const diagId = Number(btn.dataset.deleteDiag);
+        try {
+          await api(`/api/diagrams/${diagId}`, { method: "DELETE" });
+          showToast("Diagram removed.");
+          await openLecture(lectureId);
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
+    });
+  }
+
+  function openDiagramStudioForNote(note, diagramObj = null) {
+    const modal = el("diagramStudioModal");
+    if (!modal || !state.diagramEditor) return;
+    if (diagramObj) {
+      state.diagramEditor.loadDiagramObject(diagramObj);
+      if (el("diagramModalHeading")) el("diagramModalHeading").textContent = `Edit Diagram: ${diagramObj.title || "Visual"}`;
+      if (el("diagramBoundNoteBadge")) {
+        const targetId = diagramObj.attached_note_id || note?.id;
+        el("diagramBoundNoteBadge").textContent = targetId ? `Attached to ${note?.note_title || `Note #${targetId}`}` : "Standalone Visual";
+      }
+    } else {
+      state.diagramEditor.resetBlank();
+      if (el("diagramAttachNoteSelect") && note) el("diagramAttachNoteSelect").value = String(note.id);
+      if (el("diagramModalHeading")) el("diagramModalHeading").textContent = "Diagram Studio";
+      if (el("diagramBoundNoteBadge")) {
+        el("diagramBoundNoteBadge").textContent = note ? `Attaching to: ${note.note_title || `Note #${note.id}`}` : "Standalone Visual";
+      }
+    }
+    modal.hidden = false;
+  }
+
+  function renderLivePreview(data = state.bundle) {
+    const surface = el("livePreviewSurface");
+    const frame = el("fullDocumentPreviewFrame");
+    if (!data || !surface || !frame) return;
+
+    if (state.previewScope === "full") {
+      surface.hidden = true;
+      frame.hidden = false;
+      refreshFullPreviewFrame();
+      return;
+    }
+
+    surface.hidden = false;
+    frame.hidden = true;
+
+    const lecture = data.lecture;
+    const visibleNotes = getVisibleNotes(data);
+    const note = visibleNotes.find((n) => Number(n.id) === Number(state.activeNoteId)) || visibleNotes[0];
+    if (!note) {
+      surface.innerHTML = `<p class="muted small">Select or create a study note to inspect its live document layout.</p>`;
+      return;
+    }
+
+    const activeIdx = visibleNotes.filter((n) => n.note_status !== "deleted").findIndex((n) => Number(n.id) === Number(note.id));
+    const numPrefix = activeIdx >= 0 ? `${activeIdx + 1}. ` : "";
+    const lang = state.activeDocLanguage || "en";
+    const langMeta = LANG_META[lang] || { name: lang, dir: "ltr" };
+
+    let bodyMarkup = note.content_html || `<p>${esc(note.english_note || "")}</p>`;
+    if (lang !== "en") {
+      const trText = (note.translations || {})[lang]?.text;
+      bodyMarkup = trText
+        ? `<div dir="${langMeta.dir}" lang="${lang}" class="${langMeta.dir === "rtl" ? "rtl-text" : ""}"><p>${esc(trText).replace(/\n/g, "<br/>")}</p></div>`
+        : `<p class="muted small">Not translated into ${esc(langMeta.name)} yet — showing English layout below:</p>` + bodyMarkup;
+    }
+
+    const attached = (data.diagrams || []).filter(
+      (d) => Number(d.attached_note_id) === Number(note.id) && d.suggestion_status !== "rejected"
+    );
+    const diagHtml = attached
+      .map(
+        (d) => `
+          <div style="border:1px solid #e7e5e4;border-radius:8px;padding:8px;margin-top:10px;background:#fffbeb;">
+            <div style="font-size:12px;font-weight:700;color:#92400e;margin-bottom:4px;">Figure: ${esc(d.title)}${d.suggestion_status === "suggested" ? " (Suggested)" : ""}</div>
+            <div>${d.svg_snapshot || ""}</div>
+          </div>
+        `
+      )
+      .join("");
+
+    surface.innerHTML = `
+      <div class="preview-doc-header">
+        <div class="preview-doc-kicker">LexiTrace Study Notes &middot; ${esc(lecture.course_tag || "Course")} &middot; ${esc(langMeta.name)}</div>
+        <h3 class="preview-doc-title">${esc(lecture.document_title || lecture.title || "Lecture Notes")}</h3>
+        <div class="muted small">${note.is_selected ? "Included in PDF export" : "Excluded from selected-only PDF export"}</div>
+      </div>
+      <h4 class="preview-note-title">${esc(numPrefix + (note.note_title || "Study Note"))}</h4>
+      <div>${bodyMarkup}</div>
+      ${diagHtml}
+    `;
+  }
+
+  function refreshFullPreviewFrame() {
+    const frame = el("fullDocumentPreviewFrame");
+    if (!frame || !state.currentLectureId) return;
+    const lang = state.activeDocLanguage || "en";
+    frame.src = `/api/lectures/${state.currentLectureId}/preview?selected_only=1&language=${encodeURIComponent(lang)}&_t=${Date.now()}`;
+  }
+
+  function refreshExportModalPreview() {
+    const frame = el("docPreviewFrame");
+    if (!frame || !state.currentLectureId) return;
+    const sel = el("exportSelectedOnly")?.checked ? "1" : "0";
+    const lang = el("exportLangSelect")?.value || state.activeDocLanguage || "en";
+    frame.src = `/api/lectures/${state.currentLectureId}/preview?selected_only=${sel}&language=${encodeURIComponent(lang)}&_t=${Date.now()}`;
+  }
+
+  function renderExportHistory(history) {
+    const list = el("exportHistoryList");
+    if (!list) return;
+    if (!Array.isArray(history) || !history.length) {
+      list.innerHTML = `<span class="muted">No exports recorded yet.</span>`;
+      return;
+    }
+    list.innerHTML = history
+      .slice()
+      .reverse()
+      .slice(0, 6)
+      .map(
+        (item) => `
+          <div style="padding:4px 0;border-bottom:1px solid #f5f5f4;">
+            <strong>${esc(String(item.format || "").toUpperCase())}</strong> (${esc(item.language || "en")})
+            &middot; ${esc((item.exported_at || "").slice(0, 19).replace("T", " "))}
+          </div>
+        `
+      )
+      .join("");
+  }
+
+  function renderSegments(data) {
+    const container = el("segmentsContainer");
+    if (!container) return;
+    const segments = data.segments || [];
+    if (!segments.length) {
+      container.innerHTML = `<p class="muted small">Transcript segments are not ready yet.</p>`;
+      return;
+    }
+    container.innerHTML = segments
+      .map(
+        (seg, idx) => `
+          <div class="segment-card">
+            <div class="row-actions" style="justify-content:space-between;">
+              <strong class="small">Segment #${idx + 1}</strong>
+              <span class="timestamp-pill" data-seek-seg="${seg.start_sec}">${fmtSec(seg.start_sec)} – ${fmtSec(seg.end_sec)}</span>
+            </div>
+            ${seg.needs_audio_check ? `<span class="badge badge-warn">${esc(seg.asr_uncertainty_flag || "Check Audio")}</span>` : ""}
+            <textarea rows="3" data-seg-text="${seg.id}">${esc(seg.edited_text || seg.asr_text)}</textarea>
+            <div class="row-actions" style="justify-content:space-between;">
+              <div class="row-actions">
+                <input type="number" step="0.5" min="0" value="${seg.start_sec}" style="width:60px;" data-seg-start="${seg.id}" />
+                <input type="number" step="0.5" min="0" value="${seg.end_sec}" style="width:60px;" data-seg-end="${seg.id}" />
+              </div>
+              <div class="row-actions">
+                <button type="button" class="btn btn-xs btn-secondary" data-reset-seg="${seg.id}">Reset</button>
+                <button type="button" class="btn btn-xs btn-primary" data-save-seg="${seg.id}">Save</button>
+              </div>
+            </div>
+          </div>
+        `
+      )
+      .join("");
+
+    container.querySelectorAll("[data-seek-seg]").forEach((s) =>
+      s.addEventListener("click", () => seekAudio(s.dataset.seekSeg))
+    );
+    container.querySelectorAll("[data-save-seg]").forEach((btn) =>
+      btn.addEventListener("click", async () => {
+        const id = btn.dataset.saveSeg;
+        const edited_text = container.querySelector(`[data-seg-text="${id}"]`)?.value ?? "";
+        const start_sec = Number(container.querySelector(`[data-seg-start="${id}"]`)?.value);
+        const end_sec = Number(container.querySelector(`[data-seg-end="${id}"]`)?.value);
+        try {
+          await api(`/api/segments/${id}`, { method: "PATCH", body: JSON.stringify({ edited_text, start_sec, end_sec }) });
+          showToast("Transcript updated. Affected notes marked for review.");
+          await openLecture(state.currentLectureId);
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      })
+    );
+    container.querySelectorAll("[data-reset-seg]").forEach((btn) =>
+      btn.addEventListener("click", async () => {
+        await api(`/api/segments/${btn.dataset.resetSeg}/reset`, { method: "POST" });
+        showToast("Transcript segment reset.");
+        await openLecture(state.currentLectureId);
+      })
+    );
+  }
+
+  function applyRichToolbarAction(action) {
+    const editor = state.focusedEditorEl || document.querySelector("[data-rich-note]");
+    if (!editor) return showToast("Open or click inside a note first.", true);
+    editor.focus();
+    action(editor);
+    editor.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  function bindGlobalEvents() {
+    el("openNewLectureBtn")?.addEventListener("click", showNewLectureScreen);
+    el("refreshLecturesBtn")?.addEventListener("click", () => refreshLectures());
+    el("lectureSearchInput")?.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value || "";
+      renderLectureList();
+    });
+    el("courseFilterSelect")?.addEventListener("change", (e) => {
+      state.courseFilter = e.target.value || "";
+      renderLectureList();
+    });
+
+    document.querySelectorAll(".intake-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".intake-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const mode = tab.dataset.intake;
+        if (el("uploadSourcePane")) el("uploadSourcePane").hidden = mode !== "upload";
+        if (el("urlSourcePane")) el("urlSourcePane").hidden = mode !== "url";
+      });
+    });
+
+    const dz = el("uploadDropzone");
+    const fileInp = el("uploadFile");
+    if (dz && fileInp) {
+      dz.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dz.classList.add("dragover");
+      });
+      dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+      dz.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dz.classList.remove("dragover");
+        if (e.dataTransfer?.files?.length) {
+          fileInp.files = e.dataTransfer.files;
+          if (el("selectedFileLabel")) el("selectedFileLabel").textContent = `Selected: ${fileInp.files[0].name}`;
+        }
+      });
+      fileInp.addEventListener("change", () => {
+        if (fileInp.files?.length && el("selectedFileLabel")) {
+          el("selectedFileLabel").textContent = `Selected: ${fileInp.files[0].name}`;
+        }
+      });
+    }
+
+    el("continueUploadBtn")?.addEventListener("click", () => {
+      if (!fileInp?.files?.length) return showToast("Choose an audio or video file first.", true);
+      const file = fileInp.files[0];
+      const title = el("uploadTitle")?.value.trim() || file.name;
+      const course = el("uploadCourse")?.value.trim() || "General";
+      state.pendingIntake = { mode: "upload", file, title, course };
+      if (el("selectedSourceSummary")) {
+        el("selectedSourceSummary").textContent = `File: ${file.name} · Title: ${title} · Course: ${course}`;
+      }
+      if (el("intakeSourceStep")) el("intakeSourceStep").hidden = true;
+      if (el("intakeConfigStep")) el("intakeConfigStep").hidden = false;
+    });
+
+    el("inspectUrlBtn")?.addEventListener("click", async () => {
+      const url = el("urlInput")?.value.trim();
+      if (!url) return showToast("Enter a lecture URL first.", true);
+      try {
+        const res = await api("/api/lectures/inspect-url", { method: "POST", body: JSON.stringify({ url }) });
+        const box = el("urlInspectResult");
+        if (box) {
+          box.hidden = false;
+          box.textContent = `${res.platform || "Link"}: ${res.accessibility_note || ""}`;
+        }
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    el("continueUrlBtn")?.addEventListener("click", () => {
+      const url = el("urlInput")?.value.trim();
+      if (!url) return showToast("Enter a lecture URL first.", true);
+      const title = el("urlTitle")?.value.trim() || url;
+      const course = el("urlCourse")?.value.trim() || "General";
+      state.pendingIntake = { mode: "url", url, title, course };
+      if (el("selectedSourceSummary")) {
+        el("selectedSourceSummary").textContent = `URL: ${url} · Title: ${title} · Course: ${course}`;
+      }
+      if (el("intakeSourceStep")) el("intakeSourceStep").hidden = true;
+      if (el("intakeConfigStep")) el("intakeConfigStep").hidden = false;
+    });
+
+    el("backToSourceBtn")?.addEventListener("click", () => {
+      if (el("intakeConfigStep")) el("intakeConfigStep").hidden = true;
+      if (el("intakeSourceStep")) el("intakeSourceStep").hidden = false;
+    });
+
+    el("noteCountChips")?.addEventListener("click", (e) => {
+      const chip = e.target.closest(".count-chip");
+      if (!chip) return;
+      document.querySelectorAll("#noteCountChips .count-chip").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      state.targetNoteCountMode = chip.dataset.count || "5";
+      if (el("customNoteCountInput")) {
+        el("customNoteCountInput").hidden = state.targetNoteCountMode !== "custom";
+        if (state.targetNoteCountMode === "custom") el("customNoteCountInput").focus();
+      }
+    });
+
+    el("confirmStartProcessingBtn")?.addEventListener("click", async () => {
+      const pending = state.pendingIntake;
+      if (!pending) return showToast("Choose a lecture source first.", true);
+      const targetNoteCount = getSelectedTargetNoteCount();
+      const primaryLang = el("intakePrimaryLang")?.value || "en";
+      const templateKey = el("intakeTemplateSelect")?.value || "auto";
+      const suggestDiagrams = Boolean(el("optSuggestDiagrams")?.checked);
+
+      try {
+        let res;
+        if (pending.mode === "upload") {
+          const fd = new FormData();
+          fd.append("file", pending.file);
+          fd.append("title", pending.title);
+          fd.append("course_tag", pending.course);
+          fd.append("primary_language", primaryLang);
+          fd.append("selected_languages", primaryLang === "en" ? "en" : `en,${primaryLang}`);
+          fd.append("note_template", templateKey);
+          fd.append("target_note_count", String(targetNoteCount));
+          fd.append("processing_options", JSON.stringify({ suggest_diagrams: suggestDiagrams, target_note_count: targetNoteCount }));
+          res = await api("/api/lectures/upload", { method: "POST", body: fd });
+        } else {
+          res = await api("/api/lectures/url", {
+            method: "POST",
+            body: JSON.stringify({
+              url: pending.url,
+              title: pending.title,
+              course_tag: pending.course,
+              primary_language: primaryLang,
+              selected_languages: primaryLang === "en" ? ["en"] : ["en", primaryLang],
+              note_template: templateKey,
+              target_note_count: targetNoteCount,
+              processing_options: { suggest_diagrams: suggestDiagrams, target_note_count: targetNoteCount },
+            }),
+          });
+        }
+        resetIntakeWizard();
+        showToast(`Processing lecture into ${targetNoteCount} structured study notes...`);
+        await refreshLectures(res.lecture_id);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    el("loadSampleBtn")?.addEventListener("click", async () => {
+      const targetNoteCount = getSelectedTargetNoteCount();
+      const primaryLang = el("intakePrimaryLang")?.value || "en";
+      const templateKey = el("intakeTemplateSelect")?.value || "algorithm_notes";
+      try {
+        const res = await api("/api/lectures/sample", {
+          method: "POST",
+          body: JSON.stringify({
+            primary_language: primaryLang,
+            selected_languages: primaryLang === "en" ? ["en"] : ["en", primaryLang],
+            note_template: templateKey,
+            target_note_count: targetNoteCount,
+          }),
+        });
+        showToast(`Loaded sample lecture (${targetNoteCount} study notes).`);
+        await refreshLectures(res.lecture_id);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    el("activeDocLanguage")?.addEventListener("change", (e) => {
+      state.activeDocLanguage = e.target.value || "en";
+      if (state.bundle) {
+        renderWorkspace(state.bundle);
+      }
+    });
+
+    el("translateDocBtn")?.addEventListener("click", async () => {
+      if (!state.currentLectureId) return;
+      const target = el("activeDocLanguage")?.value || "en";
+      if (target === "en") return showToast("Select a target language (Hindi, Urdu, Kannada, Tamil, or Malayalam) first.");
+      try {
+        const res = await api(`/api/lectures/${state.currentLectureId}/translate`, {
+          method: "POST",
+          body: JSON.stringify({ target_language: target, force: false }),
+        });
+        state.activeDocLanguage = target;
+        showToast(`Translated ${res.translated_count ?? 0} note(s) into ${LANG_META[target]?.name || target}.`);
+        await openLecture(state.currentLectureId);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    el("addCustomNoteBtn")?.addEventListener("click", async () => {
+      if (!state.currentLectureId) return;
+      try {
+        const nextNum = getVisibleNotes().filter((n) => n.note_status !== "deleted").length + 1;
+        const res = await api(`/api/lectures/${state.currentLectureId}/notes`, {
+          method: "POST",
+          body: JSON.stringify({
+            note_title: `Note ${nextNum}: Study Topic`,
+            content_html: "<p>Write concise definitions, formulas, tables, or worked examples here.</p>",
+          }),
+        });
+        state.activeNoteId = Number(res.note?.id || state.activeNoteId);
+        showToast(`Added Note ${nextNum}.`);
+        await openLecture(state.currentLectureId);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    el("showDeletedToggle")?.addEventListener("change", async (e) => {
+      state.showDeleted = Boolean(e.target.checked);
+      if (state.currentLectureId) await openLecture(state.currentLectureId);
+    });
+
+    el("togglePreviewPaneBtn")?.addEventListener("click", () => {
+      state.previewHidden = !state.previewHidden;
+      updatePreviewLayoutClasses();
+    });
+    el("collapsePreviewBtn")?.addEventListener("click", () => {
+      state.previewHidden = true;
+      updatePreviewLayoutClasses();
+    });
+    el("expandPreviewBtn")?.addEventListener("click", () => {
+      state.previewHidden = false;
+      state.previewExpanded = !state.previewExpanded;
+      updatePreviewLayoutClasses();
+    });
+    el("livePreviewScope")?.addEventListener("change", (e) => {
+      state.previewScope = e.target.value || "note";
+      renderLivePreview(state.bundle);
+    });
+
+    el("toggleTranscriptBtn")?.addEventListener("click", () => {
+      const d = el("transcriptDrawer");
+      if (d) d.hidden = !d.hidden;
+    });
+    el("closeTranscriptDrawerBtn")?.addEventListener("click", () => {
+      if (el("transcriptDrawer")) el("transcriptDrawer").hidden = true;
+    });
+
+    const regenHandler = async () => {
+      if (!state.currentLectureId) return;
+      const res = await api(`/api/lectures/${state.currentLectureId}/regenerate-notes`, { method: "POST" });
+      showToast(`Updated ${res.regenerated_count ?? 0} unedited note(s); manual edits preserved.`);
+      await openLecture(state.currentLectureId);
+    };
+    el("regenerateNotesBtn")?.addEventListener("click", regenHandler);
+    el("regenerateNotesFromBannerBtn")?.addEventListener("click", regenHandler);
+
+    document.querySelectorAll("#richToolbar [data-cmd]").forEach((btn) =>
+      btn.addEventListener("click", () => applyRichToolbarAction(() => document.execCommand(btn.dataset.cmd, false)))
+    );
+    document.querySelectorAll("#richToolbar [data-block]").forEach((btn) =>
+      btn.addEventListener("click", () => applyRichToolbarAction(() => document.execCommand("formatBlock", false, btn.dataset.block)))
+    );
+    el("toolHighlightBtn")?.addEventListener("click", () =>
+      applyRichToolbarAction(() => {
+        const sel = window.getSelection();
+        if (!sel || !sel.rangeCount || sel.isCollapsed) return showToast("Select words in the note to highlight.");
+        const mark = document.createElement("mark");
+        mark.textContent = sel.toString();
+        const range = sel.getRangeAt(0);
+        range.deleteContents();
+        range.insertNode(mark);
+      })
+    );
+    el("toolInsertTableBtn")?.addEventListener("click", () =>
+      applyRichToolbarAction(() =>
+        document.execCommand(
+          "insertHTML",
+          false,
+          '<table class="study-table"><thead><tr><th>Concept</th><th>Expression / Rule</th><th>Notes</th></tr></thead><tbody><tr><td>Case 1</td><td>—</td><td>Edit cell</td></tr><tr><td>Case 2</td><td>—</td><td>Edit cell</td></tr></tbody></table><p></p>'
+        )
+      )
+    );
+    el("toolAddRowBtn")?.addEventListener("click", () =>
+      applyRichToolbarAction(() => {
+        const node = window.getSelection()?.anchorNode;
+        const tbl = (node?.nodeType === 1 ? node : node?.parentElement)?.closest("table");
+        if (!tbl) return showToast("Place cursor inside a table first.", true);
+        const body = tbl.tBodies[0] || tbl;
+        const cols = tbl.rows[0]?.cells.length || 2;
+        const tr = body.insertRow(-1);
+        for (let i = 0; i < cols; i++) {
+          const td = tr.insertCell(-1);
+          td.textContent = "—";
+        }
+      })
+    );
+    el("toolAddColBtn")?.addEventListener("click", () =>
+      applyRichToolbarAction(() => {
+        const node = window.getSelection()?.anchorNode;
+        const tbl = (node?.nodeType === 1 ? node : node?.parentElement)?.closest("table");
+        if (!tbl) return showToast("Place cursor inside a table first.", true);
+        Array.from(tbl.rows).forEach((row, rIdx) => {
+          const cell = document.createElement(rIdx === 0 ? "th" : "td");
+          cell.textContent = rIdx === 0 ? "Column" : "—";
+          row.appendChild(cell);
+        });
+      })
+    );
+    el("toolInsertFormulaBtn")?.addEventListener("click", () =>
+      applyRichToolbarAction(() =>
+        document.execCommand("insertHTML", false, '<div class="formula-block"><strong>Formula:</strong> <code>f(x) = ...</code></div><p></p>')
+      )
+    );
+    el("toolInsertCalloutBtn")?.addEventListener("click", () => {
+      const kind = el("toolbarCalloutType")?.value || "Quick Tip";
+      const cls = ["Warning", "Important"].includes(kind) ? "callout-warn" : kind === "Solved Answer" ? "callout-answer" : "callout-tip";
+      applyRichToolbarAction(() =>
+        document.execCommand("insertHTML", false, `<div class="callout-inline ${cls}"><strong>${esc(kind)}:</strong> Enter takeaway here.</div><p></p>`)
+      );
+    });
+
+    el("closeDiagramModalBtn")?.addEventListener("click", () => {
+      if (el("diagramStudioModal")) el("diagramStudioModal").hidden = true;
+    });
+    el("diagramAttachNoteSelect")?.addEventListener("change", () => {
+      const nid = Number(el("diagramAttachNoteSelect")?.value || 0);
+      const note = (state.bundle?.notes || []).find((n) => Number(n.id) === nid);
+      if (el("diagramBoundNoteBadge")) {
+        el("diagramBoundNoteBadge").textContent = note ? `Attached to: ${note.note_title}` : "Standalone Visual";
+      }
+    });
+
+    el("openExportModalBtn")?.addEventListener("click", async () => {
+      if (!state.currentLectureId) return;
+      await flushPendingNoteSave(state.activeNoteId);
+      if (el("docTitleInput") && state.bundle?.lecture) {
+        el("docTitleInput").value = state.bundle.lecture.document_title || state.bundle.lecture.title || "";
+      }
+      if (el("exportLangSelect")) el("exportLangSelect").value = state.activeDocLanguage || "en";
+      renderExportHistory(state.bundle?.lecture?.export_history || []);
+      if (el("exportModal")) el("exportModal").hidden = false;
+      refreshExportModalPreview();
+    });
+    el("closeExportModalBtn")?.addEventListener("click", () => {
+      if (el("exportModal")) el("exportModal").hidden = true;
+    });
+    el("exportSelectedOnly")?.addEventListener("change", refreshExportModalPreview);
+    el("exportLangSelect")?.addEventListener("change", refreshExportModalPreview);
+    el("saveDocMetaBtn")?.addEventListener("click", async () => {
+      if (!state.currentLectureId) return;
+      const newTitle = el("docTitleInput")?.value.trim();
+      await api(`/api/lectures/${state.currentLectureId}`, {
+        method: "PATCH",
+        body: JSON.stringify({ document_title: newTitle }),
+      });
+      showToast("Document title saved.");
+      await openLecture(state.currentLectureId);
+      refreshExportModalPreview();
+    });
+
+    document.querySelectorAll("[data-export]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        if (!state.currentLectureId) return showToast("Open a lecture first.", true);
+        const fmt = btn.dataset.export;
+        const sel = el("exportSelectedOnly")?.checked ? "1" : "0";
+        const lang = el("exportLangSelect")?.value || state.activeDocLanguage || "en";
+        window.location.href = `/api/lectures/${state.currentLectureId}/export?format=${encodeURIComponent(fmt)}&selected_only=${sel}&language=${encodeURIComponent(lang)}`;
+        setTimeout(() => {
+          if (state.currentLectureId) openLecture(state.currentLectureId);
+        }, 1200);
+      })
+    );
+
+    el("retryJobBtn")?.addEventListener("click", async () => {
+      if (!state.currentLectureId) return;
+      await api(`/api/lectures/${state.currentLectureId}/retry`, { method: "POST" });
+      showToast("Retrying lecture processing.");
+      await openLecture(state.currentLectureId);
+    });
+    el("deleteLectureBtn")?.addEventListener("click", async () => {
+      if (!state.currentLectureId || !confirm("Delete this lecture and all its study notes?")) return;
+      await api(`/api/lectures/${state.currentLectureId}`, { method: "DELETE" });
+      showToast("Lecture deleted.");
+      await refreshLectures();
+    });
+
+    el("openSettingsModalBtn")?.addEventListener("click", () => {
+      if (el("settingsModal")) el("settingsModal").hidden = false;
+    });
+    el("closeSettingsModalBtn")?.addEventListener("click", () => {
+      if (el("settingsModal")) el("settingsModal").hidden = true;
+    });
+    el("workerConfigForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        backend_mode: el("workerBackendMode")?.value || "sample_stub",
+        worker_url: el("workerUrlInput")?.value.trim() || "",
+      };
+      const tok = el("workerTokenInput")?.value.trim();
+      if (tok) payload.worker_token = tok;
+      try {
+        await api("/api/worker/config", { method: "POST", body: JSON.stringify(payload) });
+        if (el("workerTokenInput")) el("workerTokenInput").value = "";
+        showToast("Settings saved.");
+        await loadSystemInfo();
+        await loadWorkerConfig();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+    el("testWorkerBtn")?.addEventListener("click", async () => {
+      const box = el("workerHealthBox");
+      try {
+        const res = await api("/api/worker/health", {
+          method: "POST",
+          body: JSON.stringify({
+            worker_url: el("workerUrlInput")?.value.trim() || undefined,
+            worker_token: el("workerTokenInput")?.value.trim() || undefined,
+          }),
+        });
+        if (box) {
+          box.hidden = false;
+          box.textContent = JSON.stringify(res, null, 2);
+        }
+        showToast("Connection healthy.");
+      } catch (err) {
+        if (box) {
+          box.hidden = false;
+          box.textContent = err.message;
+        }
+        showToast(err.message, true);
+      }
+    });
+  }
+
+  async function init() {
+    state.diagramEditor = new window.LexiTraceDiagramEditor({
+      api,
+      toast: showToast,
+      onSaved: async () => {
+        if (el("diagramStudioModal")) el("diagramStudioModal").hidden = true;
+        if (state.currentLectureId) await openLecture(state.currentLectureId);
+      },
+      onDeleted: async () => {
+        if (el("diagramStudioModal")) el("diagramStudioModal").hidden = true;
+        if (state.currentLectureId) await openLecture(state.currentLectureId);
+      },
+    });
+    bindGlobalEvents();
+    await loadSystemInfo();
+    await loadWorkerConfig();
+    await refreshLectures();
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
 })();

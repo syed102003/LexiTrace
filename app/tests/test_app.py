@@ -22,7 +22,6 @@ from app.config import AppConfig
 from app.db import connect_sqlite
 from app.services.guards import assess_note_risks, detect_repetition_loop
 
-
 def make_test_wav_bytes(duration_sec: float = 2.0, sample_rate: int = 16000) -> bytes:
     buf = io.BytesIO()
     with wave.open(buf, "wb") as w:
@@ -31,7 +30,6 @@ def make_test_wav_bytes(duration_sec: float = 2.0, sample_rate: int = 16000) -> 
         w.setframerate(sample_rate)
         w.writeframes(b"\x00\x00" * int(duration_sec * sample_rate))
     return buf.getvalue()
-
 
 class TestLexiTraceApp(unittest.TestCase):
     def setUp(self):
@@ -69,7 +67,6 @@ class TestLexiTraceApp(unittest.TestCase):
         note0 = detail["notes"][0]
         nid0 = note0["id"]
 
-        # Edit English note -> marks HI & UR stale and preserves revision
         patch = self.client.patch(
             f"/api/notes/{nid0}",
             json={
@@ -82,18 +79,15 @@ class TestLexiTraceApp(unittest.TestCase):
         self.assertTrue(patch["translation_stale_ur"])
         self.assertEqual(patch["error_provenance"], "User_Verified")
 
-        # Retranslate Hindi individually
         re_hi = self.client.post(f"/api/notes/{nid0}/retranslate", json={"targets": ["hi"]}).get_json()["note"]
         self.assertFalse(re_hi["translation_stale_hi"])
         self.assertTrue(re_hi["translation_stale_ur"])
         self.assertIn("array size", re_hi["hindi_translation"])
 
-        # Retranslate Urdu individually
         re_ur = self.client.post(f"/api/notes/{nid0}/retranslate", json={"targets": ["ur"]}).get_json()["note"]
         self.assertFalse(re_ur["translation_stale_ur"])
         self.assertIn("array size", re_ur["urdu_translation"])
 
-        # Edit transcript segment
         seg0_id = detail["segments"][0]["id"]
         seg_up = self.client.patch(
             f"/api/segments/{seg0_id}",
@@ -105,7 +99,6 @@ class TestLexiTraceApp(unittest.TestCase):
         ).get_json()["segment"]
         self.assertEqual(seg_up["edited_text"], "Edited ASR segment text verified against audio.")
 
-        # Deselect note 1, soft-delete note 2, verify export respects selection and RTL
         nid1 = detail["notes"][1]["id"]
         nid2 = detail["notes"][2]["id"]
         self.client.patch(f"/api/notes/{nid1}", json={"is_selected": False})
@@ -117,7 +110,6 @@ class TestLexiTraceApp(unittest.TestCase):
         with_deleted = self.client.get(f"/api/lectures/{lid}?include_deleted=1").get_json()["notes"]
         self.assertEqual(len(with_deleted), 3)
 
-        # Markdown export (selected_only=1 -> only nid0!)
         exp_md = self.client.get(f"/api/lectures/{lid}/export?format=md&selected_only=1")
         self.assertEqual(exp_md.status_code, 200)
         md_text = exp_md.get_data(as_text=True)
@@ -125,17 +117,14 @@ class TestLexiTraceApp(unittest.TestCase):
         self.assertIn("Note 1", md_text)
         self.assertNotIn("Note 2", md_text)
 
-        # JSON export (all active -> nid0 and nid1!)
         exp_json = self.client.get(f"/api/lectures/{lid}/export?format=json&selected_only=0")
         parsed = json.loads(exp_json.get_data(as_text=True))
         self.assertEqual(parsed["note_count"], 2)
 
-        # TXT export
         exp_txt = self.client.get(f"/api/lectures/{lid}/export?format=txt&selected_only=1")
         self.assertEqual(exp_txt.status_code, 200)
         self.assertIn("LEXITRACE EXPORT", exp_txt.get_data(as_text=True))
 
-        # Restore note 2 and verify revision count in DB
         self.client.post(f"/api/notes/{nid2}/restore")
         with closing(connect_sqlite(self.cfg.db_path)) as conn:
             rev_count = conn.execute("SELECT COUNT(*) FROM note_revisions WHERE note_id = ?", (nid0,)).fetchone()[0]
@@ -179,7 +168,6 @@ class TestLexiTraceApp(unittest.TestCase):
         stored_media = Path(detail["lecture"]["stored_media_path"])
         self.assertTrue(stored_media.is_file())
 
-        # Delete lecture and verify stored media cleanup
         del_res = self.client.delete(f"/api/lectures/{lid}")
         self.assertEqual(del_res.status_code, 200)
         self.assertFalse(stored_media.exists())
@@ -203,7 +191,6 @@ class TestLexiTraceApp(unittest.TestCase):
         self.assertEqual(metrics["hi"], {})
 
     def test_05_url_source_adapters_and_permitted_local_retrieval(self):
-        # 1. Inspect various URL platforms without bypassing auth/DRM
         yt = self.client.post("/api/lectures/inspect-url", json={"url": "https://youtu.be/dQw4w9WgXcQ"}).get_json()
         self.assertEqual(yt["platform"], "youtube")
         self.assertEqual(yt["normalized_url"], "https://www.youtube.com/watch?v=dQw4w9WgXcQ")
@@ -216,7 +203,6 @@ class TestLexiTraceApp(unittest.TestCase):
         self.assertTrue(gd["is_supported"])
         self.assertIn("export=download", gd["normalized_url"])
 
-        # 2. Unsupported/restricted URLs rejected cleanly with clear explanation
         for bad_url, expected_code in (
             ("https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOp", "gdrive_folder_unsupported"),
             ("https://canvas.mit.edu/courses/101/files/999", "lms_auth_or_drm_restricted"),
@@ -230,7 +216,6 @@ class TestLexiTraceApp(unittest.TestCase):
             self.assertEqual(body["error_code"], expected_code)
             self.assertTrue(body["error"])
 
-        # 3. Permitted direct WAV URL retrieval via temporary local HTTP server + 10-stage completion
         serve_dir = Path(self.tmp.name) / "http_root"
         serve_dir.mkdir(parents=True, exist_ok=True)
         (serve_dir / "sample_direct.wav").write_bytes(make_test_wav_bytes(duration_sec=1.5))
@@ -264,12 +249,10 @@ class TestLexiTraceApp(unittest.TestCase):
             self.assertAlmostEqual(detail["lecture"]["duration_sec"], 1.5, places=1)
             self.assertEqual(len(detail["notes"]), 2)
 
-            # Test updating verification_state from heuristic -> confirmed_error
             nid = detail["notes"][0]["id"]
             up_note = self.client.patch(f"/api/notes/{nid}", json={"verification_state": "confirmed_error"}).get_json()["note"]
             self.assertEqual(up_note["verification_state"], "confirmed_error")
 
-            # Test 404 direct URL fails Stage 1 honestly rather than faking ASR
             bad_sub = self.client.post(
                 "/api/lectures/url",
                 json={"url": f"http://127.0.0.1:{port}/missing_expired.mp4", "title": "Expired MP4"},
@@ -285,7 +268,6 @@ class TestLexiTraceApp(unittest.TestCase):
                 os.environ["LEXITRACE_ALLOW_LOOPBACK_URLS"] = prev_env
             httpd.shutdown()
             httpd.server_close()
-
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

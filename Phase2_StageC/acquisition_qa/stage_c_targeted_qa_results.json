@@ -1,0 +1,577 @@
+{
+  "lectures": {
+    "C23": {
+      "lecture_id": "C23",
+      "slug": "C23_RES.6-007_L14",
+      "role": "primary",
+      "code": "RES.6-007",
+      "lec_num": 14,
+      "title": "Lecture 14: Demonstration of Amplitude Modulation",
+      "mp4_integrity": {
+        "path": "D:\\LexiTrace\\StageC\\C23_RES.6-007_L14\\source\\MITRES_6-007S11lec14_300k.mp4",
+        "size_bytes": 82951682,
+        "expected_bytes": 82951682,
+        "byte_match": true,
+        "sha256": "550b15adc579770a87a25420dabdddd86fd4e66124fd85e8c81ffc7ede4ab782",
+        "full_mp4_audio_decode_exit": 0,
+        "full_mp4_audio_decode_stderr": "",
+        "mp4_duration_sec": 2143.381,
+        "video_stream": {
+          "codec": "h264",
+          "width": 464,
+          "height": 352,
+          "avg_frame_rate": "19270800/643003"
+        },
+        "audio_stream": {
+          "codec": "aac",
+          "sample_rate": "48000",
+          "channels": 2,
+          "bit_rate": "82106"
+        }
+      },
+      "wav_integrity_and_acoustics": {
+        "path": "D:\\LexiTrace\\StageC\\C23_RES.6-007_L14\\working\\audio.wav",
+        "size_bytes": 68589012,
+        "full_wav_decode_exit": 0,
+        "full_wav_decode_stderr": "",
+        "mp4_wav_duration_drift_sec": 0.0,
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 34294101,
+        "duration_sec": 2143.381,
+        "duration_min": 35.72,
+        "overall_rms_dbfs": -27.79,
+        "peak_dbfs": -7.04,
+        "clipped_samples": 0,
+        "total_1s_windows": 2144,
+        "silent_windows_lt_minus50_dbfs": 37,
+        "silent_pct": 1.73,
+        "quiet_windows_lt_minus40_dbfs": 77,
+        "speech_active_pct_ge_minus40_dbfs": 96.41,
+        "three_point_windows": {
+          "beginning_0_60s": {
+            "start_s": 0,
+            "end_s": 60,
+            "mean_dbfs": -31.17,
+            "min_dbfs": -54.1,
+            "max_dbfs": -20.2
+          },
+          "middle_60s": {
+            "start_s": 1042,
+            "end_s": 1102,
+            "mean_dbfs": -30.75,
+            "min_dbfs": -55.63,
+            "max_dbfs": -24.1
+          },
+          "end_last_60s": {
+            "start_s": 2084,
+            "end_s": 2144,
+            "mean_dbfs": -30.14,
+            "min_dbfs": -66.05,
+            "max_dbfs": -23.25
+          }
+        }
+      },
+      "vtt_summary": {
+        "course": "MIT RES.6-007 Spring 2011",
+        "lecture": "Lecture 14: Demonstration of Amplitude Modulation",
+        "source_vtt": "D:\\LexiTrace\\StageC\\C23_RES.6-007_L14\\source\\8e8c5641b89b55a19a591ffad7077066_KT3yNuY_FPM.vtt",
+        "provenance": "MIT OCW accessibility captioning; NOT domain-expert gold; requires audio verification",
+        "cue_count": 691,
+        "speakers_seen": [
+          "PROFESSOR",
+          "SANDY HILL"
+        ],
+        "word_count_raw": 5224,
+        "word_count_no_speaker_labels": 5116
+      },
+      "special_findings": {
+        "demo_visual_cue_count": 219,
+        "demo_visual_sample_cues": [
+          {
+            "cue_id": 13,
+            "start": "00:01:17.870",
+            "text": "what we have here."
+          },
+          {
+            "cue_id": 34,
+            "start": "00:02:12.390",
+            "text": "There's a lot of flexibility with this device."
+          },
+          {
+            "cue_id": 55,
+            "start": "00:03:05.300",
+            "text": "And so displayed down here is a 500 Hertz sine wave."
+          },
+          {
+            "cue_id": 74,
+            "start": "00:03:58.210",
+            "text": "brighter sound."
+          },
+          {
+            "cue_id": 87,
+            "start": "00:04:36.970",
+            "text": "display of the sine wave."
+          },
+          {
+            "cue_id": 104,
+            "start": "00:05:28.900",
+            "text": "There is a read out for the frequency and a read out for"
+          },
+          {
+            "cue_id": 127,
+            "start": "00:06:28.810",
+            "text": "The frequency clearly goes up, and that line of the spectrum"
+          },
+          {
+            "cue_id": 153,
+            "start": "00:07:43.560",
+            "text": "It corresponds to frequency modulation, where Sandy is now"
+          },
+          {
+            "cue_id": 176,
+            "start": "00:09:09.200",
+            "text": "upcoming lectures, in order to sample a wave form and convert"
+          },
+          {
+            "cue_id": 199,
+            "start": "00:10:37.210",
+            "text": "seeing in the demonstration."
+          },
+          {
+            "cue_id": 219,
+            "start": "00:11:48.720",
+            "text": "OK, well, let's now go back to the equipment and look at the"
+          },
+          {
+            "cue_id": 232,
+            "start": "00:12:37.110",
+            "text": "And we see that it's a 500 cycle sine wave."
+          },
+          {
+            "cue_id": 246,
+            "start": "00:13:17.030",
+            "text": "This is the third harmonic, fifth harmonic, et cetera."
+          },
+          {
+            "cue_id": 273,
+            "start": "00:14:28.810",
+            "text": "This is the third harmonic."
+          },
+          {
+            "cue_id": 302,
+            "start": "00:16:05.670",
+            "text": "compare that spectrum when we play the tape at half speed"
+          },
+          {
+            "cue_id": 328,
+            "start": "00:17:32.760",
+            "text": "Here we have the first spectral line."
+          },
+          {
+            "cue_id": 370,
+            "start": "00:19:35.440",
+            "text": "energy in, like the letter A. (SUNG) A. Whereas some of the"
+          },
+          {
+            "cue_id": 403,
+            "start": "00:21:38.230",
+            "text": "And for the case, this is for one value of the amount of"
+          },
+          {
+            "cue_id": 430,
+            "start": "00:23:14.280",
+            "text": "example, a square wave carrier."
+          },
+          {
+            "cue_id": 445,
+            "start": "00:23:57.330",
+            "text": "and putting it in here."
+          },
+          {
+            "cue_id": 467,
+            "start": "00:25:04.120",
+            "text": "And so this is the modulated signal."
+          },
+          {
+            "cue_id": 490,
+            "start": "00:26:01.440",
+            "text": "There would be harmonics there that maybe they're a little"
+          },
+          {
+            "cue_id": 514,
+            "start": "00:26:58.215",
+            "text": "I'll come back to a nice reasonable point there."
+          },
+          {
+            "cue_id": 555,
+            "start": "00:29:30.250",
+            "text": "whereas if there's carrier injected, as we have here, so"
+          },
+          {
+            "cue_id": 584,
+            "start": "00:31:00.890",
+            "text": "and try and see them on the oscilloscope."
+          },
+          {
+            "cue_id": 621,
+            "start": "00:32:31.480",
+            "text": "And this is the actual intermediate frequency,"
+          },
+          {
+            "cue_id": 643,
+            "start": "00:33:26.710",
+            "text": "And we're going to take from the output now the lead here."
+          },
+          {
+            "cue_id": 672,
+            "start": "00:34:51.872",
+            "text": "doesn't look much like a square wave."
+          }
+        ]
+      },
+      "extracted_frames": [
+        {
+          "timestamp_sec": 60,
+          "timestamp": "00:01:00",
+          "path": "C:\\Users\\user\\OneDrive\\Desktop\\Project-p\\Phase2_StageC\\acquisition_qa\\frames\\C23_t0060s_000100.jpg"
+        },
+        {
+          "timestamp_sec": 428,
+          "timestamp": "00:07:08",
+          "path": "C:\\Users\\user\\OneDrive\\Desktop\\Project-p\\Phase2_StageC\\acquisition_qa\\frames\\C23_t0428s_000708.jpg"
+        },
+        {
+          "timestamp_sec": 857,
+          "timestamp": "00:14:17",
+          "path": "C:\\Users\\user\\OneDrive\\Desktop\\Project-p\\Phase2_StageC\\acquisition_qa\\frames\\C23_t0857s_001417.jpg"
+        },
+        {
+          "timestamp_sec": 946,
+          "timestamp": "00:15:46",
+          "path": "C:\\Users\\user\\OneDrive\\Desktop\\Project-p\\Phase2_StageC\\acquisition_qa\\frames\\C23_t0946s_001546.jpg"
+        },
+        {
+          "timestamp_sec": 1286,
+          "timestamp": "00:21:26",
+          "path": "C:\\Users\\user\\OneDrive\\Desktop\\Project-p\\Phase2_StageC\\acquisition_qa\\frames\\C23_t1286s_002126.jpg"
+        },
+        {
+          "timestamp_sec": 1714,
+          "timestamp": "00:28:34",
+          "path": "C:\\Users\\user\\OneDrive\\Desktop\\Project-p\\Phase2_StageC\\acquisition_qa\\frames\\C23_t1714s_002834.jpg"
+        }
+      ]
+    },
+    "C_RES_01": {
+      "lecture_id": "C_RES_01",
+      "slug": "C_RES_01_RES.6-007_L15",
+      "role": "reserve",
+      "code": "RES.6-007",
+      "lec_num": 15,
+      "title": "Lecture 15: Discrete-Time Modulation",
+      "mp4_integrity": {
+        "path": "D:\\LexiTrace\\StageC\\C_RES_01_RES.6-007_L15\\source\\MITRES_6-007S11lec15_300k.mp4",
+        "size_bytes": 99687369,
+        "expected_bytes": 99687369,
+        "byte_match": true,
+        "sha256": "c289bf6f2e3b0b5646b8b87e2bf015b3ff1f05be3da4b1b06c9614c67b2f8f30",
+        "full_mp4_audio_decode_exit": 0,
+        "full_mp4_audio_decode_stderr": "",
+        "mp4_duration_sec": 2575.893,
+        "video_stream": {
+          "codec": "h264",
+          "width": 464,
+          "height": 352,
+          "avg_frame_rate": "2807200/93667"
+        },
+        "audio_stream": {
+          "codec": "aac",
+          "sample_rate": "48000",
+          "channels": 2,
+          "bit_rate": "82280"
+        }
+      },
+      "wav_integrity_and_acoustics": {
+        "path": "D:\\LexiTrace\\StageC\\C_RES_01_RES.6-007_L15\\working\\audio.wav",
+        "size_bytes": 82429384,
+        "full_wav_decode_exit": 0,
+        "full_wav_decode_stderr": "",
+        "mp4_wav_duration_drift_sec": 0.0,
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 41214293,
+        "duration_sec": 2575.893,
+        "duration_min": 42.93,
+        "overall_rms_dbfs": -28.95,
+        "peak_dbfs": -7.04,
+        "clipped_samples": 0,
+        "total_1s_windows": 2576,
+        "silent_windows_lt_minus50_dbfs": 92,
+        "silent_pct": 3.57,
+        "quiet_windows_lt_minus40_dbfs": 190,
+        "speech_active_pct_ge_minus40_dbfs": 92.62,
+        "three_point_windows": {
+          "beginning_0_60s": {
+            "start_s": 0,
+            "end_s": 60,
+            "mean_dbfs": -29.81,
+            "min_dbfs": -49.25,
+            "max_dbfs": -21.9
+          },
+          "middle_60s": {
+            "start_s": 1258,
+            "end_s": 1318,
+            "mean_dbfs": -31.29,
+            "min_dbfs": -59.53,
+            "max_dbfs": -24.12
+          },
+          "end_last_60s": {
+            "start_s": 2516,
+            "end_s": 2576,
+            "mean_dbfs": -34.31,
+            "min_dbfs": -61.1,
+            "max_dbfs": -25.61
+          }
+        }
+      },
+      "vtt_summary": {
+        "course": "MIT RES.6-007 Spring 2011",
+        "lecture": "Lecture 15: Discrete-Time Modulation",
+        "source_vtt": "D:\\LexiTrace\\StageC\\C_RES_01_RES.6-007_L15\\source\\e06da856a4a35916904b1d8687572fd7_GrnYlDAsmuA.vtt",
+        "provenance": "MIT OCW accessibility captioning; NOT domain-expert gold; requires audio verification",
+        "cue_count": 618,
+        "speakers_seen": [
+          "PROFESSOR"
+        ],
+        "word_count_raw": 5088,
+        "word_count_no_speaker_labels": 5087
+      },
+      "special_findings": {
+        "demo_visual_cue_count": 55,
+        "opening_cues": [
+          {
+            "cue_id": 1,
+            "start": "00:00:00.040",
+            "text": "The following content is provided under a Creative"
+          },
+          {
+            "cue_id": 2,
+            "start": "00:00:02.470",
+            "text": "Commons license."
+          },
+          {
+            "cue_id": 3,
+            "start": "00:00:03.880",
+            "text": "Your support will help MIT OpenCourseWare continue to"
+          },
+          {
+            "cue_id": 4,
+            "start": "00:00:06.920",
+            "text": "offer high quality educational resources for free."
+          },
+          {
+            "cue_id": 5,
+            "start": "00:00:10.570",
+            "text": "To make a donation, or view additional materials from"
+          },
+          {
+            "cue_id": 6,
+            "start": "00:00:13.470",
+            "text": "hundreds of MIT courses, visit MIT OpenCourseWare at"
+          },
+          {
+            "cue_id": 7,
+            "start": "00:00:19.290",
+            "text": "ocw.mit.edu"
+          },
+          {
+            "cue_id": 8,
+            "start": "00:00:55.940",
+            "text": "In the last lecture, we began the"
+          },
+          {
+            "cue_id": 9,
+            "start": "00:00:58.420",
+            "text": "discussion of modulation."
+          },
+          {
+            "cue_id": 10,
+            "start": "00:01:00.360",
+            "text": "And in particular, what we focused on, was the"
+          },
+          {
+            "cue_id": 11,
+            "start": "00:01:03.930",
+            "text": "continuous time case."
+          },
+          {
+            "cue_id": 12,
+            "start": "00:01:05.710",
+            "text": "And in talking about continuous time modulation,"
+          },
+          {
+            "cue_id": 13,
+            "start": "00:01:08.420",
+            "text": "we've covered a number of topics."
+          },
+          {
+            "cue_id": 14,
+            "start": "00:01:09.950",
+            "text": "We talked about the properties and analysis of modulation"
+          },
+          {
+            "cue_id": 15,
+            "start": "00:01:15.330",
+            "text": "when we had a complex exponential carrier signal."
+          }
+        ]
+      },
+      "extracted_frames": [
+        {
+          "timestamp_sec": 60,
+          "timestamp": "00:01:00",
+          "path": "C:\\Users\\user\\OneDrive\\Desktop\\Project-p\\Phase2_StageC\\acquisition_qa\\frames\\C_RES_01_t0060s_000100.jpg"
+        },
+        {
+          "timestamp_sec": 901,
+          "timestamp": "00:15:01",
+          "path": "C:\\Users\\user\\OneDrive\\Desktop\\Project-p\\Phase2_StageC\\acquisition_qa\\frames\\C_RES_01_t0901s_001501.jpg"
+        },
+        {
+          "timestamp_sec": 1803,
+          "timestamp": "00:30:03",
+          "path": "C:\\Users\\user\\OneDrive\\Desktop\\Project-p\\Phase2_StageC\\acquisition_qa\\frames\\C_RES_01_t1803s_003003.jpg"
+        }
+      ]
+    },
+    "C28": {
+      "lecture_id": "C28",
+      "slug": "C28_6.003_L13",
+      "role": "primary",
+      "code": "6.003",
+      "lec_num": 13,
+      "title": "Lecture 13: Continuous-Time (CT) Feedback and Control, Part 2",
+      "mp4_integrity": {
+        "path": "D:\\LexiTrace\\StageC\\C28_6.003_L13\\source\\MIT6_003F11_lec13_300k.mp4",
+        "size_bytes": 112467439,
+        "expected_bytes": 112467439,
+        "byte_match": true,
+        "sha256": "9cb63a9797b7a49ffea3c076fdeb30f11c953e0473d148766b2cc2bb0b30a2fc",
+        "full_mp4_audio_decode_exit": 0,
+        "full_mp4_audio_decode_stderr": "",
+        "mp4_duration_sec": 2928.0,
+        "video_stream": {
+          "codec": "h264",
+          "width": 480,
+          "height": 360,
+          "avg_frame_rate": "10969/366"
+        },
+        "audio_stream": {
+          "codec": "aac",
+          "sample_rate": "48000",
+          "channels": 2,
+          "bit_rate": "80000"
+        }
+      },
+      "wav_integrity_and_acoustics": {
+        "path": "D:\\LexiTrace\\StageC\\C28_6.003_L13\\working\\audio.wav",
+        "size_bytes": 93696614,
+        "full_wav_decode_exit": 0,
+        "full_wav_decode_stderr": "",
+        "mp4_wav_duration_drift_sec": 0.0,
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 46848000,
+        "duration_sec": 2928.0,
+        "duration_min": 48.8,
+        "overall_rms_dbfs": -20.06,
+        "peak_dbfs": -3.16,
+        "clipped_samples": 0,
+        "total_1s_windows": 2928,
+        "silent_windows_lt_minus50_dbfs": 350,
+        "silent_pct": 11.95,
+        "quiet_windows_lt_minus40_dbfs": 452,
+        "speech_active_pct_ge_minus40_dbfs": 84.56,
+        "three_point_windows": {
+          "beginning_0_60s": {
+            "start_s": 0,
+            "end_s": 60,
+            "mean_dbfs": -34.55,
+            "min_dbfs": -120.0,
+            "max_dbfs": -14.29
+          },
+          "middle_60s": {
+            "start_s": 1434,
+            "end_s": 1494,
+            "mean_dbfs": -22.47,
+            "min_dbfs": -58.37,
+            "max_dbfs": -13.79
+          },
+          "end_last_60s": {
+            "start_s": 2868,
+            "end_s": 2928,
+            "mean_dbfs": -43.54,
+            "min_dbfs": -120.0,
+            "max_dbfs": -14.68
+          }
+        }
+      },
+      "vtt_summary": {
+        "course": "MIT 6.003 Fall 2011",
+        "lecture": "Lecture 13: Continuous-Time (CT) Feedback and Control, Part 2",
+        "source_vtt": "D:\\LexiTrace\\StageC\\C28_6.003_L13\\source\\ca727b30e05558b4b83bbbe338d49649_gxgV_oOG7Zc.vtt",
+        "provenance": "MIT OCW accessibility captioning; NOT domain-expert gold; requires audio verification",
+        "cue_count": 1003,
+        "speakers_seen": [
+          "AUDIENCE",
+          "DENNIS FREEMAN",
+          "LORENZO"
+        ],
+        "word_count_raw": 6996,
+        "word_count_no_speaker_labels": 6887
+      },
+      "special_findings": {
+        "inaudible_cue_count": 12,
+        "inaudible_by_speaker": {
+          "AUDIENCE": 8,
+          "DENNIS FREEMAN": 1,
+          "LORENZO": 3
+        },
+        "playback_cues": [],
+        "lorenzo_cue_count": 16,
+        "lorenzo_time_span": [
+          "00:33:31.340",
+          "00:47:17.358"
+        ],
+        "audience_turn_count": 38,
+        "levitation_cue_count": 52
+      },
+      "extracted_frames": [
+        {
+          "timestamp_sec": 120,
+          "timestamp": "00:02:00",
+          "path": "C:\\Users\\user\\OneDrive\\Desktop\\Project-p\\Phase2_StageC\\acquisition_qa\\frames\\C28_t0120s_000200.jpg"
+        },
+        {
+          "timestamp_sec": 1464,
+          "timestamp": "00:24:24",
+          "path": "C:\\Users\\user\\OneDrive\\Desktop\\Project-p\\Phase2_StageC\\acquisition_qa\\frames\\C28_t1464s_002424.jpg"
+        },
+        {
+          "timestamp_sec": 2016,
+          "timestamp": "00:33:36",
+          "path": "C:\\Users\\user\\OneDrive\\Desktop\\Project-p\\Phase2_StageC\\acquisition_qa\\frames\\C28_t2016s_003336.jpg"
+        },
+        {
+          "timestamp_sec": 2096,
+          "timestamp": "00:34:56",
+          "path": "C:\\Users\\user\\OneDrive\\Desktop\\Project-p\\Phase2_StageC\\acquisition_qa\\frames\\C28_t2096s_003456.jpg"
+        }
+      ]
+    }
+  }
+}

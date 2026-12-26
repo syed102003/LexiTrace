@@ -1,21 +1,49 @@
-# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.pytest_cache/
 venv/
+.venv/
+env/
+.conda/
+
 .env
-
-# API keys
 .env.*
+!.env.example
+!app/.env.example
 
-# Generated lecture data
+*.db
+*.sqlite
+*.sqlite3
+AppData/
 data/
+logs/
+*.log
+
+LexiTraceCache/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+
 *.wav
 *.mp3
+*.mp4
+*.m4a
+*.webm
+*.mkv
+*.avi
+*.pdf
+*.zip
 
-# IDE
+Phase1_Baseline/data/
+Phase2_Pilot/data/
+Phase2_StageC/acquisition_qa/frames/
+Phase2_StageC/evaluation/concept_inventory/validation/p1_review_assets/audio/
+Phase2_StageC/evaluation/concept_inventory/validation/p1_review_assets/visual/
+
 .vscode/
 .idea/
-
-# OS
 .DS_Store
 Thumbs.db

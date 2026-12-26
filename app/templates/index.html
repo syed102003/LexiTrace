@@ -3,195 +3,539 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LexiTrace — Research-Informed Lecture Intake &amp; Multilingual Notes</title>
+  <title>LexiTrace — AI Lecture Study Notes</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-brand">
       <div class="brand-mark">LT</div>
-      <div>
-        <h1>LexiTrace</h1>
-        <p class="subtitle">Traceable ASR Transcripts &rarr; English Notes &rarr; Hindi &amp; Urdu Workspace</p>
-      </div>
+      <h1>LexiTrace</h1>
     </div>
-    <div class="system-badge" id="systemBanner">
-      Checking runtime status...
+    <div class="topbar-actions">
+      <span class="status-chip" id="systemBanner">Ready</span>
+      <span class="status-chip" id="pdfStatusBadge">PDF ready</span>
+      <button type="button" class="btn btn-primary btn-small" id="openNewLectureBtn">+ New Lecture</button>
+      <button type="button" class="btn btn-ghost-light btn-small" id="openSettingsModalBtn">Settings</button>
     </div>
   </header>
 
-  <main class="shell">
-    <aside class="sidebar">
-      <section class="panel">
-        <h2>Lecture Intake</h2>
-        <div class="intake-tabs" role="tablist">
-          <button type="button" class="intake-tab active" data-intake="upload">Upload File</button>
-          <button type="button" class="intake-tab" data-intake="url">Paste Lecture Link</button>
-        </div>
-
-        <form id="uploadForm" class="stack">
-          <label class="field">
-            <span>Lecture Title</span>
-            <input type="text" name="title" id="uploadTitle" placeholder="e.g., Lecture 3: Dynamic Programming" />
-          </label>
-          <label class="field">
-            <span>Course / Tag</span>
-            <input type="text" name="course_tag" id="uploadCourse" value="General" placeholder="e.g., CS-201" />
-          </label>
-          <label class="field">
-            <span>Audio or Video File (.wav, .mp3, .m4a, .mp4, .mkv, .webm)</span>
-            <input type="file" name="file" id="uploadFile" required accept=".wav,.mp3,.m4a,.ogg,.flac,.aac,.mp4,.mkv,.webm,.mov" />
-          </label>
-          <button type="submit" class="btn btn-primary" id="uploadBtn">Upload &amp; Queue 10-Stage Job</button>
-        </form>
-
-        <form id="urlForm" class="stack" hidden>
-          <label class="field">
-            <span>Lecture URL (YouTube, Google Drive, Direct Media, Open University)</span>
-            <input type="url" name="url" id="urlInput" required placeholder="https://archive.org/download/.../lec.mp4" />
-          </label>
-          <label class="field">
-            <span>Lecture Title (Optional)</span>
-            <input type="text" id="urlTitle" placeholder="Auto-detected from URL if empty" />
-          </label>
-          <label class="field">
-            <span>Course / Tag</span>
-            <input type="text" id="urlCourse" value="General" />
-          </label>
-          <div class="toolbar-group">
-            <button type="button" class="btn btn-outline" id="inspectUrlBtn">Check Link Adapter</button>
-            <button type="submit" class="btn btn-primary" id="submitUrlBtn">Retrieve &amp; Queue</button>
-          </div>
-          <div id="urlInspectResult" class="disclaimer" hidden></div>
-          <p class="hint">Permitted public URLs only. Private, expired, DRM-protected, or login-gated sources are rejected cleanly without bypassing protections.</p>
-        </form>
-
-        <div class="divider"></div>
-        <button type="button" class="btn btn-secondary btn-full" id="loadSampleBtn">
-          Load Sample Test Lecture (Synthetic Demo)
-        </button>
-        <p class="hint">Loads synthetic test data (not the 30 MIT research lectures) so you can test editing, provenance, RTL Urdu, retranslation, and export.</p>
-      </section>
-
-      <section class="panel" id="jobPanel" hidden>
-        <h2>10-Stage Job Progress</h2>
-        <div class="job-status-line">
-          <span class="pill pill-info" id="jobStatusPill">queued</span>
-          <span id="jobProgressPct">0%</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="jobProgressBar" style="width: 0%"></div>
-        </div>
-        <p class="hint" id="jobStageMsg">Waiting...</p>
-        <p class="disclaimer" id="jobErrorBox" hidden></p>
-      </section>
-
-      <section class="panel" id="workerConfigPanel">
-        <h2>Colab T4 Worker (Milestone 3)</h2>
-        <form id="workerConfigForm" class="stack">
-          <label class="field">
-            <span>Processing Backend</span>
-            <select id="workerBackendMode">
-              <option value="sample_stub">sample_stub (Offline UI/Pipeline Demo)</option>
-              <option value="colab_remote">colab_remote (Real Colab T4 Worker)</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>Colab Worker Tunnel URL</span>
-            <input type="url" id="workerUrlInput" placeholder="https://xxxx.ngrok-free.app" />
-          </label>
-          <label class="field">
-            <span>Bearer Auth Token (Session memory only)</span>
-            <input type="password" id="workerTokenInput" autocomplete="off" placeholder="Paste Colab Secret token" />
-          </label>
-          <div class="toolbar-group">
-            <button type="button" class="btn btn-outline" id="testWorkerBtn">Check Worker Health</button>
-            <button type="submit" class="btn btn-primary" id="saveWorkerBtn">Save Worker Config</button>
-          </div>
-          <div id="workerHealthBox" class="disclaimer" hidden></div>
-        </form>
-      </section>
-
-      <section class="panel">
-        <div class="panel-header">
-          <h2>Lectures</h2>
-          <button type="button" class="btn-link" id="refreshLecturesBtn">Refresh</button>
-        </div>
-        <ul class="lecture-list" id="lectureList">
-          <li class="empty-state">No lectures yet. Upload audio/video, paste a permitted link, or load the Sample Test Lecture.</li>
-        </ul>
-      </section>
-    </aside>
-
-    <section class="workspace">
-      <div id="emptyWorkspace" class="panel empty-workspace">
-        <h2>Select, Upload, or Link a Lecture</h2>
-        <p>Submit a local recording or permitted lecture URL on the left, or click <strong>Load Sample Test Lecture</strong> to explore timestamped transcripts, research-informed error provenance, heuristic vs. confirmed warnings, RTL Urdu rendering, individual note retranslation, and Markdown/JSON/TXT exports.</p>
+  <main class="app-shell">
+    <aside class="library-sidebar">
+      <div class="library-head">
+        <h2>Lectures</h2>
+        <button type="button" class="btn-icon" id="refreshLecturesBtn" title="Refresh lectures">&#x21bb;</button>
+      </div>
+      <div class="library-filters">
+        <input type="search" id="lectureSearchInput" placeholder="Search lectures..." />
+        <select id="courseFilterSelect">
+          <option value="">All Subjects</option>
+        </select>
       </div>
 
-      <div id="lectureWorkspace" hidden>
-        <div class="panel lecture-header">
-          <div>
-            <div class="meta-row">
-              <span class="pill pill-neutral" id="wsCourse">Course</span>
-              <span class="pill pill-info" id="wsPlatformBadge">local_upload</span>
-              <span class="pill pill-warning" id="wsSampleBadge" hidden>SYNTHETIC SAMPLE DATA</span>
-              <span class="pill pill-info" id="wsBackendBadge">sample_stub</span>
-              <span class="muted" id="wsFileMeta"></span>
+      <section class="job-card" id="jobPanel" hidden>
+        <div class="job-card-top">
+          <span class="badge badge-amber" id="jobStatusPill">Processing</span>
+          <strong id="jobProgressPct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="jobProgressBar" style="width:0%"></div>
+        </div>
+        <p class="muted small" id="jobStageMsg">Organising study notes...</p>
+        <p class="error-banner" id="jobErrorBox" hidden></p>
+        <button type="button" class="btn btn-xs btn-secondary" id="retryJobBtn" hidden>Retry</button>
+      </section>
+
+      <ul class="lecture-list" id="lectureList">
+        <li class="empty-state">No lectures yet. Click <strong>+ New Lecture</strong> to start.</li>
+      </ul>
+    </aside>
+
+    <section class="main-stage">
+      <div id="newLectureScreen" class="new-lecture-screen">
+        <div class="welcome-card">
+          <div class="welcome-head">
+            <div>
+              <h2>Create Structured Study Notes from Any Lecture</h2>
+              <p class="muted">Select a lecture recording or public link, choose how many study notes to organise it into, attach visual diagrams to individual notes, preview live, and export a polished PDF.</p>
             </div>
-            <h2 id="wsTitle">Lecture Title</h2>
-            <p class="hint" id="wsSourceUrl" hidden></p>
-            <p class="disclaimer" id="wsDisclaimer"></p>
+            <button type="button" class="btn btn-secondary" id="loadSampleBtn">Load Sample Lecture</button>
           </div>
-          <div class="header-actions">
-            <button type="button" class="btn btn-danger-outline" id="deleteLectureBtn">Delete Lecture</button>
+
+          <div id="intakeSourceStep" class="intake-step">
+            <div class="step-pill">Step 1 of 2 &middot; Choose Recording or Link</div>
+            <div class="intake-mode-switch">
+              <button type="button" class="intake-tab active" data-intake="upload">Upload Audio / Video</button>
+              <button type="button" class="intake-tab" data-intake="url">Lecture URL</button>
+            </div>
+
+            <div id="uploadSourcePane" class="stack">
+              <div class="two-col">
+                <label class="field">
+                  <span>Lecture Title</span>
+                  <input type="text" id="uploadTitle" placeholder="e.g., Operating Systems — Banker's Algorithm" />
+                </label>
+                <label class="field">
+                  <span>Subject / Course</span>
+                  <input type="text" id="uploadCourse" value="General" placeholder="e.g., CS-301" />
+                </label>
+              </div>
+              <label class="dropzone" id="uploadDropzone">
+                <span class="dropzone-title" id="selectedFileLabel">Drag &amp; drop a lecture recording here, or click to browse</span>
+                <span class="muted small">MP4, MKV, WEBM, MOV, WAV, MP3, M4A, OGG, FLAC</span>
+                <input type="file" id="uploadFile" accept=".wav,.mp3,.m4a,.ogg,.flac,.aac,.mp4,.mkv,.webm,.mov" />
+              </label>
+              <button type="button" class="btn btn-primary" id="continueUploadBtn">Continue to Note Settings &rarr;</button>
+            </div>
+
+            <div id="urlSourcePane" class="stack" hidden>
+              <label class="field">
+                <span>Public Lecture Link (YouTube, Google Drive, MIT OCW, Direct Media)</span>
+                <input type="url" id="urlInput" placeholder="https://www.youtube.com/watch?v=..." />
+              </label>
+              <div class="two-col">
+                <label class="field">
+                  <span>Lecture Title (Optional)</span>
+                  <input type="text" id="urlTitle" placeholder="Auto-detected if blank" />
+                </label>
+                <label class="field">
+                  <span>Subject / Course</span>
+                  <input type="text" id="urlCourse" value="General" />
+                </label>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="btn btn-secondary" id="inspectUrlBtn">Check Link</button>
+                <button type="button" class="btn btn-primary" id="continueUrlBtn">Continue to Note Settings &rarr;</button>
+              </div>
+              <div id="urlInspectResult" class="notice-banner" hidden></div>
+            </div>
+          </div>
+
+          <div id="intakeConfigStep" class="intake-step" hidden>
+            <div class="step-pill">Step 2 of 2 &middot; Configure Study Notes Before Processing</div>
+            <div class="selected-source-summary" id="selectedSourceSummary">Selected source</div>
+
+            <div class="stack">
+              <div class="field">
+                <span><strong>How many study notes should the AI initially create?</strong></span>
+                <p class="muted small" style="margin:0;">This sets the initial note structure. You can add, split, duplicate, or merge notes anytime.</p>
+                <div class="count-chip-row" id="noteCountChips">
+                  <button type="button" class="count-chip active" data-count="5">5 Notes</button>
+                  <button type="button" class="count-chip" data-count="10">10 Notes</button>
+                  <button type="button" class="count-chip" data-count="15">15 Notes</button>
+                  <button type="button" class="count-chip" data-count="20">20 Notes</button>
+                  <button type="button" class="count-chip" data-count="custom">Custom</button>
+                  <input type="number" id="customNoteCountInput" min="1" max="50" value="5" class="custom-count-input" hidden />
+                </div>
+              </div>
+
+              <div class="two-col">
+                <label class="field">
+                  <span>Primary Note Language</span>
+                  <select id="intakePrimaryLang">
+                    <option value="en" selected>English</option>
+                    <option value="hi">Hindi (हिन्दी)</option>
+                    <option value="ur">Urdu (اردو)</option>
+                    <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                    <option value="ta">Tamil (தமிழ்)</option>
+                    <option value="ml">Malayalam (മലയാളം)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Note Template</span>
+                  <select id="intakeTemplateSelect">
+                    <option value="auto" selected>Auto-Detect Best Structure</option>
+                    <option value="general">General Study Notes</option>
+                    <option value="detailed_theory">Detailed Theory Notes</option>
+                    <option value="numerical_solutions">Numerical Solutions</option>
+                    <option value="algorithm_notes">Algorithm Notes</option>
+                    <option value="exam_revision">Exam Revision Notes</option>
+                    <option value="formula_sheet">Formula &amp; Concept Sheet</option>
+                    <option value="concept_map">Concept Map / Visual Notes</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="checkbox-inline small">
+                <input type="checkbox" id="optSuggestDiagrams" checked />
+                <span>Suggest editable visual diagrams automatically where lecture content supports them</span>
+              </label>
+
+              <div class="row-actions" style="justify-content:space-between;margin-top:6px;">
+                <button type="button" class="btn btn-secondary" id="backToSourceBtn">&larr; Change Source</button>
+                <button type="button" class="btn btn-primary" id="confirmStartProcessingBtn">Confirm &amp; Generate Study Notes</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="lectureWorkspace" class="lecture-workspace" hidden>
+        <div class="ws-topbar">
+          <div class="ws-title-group">
+            <div class="ws-badges">
+              <span class="badge badge-amber" id="wsCourse">Subject</span>
+              <span class="badge badge-neutral" id="wsNoteCountPill">0 Notes</span>
+              <span class="badge badge-warn" id="wsSampleBadge" hidden>Sample Demo</span>
+              <span class="muted small" id="wsFileMeta"></span>
+            </div>
+            <h2 id="wsTitle">Lecture Study Notes</h2>
+          </div>
+
+          <div class="ws-actions">
+            <div class="lang-switcher-group">
+              <label class="small muted" for="activeDocLanguage">Language</label>
+              <select id="activeDocLanguage">
+                <option value="en">English</option>
+                <option value="hi">Hindi (हिन्दी)</option>
+                <option value="ur">Urdu (اردو)</option>
+                <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                <option value="ta">Tamil (தமிழ்)</option>
+                <option value="ml">Malayalam (മലയാളം)</option>
+              </select>
+              <button type="button" class="btn btn-small btn-secondary" id="translateDocBtn">Translate</button>
+            </div>
+            <button type="button" class="btn btn-small btn-secondary" id="toggleTranscriptBtn">Transcript &amp; Audio</button>
+            <button type="button" class="btn btn-small btn-secondary" id="togglePreviewPaneBtn">Toggle Preview</button>
+            <button type="button" class="btn btn-small btn-primary" id="openExportModalBtn">Export PDF</button>
+            <button type="button" class="btn btn-small btn-danger-outline" id="deleteLectureBtn">Delete</button>
           </div>
         </div>
 
-        <nav class="tabs" role="tablist">
-          <button type="button" class="tab active" data-tab="notes">Editable Notes (<span id="tabNotesCount">0</span>)</button>
-          <button type="button" class="tab" data-tab="transcript">Timestamped Transcript (<span id="tabSegsCount">0</span>)</button>
-          <button type="button" class="tab" data-tab="architecture">10-Stage Architecture &amp; Adapters</button>
-        </nav>
+        <div id="transcriptDirtyBanner" class="notice-banner" hidden style="margin-bottom:10px;">
+          <span>Supporting transcript was modified. Review affected notes or update unedited notes without losing manual edits.</span>
+          <button type="button" class="btn btn-xs btn-primary" id="regenerateNotesFromBannerBtn">Refresh Unedited Notes</button>
+        </div>
 
-        <div id="tabNotes" class="tab-panel active">
-          <div class="panel toolbar">
-            <div class="toolbar-group">
-              <button type="button" class="btn btn-small" id="selectAllBtn">Select All</button>
-              <button type="button" class="btn btn-small" id="deselectAllBtn">Deselect All</button>
-              <label class="checkbox-inline">
+        <div class="workspace-split" id="workspaceSplit">
+          <aside class="notes-rail">
+            <div class="rail-head">
+              <strong>Study Notes</strong>
+              <button type="button" class="btn btn-xs btn-primary" id="addCustomNoteBtn">+ New Note</button>
+            </div>
+            <div id="noteNavList" class="note-nav-list"></div>
+            <div class="rail-foot">
+              <label class="checkbox-inline small muted">
                 <input type="checkbox" id="showDeletedToggle" />
                 <span>Show deleted notes</span>
               </label>
             </div>
-            <div class="toolbar-group">
-              <label class="checkbox-inline">
-                <input type="checkbox" id="exportSelectedOnly" checked />
-                <span>Selected only</span>
-              </label>
-              <button type="button" class="btn btn-small btn-outline" data-export="md">Export .md</button>
-              <button type="button" class="btn btn-small btn-outline" data-export="json">Export .json</button>
-              <button type="button" class="btn btn-small btn-outline" data-export="txt">Export .txt</button>
+          </aside>
+
+          <section class="note-editor-column">
+            <div class="rich-toolbar" id="richToolbar">
+              <div class="tb-group">
+                <button type="button" class="tb-btn" data-cmd="undo" title="Undo">&#x21B6;</button>
+                <button type="button" class="tb-btn" data-cmd="redo" title="Redo">&#x21B7;</button>
+              </div>
+              <div class="tb-group">
+                <button type="button" class="tb-btn" data-block="H3" title="Heading">H2</button>
+                <button type="button" class="tb-btn" data-block="H4" title="Subheading">H3</button>
+                <button type="button" class="tb-btn" data-block="P" title="Paragraph">P</button>
+              </div>
+              <div class="tb-group">
+                <button type="button" class="tb-btn" data-cmd="bold" title="Bold"><strong>B</strong></button>
+                <button type="button" class="tb-btn" data-cmd="italic" title="Italic"><em>I</em></button>
+                <button type="button" class="tb-btn" id="toolHighlightBtn" title="Highlight text">Highlight</button>
+              </div>
+              <div class="tb-group">
+                <button type="button" class="tb-btn" data-cmd="insertUnorderedList" title="Bullet List">&bull; List</button>
+                <button type="button" class="tb-btn" data-cmd="insertOrderedList" title="Numbered List">1. List</button>
+              </div>
+              <div class="tb-group">
+                <button type="button" class="tb-btn" id="toolInsertTableBtn">+ Table</button>
+                <button type="button" class="tb-btn" id="toolAddRowBtn">+Row</button>
+                <button type="button" class="tb-btn" id="toolAddColBtn">+Col</button>
+                <button type="button" class="tb-btn" id="toolInsertFormulaBtn">Formula</button>
+              </div>
+              <div class="tb-group">
+                <select id="toolbarCalloutType" class="tb-select">
+                  <option value="Quick Tip">Quick Tip</option>
+                  <option value="Important">Important</option>
+                  <option value="Remember">Remember</option>
+                  <option value="Definition">Definition</option>
+                  <option value="Formula">Formula</option>
+                  <option value="Example">Example</option>
+                  <option value="Warning">Warning</option>
+                  <option value="Exam Tip">Exam Tip</option>
+                  <option value="Key Concept">Key Concept</option>
+                </select>
+                <button type="button" class="tb-btn" id="toolInsertCalloutBtn">+ Callout</button>
+              </div>
+              <span class="autosave-pill" id="autosaveStatus">Saved</span>
             </div>
-          </div>
-          <div id="notesContainer" class="stack"></div>
+
+            <div id="activeNoteContainer" class="active-note-card"></div>
+          </section>
+
+          <aside class="live-preview-pane" id="livePreviewPane">
+            <div class="preview-pane-head">
+              <div class="row-actions">
+                <strong>Live Document Preview</strong>
+                <select id="livePreviewScope" class="tb-select">
+                  <option value="note" selected>Selected Note</option>
+                  <option value="full">Full Document</option>
+                </select>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="btn btn-xs btn-secondary" id="expandPreviewBtn">Expand</button>
+                <button type="button" class="btn btn-xs btn-secondary" id="collapsePreviewBtn">Hide</button>
+              </div>
+            </div>
+            <div id="livePreviewSurface" class="live-preview-surface"></div>
+            <iframe id="fullDocumentPreviewFrame" class="full-preview-iframe" title="Full Study Document Preview" hidden></iframe>
+          </aside>
         </div>
 
-        <div id="tabTranscript" class="tab-panel" hidden>
-          <div class="panel" id="speechCoverageBanner">
-            <p class="hint">Research safeguard: ASR transcripts may invert contrastive statements (C20), hallucinate repeated sentences (C16), drop numeric factors (C30/C26), or miss unmic'd student speech (C27–C29). Edit the corrected text inline while keeping raw ASR preserved.</p>
+        <aside class="transcript-drawer" id="transcriptDrawer" hidden>
+          <div class="drawer-head">
+            <div>
+              <strong>Supporting Transcript &amp; Audio</strong>
+              <div class="muted small">Inspect spoken source &amp; timestamps or correct transcription errors.</div>
+            </div>
+            <button type="button" class="btn-icon" id="closeTranscriptDrawerBtn">&times;</button>
           </div>
-          <div id="segmentsContainer" class="stack"></div>
-        </div>
-
-        <div id="tabArchitecture" class="tab-panel" hidden>
-          <div class="panel stack" id="architecturePanel"></div>
-        </div>
+          <div class="drawer-audio" id="audioPlayerWrap" hidden>
+            <audio controls id="lectureAudioPlayer" preload="metadata"></audio>
+          </div>
+          <button type="button" class="btn btn-xs btn-primary" id="regenerateNotesBtn">Refresh Unedited Notes from Transcript</button>
+          <div id="segmentsContainer" class="segments-scroll"></div>
+        </aside>
       </div>
     </section>
   </main>
 
-  <div id="toast" class="toast" hidden></div>
+  <div class="modal-backdrop" id="diagramStudioModal" hidden>
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <div class="row-actions">
+          <h3 id="diagramModalHeading">Visual Diagram Studio</h3>
+          <span class="badge badge-amber" id="diagramBoundNoteBadge">Attached to Note</span>
+        </div>
+        <button type="button" class="btn-icon" id="closeDiagramModalBtn">&times;</button>
+      </div>
+      <div class="diagram-studio-layout">
+        <aside class="panel diagram-tools">
+          <h4>Shapes &amp; Tools</h4>
+          <div class="tool-grid" id="diagramToolButtons">
+            <button type="button" class="tool-btn active" data-tool="select">Select / Move</button>
+            <button type="button" class="tool-btn" data-tool="rect">Rectangle</button>
+            <button type="button" class="tool-btn" data-tool="rounded_rect">Rounded</button>
+            <button type="button" class="tool-btn" data-tool="square">Square</button>
+            <button type="button" class="tool-btn" data-tool="circle">Circle</button>
+            <button type="button" class="tool-btn" data-tool="ellipse">Ellipse</button>
+            <button type="button" class="tool-btn" data-tool="diamond">Diamond</button>
+            <button type="button" class="tool-btn" data-tool="arrow">Arrow</button>
+            <button type="button" class="tool-btn" data-tool="line">Line</button>
+            <button type="button" class="tool-btn" data-tool="connect">Connect A &rarr; B</button>
+            <button type="button" class="tool-btn" data-tool="textbox">Text Box</button>
+            <button type="button" class="tool-btn" data-tool="label">Label</button>
+            <button type="button" class="tool-btn" data-tool="highlight">Highlight</button>
+            <button type="button" class="tool-btn" data-tool="freehand">Freehand</button>
+          </div>
+          <div class="divider"></div>
+          <label class="field">
+            <span>Callout / Quick Tip</span>
+            <div class="row-actions">
+              <select id="calloutPresetSelect">
+                <option value="Quick Tip">Quick Tip</option>
+                <option value="Important">Important</option>
+                <option value="Remember">Remember</option>
+                <option value="Key Concept">Key Concept</option>
+                <option value="Definition">Definition</option>
+                <option value="Formula">Formula</option>
+                <option value="Example">Example</option>
+                <option value="Warning">Warning</option>
+                <option value="Exam Tip">Exam Tip</option>
+              </select>
+              <button type="button" class="btn btn-xs btn-primary" id="insertCalloutBtn">+ Add</button>
+            </div>
+          </label>
+          <label class="field">
+            <span>Template</span>
+            <div class="row-actions">
+              <select id="diagramTemplateSelect">
+                <option value="flowchart">Algorithm Flowchart</option>
+                <option value="concept_map">Concept Map</option>
+                <option value="neural_network">Process / Architecture</option>
+              </select>
+              <button type="button" class="btn btn-xs btn-secondary" id="loadDiagramTemplateBtn">Load</button>
+            </div>
+          </label>
+          <div class="row-actions wrap" style="margin-top:6px;">
+            <button type="button" class="btn btn-xs btn-secondary" id="alignLeftBtn">Align Left</button>
+            <button type="button" class="btn btn-xs btn-secondary" id="alignCenterBtn">Center</button>
+            <button type="button" class="btn btn-xs btn-secondary" id="alignTopBtn">Top</button>
+            <button type="button" class="btn btn-xs btn-secondary" id="diagUndoBtn">Undo</button>
+            <button type="button" class="btn btn-xs btn-secondary" id="diagNewBtn">Blank</button>
+          </div>
+        </aside>
+
+        <section class="panel diagram-canvas-panel">
+          <div class="canvas-topbar">
+            <input type="text" id="diagramTitleInput" class="inline-title-input" value="Study Diagram" />
+            <div class="row-actions">
+              <select id="diagramTypeSelect">
+                <option value="flowchart">Flowchart</option>
+                <option value="concept_map">Concept Map</option>
+                <option value="process">Process</option>
+                <option value="hierarchy">Hierarchy</option>
+                <option value="comparison">Comparison</option>
+                <option value="cause_effect">Cause &amp; Effect</option>
+                <option value="step_by_step">Step by Step</option>
+              </select>
+              <select id="diagramAttachNoteSelect">
+                <option value="">Standalone in Document</option>
+              </select>
+              <button type="button" class="btn btn-small btn-primary" id="saveDiagramBtn">Save to Note</button>
+            </div>
+          </div>
+          <p class="muted small" id="diagramCanvasHint">Select, drag, resize, rotate, or double-click any element to edit text.</p>
+          <div class="svg-canvas-frame">
+            <svg id="diagramCanvasSvg" viewBox="0 0 920 460" width="920" height="460"></svg>
+          </div>
+          <div id="savedDiagramsList" class="saved-diag-cards" style="margin-top:8px;"></div>
+        </section>
+
+        <aside class="panel diagram-inspector">
+          <h4>Properties</h4>
+          <div id="objInspectorEmpty" class="muted small">Click any shape or arrow to edit label, colors, rotation, or size.</div>
+          <div id="objInspectorFields" class="stack" hidden>
+            <label class="field">
+              <span>Text / Label</span>
+              <textarea id="objTextInput" rows="3"></textarea>
+            </label>
+            <label class="field" id="objCalloutWrap" hidden>
+              <span>Callout Style</span>
+              <select id="objCalloutKindSelect">
+                <option value="Quick Tip">Quick Tip</option>
+                <option value="Important">Important</option>
+                <option value="Remember">Remember</option>
+                <option value="Key Concept">Key Concept</option>
+                <option value="Definition">Definition</option>
+                <option value="Formula">Formula</option>
+                <option value="Example">Example</option>
+                <option value="Warning">Warning</option>
+                <option value="Exam Tip">Exam Tip</option>
+              </select>
+            </label>
+            <div class="two-col">
+              <label class="field"><span>Fill</span><input type="color" id="objFillInput" value="#fffbeb" /></label>
+              <label class="field"><span>Stroke</span><input type="color" id="objStrokeInput" value="#b45309" /></label>
+            </div>
+            <div class="two-col">
+              <label class="field"><span>Border px</span><input type="number" id="objStrokeWidthInput" min="0" max="16" step="0.5" value="2" /></label>
+              <label class="field"><span>Font px</span><input type="number" id="objFontSizeInput" min="9" max="42" value="14" /></label>
+            </div>
+            <div class="two-col">
+              <label class="field"><span>Width</span><input type="number" id="objWidthInput" min="16" max="900" value="160" /></label>
+              <label class="field"><span>Height</span><input type="number" id="objHeightInput" min="16" max="440" value="80" /></label>
+            </div>
+            <label class="field"><span>Rotation (deg)</span><input type="number" id="objRotationInput" min="-180" max="180" step="5" value="0" /></label>
+            <div class="row-actions wrap">
+              <button type="button" class="btn btn-xs btn-secondary" id="objBringFrontBtn">Front</button>
+              <button type="button" class="btn btn-xs btn-secondary" id="objSendBackBtn">Back</button>
+              <button type="button" class="btn btn-xs btn-secondary" id="objDuplicateBtn">Duplicate</button>
+              <button type="button" class="btn btn-xs btn-danger" id="objDeleteBtn">Delete</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="exportModal" hidden>
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3>Export Polished Study Document</h3>
+        <button type="button" class="btn-icon" id="closeExportModalBtn">&times;</button>
+      </div>
+      <div class="preview-layout">
+        <aside class="stack">
+          <label class="field">
+            <span>Document Title</span>
+            <input type="text" id="docTitleInput" />
+          </label>
+          <label class="field">
+            <span>Export Language</span>
+            <select id="exportLangSelect">
+              <option value="en">English</option>
+              <option value="hi">Hindi (हिन्दी)</option>
+              <option value="ur">Urdu (اردو)</option>
+              <option value="kn">Kannada (ಕನ್ನಡ)</option>
+              <option value="ta">Tamil (தமிழ்)</option>
+              <option value="ml">Malayalam (മലയാളം)</option>
+            </select>
+          </label>
+          <label class="checkbox-inline small">
+            <input type="checkbox" id="exportSelectedOnly" checked />
+            <span>Include selected notes &amp; diagrams only</span>
+          </label>
+          <button type="button" class="btn btn-small btn-secondary" id="saveDocMetaBtn">Update Title &amp; Preview</button>
+          <div class="divider"></div>
+          <button type="button" class="btn btn-primary btn-full" data-export="pdf">Download PDF (.pdf)</button>
+          <div class="row-actions">
+            <button type="button" class="btn btn-xs btn-secondary" data-export="md">Markdown</button>
+            <button type="button" class="btn btn-xs btn-secondary" data-export="txt">TXT</button>
+            <button type="button" class="btn btn-xs btn-secondary" data-export="json">JSON</button>
+          </div>
+          <div class="divider"></div>
+          <div class="stack-tight">
+            <strong class="small">Export History</strong>
+            <div id="exportHistoryList" class="muted small">No exports yet.</div>
+          </div>
+        </aside>
+        <section class="preview-pane">
+          <iframe id="docPreviewFrame" class="doc-preview-frame" title="Full Study Document PDF Preview"></iframe>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Processing &amp; System Preferences</h3>
+        <button type="button" class="btn-icon" id="closeSettingsModalBtn">&times;</button>
+      </div>
+      <div class="modal-body stack">
+        <form id="workerConfigForm" class="stack">
+          <label class="field">
+            <span>Processing Mode</span>
+            <select id="workerBackendMode">
+              <option value="auto">Automatic (Best Available Hardware)</option>
+              <option value="local_cpu">Local CPU</option>
+              <option value="local_gpu">Local GPU (with CPU fallback)</option>
+              <option value="remote_worker">Remote Inference Server</option>
+              <option value="colab_remote">Remote Colab Worker</option>
+              <option value="sample_stub">Offline Demo Mode</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Remote Inference Server URL (Optional)</span>
+            <input type="url" id="workerUrlInput" placeholder="https://..." />
+          </label>
+          <label class="field">
+            <span>Access Token (Session memory only)</span>
+            <input type="password" id="workerTokenInput" autocomplete="off" placeholder="Optional Bearer token" />
+          </label>
+          <div class="row-actions">
+            <button type="button" class="btn btn-small btn-secondary" id="testWorkerBtn">Test Connection</button>
+            <button type="submit" class="btn btn-small btn-primary" id="saveWorkerBtn">Save Settings</button>
+          </div>
+          <pre id="workerHealthBox" class="health-box" hidden></pre>
+        </form>
+        <div class="divider"></div>
+        <div class="stack-tight">
+          <strong class="small">Host Capabilities</strong>
+          <div id="hardwareDiagnosticsBody" class="small muted">Checking system...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="{{ url_for('static', filename='diagram_editor.js') }}"></script>
   <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>
