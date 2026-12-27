@@ -421,5 +421,89 @@ class LexiTraceStudyNotesSuiteTests(unittest.TestCase):
         self.assertEqual(suggested[0]["suggestion_status"], "suggested")
         self.assertIsNotNone(suggested[0]["attached_section_index"])
 
+    def test_08_cuda_gpu_vram_oom_fallback_and_device_reporting(self) -> None:
+        from app.services.local_pipeline import LocalModelInferenceEngine
+
+        fake_hw_gpu = {
+            "platform": "Linux", "machine": "x86_64", "cpu_cores": 8,
+            "total_ram_gib": 16.0, "avail_ram_gib": 12.0, "has_ffmpeg": True,
+            "packages": {"torch": True, "faster_whisper": True, "transformers": True, "ctranslate2": True},
+            "cuda_available": True, "ct2_cuda_devices": 1, "gpu_name": "Tesla T4", "vram_gib": 15.0,
+            "free_vram_gib": 14.2, "hf_cache_dir": "", "local_ml_ready": True, "local_gpu_ready": True,
+            "local_cpu_feasible": True, "remote_worker_configured": False, "warnings": [],
+        }
+        with patch("app.services.hardware.detect_hardware_profile", return_value=fake_hw_gpu):
+            plan_auto = resolve_execution_plan("auto")
+            self.assertEqual(plan_auto["resolved_backend"], "local_gpu")
+            self.assertEqual(plan_auto["asr_device"], "cuda")
+            self.assertEqual(resolve_execution_plan("local_gpu")["resolved_backend"], "local_gpu")
+            self.client.post("/api/worker/config", json={"backend_mode": "auto"})
+            with patch("app.routes.detect_hardware_profile", return_value=fake_hw_gpu):
+                sys_res = self.client.get("/api/system").get_json()
+                hw_res = self.client.get("/api/hardware").get_json()
+            self.assertIn("Tesla T4", sys_res["execution_plan"]["device_label"])
+            self.assertEqual(hw_res["execution_plan"]["asr_device"], "cuda")
+
+        fake_hw_low_vram = {
+            **fake_hw_gpu,
+            "gpu_name": "NVIDIA GTX 1650",
+            "vram_gib": 4.0,
+            "free_vram_gib": 3.1,
+            "local_gpu_ready": False,
+        }
+        with patch("app.services.hardware.detect_hardware_profile", return_value=fake_hw_low_vram):
+            self.assertEqual(resolve_execution_plan("auto")["resolved_backend"], "local_cpu")
+            low_plan = resolve_execution_plan("local_gpu")
+            self.assertEqual(low_plan["resolved_backend"], "local_cpu")
+            self.assertIn("VRAM insufficient", low_plan["reason"])
+
+        fake_fw_calls: list[tuple[str, str]] = []
+
+        class _FakeWhisperModel:
+            def __init__(self, model_id, *, device, compute_type, download_root=None):
+                fake_fw_calls.append((device, compute_type))
+                if device == "cuda":
+                    raise RuntimeError("CUDA out of memory. Tried to allocate 2.00 GiB")
+
+            def transcribe(self, path, **kwargs):
+                class _Seg:
+                    start = 0.0
+                    end = 1.5
+                    text = "Recovered on CPU after CUDA OOM."
+
+                class _Info:
+                    duration_after_vad = 1.5
+                    language = "en"
+
+                return [_Seg()], _Info()
+
+        import sys as _sys
+        import types
+
+        fake_fw_mod = types.ModuleType("faster_whisper")
+        fake_fw_mod.__version__ = "1.0.0"
+        fake_fw_mod.WhisperModel = _FakeWhisperModel
+        fake_ct2_mod = types.ModuleType("ctranslate2")
+        fake_ct2_mod.__version__ = "4.0.0"
+
+        wav_file = self.app.config["LEXITRACE_CONFIG"].uploads_dir / "oom_probe.wav"
+        wav_file.parent.mkdir(parents=True, exist_ok=True)
+        wav_file.write_bytes(make_test_wav_bytes(duration_sec=0.5))
+
+        engine = LocalModelInferenceEngine({
+            "resolved_backend": "local_gpu",
+            "asr_device": "cuda",
+            "asr_compute_type": "float16",
+            "llm_device": "cuda",
+            "nllb_device": "cuda",
+            "hardware": fake_hw_gpu,
+        })
+        with patch.dict(_sys.modules, {"faster_whisper": fake_fw_mod, "ctranslate2": fake_ct2_mod}):
+            asr_out = engine.run_asr(wav_file)
+        self.assertEqual(fake_fw_calls, [("cuda", "float16"), ("cpu", "int8")])
+        self.assertEqual(asr_out["device"], "cpu")
+        self.assertEqual(asr_out["compute_type"], "int8")
+        self.assertIn("Recovered on CPU", asr_out["text"])
+
 if __name__ == "__main__":
     unittest.main()

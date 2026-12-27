@@ -166,7 +166,10 @@
       const banner = el("systemBanner");
       if (banner) {
         const mode = sys.backend_mode || "sample_stub";
-        banner.textContent = sys.is_real_model_inference
+        const devLabel = sys.execution_plan?.device_label;
+        banner.textContent = devLabel
+          ? devLabel
+          : sys.is_real_model_inference
           ? "AI Ready"
           : mode === "sample_stub"
           ? "Interactive Demo Mode"
@@ -177,19 +180,26 @@
       if (pdfBadge) {
         pdfBadge.textContent = pdfInfo.available ? "PDF Export Ready" : "PDF Unavailable";
       }
-      renderHardwareDiagnostics(state.hardware);
+      renderHardwareDiagnostics(state.hardware, sys.execution_plan || hw.execution_plan || null);
     } catch {
     }
   }
 
-  function renderHardwareDiagnostics(hw = {}) {
+  function renderHardwareDiagnostics(hw = {}, execPlan = null) {
     const body = el("hardwareDiagnosticsBody");
     if (!body) return;
     const pkgs = hw.packages || {};
     const warnings = Array.isArray(hw.warnings) ? hw.warnings : [];
+    const gpuLine = hw.cuda_available
+      ? `${esc(hw.gpu_name)} (${hw.free_vram_gib > 0 ? `${hw.free_vram_gib} free / ` : ""}${hw.vram_gib} GiB VRAM, CTranslate2 CUDA=${hw.ct2_cuda_devices ?? 0})`
+      : "None detected (CPU / Remote Colab Worker / Cloud API supported)";
+    const activeLine = execPlan?.device_label
+      ? `<div><strong>Active Processing Device:</strong> ${esc(execPlan.device_label)}${execPlan.reason ? ` — <span class="muted">${esc(execPlan.reason)}</span>` : ""}</div>`
+      : "";
     body.innerHTML = `
+      ${activeLine}
       <div><strong>Platform:</strong> ${esc(hw.platform || "Unknown")} (${esc(hw.cpu_cores ?? "-")} cores, ${esc(hw.avail_ram_gib ?? "?")} / ${esc(hw.total_ram_gib ?? "?")} GiB RAM)</div>
-      <div><strong>GPU:</strong> ${hw.cuda_available ? `${esc(hw.gpu_name)} (${hw.vram_gib} GiB VRAM)` : "None detected (CPU / Remote Colab Worker supported)"}</div>
+      <div><strong>GPU:</strong> ${gpuLine}</div>
       <div><strong>Local AI Packages:</strong> torch=${Boolean(pkgs.torch)}, faster-whisper=${Boolean(pkgs.faster_whisper)}, transformers=${Boolean(pkgs.transformers)}</div>
       ${warnings.length ? `<div class="muted" style="margin-top:4px;">${warnings.map(esc).join(" ")}</div>` : ""}
     `;

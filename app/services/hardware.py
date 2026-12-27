@@ -64,6 +64,7 @@ def detect_hardware_profile(worker_url: str = "", worker_token: str = "") -> dic
     cuda_available = False
     gpu_name = "None"
     vram_gib = 0.0
+    free_vram_gib = 0.0
     ct2_cuda_count = 0
     if has_torch:
         try:
@@ -73,6 +74,12 @@ def detect_hardware_profile(worker_url: str = "", worker_token: str = "") -> dic
             if cuda_available:
                 gpu_name = str(torch.cuda.get_device_name(0))
                 vram_gib = round(torch.cuda.get_device_properties(0).total_memory / (1024 ** 3), 2)
+                if hasattr(torch.cuda, "mem_get_info"):
+                    try:
+                        free_bytes, _total_bytes = torch.cuda.mem_get_info(0)
+                        free_vram_gib = round(free_bytes / (1024 ** 3), 2)
+                    except Exception:
+                        free_vram_gib = 0.0
         except Exception:
             cuda_available = False
     if has_ct2:
@@ -90,7 +97,8 @@ def detect_hardware_profile(worker_url: str = "", worker_token: str = "") -> dic
             hf_cache = str(default_d)
 
     local_ml_ready = has_torch and has_whisper and has_transformers
-    local_gpu_ready = local_ml_ready and cuda_available and ct2_cuda_count >= 1 and vram_gib >= 6.0
+    has_sufficient_vram = vram_gib >= 6.0 and (free_vram_gib == 0.0 or free_vram_gib >= 5.0)
+    local_gpu_ready = local_ml_ready and cuda_available and ct2_cuda_count >= 1 and has_sufficient_vram
     local_cpu_feasible = local_ml_ready and (total_ram == 0.0 or total_ram >= 8.0)
     remote_ready = bool(worker_url.strip() and worker_token.strip())
 
@@ -112,6 +120,11 @@ def detect_hardware_profile(worker_url: str = "", worker_token: str = "") -> dic
         warnings.append(
             f"Available system RAM is low ({avail_ram:.2f} GiB / {total_ram:.2f} GiB total); "
             "CPU FP32/BF16 large-model execution risks memory pressure or slowdowns."
+        )
+    if cuda_available and not has_sufficient_vram:
+        warnings.append(
+            f"CUDA GPU {gpu_name} has insufficient VRAM ({free_vram_gib:.2f} GiB free / {vram_gib:.2f} GiB total; "
+            ">= 6.0 GiB total and >= 5.0 GiB free recommended); falling back to CPU, remote worker, or Cloud API."
         )
     if cuda_available and ct2_cuda_count == 0:
         warnings.append(
@@ -135,6 +148,7 @@ def detect_hardware_profile(worker_url: str = "", worker_token: str = "") -> dic
         "ct2_cuda_devices": ct2_cuda_count,
         "gpu_name": gpu_name,
         "vram_gib": vram_gib,
+        "free_vram_gib": free_vram_gib,
         "hf_cache_dir": hf_cache,
         "local_ml_ready": local_ml_ready,
         "local_gpu_ready": local_gpu_ready,
@@ -213,20 +227,30 @@ def resolve_execution_plan(
             raise RuntimeError(
                 "Local GPU inference requested, but torch/faster-whisper/transformers are not installed in this environment."
             )
-        if not hw["cuda_available"]:
+        total_vram = float(hw.get("vram_gib") or 0.0)
+        free_vram = float(hw.get("free_vram_gib") or 0.0)
+        insufficient_vram = total_vram < 6.0 or (0.0 < free_vram < 5.0)
+        if not hw["cuda_available"] or insufficient_vram:
             if hw["local_cpu_feasible"]:
+                why = (
+                    "Local GPU unavailable"
+                    if not hw["cuda_available"]
+                    else f"Local GPU VRAM insufficient ({free_vram:.2f} GiB free / {total_vram:.2f} GiB total; >= 6.0 GiB total and >= 5.0 GiB free recommended)"
+                )
                 return {
                     "requested_mode": requested_mode,
                     "resolved_backend": "local_cpu",
                     "is_real_inference": True,
-                    "reason": "Local GPU unavailable; automatically falling back to Local CPU inference.",
+                    "reason": f"{why}; automatically falling back to Local CPU inference.",
                     "asr_device": "cpu",
                     "asr_compute_type": "int8",
                     "llm_device": "cpu",
                     "nllb_device": "cpu",
                     "hardware": hw,
                 }
-            raise RuntimeError("Local GPU inference requested, but no CUDA GPU is available.")
+            raise RuntimeError(
+                "Local GPU inference requested, but no CUDA GPU with sufficient VRAM (>= 6.0 GiB total, >= 5.0 GiB free) is available."
+            )
         return {
             "requested_mode": requested_mode,
             "resolved_backend": "local_gpu",
@@ -316,3 +340,23 @@ def resolve_execution_plan(
         )
 
     raise ValueError(f"Unsupported processing mode: {requested_mode!r}")
+
+
+def format_execution_device_label(plan: dict[str, Any]) -> str:
+    """Return a concise UI label describing the active processing device."""
+    backend = str(plan.get("resolved_backend") or "sample_stub")
+    hw = plan.get("hardware") or {}
+    if backend == "cloud_api":
+        prov = str(plan.get("asr_compute_type") or "cloud").capitalize()
+        return f"Cloud API · {prov}"
+    if backend == "remote_worker":
+        return "Remote GPU Worker · CUDA"
+    if backend == "local_gpu":
+        gpu_name = str(hw.get("gpu_name") or "CUDA GPU")
+        vram = hw.get("vram_gib")
+        vram_txt = f" ({vram} GiB)" if vram else ""
+        return f"Local GPU · {gpu_name}{vram_txt}"
+    if backend == "local_cpu":
+        cores = hw.get("cpu_cores")
+        return f"Local CPU ({cores} cores)" if cores else "Local CPU"
+    return "Interactive Demo Mode"

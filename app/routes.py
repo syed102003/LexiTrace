@@ -37,7 +37,7 @@ from .services.diagrams import (
 )
 from .services.exporters import export_lecture_bundle
 from .services.guards import extract_math_terms, extract_preserved_terms
-from .services.hardware import detect_hardware_profile
+from .services.hardware import detect_hardware_profile, format_execution_device_label, resolve_execution_plan
 from .services.note_ops import (
     build_sample_note_translations_json,
     merge_note_rows,
@@ -643,6 +643,39 @@ def api_test_ai_provider():
         return jsonify(body), code
 
 
+def _build_execution_plan_summary(mode: str, *, llm_provider: str, llm_has_key: bool, hw: dict) -> dict:
+    rt = _get_runtime_worker_config()
+    try:
+        plan = resolve_execution_plan(
+            mode,
+            worker_url=rt["worker_url"],
+            worker_token=rt["worker_token"],
+            llm_provider=llm_provider,
+            llm_has_key=llm_has_key,
+        )
+    except Exception as exc:
+        plan = {
+            "requested_mode": mode,
+            "resolved_backend": "unconfigured" if mode != "sample_stub" else "sample_stub",
+            "is_real_inference": False,
+            "reason": str(exc),
+            "asr_device": "none",
+            "asr_compute_type": "none",
+            "llm_device": "none",
+            "nllb_device": "none",
+            "hardware": hw,
+        }
+    return {
+        "requested_mode": plan.get("requested_mode", mode),
+        "resolved_backend": plan.get("resolved_backend", mode),
+        "device_label": format_execution_device_label(plan),
+        "reason": plan.get("reason", ""),
+        "asr_device": plan.get("asr_device", "none"),
+        "llm_device": plan.get("llm_device", "none"),
+        "nllb_device": plan.get("nllb_device", "none"),
+    }
+
+
 @bp.get("/api/system")
 def api_system():
     cfg = current_app.config["LEXITRACE_CONFIG"]
@@ -686,6 +719,7 @@ def api_system():
         or (mode == "auto" and (hw["local_gpu_ready"] or hw["remote_worker_configured"] or hw["local_cpu_feasible"] or (llm_prov != "none" and llm_has_key)))
     )
     hide_infra_secrets = _is_auth_required()
+    exec_plan = _build_execution_plan_summary(mode, llm_provider=llm_prov, llm_has_key=llm_has_key, hw=hw)
     return jsonify({
         "backend_mode": mode,
         "appdata_root": str(cfg.appdata_root),
@@ -715,6 +749,7 @@ def api_system():
             "backend": store_backend,
         },
         "hardware_notice": bundle.hardware_notice,
+        "execution_plan": exec_plan,
         "is_real_model_inference": is_real_active,
         "worker_configured": bool(rt["worker_url"] and rt["worker_token"]),
         "worker_url": "" if hide_infra_secrets else rt["worker_url"],
@@ -763,11 +798,29 @@ def api_system():
 
 @bp.get("/api/hardware")
 def api_hardware():
+    cfg = current_app.config["LEXITRACE_CONFIG"]
     rt = _get_runtime_worker_config()
     hw = detect_hardware_profile(worker_url=rt["worker_url"], worker_token=rt["worker_token"])
+    rt_llm = _get_runtime_llm_config()
+    llm_prov = str(rt_llm.get("provider") or "none")
+    uid = _current_user_id()
+    llm_has_key = False
+    if uid is not None:
+        target_prov = "gemini" if llm_prov in {"none", "gemini"} else llm_prov
+        try:
+            u_status = get_user_ai_provider_status(cfg, uid, provider=target_prov)
+        except Exception:
+            u_status = {"configured": False}
+        llm_has_key = bool(u_status.get("configured"))
+        if llm_has_key and llm_prov == "none":
+            llm_prov = target_prov
+    elif not _is_auth_required() and getattr(cfg, "allow_shared_llm_fallback", True):
+        llm_has_key = bool(str(rt_llm.get("api_key") or "").strip() or (resolve_provider_api_key(llm_prov) if llm_prov != "none" else ""))
+    exec_plan = _build_execution_plan_summary(rt["backend_mode"], llm_provider=llm_prov, llm_has_key=llm_has_key, hw=hw)
     return jsonify({
         "backend_mode": rt["backend_mode"],
         "hardware": hw,
+        "execution_plan": exec_plan,
         "pdf_renderer": get_pdf_renderer_status(),
     })
 

@@ -41,6 +41,26 @@ def resolve_app_target_lang(lang_key: str) -> tuple[str, str]:
     raise ValueError(f"Unsupported translation target language: {lang_key!r}")
 
 
+def _is_oom_error(exc: BaseException) -> bool:
+    """Detect Python MemoryError as well as PyTorch/CTranslate2 CUDA out-of-memory errors."""
+    if isinstance(exc, MemoryError):
+        return True
+    cls_name = type(exc).__name__.lower()
+    if "outofmemory" in cls_name:
+        return True
+    msg = str(exc).lower()
+    return any(
+        tok in msg
+        for tok in (
+            "out of memory",
+            "cublas_status_alloc_failed",
+            "cufft_alloc_failed",
+            "cudnn_status_alloc_failed",
+            "cuda error: out of memory",
+        )
+    )
+
+
 class LocalModelInferenceEngine:
     """Hardware-adaptive inference engine for local CPU and local CUDA GPU hosts."""
 
@@ -64,7 +84,7 @@ class LocalModelInferenceEngine:
         except Exception:
             pass
 
-    def run_asr(self, wav_path: Path) -> dict[str, Any]:
+    def run_asr(self, wav_path: Path, *, allow_cpu_fallback: bool = True) -> dict[str, Any]:
         from faster_whisper import WhisperModel
         import ctranslate2
         import faster_whisper
@@ -79,6 +99,7 @@ class LocalModelInferenceEngine:
         asr_dev = self.plan.get("asr_device", "cpu")
         asr_compute = self.plan.get("asr_compute_type", "int8")
         t0 = time.perf_counter()
+        model = None
         try:
             model = WhisperModel(
                 ASR_MODEL_ID,
@@ -109,12 +130,22 @@ class LocalModelInferenceEngine:
                     "text": txt,
                 })
             inf_sec = round(time.perf_counter() - t1, 3)
-        except MemoryError as exc:
+        except Exception as exc:
+            if not _is_oom_error(exc):
+                raise
+            if model is not None:
+                del model
+                model = None
+            self._free_memory()
+            if asr_dev == "cuda" and allow_cpu_fallback:
+                self.plan["asr_device"] = "cpu"
+                self.plan["asr_compute_type"] = "int8"
+                return self.run_asr(wav_path, allow_cpu_fallback=False)
             raise RuntimeError(
-                f"Insufficient RAM during local Faster-Whisper ({asr_dev}/{asr_compute}) execution."
+                f"Insufficient RAM/VRAM during local Faster-Whisper ({asr_dev}/{asr_compute}) execution."
             ) from exc
         finally:
-            if "model" in locals():
+            if model is not None:
                 del model
             self._free_memory()
 
@@ -127,10 +158,18 @@ class LocalModelInferenceEngine:
             "language": getattr(info, "language", ASR_SETTINGS["language"]),
             "text": " ".join(full_texts).strip(),
             "segments": segments,
+            "device": asr_dev,
+            "compute_type": asr_compute,
             "timings": {"model_load_sec": load_sec, "inference_sec": inf_sec},
         }
 
-    def run_summarisation(self, chunks: list[str], inputs_sha256: str) -> dict[str, Any]:
+    def run_summarisation(
+        self,
+        chunks: list[str],
+        inputs_sha256: str,
+        *,
+        allow_cpu_fallback: bool = True,
+    ) -> dict[str, Any]:
         import torch
         import transformers
         from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -138,6 +177,7 @@ class LocalModelInferenceEngine:
         llm_dev = self.plan.get("llm_device", "cpu")
         dtype = torch.float16 if llm_dev == "cuda" else torch.float32
         t0 = time.perf_counter()
+        model = None
         try:
             tokenizer = AutoTokenizer.from_pretrained(
                 SUMMARISER_MODEL_ID,
@@ -202,13 +242,22 @@ class LocalModelInferenceEngine:
                         "natural_eos": ended_eos,
                     })
             inf_sec = round(time.perf_counter() - t1, 3)
-        except MemoryError as exc:
+        except Exception as exc:
+            if not _is_oom_error(exc):
+                raise
+            if model is not None:
+                del model
+                model = None
+            self._free_memory()
+            if llm_dev == "cuda" and allow_cpu_fallback:
+                self.plan["llm_device"] = "cpu"
+                return self.run_summarisation(chunks, inputs_sha256, allow_cpu_fallback=False)
             raise RuntimeError(
-                f"Insufficient memory running Qwen2.5-1.5B-Instruct on {llm_dev}. "
+                f"Insufficient RAM/VRAM running Qwen2.5-1.5B-Instruct on {llm_dev}. "
                 "Configure a remote inference worker or GPU server."
             ) from exc
         finally:
-            if "model" in locals():
+            if model is not None:
                 del model
             self._free_memory()
 
@@ -217,6 +266,7 @@ class LocalModelInferenceEngine:
             "revision": SUMMARISER_REVISION,
             "prompt_hash": QWEN_PROMPT_HASH,
             "inputs_sha256": inputs_sha256,
+            "device": llm_dev,
             "timings": {"model_load_sec": load_sec, "inference_sec": inf_sec},
             "chunks": out_chunks,
         }
@@ -226,6 +276,8 @@ class LocalModelInferenceEngine:
         english_notes_list: list[str],
         target_key: str,
         inputs_sha256: str = "",
+        *,
+        allow_cpu_fallback: bool = True,
     ) -> dict[str, Any]:
         import torch
         from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
@@ -234,6 +286,7 @@ class LocalModelInferenceEngine:
         nllb_dev = self.plan.get("nllb_device", "cpu")
 
         t0 = time.perf_counter()
+        model = None
         try:
             tokenizer = AutoTokenizer.from_pretrained(
                 TRANSLATION_MODEL_ID,
@@ -294,12 +347,26 @@ class LocalModelInferenceEngine:
                         "natural_eos": ended_eos,
                     })
             inf_sec = round(time.perf_counter() - t1, 3)
-        except MemoryError as exc:
+        except Exception as exc:
+            if not _is_oom_error(exc):
+                raise
+            if model is not None:
+                del model
+                model = None
+            self._free_memory()
+            if nllb_dev == "cuda" and allow_cpu_fallback:
+                self.plan["nllb_device"] = "cpu"
+                return self.run_translation(
+                    english_notes_list,
+                    target_key,
+                    inputs_sha256=inputs_sha256,
+                    allow_cpu_fallback=False,
+                )
             raise RuntimeError(
-                f"Insufficient memory running NLLB-200 ({target_code}) on {nllb_dev}."
+                f"Insufficient RAM/VRAM running NLLB-200 ({target_code}) on {nllb_dev}."
             ) from exc
         finally:
-            if "model" in locals():
+            if model is not None:
                 del model
             self._free_memory()
 
@@ -310,6 +377,7 @@ class LocalModelInferenceEngine:
             "target_language": target_code,
             "forced_bos_token_id": forced_bos,
             "inputs_sha256": inputs_sha256,
+            "device": nllb_dev,
             "timings": {"model_load_sec": load_sec, "inference_sec": inf_sec},
             "chunks": out_chunks,
         }
