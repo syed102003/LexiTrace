@@ -2,26 +2,41 @@ services:
   - type: web
     name: lexitrace-v2
     runtime: docker
+    plan: free
     dockerfilePath: ./app/Dockerfile
     dockerContext: .
-    healthCheckPath: /api/system
-    disk:
-      name: lexitrace-appdata
-      mountPath: /data/AppData
-      sizeGB: 10
+    healthCheckPath: /healthz
     envVars:
       - key: LEXITRACE_APPDATA_DIR
-        value: /data/AppData
+        value: /tmp/lexitrace_appdata
       - key: LEXITRACE_BACKEND_MODE
-        value: auto
+        value: cloud_api
+      - key: LEXITRACE_DB_BACKEND
+        value: postgres
+      - key: LEXITRACE_PDF_BACKEND
+        value: weasyprint
+      - key: LEXITRACE_GUNICORN_THREADS
+        value: "4"
       - key: LEXITRACE_SECRET_KEY
         generateValue: true
       - key: LEXITRACE_LLM_PROVIDER
-        value: none
+        value: gemini
       - key: LEXITRACE_LLM_MODEL
-        value: ""
+        value: gemini-2.5-flash
       - key: LEXITRACE_LLM_API_KEY
         sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: LEXITRACE_S3_BUCKET
+        sync: false
+      - key: LEXITRACE_S3_ENDPOINT_URL
+        sync: false
+      - key: LEXITRACE_S3_ACCESS_KEY_ID
+        sync: false
+      - key: LEXITRACE_S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: LEXITRACE_S3_REGION
+        value: us-west-004
       - key: LEXITRACE_WORKER_URL
         sync: false
       - key: LEXITRACE_WORKER_TOKEN

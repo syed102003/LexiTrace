@@ -1401,8 +1401,9 @@
       try {
         let res;
         if (pending.mode === "upload") {
-          const isCloudGcs = state.system?.cloud_run?.storage_backend === "gcs";
-          const needsSignedPut = isCloudGcs || (pending.file?.size || 0) > 25 * 1024 * 1024;
+          const storeBackend = state.system?.cloud_run?.storage_backend || state.system?.storage?.backend || "local";
+          const isCloudStore = storeBackend === "gcs" || storeBackend === "s3";
+          const needsSignedPut = isCloudStore || (pending.file?.size || 0) > 25 * 1024 * 1024;
           let usedSignedUpload = false;
           if (needsSignedPut) {
             const signInfo = await api("/api/lectures/upload-url", {
@@ -1412,7 +1413,7 @@
                 content_type: pending.file.type || "application/octet-stream",
               }),
             });
-            if (signInfo.upload_mode === "gcs_signed_put" && signInfo.signed_url) {
+            if ((signInfo.upload_mode === "gcs_signed_put" || signInfo.upload_mode === "s3_signed_put") && signInfo.signed_url) {
               const putResp = await fetch(signInfo.signed_url, {
                 method: "PUT",
                 headers: { "Content-Type": signInfo.content_type || "application/octet-stream" },

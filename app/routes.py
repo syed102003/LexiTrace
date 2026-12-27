@@ -69,7 +69,7 @@ from .services.remote_worker import (
     validate_worker_url,
 )
 from .services.sources import SourceAdapterRegistry
-from .services.storage import build_media_storage
+from .services.storage import build_media_storage, is_cloud_uri
 from .services.stub_providers import (
     build_pipeline_bundle,
     fmt_timestamp,
@@ -244,10 +244,13 @@ def index():
 def healthz():
     cfg = current_app.config["LEXITRACE_CONFIG"]
     storage = _get_media_storage()
+    store_backend = getattr(storage, "backend_name", "gcs" if storage.is_cloud else "local")
     return jsonify({
         "status": "ok",
         "db_backend": cfg.db_backend,
-        "storage_backend": "gcs" if storage.is_cloud else "local",
+        "storage_backend": store_backend,
+        "is_render": cfg.is_render,
+        "is_cloud_run": cfg.is_cloud_run,
     })
 
 
@@ -255,6 +258,7 @@ def healthz():
 def api_system():
     cfg = current_app.config["LEXITRACE_CONFIG"]
     storage = _get_media_storage()
+    store_backend = getattr(storage, "backend_name", "gcs" if storage.is_cloud else "local")
     rt = _get_runtime_worker_config()
     mode = rt["backend_mode"]
     bundle = _build_active_pipeline_bundle(mode)
@@ -274,9 +278,20 @@ def api_system():
         "cloud_run": {
             "is_cloud_run": cfg.is_cloud_run,
             "db_backend": cfg.db_backend,
-            "storage_backend": "gcs" if storage.is_cloud else "local",
+            "storage_backend": store_backend,
             "gcs_bucket": cfg.gcs_bucket,
             "direct_upload_limit_bytes": 30 * 1024 * 1024 if cfg.is_cloud_run else cfg.max_upload_bytes,
+        },
+        "render": {
+            "is_render": cfg.is_render,
+            "db_backend": cfg.db_backend,
+            "storage_backend": store_backend,
+            "s3_bucket": cfg.s3_bucket,
+            "pdf_backend": cfg.pdf_backend,
+        },
+        "storage": {
+            "is_cloud": storage.is_cloud,
+            "backend": store_backend,
         },
         "hardware_notice": bundle.hardware_notice,
         "is_real_model_inference": is_real_active,
@@ -1012,7 +1027,7 @@ def api_upload_lecture():
 
 @bp.post("/api/lectures/upload-url")
 def api_request_signed_upload_url():
-    """Issue a V4 signed GCS PUT URL so >32 MB uploads bypass Cloud Run's HTTP request cap."""
+    """Issue a signed PUT URL (GCS or S3/B2) so large uploads bypass app server memory/body limits."""
     data = request.get_json(silent=True) or {}
     raw_name = str(data.get("filename") or "").strip()
     if not raw_name:
@@ -1024,19 +1039,26 @@ def api_request_signed_upload_url():
     storage = _get_media_storage()
     if not storage.is_cloud:
         return jsonify({"upload_mode": "direct_multipart"})
+    store_kind = getattr(storage, "backend_name", "gcs")
     content_type = str(data.get("content_type") or "").strip() or mimetypes.guess_type(safe_name)[0] or "application/octet-stream"
     object_key = f"uploads/{uuid.uuid4().hex[:12]}_{safe_name}"
     signed_url = storage.create_signed_upload_url(object_key, content_type=content_type)
     if not signed_url:
         return jsonify({"upload_mode": "direct_multipart"})
-    return jsonify({
-        "upload_mode": "gcs_signed_put",
+    uri = storage.to_uri(object_key)
+    payload = {
+        "upload_mode": "s3_signed_put" if store_kind == "s3" else "gcs_signed_put",
         "signed_url": signed_url,
         "object_key": object_key,
         "safe_filename": safe_name,
         "content_type": content_type,
-        "gs_uri": storage.to_uri(object_key),
-    })
+        "media_uri": uri,
+    }
+    if store_kind == "s3":
+        payload["s3_uri"] = uri
+    else:
+        payload["gs_uri"] = uri
+    return jsonify(payload)
 
 
 @bp.post("/api/lectures/upload-complete")
@@ -1078,6 +1100,9 @@ def api_complete_signed_upload():
     if requested_mode not in VALID_BACKEND_MODES:
         return jsonify({"error": f"Unsupported backend_mode {requested_mode!r}."}), 400
 
+    store_kind = getattr(storage, "backend_name", "gcs")
+    adapter_id = "s3_signed_upload" if store_kind == "s3" else "gcs_signed_upload"
+    ret_status = "stored_s3" if store_kind == "s3" else "stored_gcs"
     stored_ref = storage.to_uri(object_key) if hasattr(storage, "to_uri") else object_key
     db = get_db()
     now = utc_now_iso()
@@ -1088,13 +1113,15 @@ def api_complete_signed_upload():
             retrieval_status, stored_media_path, media_type, has_video_track,
             file_size_bytes, is_sample_demo, backend_mode, selected_languages_json,
             primary_language, note_template, target_note_count, processing_options_json, notes_disclaimer, created_at, updated_at
-        ) VALUES (?, ?, ?, 'file_upload', ?, 'local_upload', 'gcs_signed_upload', 'stored_gcs', ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, 'file_upload', ?, 'local_upload', ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
             title,
             title,
             course_tag,
             safe_name,
+            adapter_id,
+            ret_status,
             stored_ref,
             media_type,
             has_video_track,
@@ -1297,7 +1324,7 @@ def api_stream_lecture_media(lecture_id: int):
     for raw_p in (lec["normalized_audio_path"], lec["stored_media_path"]):
         if not raw_p:
             continue
-        if str(raw_p).startswith("gs://"):
+        if is_cloud_uri(raw_p):
             signed = storage.create_signed_read_url(str(raw_p))
             if signed:
                 return redirect(signed, code=302)
@@ -1319,13 +1346,13 @@ def api_delete_lecture(lecture_id: int):
         return jsonify({"error": "Lecture not found."}), 404
     raw_stored = str(lec["stored_media_path"] or "")
     raw_norm = str(lec["normalized_audio_path"] or "")
-    stored = Path(raw_stored) if (raw_stored and not raw_stored.startswith("gs://")) else None
-    norm = Path(raw_norm) if (raw_norm and not raw_norm.startswith("gs://")) else None
+    stored = Path(raw_stored) if (raw_stored and not is_cloud_uri(raw_stored)) else None
+    norm = Path(raw_norm) if (raw_norm and not is_cloud_uri(raw_norm)) else None
     db.execute("DELETE FROM lectures WHERE id = ?", (lecture_id,))
     db.commit()
     storage = _get_media_storage()
     for raw_ref in (raw_stored, raw_norm):
-        if raw_ref.startswith("gs://"):
+        if is_cloud_uri(raw_ref):
             storage.delete(raw_ref)
     if storage.is_cloud:
         storage.delete_prefix(f"images/lec_{lecture_id}_")

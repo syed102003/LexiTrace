@@ -212,9 +212,18 @@ class AppConfig:
     firestore_project: str = ""
     firestore_database: str = ""
     firestore_prefix: str = ""
+    database_url: str = ""
     gcs_bucket: str = ""
     gcs_prefix: str = ""
+    s3_bucket: str = ""
+    s3_endpoint_url: str = ""
+    s3_access_key_id: str = ""
+    s3_secret_access_key: str = ""
+    s3_region: str = "us-west-004"
+    s3_prefix: str = ""
+    pdf_backend: str = "auto"
     is_cloud_run: bool = False
+    is_render: bool = False
 
     @classmethod
     def from_env(cls, appdata_root: Path | str | None = None, job_step_delay_sec: float | None = None) -> "AppConfig":
@@ -226,6 +235,7 @@ class AppConfig:
         )
 
         is_cloud_run = bool(os.environ.get("K_SERVICE", "").strip())
+        is_render = bool(os.environ.get("RENDER", "").strip() or os.environ.get("RENDER_SERVICE_ID", "").strip())
         raw_root = appdata_root or os.environ.get("LEXITRACE_APPDATA_DIR") or str(DEFAULT_APPDATA_ROOT)
         root = Path(raw_root)
         delay = (
@@ -252,16 +262,34 @@ class AppConfig:
         )
         fs_db = os.environ.get("LEXITRACE_FIRESTORE_DATABASE", "").strip()
         fs_prefix = os.environ.get("LEXITRACE_FIRESTORE_PREFIX", "").strip()
+        database_url = (
+            os.environ.get("LEXITRACE_DATABASE_URL", "").strip()
+            or os.environ.get("DATABASE_URL", "").strip()
+        )
         raw_db_backend = os.environ.get("LEXITRACE_DB_BACKEND", "sqlite").strip().lower() or "sqlite"
         if raw_db_backend == "auto":
-            db_backend = "firestore" if (is_cloud_run and fs_proj) else "sqlite"
-        elif raw_db_backend in {"sqlite", "firestore"}:
+            if is_cloud_run and fs_proj:
+                db_backend = "firestore"
+            elif database_url:
+                db_backend = "postgres"
+            else:
+                db_backend = "sqlite"
+        elif raw_db_backend in {"sqlite", "firestore", "postgres"}:
             db_backend = raw_db_backend
         else:
-            raise ValueError(f"Invalid LEXITRACE_DB_BACKEND={raw_db_backend!r}; expected 'sqlite', 'firestore', or 'auto'.")
+            raise ValueError(
+                f"Invalid LEXITRACE_DB_BACKEND={raw_db_backend!r}; expected 'sqlite', 'firestore', 'postgres', or 'auto'."
+            )
 
         gcs_bucket = os.environ.get("LEXITRACE_GCS_BUCKET", "").strip()
         gcs_prefix = os.environ.get("LEXITRACE_GCS_PREFIX", "").strip()
+        s3_bucket = os.environ.get("LEXITRACE_S3_BUCKET", "").strip()
+        s3_endpoint_url = os.environ.get("LEXITRACE_S3_ENDPOINT_URL", "").strip()
+        s3_access_key_id = os.environ.get("LEXITRACE_S3_ACCESS_KEY_ID", "").strip()
+        s3_secret_access_key = os.environ.get("LEXITRACE_S3_SECRET_ACCESS_KEY", "").strip()
+        s3_region = os.environ.get("LEXITRACE_S3_REGION", "").strip() or "us-west-004"
+        s3_prefix = os.environ.get("LEXITRACE_S3_PREFIX", "").strip()
+        pdf_backend = os.environ.get("LEXITRACE_PDF_BACKEND", "auto").strip().lower() or "auto"
 
         return cls(
             appdata_root=root,
@@ -284,9 +312,18 @@ class AppConfig:
             firestore_project=fs_proj,
             firestore_database=fs_db,
             firestore_prefix=fs_prefix,
+            database_url=database_url,
             gcs_bucket=gcs_bucket,
             gcs_prefix=gcs_prefix,
+            s3_bucket=s3_bucket,
+            s3_endpoint_url=s3_endpoint_url,
+            s3_access_key_id=s3_access_key_id,
+            s3_secret_access_key=s3_secret_access_key,
+            s3_region=s3_region,
+            s3_prefix=s3_prefix,
+            pdf_backend=pdf_backend,
             is_cloud_run=is_cloud_run,
+            is_render=is_render,
         )
 
     def ensure_directories(self) -> None:

@@ -1,4 +1,4 @@
-"""Database connection management (SQLite or Cloud Firestore), schema init, and non-destructive migrations."""
+"""Database connection management (SQLite, PostgreSQL, or Cloud Firestore), schema init, and non-destructive migrations."""
 
 from contextlib import closing
 from datetime import datetime, timezone
@@ -6,15 +6,25 @@ import os
 from pathlib import Path
 import sqlite3
 import threading
-from typing import Any
+from typing import Any, Callable
 from flask import current_app, g
 
 from .firestore_db import FirestoreConnection, build_firestore_client
+from .postgres_db import PostgresConnection, build_postgres_raw_connection, ensure_postgres_schema
 
 SCHEMA_PATH = Path(__file__).resolve().parent / "schema.sql"
 _DB_REGISTRY_LOCK = threading.Lock()
 _FIRESTORE_REGISTRY: dict[str, tuple[Any, str]] = {}
 _FIRESTORE_BACKEND_PATHS: set[str] = set()
+_POSTGRES_REGISTRY: dict[str, tuple[str, Callable[[], Any] | None]] = {}
+_POSTGRES_BACKEND_PATHS: set[str] = set()
+
+
+def is_integrity_error(exc: Exception) -> bool:
+    """Detect SQLite or PostgreSQL integrity constraint errors cleanly without hard driver imports."""
+    if isinstance(exc, sqlite3.IntegrityError):
+        return True
+    return type(exc).__name__ in {"IntegrityError", "ForeignKeyViolation", "UniqueViolation"}
 
 MIGRATION_COLUMNS: dict[str, tuple[tuple[str, str], ...]] = {
     "lectures": (
@@ -73,11 +83,19 @@ def utc_now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
-def configure_db_backend(cfg: Any, *, firestore_client: Any = None) -> None:
-    """Register the active DB backend (sqlite or firestore) for a given AppConfig.db_path."""
+def configure_db_backend(
+    cfg: Any,
+    *,
+    firestore_client: Any = None,
+    postgres_connector: Callable[[], Any] | None = None,
+) -> None:
+    """Register the active DB backend (sqlite, postgres, or firestore) for a given AppConfig.db_path."""
     key = str(Path(cfg.db_path))
+    backend = getattr(cfg, "db_backend", "sqlite")
     with _DB_REGISTRY_LOCK:
-        if getattr(cfg, "db_backend", "sqlite") == "firestore":
+        if backend == "firestore":
+            _POSTGRES_BACKEND_PATHS.discard(key)
+            _POSTGRES_REGISTRY.pop(key, None)
             _FIRESTORE_BACKEND_PATHS.add(key)
             if firestore_client is not None:
                 _FIRESTORE_REGISTRY[key] = (firestore_client, getattr(cfg, "firestore_prefix", ""))
@@ -89,9 +107,21 @@ def configure_db_backend(cfg: Any, *, firestore_client: Any = None) -> None:
                     ),
                     getattr(cfg, "firestore_prefix", ""),
                 )
+        elif backend == "postgres":
+            _FIRESTORE_BACKEND_PATHS.discard(key)
+            _FIRESTORE_REGISTRY.pop(key, None)
+            _POSTGRES_BACKEND_PATHS.add(key)
+            db_url = str(getattr(cfg, "database_url", "") or "").strip()
+            existing_connector = (_POSTGRES_REGISTRY.get(key) or ("", None))[1]
+            if postgres_connector is not None:
+                _POSTGRES_REGISTRY[key] = (db_url, postgres_connector)
+            elif existing_connector is None:
+                _POSTGRES_REGISTRY[key] = (db_url, None)
         else:
             _FIRESTORE_BACKEND_PATHS.discard(key)
             _FIRESTORE_REGISTRY.pop(key, None)
+            _POSTGRES_BACKEND_PATHS.discard(key)
+            _POSTGRES_REGISTRY.pop(key, None)
 
 
 def _is_firestore_path(db_path: Path) -> bool:
@@ -100,6 +130,19 @@ def _is_firestore_path(db_path: Path) -> bool:
         if key in _FIRESTORE_BACKEND_PATHS:
             return True
     return os.environ.get("LEXITRACE_DB_BACKEND", "").strip().lower() == "firestore"
+
+
+def _is_postgres_path(db_path: Path) -> bool:
+    key = str(Path(db_path))
+    with _DB_REGISTRY_LOCK:
+        if key in _POSTGRES_BACKEND_PATHS:
+            return True
+    raw = os.environ.get("LEXITRACE_DB_BACKEND", "").strip().lower()
+    if raw == "postgres":
+        return True
+    if raw == "auto" and not os.environ.get("K_SERVICE", "").strip():
+        return bool(os.environ.get("LEXITRACE_DATABASE_URL", "").strip() or os.environ.get("DATABASE_URL", "").strip())
+    return False
 
 
 def connect_sqlite(db_path: Path) -> Any:
@@ -117,6 +160,21 @@ def connect_sqlite(db_path: Path) -> Any:
                 _FIRESTORE_REGISTRY[key] = (client, prefix)
                 pair = (client, prefix)
         return FirestoreConnection(pair[0], prefix=pair[1])
+
+    if _is_postgres_path(db_path):
+        key = str(Path(db_path))
+        with _DB_REGISTRY_LOCK:
+            pg_entry = _POSTGRES_REGISTRY.get(key)
+        if pg_entry is not None:
+            db_url, connector = pg_entry
+        else:
+            db_url = (
+                os.environ.get("LEXITRACE_DATABASE_URL", "").strip()
+                or os.environ.get("DATABASE_URL", "").strip()
+            )
+            connector = None
+        raw_conn = connector() if connector is not None else build_postgres_raw_connection(db_url)
+        return PostgresConnection(raw_conn)
 
     conn = sqlite3.connect(str(db_path), detect_types=sqlite3.PARSE_DECLTYPES, timeout=30.0)
     conn.row_factory = sqlite3.Row
@@ -137,6 +195,10 @@ def _apply_safe_migrations(conn: sqlite3.Connection) -> None:
 
 def init_db(db_path: Path) -> None:
     if _is_firestore_path(db_path):
+        return
+    if _is_postgres_path(db_path):
+        with closing(connect_sqlite(db_path)) as conn:
+            ensure_postgres_schema(conn, SCHEMA_PATH, MIGRATION_COLUMNS)
         return
     db_path.parent.mkdir(parents=True, exist_ok=True)
     with closing(connect_sqlite(db_path)) as conn:

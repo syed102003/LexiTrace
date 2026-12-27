@@ -8,7 +8,7 @@ from pathlib import Path
 import wave
 
 from ..config import ALL_TRANSLATION_LANGUAGES, AppConfig, SUPPORTED_LANGUAGES
-from ..db import connect_sqlite, utc_now_iso
+from ..db import connect_sqlite, is_integrity_error, utc_now_iso
 from .frozen_spec import (
     ASR_MODEL_ID,
     ASR_REVISION,
@@ -31,7 +31,7 @@ from .llm_providers import LLMGenerationConfig, transcribe_audio_with_gemini
 from .local_pipeline import LocalModelInferenceEngine
 from .remote_worker import ColabRemoteClient, ColabWorkerDisconnectedError
 from .sources import SourceAdapterRegistry
-from .storage import build_media_storage
+from .storage import build_media_storage, is_cloud_uri
 from .stub_providers import build_pipeline_bundle, fmt_timestamp, probe_media_duration
 from .study_notes import regenerate_single_study_note, suggest_diagrams_for_lecture, synthesize_study_sections
 
@@ -262,7 +262,7 @@ def execute_10_stage_pipeline(
         intake_mode = lec_d["intake_mode"]
         source_url = lec_d["source_url"]
         raw_stored_ref = str(lec_d["stored_media_path"] or "")
-        stored_path = Path(raw_stored_ref) if (raw_stored_ref and not raw_stored_ref.startswith("gs://")) else None
+        stored_path = Path(raw_stored_ref) if (raw_stored_ref and not is_cloud_uri(raw_stored_ref)) else None
         title = lec_d["title"]
         has_video = bool(lec_d["has_video_track"])
         backend_mode = lec_d["backend_mode"]
@@ -798,7 +798,9 @@ def execute_10_stage_pipeline(
             )
             try:
                 conn.commit()
-            except sqlite3.IntegrityError:
+            except Exception as exc:
+                if not is_integrity_error(exc):
+                    raise
                 conn.rollback()
                 return
         pause_fn()
@@ -1077,7 +1079,9 @@ def regenerate_notes_from_transcript(
         conn.execute("UPDATE lectures SET transcript_dirty = 0, updated_at = ? WHERE id = ?", (now, lecture_id))
         try:
             conn.commit()
-        except sqlite3.IntegrityError:
+        except Exception as exc:
+            if not is_integrity_error(exc):
+                raise
             conn.rollback()
             return 0
     return len(sections)

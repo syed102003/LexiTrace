@@ -64,15 +64,22 @@ def create_app(config: AppConfig | None = None) -> Flask:
     secret_env = os.environ.get("LEXITRACE_SECRET_KEY", "").strip()
     app.config["SECRET_KEY"] = secret_env or os.urandom(24).hex()
     _configure_logging(app, cfg)
-    if cfg.is_cloud_run and not secret_env:
-        app.logger.warning("Running on Cloud Run without LEXITRACE_SECRET_KEY; generated ephemeral session key.")
+    if (cfg.is_cloud_run or cfg.is_render) and not secret_env:
+        app.logger.warning("Running on hosted PaaS without LEXITRACE_SECRET_KEY; generated ephemeral session key.")
 
     configure_db_backend(cfg)
     init_db(cfg.db_path)
     recover_interrupted_jobs(cfg.db_path)
-    app.extensions["media_storage"] = build_media_storage(cfg)
+    storage = build_media_storage(cfg)
+    app.extensions["media_storage"] = storage
+    if cfg.is_render and (cfg.db_backend == "sqlite" or not storage.is_cloud):
+        app.logger.warning(
+            "Render container detected with db_backend=%s, storage=%s; configure PostgreSQL + S3/B2 for persistent data.",
+            cfg.db_backend,
+            getattr(storage, "backend_name", "local"),
+        )
 
-    if os.environ.get("K_SERVICE"):
+    if os.environ.get("K_SERVICE") or os.environ.get("RENDER") or os.environ.get("RENDER_SERVICE_ID"):
         try:
             prev_sigterm = signal.getsignal(signal.SIGTERM)
 

@@ -64,13 +64,32 @@ def _find_headless_browser() -> str | None:
     return None
 
 
+def _resolve_pdf_backend_preference() -> str:
+    pref = os.environ.get("LEXITRACE_PDF_BACKEND", "auto").strip().lower()
+    if pref in {"chromium", "weasyprint"}:
+        return pref
+    has_weasyprint = importlib.util.find_spec("weasyprint") is not None
+    if has_weasyprint and (os.environ.get("RENDER") or os.environ.get("RENDER_SERVICE_ID")):
+        return "weasyprint"
+    return "auto"
+
+
 def get_pdf_renderer_status() -> dict[str, Any]:
     """Report available PDF rendering engine."""
     browser = _find_headless_browser()
     has_weasyprint = importlib.util.find_spec("weasyprint") is not None
+    pref = _resolve_pdf_backend_preference()
+    if pref == "weasyprint" and has_weasyprint:
+        backend = "weasyprint"
+    elif browser:
+        backend = "chromium_headless"
+    elif has_weasyprint:
+        backend = "weasyprint"
+    else:
+        backend = "none"
     return {
         "available": bool(browser or has_weasyprint),
-        "backend": "chromium_headless" if browser else ("weasyprint" if has_weasyprint else "none"),
+        "backend": backend,
         "browser_path": browser or "",
         "supports_complex_scripts": bool(browser or has_weasyprint),
     }
@@ -727,6 +746,17 @@ def render_document_html(
     return _embed_local_note_images(doc_html, images_dir, storage=storage) if embed_local_images else doc_html
 
 
+def _render_via_weasyprint(html_str: str) -> bytes | None:
+    if importlib.util.find_spec("weasyprint") is None:
+        return None
+    from weasyprint import HTML
+
+    pdf_bytes = HTML(string=html_str).write_pdf()
+    if pdf_bytes and pdf_bytes.startswith(b"%PDF-"):
+        return pdf_bytes
+    return None
+
+
 def export_lecture_pdf(
     lecture: dict[str, Any],
     segments: list[dict[str, Any]],
@@ -752,7 +782,14 @@ def export_lecture_pdf(
         embed_local_images=True,
         storage=storage,
     )
+    pref = _resolve_pdf_backend_preference()
+    if pref == "weasyprint":
+        wp_bytes = _render_via_weasyprint(html_str)
+        if wp_bytes is not None:
+            return wp_bytes
+
     browser = _find_headless_browser()
+    chromium_err: str = ""
     if browser:
         with tempfile.TemporaryDirectory(prefix="lexitrace_pdf_") as tmp:
             tmp_dir = Path(tmp)
@@ -777,16 +814,14 @@ def export_lecture_pdf(
                 pdf_bytes = pdf_path.read_bytes()
                 if pdf_bytes.startswith(b"%PDF-"):
                     return pdf_bytes
-            raise RuntimeError(
-                f"Headless browser PDF generation failed (exit={proc.returncode}): {(proc.stderr or proc.stdout)[:300]}"
-            )
+            chromium_err = f"Headless browser PDF generation failed (exit={proc.returncode}): {(proc.stderr or proc.stdout)[:300]}"
 
-    if importlib.util.find_spec("weasyprint") is not None:
-        from weasyprint import HTML
+    wp_bytes = _render_via_weasyprint(html_str)
+    if wp_bytes is not None:
+        return wp_bytes
 
-        pdf_bytes = HTML(string=html_str).write_pdf()
-        if pdf_bytes and pdf_bytes.startswith(b"%PDF-"):
-            return pdf_bytes
+    if chromium_err:
+        raise RuntimeError(chromium_err)
 
     raise RuntimeError(
         "No PDF rendering engine found. Install Chromium/Google Chrome/Microsoft Edge or WeasyPrint."
