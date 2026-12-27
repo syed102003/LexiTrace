@@ -41,8 +41,10 @@ This guide runs **LexiTrace Version 2** cleanly on **Render Free** without attac
 4. Enable **CORS** on the bucket so browser >25 MB uploads (`PUT` presigned URLs) succeed directly from your Render HTTPS URL:
    - In Backblaze B2 **Bucket Settings → CORS Rules**, set B2 CORS via S3 API or CLI (`AllowedOrigins: ["https://<your-render-service>.onrender.com"]`, `AllowedMethods: ["GET", "PUT", "HEAD"]`, `AllowedHeaders: ["*"]`).
 
-### Step 3: Get a Google AI Studio Gemini API Key
-1. Open `https://aistudio.google.com/apikey` and create a free-tier API key (`LEXITRACE_LLM_API_KEY`).
+### Step 3: End-User AI Keys (BYOK Model)
+1. Each end user creates their own free/paid Google AI Studio Gemini API key at `https://aistudio.google.com/apikey` and saves it inside the app under **Settings → AI Provider**.
+2. End users **never** need Render, Neon, Backblaze, or server encryption credentials.
+3. Keep `LEXITRACE_ALLOW_SHARED_LLM_FALLBACK=0` in production so no shared developer `LEXITRACE_LLM_API_KEY` is ever billed or silently used as a fallback. Keep any existing shared `LEXITRACE_LLM_API_KEY` in place only until live BYOK verification passes, then delete it from Render Environment.
 
 ### Step 4: Deploy a Separate Service on Render Free (`render.yaml`)
 1. **Protect any existing `v0.0.1` Render service:** Create `lexitrace-v2` as a **separate** Web Service / Blueprint (do not overwrite an existing `v0.0.1` service unless approved, and ensure any `v0.0.1` service has **Auto-Deploy** disabled if it watches `main`).
@@ -58,7 +60,21 @@ This guide runs **LexiTrace Version 2** cleanly on **Render Free** without attac
    - `LEXITRACE_S3_REGION` = e.g. `us-west-004`
    - `LEXITRACE_S3_ACCESS_KEY_ID` = B2 keyID
    - `LEXITRACE_S3_SECRET_ACCESS_KEY` = B2 applicationKey
-   - `LEXITRACE_LLM_API_KEY` = Gemini API key
+   - `LEXITRACE_SECRET_KEY` = stable random session secret (`generateValue: true` in `render.yaml`)
+   - `LEXITRACE_CREDENTIALS_ENCRYPTION_KEY` = stable 32+ character server secret for AES-256-GCM BYOK encryption at rest (`generateValue: true` in `render.yaml`, or `python3 -c "import secrets; print(secrets.token_urlsafe(32))"`). **Keep this value unchanged across deployments** — changing or clearing it invalidates previously stored user API keys.
+   - `LEXITRACE_REQUIRE_AUTH` = `"1"` (enforces per-user accounts and lecture/credential isolation on Render)
+   - `LEXITRACE_ALLOW_SHARED_LLM_FALLBACK` = `"0"` (ensures missing user credentials never fall back to any shared developer key)
+   - `LEXITRACE_LLM_API_KEY` = optional during staged rollout; delete once live BYOK verification passes.
+
+---
+
+## 4. Interview & Live Demonstration Checklist
+
+- **Default operating cost (`$0`):** Keep `lexitrace-v2` on Render **Free**, accepting 15-minute sleep and `~30–60s` cold starts.
+- **Before an important interview:**
+  1. Optionally upgrade `lexitrace-v2` temporarily to Render **Starter** (`always-on`, no cold starts) inside Render Dashboard → Settings → Instance Type, and confirm `LEXITRACE_CREDENTIALS_ENCRYPTION_KEY` and `LEXITRACE_SECRET_KEY` remain untouched.
+  2. Open `https://lexitrace-v2.onrender.com`, sign into your demo account (or create a clean interview account), verify **Settings → AI Provider → Test Key** succeeds, and pre-load/verify one short lecture.
+  3. After the interview concludes, downgrade `lexitrace-v2` back to **Free** so no recurring hosting charges accumulate.
 
 ---
 

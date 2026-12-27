@@ -39,13 +39,15 @@ from .study_notes import regenerate_single_study_note, suggest_diagrams_for_lect
 def _default_llm_config(config: AppConfig, override: LLMGenerationConfig | None = None) -> LLMGenerationConfig:
     if override is not None:
         return override
+    allow_fb = bool(getattr(config, "allow_shared_llm_fallback", True))
     return LLMGenerationConfig(
         provider=config.llm_provider,
         model=config.llm_model,
-        api_key=config.llm_api_key,
+        api_key=config.llm_api_key if allow_fb else "",
         temperature=config.llm_temperature,
         max_output_tokens=config.llm_max_output_tokens,
         include_optional_supplements=config.llm_include_supplements,
+        allow_env_fallback=allow_fb,
     )
 
 def _is_16k_mono_wav(wav_path: Path) -> bool:
@@ -387,6 +389,7 @@ def execute_10_stage_pipeline(
             llm_provider=active_llm_cfg.provider,
             llm_model=active_llm_cfg.model,
             llm_api_key=active_llm_cfg.api_key,
+            allow_llm_env_fallback=active_llm_cfg.allow_env_fallback,
         )
 
         remote_job_id = ""

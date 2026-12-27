@@ -9,7 +9,8 @@ from pathlib import Path
 import re
 from urllib.parse import urlparse
 import uuid
-from flask import Blueprint, Response, current_app, jsonify, redirect, render_template, request, send_file
+from flask import Blueprint, Response, current_app, g, jsonify, redirect, render_template, request, send_file, session
+from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.utils import secure_filename
 
 from .config import (
@@ -27,7 +28,7 @@ from .config import (
     VALID_BACKEND_MODES,
     VERIFICATION_STATES,
 )
-from .db import get_db, set_app_setting, utc_now_iso
+from .db import get_db, is_integrity_error, set_app_setting, utc_now_iso
 from .services.diagrams import (
     align_diagram_objects,
     get_diagram_template,
@@ -54,11 +55,21 @@ from .services.llm_providers import (
     VALID_LLM_PROVIDERS,
     LLMAuthError,
     LLMGenerationConfig,
+    LLMOutageError,
     LLMProviderError,
+    LLMQuotaError,
     LLMRateLimitError,
     resolve_provider_api_key,
     test_llm_connection,
 )
+from .services.credentials import (
+    delete_user_ai_credential,
+    encryption_key_configured,
+    get_user_ai_provider_status,
+    resolve_user_ai_credentials,
+    save_user_ai_credential,
+)
+from .services.crypto import CredentialEncryptionError
 from .services.pdf_exporter import get_pdf_renderer_status, render_document_html
 from .services.pipeline import regenerate_notes_from_transcript, regenerate_single_note_from_transcript
 from .services.remote_worker import (
@@ -84,6 +95,170 @@ from .services.study_notes import (
 from .services.interfaces import ASRSegmentResult, SummaryChunkResult
 
 bp = Blueprint("lexitrace", __name__)
+
+_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+_AUTH_EXEMPT_ENDPOINTS = frozenset({
+    "lexitrace.index",
+    "lexitrace.healthz",
+    "lexitrace.api_system",
+    "lexitrace.api_hardware",
+    "lexitrace.api_auth_me",
+    "lexitrace.api_auth_register",
+    "lexitrace.api_auth_login",
+    "lexitrace.api_auth_logout",
+    "lexitrace.api_get_diagram_template",
+    "static",
+})
+
+
+def _serialize_user(row) -> dict:
+    return {
+        "id": int(row["id"]),
+        "email": str(row["email"]),
+        "display_name": str(row["display_name"] or ""),
+        "created_at": row["created_at"],
+    }
+
+
+def _current_user_id() -> int | None:
+    user = getattr(g, "current_user", None)
+    return int(user["id"]) if user is not None else None
+
+
+def _is_auth_required() -> bool:
+    cfg = current_app.config["LEXITRACE_CONFIG"]
+    return bool(getattr(cfg, "require_auth", False))
+
+
+@bp.before_app_request
+def _load_authenticated_user():
+    g.current_user = None
+    raw_uid = session.get("user_id")
+    if raw_uid is not None:
+        try:
+            uid = int(raw_uid)
+            row = get_db().execute("SELECT id, email, display_name, created_at FROM users WHERE id = ?", (uid,)).fetchone()
+            if row is not None:
+                g.current_user = _serialize_user(row)
+            else:
+                session.pop("user_id", None)
+        except Exception:
+            session.pop("user_id", None)
+
+    if (
+        request.path.startswith("/api/")
+        and request.endpoint not in _AUTH_EXEMPT_ENDPOINTS
+        and _is_auth_required()
+        and g.current_user is None
+    ):
+        return jsonify({"error": "Sign in required to access LexiTrace.", "auth_required": True}), 401
+    return None
+
+
+def _lecture_belongs_to_caller(lec_row) -> bool:
+    if lec_row is None:
+        return False
+    owner_uid = lec_row.get("user_id") if isinstance(lec_row, dict) else (lec_row["user_id"] if "user_id" in lec_row.keys() else None)
+    caller_uid = _current_user_id()
+    if caller_uid is not None:
+        return owner_uid is not None and int(owner_uid) == int(caller_uid)
+    return owner_uid is None
+
+
+def _get_owned_lecture(db, lecture_id: int):
+    lec = db.execute("SELECT * FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
+    if lec is None or not _lecture_belongs_to_caller(lec):
+        return None
+    return lec
+
+
+def _get_owned_note(db, note_id: int):
+    row = db.execute("SELECT * FROM lecture_notes WHERE id = ?", (note_id,)).fetchone()
+    if row is None or _get_owned_lecture(db, int(row["lecture_id"])) is None:
+        return None
+    return row
+
+
+def _get_owned_diagram(db, diagram_id: int):
+    row = db.execute("SELECT * FROM lecture_diagrams WHERE id = ?", (diagram_id,)).fetchone()
+    if row is None or _get_owned_lecture(db, int(row["lecture_id"])) is None:
+        return None
+    return row
+
+
+def _get_owned_segment(db, segment_id: int):
+    row = db.execute("SELECT * FROM transcript_segments WHERE id = ?", (segment_id,)).fetchone()
+    if row is None or _get_owned_lecture(db, int(row["lecture_id"])) is None:
+        return None
+    return row
+
+
+def _get_owned_job(db, job_id: str):
+    row = db.execute("SELECT * FROM processing_jobs WHERE id = ?", (job_id,)).fetchone()
+    if row is None or _get_owned_lecture(db, int(row["lecture_id"])) is None:
+        return None
+    return row
+
+
+def _classify_llm_error(exc: Exception, *, provider: str = "gemini", model: str = "") -> tuple[dict, int]:
+    if isinstance(exc, CredentialEncryptionError):
+        return {
+            "connected": False,
+            "provider": provider,
+            "model": model,
+            "error_code": "encryption_unconfigured",
+            "error": str(exc),
+        }, 503
+    if isinstance(exc, LLMQuotaError):
+        return {
+            "connected": False,
+            "provider": provider,
+            "model": model,
+            "error_code": "quota_exceeded",
+            "error": str(exc),
+        }, 429
+    if isinstance(exc, LLMRateLimitError):
+        return {
+            "connected": False,
+            "provider": provider,
+            "model": model,
+            "error_code": "rate_limited",
+            "error": str(exc),
+        }, 429
+    if isinstance(exc, LLMAuthError):
+        msg = str(exc)
+        is_missing = "missing" in msg.lower()
+        return {
+            "connected": False,
+            "provider": provider,
+            "model": model,
+            "error_code": "missing_user_credentials" if is_missing else "invalid_api_key",
+            "error": msg,
+        }, 400 if is_missing else 401
+    if isinstance(exc, LLMOutageError):
+        return {
+            "connected": False,
+            "provider": provider,
+            "model": model,
+            "error_code": "provider_outage",
+            "error": str(exc),
+        }, 503
+    if isinstance(exc, ValueError):
+        msg = str(exc)
+        return {
+            "connected": False,
+            "provider": provider,
+            "model": model,
+            "error_code": "missing_user_credentials" if "api key" in msg.lower() or "missing" in msg.lower() else "invalid_request",
+            "error": msg,
+        }, 400
+    return {
+        "connected": False,
+        "provider": provider,
+        "model": model,
+        "error_code": "provider_error",
+        "error": str(exc),
+    }, 502
 
 
 def _record_revision(db, note_id: int, stage: str, previous_value: str, new_value: str) -> None:
@@ -122,10 +297,35 @@ def _get_runtime_llm_config() -> dict:
     )
 
 
-def _build_runtime_llm_generation_config() -> LLMGenerationConfig:
+def _build_runtime_llm_generation_config(owner_user_id: int | None = None) -> LLMGenerationConfig:
+    cfg = current_app.config["LEXITRACE_CONFIG"]
     rt = _get_runtime_llm_config()
     prov = str(rt.get("provider") or "none").strip().lower()
-    key = str(rt.get("api_key") or "").strip() or (resolve_provider_api_key(prov) if prov != "none" else "")
+    uid = owner_user_id if owner_user_id is not None else _current_user_id()
+
+    if uid is not None:
+        target_prov = "gemini" if prov in {"none", "gemini"} else prov
+        user_key, user_model = resolve_user_ai_credentials(cfg, uid, provider=target_prov)
+        eff_prov = target_prov if (prov == "none" and user_key) else prov
+        eff_model = (
+            user_model
+            if (eff_prov == target_prov and user_model)
+            else str(rt.get("model") or DEFAULT_LLM_MODELS.get(eff_prov, "")).strip()
+        )
+        return LLMGenerationConfig(
+            provider=eff_prov,
+            model=eff_model,
+            api_key=user_key,
+            temperature=float(rt.get("temperature", 0.15)),
+            max_output_tokens=int(rt.get("max_output_tokens", 4096)),
+            include_optional_supplements=bool(rt.get("include_optional_supplements", False)),
+            allow_env_fallback=False,
+        )
+
+    allow_fb = bool(getattr(cfg, "allow_shared_llm_fallback", True))
+    key = ""
+    if allow_fb:
+        key = str(rt.get("api_key") or "").strip() or (resolve_provider_api_key(prov) if prov != "none" else "")
     return LLMGenerationConfig(
         provider=prov,
         model=str(rt.get("model") or DEFAULT_LLM_MODELS.get(prov, "")).strip(),
@@ -133,6 +333,7 @@ def _build_runtime_llm_generation_config() -> LLMGenerationConfig:
         temperature=float(rt.get("temperature", 0.15)),
         max_output_tokens=int(rt.get("max_output_tokens", 4096)),
         include_optional_supplements=bool(rt.get("include_optional_supplements", False)),
+        allow_env_fallback=allow_fb,
     )
 
 
@@ -141,9 +342,9 @@ def _get_media_storage():
     return current_app.extensions.setdefault("media_storage", build_media_storage(cfg))
 
 
-def _build_active_pipeline_bundle(mode: str):
+def _build_active_pipeline_bundle(mode: str, *, owner_user_id: int | None = None):
     rt = _get_runtime_worker_config()
-    llm_cfg = _build_runtime_llm_generation_config()
+    llm_cfg = _build_runtime_llm_generation_config(owner_user_id=owner_user_id)
     return build_pipeline_bundle(
         mode,
         worker_url=rt["worker_url"],
@@ -151,6 +352,7 @@ def _build_active_pipeline_bundle(mode: str):
         llm_provider=llm_cfg.provider,
         llm_model=llm_cfg.model,
         llm_api_key=llm_cfg.api_key,
+        allow_llm_env_fallback=llm_cfg.allow_env_fallback,
     )
 
 
@@ -209,7 +411,7 @@ def _parse_selected_languages(raw_val) -> list[str]:
 
 
 def _safe_load_lecture_assets(db, lecture_id: int, include_deleted: bool = False):
-    lec = db.execute("SELECT * FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
+    lec = _get_owned_lecture(db, lecture_id)
     if lec is None:
         return None, [], [], []
     segments = [
@@ -254,6 +456,193 @@ def healthz():
     })
 
 
+@bp.get("/api/auth/me")
+def api_auth_me():
+    return jsonify({
+        "authenticated": g.current_user is not None,
+        "auth_required": _is_auth_required(),
+        "user": g.current_user,
+    })
+
+
+@bp.post("/api/auth/register")
+def api_auth_register():
+    data = request.get_json(silent=True) or {}
+    email = str(data.get("email") or "").strip().lower()
+    password = str(data.get("password") or "")
+    display_name = str(data.get("display_name") or "").strip()
+    if not _EMAIL_RE.match(email):
+        return jsonify({"error": "Enter a valid email address."}), 400
+    if len(password) < 8:
+        return jsonify({"error": "Password must be at least 8 characters long."}), 400
+
+    db = get_db()
+    if db.execute("SELECT id FROM users WHERE email = ?", (email,)).fetchone() is not None:
+        return jsonify({"error": "An account with that email already exists."}), 409
+
+    now = utc_now_iso()
+    pw_hash = generate_password_hash(password)
+    name = display_name or email.split("@", 1)[0]
+    try:
+        cur = db.execute(
+            """
+            INSERT INTO users (email, display_name, password_hash, created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (email, name, pw_hash, now, now),
+        )
+        db.commit()
+    except Exception as exc:
+        if is_integrity_error(exc):
+            db.rollback()
+            return jsonify({"error": "An account with that email already exists."}), 409
+        raise
+    user_row = db.execute("SELECT id, email, display_name, created_at FROM users WHERE id = ?", (int(cur.lastrowid),)).fetchone()
+    user = _serialize_user(user_row)
+    session.clear()
+    session["user_id"] = user["id"]
+    g.current_user = user
+    return jsonify({"authenticated": True, "auth_required": _is_auth_required(), "user": user}), 201
+
+
+@bp.post("/api/auth/login")
+def api_auth_login():
+    data = request.get_json(silent=True) or {}
+    email = str(data.get("email") or "").strip().lower()
+    password = str(data.get("password") or "")
+    if not email or not password:
+        return jsonify({"error": "Email and password are required."}), 400
+
+    db = get_db()
+    row = db.execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
+    if row is None or not check_password_hash(str(row["password_hash"] or ""), password):
+        return jsonify({"error": "Invalid email or password."}), 401
+
+    user = _serialize_user(row)
+    session.clear()
+    session["user_id"] = user["id"]
+    g.current_user = user
+    return jsonify({"authenticated": True, "auth_required": _is_auth_required(), "user": user})
+
+
+@bp.post("/api/auth/logout")
+def api_auth_logout():
+    session.clear()
+    g.current_user = None
+    return jsonify({"authenticated": False, "auth_required": _is_auth_required(), "user": None})
+
+
+@bp.get("/api/settings/ai-provider")
+def api_get_ai_provider():
+    cfg = current_app.config["LEXITRACE_CONFIG"]
+    uid = _current_user_id()
+    prov = str(request.args.get("provider") or "gemini").strip().lower() or "gemini"
+    if uid is not None:
+        status = get_user_ai_provider_status(cfg, uid, provider=prov)
+        status["key_source"] = "user" if status["configured"] else "none"
+        return jsonify(status)
+    if _is_auth_required():
+        return jsonify({"error": "Sign in required.", "auth_required": True}), 401
+    rt_llm = _get_runtime_llm_config()
+    allow_fb = bool(getattr(cfg, "allow_shared_llm_fallback", True))
+    has_shared = bool(allow_fb and (str(rt_llm.get("api_key") or "").strip() or resolve_provider_api_key(prov)))
+    return jsonify({
+        "provider": prov,
+        "model": str(rt_llm.get("model") or DEFAULT_LLM_MODELS.get(prov, "gemini-2.5-flash")),
+        "configured": has_shared,
+        "key_source": "env_shared_dev" if has_shared else "none",
+        "encryption_ready": encryption_key_configured(cfg),
+        "updated_at": None,
+    })
+
+
+@bp.route("/api/settings/ai-provider", methods=["PUT", "POST"])
+def api_save_ai_provider():
+    cfg = current_app.config["LEXITRACE_CONFIG"]
+    uid = _current_user_id()
+    if uid is None:
+        return jsonify({"error": "Sign in required to save a personal AI provider credential.", "auth_required": True}), 401
+    data = request.get_json(silent=True) or {}
+    prov = str(data.get("provider") or "gemini").strip().lower()
+    if prov != "gemini":
+        return jsonify({"error": "BYOK credential storage currently supports Google Gemini ('gemini')."}), 400
+    model = str(data.get("model") or DEFAULT_LLM_MODELS["gemini"]).strip() or DEFAULT_LLM_MODELS["gemini"]
+    raw_key = data.get("api_key")
+    if raw_key is not None:
+        raw_key = str(raw_key).strip()
+    try:
+        status = save_user_ai_credential(cfg, uid, provider=prov, model=model, api_key=raw_key)
+    except (ValueError, CredentialEncryptionError) as exc:
+        body, code = _classify_llm_error(exc, provider=prov, model=model)
+        return jsonify(body), code
+    status["key_source"] = "user" if status["configured"] else "none"
+    return jsonify(status)
+
+
+@bp.delete("/api/settings/ai-provider")
+def api_delete_ai_provider():
+    cfg = current_app.config["LEXITRACE_CONFIG"]
+    uid = _current_user_id()
+    if uid is None:
+        return jsonify({"error": "Sign in required to remove credentials.", "auth_required": True}), 401
+    prov = str(request.args.get("provider") or "gemini").strip().lower() or "gemini"
+    removed = delete_user_ai_credential(cfg, uid, provider=prov)
+    status = get_user_ai_provider_status(cfg, uid, provider=prov)
+    status["removed"] = removed
+    status["key_source"] = "none"
+    return jsonify(status)
+
+
+@bp.post("/api/settings/ai-provider/test")
+def api_test_ai_provider():
+    cfg = current_app.config["LEXITRACE_CONFIG"]
+    uid = _current_user_id()
+    data = request.get_json(silent=True) or {}
+    prov = str(data.get("provider") or "gemini").strip().lower() or "gemini"
+    if prov not in VALID_LLM_PROVIDERS or prov == "none":
+        return jsonify({"connected": False, "error_code": "invalid_request", "error": "Select a valid AI provider."}), 400
+
+    inline_key = str(data.get("api_key") or "").strip()
+    req_model = str(data.get("model") or "").strip()
+    resolved_key = inline_key
+    resolved_model = req_model or DEFAULT_LLM_MODELS.get(prov, "")
+
+    try:
+        if uid is not None:
+            if not resolved_key:
+                stored_key, stored_model = resolve_user_ai_credentials(cfg, uid, provider=prov)
+                resolved_key = stored_key
+                if not req_model and stored_model:
+                    resolved_model = stored_model
+        elif _is_auth_required():
+            return jsonify({"connected": False, "error": "Sign in required.", "auth_required": True}), 401
+        elif not resolved_key and getattr(cfg, "allow_shared_llm_fallback", True):
+            rt_llm = _get_runtime_llm_config()
+            resolved_key = str(rt_llm.get("api_key") or "").strip() or resolve_provider_api_key(prov)
+
+        if not resolved_key:
+            return jsonify({
+                "connected": False,
+                "provider": prov,
+                "model": resolved_model,
+                "error_code": "missing_user_credentials",
+                "error": "No Gemini API key configured for your account. Add your personal Gemini API key in Settings -> AI Provider.",
+            }), 400
+
+        llm_cfg = LLMGenerationConfig(
+            provider=prov,
+            model=resolved_model,
+            api_key=resolved_key,
+            allow_env_fallback=False,
+        )
+        result = test_llm_connection(llm_cfg)
+        result["key_source"] = "inline" if inline_key else ("user" if uid is not None else "env_shared_dev")
+        return jsonify(result)
+    except Exception as exc:
+        body, code = _classify_llm_error(exc, provider=prov, model=resolved_model)
+        return jsonify(body), code
+
+
 @bp.get("/api/system")
 def api_system():
     cfg = current_app.config["LEXITRACE_CONFIG"]
@@ -261,20 +650,52 @@ def api_system():
     store_backend = getattr(storage, "backend_name", "gcs" if storage.is_cloud else "local")
     rt = _get_runtime_worker_config()
     mode = rt["backend_mode"]
-    bundle = _build_active_pipeline_bundle(mode)
+    uid = _current_user_id()
+    try:
+        bundle = _build_active_pipeline_bundle(mode, owner_user_id=uid)
+    except CredentialEncryptionError:
+        bundle = build_pipeline_bundle(
+            mode,
+            worker_url=rt["worker_url"],
+            worker_token=rt["worker_token"],
+            allow_llm_env_fallback=False,
+        )
     hw = detect_hardware_profile(worker_url=rt["worker_url"], worker_token=rt["worker_token"])
     rt_llm = _get_runtime_llm_config()
     llm_prov = str(rt_llm.get("provider") or "none")
-    llm_has_key = bool(str(rt_llm.get("api_key") or "").strip() or (resolve_provider_api_key(llm_prov) if llm_prov != "none" else ""))
+    eff_model = str(rt_llm.get("model") or "")
+    llm_has_key = False
+    if uid is not None:
+        target_prov = "gemini" if llm_prov in {"none", "gemini"} else llm_prov
+        try:
+            u_status = get_user_ai_provider_status(cfg, uid, provider=target_prov)
+        except Exception:
+            u_status = {"configured": False, "model": DEFAULT_LLM_MODELS.get(target_prov, "")}
+        llm_has_key = bool(u_status.get("configured"))
+        if llm_has_key and llm_prov == "none":
+            llm_prov = target_prov
+        if u_status.get("model"):
+            eff_model = str(u_status["model"])
+    elif not _is_auth_required() and getattr(cfg, "allow_shared_llm_fallback", True):
+        llm_has_key = bool(str(rt_llm.get("api_key") or "").strip() or (resolve_provider_api_key(llm_prov) if llm_prov != "none" else ""))
+
     is_real_active = (
         mode in {"colab_remote", "remote_worker"}
         or (mode == "cloud_api" and llm_prov != "none" and llm_has_key)
         or (mode in {"local_cpu", "local_gpu"} and hw["local_ml_ready"])
         or (mode == "auto" and (hw["local_gpu_ready"] or hw["remote_worker_configured"] or hw["local_cpu_feasible"] or (llm_prov != "none" and llm_has_key)))
     )
+    hide_infra_secrets = _is_auth_required()
     return jsonify({
         "backend_mode": mode,
         "appdata_root": str(cfg.appdata_root),
+        "auth": {
+            "required": _is_auth_required(),
+            "authenticated": g.current_user is not None,
+            "user": g.current_user,
+            "byok_encryption_ready": encryption_key_configured(cfg),
+            "shared_fallback_enabled": bool(getattr(cfg, "allow_shared_llm_fallback", False)),
+        },
         "cloud_run": {
             "is_cloud_run": cfg.is_cloud_run,
             "db_backend": cfg.db_backend,
@@ -296,12 +717,12 @@ def api_system():
         "hardware_notice": bundle.hardware_notice,
         "is_real_model_inference": is_real_active,
         "worker_configured": bool(rt["worker_url"] and rt["worker_token"]),
-        "worker_url": rt["worker_url"],
-        "has_worker_token": bool(rt["worker_token"]),
+        "worker_url": "" if hide_infra_secrets else rt["worker_url"],
+        "has_worker_token": False if hide_infra_secrets else bool(rt["worker_token"]),
         "valid_backend_modes": list(VALID_BACKEND_MODES),
         "llm_status": {
             "provider": llm_prov,
-            "model": rt_llm.get("model") or "",
+            "model": eff_model,
             "has_api_key": llm_has_key,
             "active_external_llm": bool(llm_prov != "none" and llm_has_key),
             "temperature": rt_llm.get("temperature", 0.15),
@@ -353,18 +774,35 @@ def api_hardware():
 
 @bp.get("/api/worker/config")
 def api_get_worker_config():
+    cfg = current_app.config["LEXITRACE_CONFIG"]
     rt = _get_runtime_worker_config()
     rt_llm = _get_runtime_llm_config()
     llm_prov = str(rt_llm.get("provider") or "none")
-    llm_has_key = bool(str(rt_llm.get("api_key") or "").strip() or (resolve_provider_api_key(llm_prov) if llm_prov != "none" else ""))
+    eff_model = str(rt_llm.get("model") or "")
+    uid = _current_user_id()
+    llm_has_key = False
+    if uid is not None:
+        target_prov = "gemini" if llm_prov in {"none", "gemini"} else llm_prov
+        try:
+            u_status = get_user_ai_provider_status(cfg, uid, provider=target_prov)
+        except Exception:
+            u_status = {"configured": False, "model": DEFAULT_LLM_MODELS.get(target_prov, "")}
+        llm_has_key = bool(u_status.get("configured"))
+        if llm_has_key and llm_prov == "none":
+            llm_prov = target_prov
+        if u_status.get("model"):
+            eff_model = str(u_status["model"])
+    elif not _is_auth_required() and getattr(cfg, "allow_shared_llm_fallback", True):
+        llm_has_key = bool(str(rt_llm.get("api_key") or "").strip() or (resolve_provider_api_key(llm_prov) if llm_prov != "none" else ""))
+    hide_infra_secrets = _is_auth_required()
     return jsonify({
         "backend_mode": rt["backend_mode"],
-        "worker_url": rt["worker_url"],
-        "has_worker_token": bool(rt["worker_token"]),
+        "worker_url": "" if hide_infra_secrets else rt["worker_url"],
+        "has_worker_token": False if hide_infra_secrets else bool(rt["worker_token"]),
         "worker_configured": bool(rt["worker_url"] and rt["worker_token"]),
         "valid_backend_modes": list(VALID_BACKEND_MODES),
         "llm_provider": llm_prov,
-        "llm_model": rt_llm.get("model") or "",
+        "llm_model": eff_model,
         "has_llm_api_key": llm_has_key,
         "llm_temperature": rt_llm.get("temperature", 0.15),
         "llm_max_output_tokens": rt_llm.get("max_output_tokens", 4096),
@@ -376,6 +814,10 @@ def api_get_worker_config():
 
 @bp.post("/api/worker/config")
 def api_set_worker_config():
+    if _is_auth_required():
+        return jsonify({
+            "error": "Infrastructure processing mode and remote worker settings are managed by the site administrator. Configure your personal Gemini key in Settings -> AI Provider."
+        }), 403
     cfg = current_app.config["LEXITRACE_CONFIG"]
     rt = _get_runtime_worker_config()
     rt_llm = _get_runtime_llm_config()
@@ -410,15 +852,38 @@ def api_set_worker_config():
     llm_model = str(data.get("llm_model", rt_llm.get("model") or DEFAULT_LLM_MODELS.get(llm_prov, ""))).strip()
     if llm_prov != "none" and not llm_model:
         llm_model = DEFAULT_LLM_MODELS.get(llm_prov, "")
-    if data.get("clear_llm_api_key"):
-        llm_key = ""
-    elif "llm_api_key" in data and str(data["llm_api_key"]).strip():
-        llm_key = str(data["llm_api_key"]).strip()
-    else:
-        llm_key = str(rt_llm.get("api_key") or "")
+
+    uid = _current_user_id()
     llm_temp = max(0.0, min(1.0, float(data.get("llm_temperature", rt_llm.get("temperature", 0.15)))))
     llm_max_tok = max(256, min(16384, int(data.get("llm_max_output_tokens", rt_llm.get("max_output_tokens", 4096)))))
     llm_sup = bool(data.get("llm_include_optional_supplements", rt_llm.get("include_optional_supplements", False)))
+
+    llm_has_key = False
+    if uid is not None:
+        if data.get("clear_llm_api_key"):
+            delete_user_ai_credential(cfg, uid, provider="gemini" if llm_prov == "none" else llm_prov)
+        elif "llm_api_key" in data and str(data["llm_api_key"]).strip():
+            target_p = "gemini" if llm_prov == "none" else llm_prov
+            if target_p != "gemini":
+                return jsonify({"error": "Only Gemini BYOK encrypted credential storage is supported."}), 400
+            try:
+                save_user_ai_credential(cfg, uid, provider=target_p, model=llm_model, api_key=str(data["llm_api_key"]).strip())
+            except (ValueError, CredentialEncryptionError) as exc:
+                body, code = _classify_llm_error(exc, provider=target_p, model=llm_model)
+                return jsonify(body), code
+        u_status = get_user_ai_provider_status(cfg, uid, provider="gemini" if llm_prov in {"none", "gemini"} else llm_prov)
+        llm_has_key = bool(u_status.get("configured"))
+    else:
+        if _is_auth_required():
+            return jsonify({"error": "Sign in required.", "auth_required": True}), 401
+        if data.get("clear_llm_api_key"):
+            llm_key = ""
+        elif "llm_api_key" in data and str(data["llm_api_key"]).strip():
+            llm_key = str(data["llm_api_key"]).strip()
+        else:
+            llm_key = str(rt_llm.get("api_key") or "")
+        rt_llm["api_key"] = llm_key
+        llm_has_key = bool(llm_key or (getattr(cfg, "allow_shared_llm_fallback", True) and llm_prov != "none" and resolve_provider_api_key(llm_prov)))
 
     rt["backend_mode"] = mode
     rt["worker_url"] = raw_url
@@ -428,7 +893,6 @@ def api_set_worker_config():
 
     rt_llm["provider"] = llm_prov
     rt_llm["model"] = llm_model
-    rt_llm["api_key"] = llm_key
     rt_llm["temperature"] = llm_temp
     rt_llm["max_output_tokens"] = llm_max_tok
     rt_llm["include_optional_supplements"] = llm_sup
@@ -438,7 +902,6 @@ def api_set_worker_config():
     set_app_setting(cfg.db_path, "llm_output_limit", str(llm_max_tok))
     set_app_setting(cfg.db_path, "llm_include_supplements", "1" if llm_sup else "0")
 
-    llm_has_key = bool(llm_key or (resolve_provider_api_key(llm_prov) if llm_prov != "none" else ""))
     return jsonify({
         "backend_mode": rt["backend_mode"],
         "worker_url": rt["worker_url"],
@@ -475,6 +938,7 @@ def api_check_worker_health():
 
 @bp.post("/api/llm/health")
 def api_check_llm_health():
+    app_cfg = current_app.config["LEXITRACE_CONFIG"]
     rt_llm = _get_runtime_llm_config()
     data = request.get_json(silent=True) or {}
     prov = str(data.get("llm_provider", rt_llm.get("provider", "none"))).strip().lower()
@@ -485,43 +949,70 @@ def api_check_llm_health():
 
     model = str(data.get("llm_model") or rt_llm.get("model") or DEFAULT_LLM_MODELS.get(prov, "")).strip()
     raw_key = str(data.get("llm_api_key") or "").strip()
-    if not raw_key:
-        if prov == str(rt_llm.get("provider") or "").strip().lower() and str(rt_llm.get("api_key") or "").strip():
-            raw_key = str(rt_llm["api_key"]).strip()
-        else:
-            raw_key = resolve_provider_api_key(prov)
-
-    cfg = LLMGenerationConfig(
-        provider=prov,
-        model=model,
-        api_key=raw_key,
-    )
+    uid = _current_user_id()
     try:
+        if not raw_key:
+            if uid is not None:
+                raw_key, user_model = resolve_user_ai_credentials(app_cfg, uid, provider=prov)
+                if not data.get("llm_model") and user_model:
+                    model = user_model
+            elif not _is_auth_required() and getattr(app_cfg, "allow_shared_llm_fallback", True):
+                if prov == str(rt_llm.get("provider") or "").strip().lower() and str(rt_llm.get("api_key") or "").strip():
+                    raw_key = str(rt_llm["api_key"]).strip()
+                else:
+                    raw_key = resolve_provider_api_key(prov)
+
+        if not raw_key:
+            return jsonify({
+                "connected": False,
+                "provider": prov,
+                "model": model,
+                "error_code": "missing_user_credentials",
+                "error": f"No {prov} API key configured for your account. Add your personal key in Settings -> AI Provider.",
+            }), 400
+
+        cfg = LLMGenerationConfig(
+            provider=prov,
+            model=model,
+            api_key=raw_key,
+            allow_env_fallback=False,
+        )
         result = test_llm_connection(cfg)
         return jsonify(result)
-    except ValueError as exc:
-        return jsonify({"connected": False, "provider": prov, "model": model, "error": str(exc)}), 400
-    except LLMAuthError as exc:
-        return jsonify({"connected": False, "provider": prov, "model": model, "error": str(exc)}), 401
-    except LLMRateLimitError as exc:
-        return jsonify({"connected": False, "provider": prov, "model": model, "error": str(exc)}), 429
-    except LLMProviderError as exc:
-        return jsonify({"connected": False, "provider": prov, "model": model, "error": str(exc)}), 502
+    except Exception as exc:
+        body, code = _classify_llm_error(exc, provider=prov, model=model)
+        return jsonify(body), code
 
 
 @bp.get("/api/lectures")
 def api_list_lectures():
     db = get_db()
-    rows = db.execute(
-        """
-        SELECT l.*,
-               (SELECT COUNT(*) FROM lecture_notes n WHERE n.lecture_id = l.id AND n.note_status = 'active') AS active_note_count,
-               (SELECT COUNT(*) FROM lecture_notes n WHERE n.lecture_id = l.id AND n.note_status = 'active' AND n.is_selected = 1) AS selected_note_count,
-               (SELECT COUNT(*) FROM lecture_diagrams d WHERE d.lecture_id = l.id) AS diagram_count
-        FROM lectures l
-        ORDER BY l.id DESC
-        """
-    ).fetchall()
+    uid = _current_user_id()
+    if uid is not None:
+        rows = db.execute(
+            """
+            SELECT l.*,
+                   (SELECT COUNT(*) FROM lecture_notes n WHERE n.lecture_id = l.id AND n.note_status = 'active') AS active_note_count,
+                   (SELECT COUNT(*) FROM lecture_notes n WHERE n.lecture_id = l.id AND n.note_status = 'active' AND n.is_selected = 1) AS selected_note_count,
+                   (SELECT COUNT(*) FROM lecture_diagrams d WHERE d.lecture_id = l.id) AS diagram_count
+            FROM lectures l
+            WHERE l.user_id = ?
+            ORDER BY l.id DESC
+            """,
+            (uid,),
+        ).fetchall()
+    else:
+        rows = db.execute(
+            """
+            SELECT l.*,
+                   (SELECT COUNT(*) FROM lecture_notes n WHERE n.lecture_id = l.id AND n.note_status = 'active') AS active_note_count,
+                   (SELECT COUNT(*) FROM lecture_notes n WHERE n.lecture_id = l.id AND n.note_status = 'active' AND n.is_selected = 1) AS selected_note_count,
+                   (SELECT COUNT(*) FROM lecture_diagrams d WHERE d.lecture_id = l.id) AS diagram_count
+            FROM lectures l
+            WHERE l.user_id IS NULL
+            ORDER BY l.id DESC
+            """
+        ).fetchall()
     items = []
     for r in rows:
         d = serialize_lecture(r)
@@ -601,17 +1092,25 @@ def api_submit_url_lecture():
 
     db = get_db()
     now = utc_now_iso()
+    uid = _current_user_id()
+    llm_cfg = _build_runtime_llm_generation_config(owner_user_id=uid)
+    if requested_mode == "cloud_api" and not llm_cfg.api_key:
+        return jsonify({
+            "error_code": "missing_user_credentials",
+            "error": "No Gemini API key configured for your account. Add your personal key in Settings -> AI Provider first.",
+        }), 400
     cur = db.execute(
         """
         INSERT INTO lectures (
-            title, document_title, course_tag, intake_mode, source_filename, source_url, normalized_url,
+            user_id, title, document_title, course_tag, intake_mode, source_filename, source_url, normalized_url,
             source_platform, source_adapter_id, retrieval_status, retrieval_error,
             stored_media_path, media_type, has_video_track, file_size_bytes,
             is_sample_demo, backend_mode, selected_languages_json, primary_language, note_template,
             target_note_count, processing_options_json, notes_disclaimer, created_at, updated_at
-        ) VALUES (?, ?, ?, 'url_submission', ?, ?, ?, ?, ?, 'queued_for_retrieval', '', '', ?, ?, 0, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, 'url_submission', ?, ?, ?, ?, ?, 'queued_for_retrieval', '', '', ?, ?, 0, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
+            uid,
             title,
             title,
             course_tag,
@@ -652,7 +1151,7 @@ def api_submit_url_lecture():
         lecture_id,
         worker_url=rt["worker_url"],
         worker_token=rt["worker_token"],
-        llm_config=_build_runtime_llm_generation_config(),
+        llm_config=llm_cfg,
     )
 
     return jsonify({
@@ -695,16 +1194,18 @@ def api_create_sample_lecture():
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
 
+    uid = _current_user_id()
     cur = db.execute(
         """
         INSERT INTO lectures (
-            title, document_title, course_tag, intake_mode, source_filename, source_platform, source_adapter_id,
+            user_id, title, document_title, course_tag, intake_mode, source_filename, source_platform, source_adapter_id,
             retrieval_status, stored_media_path, media_type, has_video_track,
             file_size_bytes, duration_sec, is_sample_demo, backend_mode, selected_languages_json,
             primary_language, note_template, target_note_count, notes_disclaimer, stage_telemetry_json, created_at, updated_at
-        ) VALUES (?, ?, ?, 'sample_synthetic', ?, 'synthetic_demo', 'synthetic_sample_seed', 'sample_ready', '', ?, ?, 0, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, 'sample_synthetic', ?, 'synthetic_demo', 'synthetic_sample_seed', 'sample_ready', '', ?, ?, 0, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
+            uid,
             payload["title"],
             payload["title"],
             payload["course_tag"],
@@ -947,6 +1448,18 @@ def api_upload_lecture():
             "error": "Remote worker mode is active, but Worker URL or Bearer token is missing. Configure the remote worker first."
         }), 400
 
+    uid = _current_user_id()
+    try:
+        llm_cfg = _build_runtime_llm_generation_config(owner_user_id=uid)
+    except CredentialEncryptionError as exc:
+        body, code = _classify_llm_error(exc, provider="gemini")
+        return jsonify(body), code
+    if requested_mode == "cloud_api" and not llm_cfg.api_key:
+        return jsonify({
+            "error_code": "missing_user_credentials",
+            "error": "No Gemini API key configured for your account. Add your personal key in Settings -> AI Provider first.",
+        }), 400
+
     storage = _get_media_storage()
     stored_name = f"{uuid.uuid4().hex[:12]}_{safe_name}"
     if storage.is_cloud:
@@ -965,13 +1478,14 @@ def api_upload_lecture():
     cur = db.execute(
         """
         INSERT INTO lectures (
-            title, document_title, course_tag, intake_mode, source_filename, source_platform, source_adapter_id,
+            user_id, title, document_title, course_tag, intake_mode, source_filename, source_platform, source_adapter_id,
             retrieval_status, stored_media_path, media_type, has_video_track,
             file_size_bytes, is_sample_demo, backend_mode, selected_languages_json,
             primary_language, note_template, target_note_count, processing_options_json, notes_disclaimer, created_at, updated_at
-        ) VALUES (?, ?, ?, 'file_upload', ?, 'local_upload', 'local_file_upload', 'stored_local', ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, 'file_upload', ?, 'local_upload', 'local_file_upload', 'stored_local', ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
+            uid,
             title,
             title,
             course_tag,
@@ -1010,7 +1524,7 @@ def api_upload_lecture():
         lecture_id,
         worker_url=rt["worker_url"],
         worker_token=rt["worker_token"],
-        llm_config=_build_runtime_llm_generation_config(),
+        llm_config=llm_cfg,
     )
 
     return jsonify({
@@ -1036,6 +1550,20 @@ def api_request_signed_upload_url():
     ext = Path(safe_name).suffix.lower()
     if ext not in ALLOWED_MEDIA_EXTENSIONS:
         return jsonify({"error": f"Unsupported file extension {ext!r}. Allowed: {sorted(ALLOWED_MEDIA_EXTENSIONS)}"}), 400
+    rt = _get_runtime_worker_config()
+    requested_mode = str(data.get("backend_mode") or rt["backend_mode"]).strip()
+    if requested_mode == "cloud_api":
+        uid = _current_user_id()
+        try:
+            llm_cfg = _build_runtime_llm_generation_config(owner_user_id=uid)
+        except CredentialEncryptionError as exc:
+            body, code = _classify_llm_error(exc, provider="gemini")
+            return jsonify(body), code
+        if not llm_cfg.api_key:
+            return jsonify({
+                "error_code": "missing_user_credentials",
+                "error": "No Gemini API key configured for your account. Add your personal key in Settings -> AI Provider first.",
+            }), 400
     storage = _get_media_storage()
     if not storage.is_cloud:
         return jsonify({"upload_mode": "direct_multipart"})
@@ -1106,16 +1634,24 @@ def api_complete_signed_upload():
     stored_ref = storage.to_uri(object_key) if hasattr(storage, "to_uri") else object_key
     db = get_db()
     now = utc_now_iso()
+    uid = _current_user_id()
+    llm_cfg = _build_runtime_llm_generation_config(owner_user_id=uid)
+    if requested_mode == "cloud_api" and not llm_cfg.api_key:
+        return jsonify({
+            "error_code": "missing_user_credentials",
+            "error": "No Gemini API key configured for your account. Add your personal key in Settings -> AI Provider first.",
+        }), 400
     cur = db.execute(
         """
         INSERT INTO lectures (
-            title, document_title, course_tag, intake_mode, source_filename, source_platform, source_adapter_id,
+            user_id, title, document_title, course_tag, intake_mode, source_filename, source_platform, source_adapter_id,
             retrieval_status, stored_media_path, media_type, has_video_track,
             file_size_bytes, is_sample_demo, backend_mode, selected_languages_json,
             primary_language, note_template, target_note_count, processing_options_json, notes_disclaimer, created_at, updated_at
-        ) VALUES (?, ?, ?, 'file_upload', ?, 'local_upload', ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, 'file_upload', ?, 'local_upload', ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
+            uid,
             title,
             title,
             course_tag,
@@ -1154,7 +1690,7 @@ def api_complete_signed_upload():
         lecture_id,
         worker_url=rt["worker_url"],
         worker_token=rt["worker_token"],
-        llm_config=_build_runtime_llm_generation_config(),
+        llm_config=llm_cfg,
     )
     return jsonify({
         "lecture_id": lecture_id,
@@ -1196,7 +1732,7 @@ def api_get_lecture(lecture_id: int):
 def api_update_lecture(lecture_id: int):
     data = request.get_json(silent=True) or {}
     db = get_db()
-    lec = db.execute("SELECT * FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
+    lec = _get_owned_lecture(db, lecture_id)
     if lec is None:
         return jsonify({"error": "Lecture not found."}), 404
 
@@ -1231,13 +1767,20 @@ def api_update_lecture(lecture_id: int):
 @bp.post("/api/lectures/<int:lecture_id>/retry")
 def api_retry_lecture(lecture_id: int):
     db = get_db()
-    lec = db.execute("SELECT * FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
+    lec = _get_owned_lecture(db, lecture_id)
     if lec is None:
         return jsonify({"error": "Lecture not found."}), 404
     rt = _get_runtime_worker_config()
     mode = lec["backend_mode"]
     if mode in {"colab_remote", "remote_worker"} and (not rt["worker_url"] or not rt["worker_token"]):
         return jsonify({"error": "Cannot retry remote worker job without configured Worker URL and Bearer token."}), 400
+    owner_uid = lec.get("user_id") if isinstance(lec, dict) else (lec["user_id"] if "user_id" in lec.keys() else None)
+    llm_cfg = _build_runtime_llm_generation_config(owner_user_id=owner_uid)
+    if mode == "cloud_api" and not llm_cfg.api_key:
+        return jsonify({
+            "error_code": "missing_user_credentials",
+            "error": "No Gemini API key configured for your account. Add your personal key in Settings -> AI Provider first.",
+        }), 400
 
     job_id = str(uuid.uuid4())
     now = utc_now_iso()
@@ -1256,7 +1799,7 @@ def api_retry_lecture(lecture_id: int):
         lecture_id,
         worker_url=rt["worker_url"],
         worker_token=rt["worker_token"],
-        llm_config=_build_runtime_llm_generation_config(),
+        llm_config=llm_cfg,
     )
     return jsonify({"lecture_id": lecture_id, "job_id": job_id, "status": "queued"}), 202
 
@@ -1265,22 +1808,30 @@ def api_retry_lecture(lecture_id: int):
 def api_regenerate_notes(lecture_id: int):
     cfg = current_app.config["LEXITRACE_CONFIG"]
     rt = _get_runtime_worker_config()
+    db = get_db()
+    lec = _get_owned_lecture(db, lecture_id)
+    if lec is None:
+        return jsonify({"error": "Lecture not found."}), 404
+    owner_uid = lec.get("user_id") if isinstance(lec, dict) else (lec["user_id"] if "user_id" in lec.keys() else None)
+    llm_cfg = _build_runtime_llm_generation_config(owner_user_id=owner_uid)
     try:
         count = regenerate_notes_from_transcript(
             cfg,
             lecture_id,
             worker_url=rt["worker_url"],
             worker_token=rt["worker_token"],
-            llm_config=_build_runtime_llm_generation_config(),
+            llm_config=llm_cfg,
         )
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 404 if "not found" in str(exc).lower() else 400
     except ColabWorkerDisconnectedError as exc:
         return jsonify({"error": str(exc)}), 503
+    except LLMProviderError as exc:
+        body, code = _classify_llm_error(exc, provider=llm_cfg.provider, model=llm_cfg.model)
+        return jsonify(body), code
     except RuntimeError as exc:
         return jsonify({"error": str(exc)}), 400
 
-    db = get_db()
     _, _, notes, _ = _safe_load_lecture_assets(db, lecture_id)
     return jsonify({"lecture_id": lecture_id, "regenerated_count": count, "notes": notes})
 
@@ -1291,6 +1842,13 @@ def api_regenerate_single_note(note_id: int):
     rt = _get_runtime_worker_config()
     data = request.get_json(silent=True) or {}
     force = bool(data.get("force", False))
+    db = get_db()
+    note_row = _get_owned_note(db, note_id)
+    if note_row is None:
+        return jsonify({"error": "Note not found."}), 404
+    lec = _get_owned_lecture(db, int(note_row["lecture_id"]))
+    owner_uid = lec.get("user_id") if isinstance(lec, dict) else (lec["user_id"] if "user_id" in lec.keys() else None)
+    llm_cfg = _build_runtime_llm_generation_config(owner_user_id=owner_uid)
     try:
         regenerate_single_note_from_transcript(
             cfg,
@@ -1298,7 +1856,7 @@ def api_regenerate_single_note(note_id: int):
             force=force,
             worker_url=rt["worker_url"],
             worker_token=rt["worker_token"],
-            llm_config=_build_runtime_llm_generation_config(),
+            llm_config=llm_cfg,
         )
     except ValueError as exc:
         msg = str(exc)
@@ -1306,10 +1864,12 @@ def api_regenerate_single_note(note_id: int):
         return jsonify({"error": msg}), code
     except ColabWorkerDisconnectedError as exc:
         return jsonify({"error": str(exc)}), 503
+    except LLMProviderError as exc:
+        body, code = _classify_llm_error(exc, provider=llm_cfg.provider, model=llm_cfg.model)
+        return jsonify(body), code
     except RuntimeError as exc:
         return jsonify({"error": str(exc)}), 400
 
-    db = get_db()
     row = db.execute("SELECT * FROM lecture_notes WHERE id = ?", (note_id,)).fetchone()
     return jsonify({"note": serialize_note(row)})
 
@@ -1317,7 +1877,7 @@ def api_regenerate_single_note(note_id: int):
 @bp.get("/api/lectures/<int:lecture_id>/media")
 def api_stream_lecture_media(lecture_id: int):
     db = get_db()
-    lec = db.execute("SELECT stored_media_path, normalized_audio_path FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
+    lec = _get_owned_lecture(db, lecture_id)
     if lec is None:
         return jsonify({"error": "Lecture not found."}), 404
     storage = _get_media_storage()
@@ -1341,7 +1901,7 @@ def api_stream_lecture_media(lecture_id: int):
 @bp.delete("/api/lectures/<int:lecture_id>")
 def api_delete_lecture(lecture_id: int):
     db = get_db()
-    lec = db.execute("SELECT * FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
+    lec = _get_owned_lecture(db, lecture_id)
     if lec is None:
         return jsonify({"error": "Lecture not found."}), 404
     raw_stored = str(lec["stored_media_path"] or "")
@@ -1398,7 +1958,7 @@ def _detect_note_image_ext(raw_bytes: bytes) -> tuple[str, str] | None:
 @bp.post("/api/lectures/<int:lecture_id>/images")
 def api_upload_note_image(lecture_id: int):
     db = get_db()
-    lec = db.execute("SELECT id FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
+    lec = _get_owned_lecture(db, lecture_id)
     if lec is None:
         return jsonify({"error": "Lecture not found."}), 404
 
@@ -1453,6 +2013,8 @@ def api_serve_note_image(lecture_id: int, filename: str):
     safe_name = secure_filename(filename)
     if not safe_name or not safe_name.startswith(f"lec_{lecture_id}_"):
         return jsonify({"error": "Image does not belong to this lecture."}), 404
+    if _get_owned_lecture(get_db(), lecture_id) is None:
+        return jsonify({"error": "Image not found."}), 404
     cfg = current_app.config["LEXITRACE_CONFIG"]
     mime = _NOTE_IMAGE_MIME_BY_EXT.get(Path(safe_name).suffix.lower(), "application/octet-stream")
     storage = _get_media_storage()
@@ -1469,7 +2031,7 @@ def api_serve_note_image(lecture_id: int, filename: str):
 @bp.get("/api/jobs/<job_id>")
 def api_get_job(job_id: str):
     db = get_db()
-    job = db.execute("SELECT * FROM processing_jobs WHERE id = ?", (job_id,)).fetchone()
+    job = _get_owned_job(db, job_id)
     if job is None:
         return jsonify({"error": "Job not found."}), 404
     return jsonify({"job": serialize_job(job)})
@@ -1479,7 +2041,7 @@ def api_get_job(job_id: str):
 def api_update_segment(segment_id: int):
     data = request.get_json(silent=True) or {}
     db = get_db()
-    seg = db.execute("SELECT * FROM transcript_segments WHERE id = ?", (segment_id,)).fetchone()
+    seg = _get_owned_segment(db, segment_id)
     if seg is None:
         return jsonify({"error": "Transcript segment not found."}), 404
 
@@ -1536,7 +2098,7 @@ def api_update_segment(segment_id: int):
 @bp.post("/api/segments/<int:segment_id>/reset")
 def api_reset_segment(segment_id: int):
     db = get_db()
-    seg = db.execute("SELECT * FROM transcript_segments WHERE id = ?", (segment_id,)).fetchone()
+    seg = _get_owned_segment(db, segment_id)
     if seg is None:
         return jsonify({"error": "Transcript segment not found."}), 404
     orig_s = float(seg["orig_start_sec"] or seg["start_sec"])
@@ -1557,7 +2119,7 @@ def api_reset_segment(segment_id: int):
 def api_create_custom_note(lecture_id: int):
     data = request.get_json(silent=True) or {}
     db = get_db()
-    lec = db.execute("SELECT has_video_track FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
+    lec = _get_owned_lecture(db, lecture_id)
     if lec is None:
         return jsonify({"error": "Lecture not found."}), 404
 
@@ -1645,7 +2207,7 @@ def api_create_custom_note(lecture_id: int):
 def api_update_note(note_id: int):
     data = request.get_json(silent=True) or {}
     db = get_db()
-    row = db.execute("SELECT * FROM lecture_notes WHERE id = ?", (note_id,)).fetchone()
+    row = _get_owned_note(db, note_id)
     if row is None:
         return jsonify({"error": "Note not found."}), 404
 
@@ -1812,14 +2374,16 @@ def api_retranslate_note(note_id: int):
         return jsonify({"error": f"targets must be a subset of {list(ALL_TRANSLATION_LANGUAGES)}."}), 400
 
     db = get_db()
-    row = db.execute("SELECT * FROM lecture_notes WHERE id = ?", (note_id,)).fetchone()
+    row = _get_owned_note(db, note_id)
     if row is None:
         return jsonify({"error": "Note not found."}), 404
 
     rt = _get_runtime_worker_config()
-    lec = db.execute("SELECT backend_mode, has_video_track FROM lectures WHERE id = ?", (row["lecture_id"],)).fetchone()
+    lec = _get_owned_lecture(db, int(row["lecture_id"]))
     note_mode = lec["backend_mode"] if lec else rt["backend_mode"]
-    bundle = _build_active_pipeline_bundle(note_mode)
+    owner_uid = lec.get("user_id") if isinstance(lec, dict) else (lec["user_id"] if lec and "user_id" in lec.keys() else None)
+    llm_cfg = _build_runtime_llm_generation_config(owner_user_id=owner_uid)
+    bundle = _build_active_pipeline_bundle(note_mode, owner_user_id=owner_uid)
 
     row_dict = dict(row)
     tr_map = normalize_note_translations(row_dict)
@@ -1850,6 +2414,9 @@ def api_retranslate_note(note_id: int):
         return jsonify({"error": str(exc)}), 401
     except ColabWorkerDisconnectedError as exc:
         return jsonify({"error": f"Remote worker unreachable for translation (no stub fallback): {exc}"}), 503
+    except LLMProviderError as exc:
+        body, code = _classify_llm_error(exc, provider=llm_cfg.provider, model=llm_cfg.model)
+        return jsonify(body), code
     except (ColabWorkerError, RuntimeError) as exc:
         return jsonify({"error": str(exc)}), 502
 
@@ -1903,7 +2470,7 @@ def api_retranslate_note(note_id: int):
 def api_split_note(note_id: int):
     data = request.get_json(silent=True) or {}
     db = get_db()
-    row = db.execute("SELECT * FROM lecture_notes WHERE id = ?", (note_id,)).fetchone()
+    row = _get_owned_note(db, note_id)
     if row is None:
         return jsonify({"error": "Note not found."}), 404
 
@@ -2013,7 +2580,7 @@ def api_merge_notes(lecture_id: int):
     if not isinstance(raw_ids, list) or len(raw_ids) < 2:
         return jsonify({"error": "note_ids must contain at least 2 note IDs to combine."}), 400
     db = get_db()
-    lec = db.execute("SELECT has_video_track FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
+    lec = _get_owned_lecture(db, lecture_id)
     if lec is None:
         return jsonify({"error": "Lecture not found."}), 404
     try:
@@ -2030,6 +2597,8 @@ def api_reorder_notes(lecture_id: int):
     if not isinstance(note_ids, list):
         return jsonify({"error": "note_ids must be a list."}), 400
     db = get_db()
+    if _get_owned_lecture(db, lecture_id) is None:
+        return jsonify({"error": "Lecture not found."}), 404
     now = utc_now_iso()
     for pos, nid in enumerate(note_ids):
         db.execute(
@@ -2044,7 +2613,7 @@ def api_reorder_notes(lecture_id: int):
 def api_delete_note(note_id: int):
     hard = request.args.get("hard", "0") == "1"
     db = get_db()
-    row = db.execute("SELECT * FROM lecture_notes WHERE id = ?", (note_id,)).fetchone()
+    row = _get_owned_note(db, note_id)
     if row is None:
         return jsonify({"error": "Note not found."}), 404
     if hard:
@@ -2061,7 +2630,7 @@ def api_delete_note(note_id: int):
 @bp.post("/api/notes/<int:note_id>/duplicate")
 def api_duplicate_note(note_id: int):
     db = get_db()
-    row = db.execute("SELECT * FROM lecture_notes WHERE id = ?", (note_id,)).fetchone()
+    row = _get_owned_note(db, note_id)
     if row is None:
         return jsonify({"error": "Note not found."}), 404
     now = utc_now_iso()
@@ -2145,7 +2714,7 @@ def api_duplicate_note(note_id: int):
 @bp.post("/api/notes/<int:note_id>/restore")
 def api_restore_note(note_id: int):
     db = get_db()
-    row = db.execute("SELECT * FROM lecture_notes WHERE id = ?", (note_id,)).fetchone()
+    row = _get_owned_note(db, note_id)
     if row is None:
         return jsonify({"error": "Note not found."}), 404
     db.execute(
@@ -2161,6 +2730,8 @@ def api_bulk_select_notes(lecture_id: int):
     data = request.get_json(silent=True) or {}
     select_all = bool(data.get("select_all", True))
     db = get_db()
+    if _get_owned_lecture(db, lecture_id) is None:
+        return jsonify({"error": "Lecture not found."}), 404
     db.execute(
         "UPDATE lecture_notes SET is_selected = ?, updated_at = ? WHERE lecture_id = ? AND note_status = 'active'",
         (1 if select_all else 0, utc_now_iso(), lecture_id),
@@ -2177,6 +2748,8 @@ def api_get_diagram_template(template_key: str):
 @bp.get("/api/lectures/<int:lecture_id>/diagrams")
 def api_list_diagrams(lecture_id: int):
     db = get_db()
+    if _get_owned_lecture(db, lecture_id) is None:
+        return jsonify({"error": "Lecture not found."}), 404
     rows = db.execute(
         "SELECT * FROM lecture_diagrams WHERE lecture_id = ? ORDER BY sort_order, id",
         (lecture_id,),
@@ -2223,7 +2796,7 @@ def _parse_diagram_timestamp(data: dict) -> tuple[float | None, str]:
 def api_create_diagram(lecture_id: int):
     data = request.get_json(silent=True) or {}
     db = get_db()
-    if db.execute("SELECT id FROM lectures WHERE id = ?", (lecture_id,)).fetchone() is None:
+    if _get_owned_lecture(db, lecture_id) is None:
         return jsonify({"error": "Lecture not found."}), 404
 
     title = str(data.get("title") or "Untitled Diagram").strip()
@@ -2293,7 +2866,7 @@ def api_create_diagram(lecture_id: int):
 def api_update_diagram(diagram_id: int):
     data = request.get_json(silent=True) or {}
     db = get_db()
-    row = db.execute("SELECT * FROM lecture_diagrams WHERE id = ?", (diagram_id,)).fetchone()
+    row = _get_owned_diagram(db, diagram_id)
     if row is None:
         return jsonify({"error": "Diagram not found."}), 404
 
@@ -2370,7 +2943,7 @@ def api_update_diagram(diagram_id: int):
 @bp.delete("/api/diagrams/<int:diagram_id>")
 def api_delete_diagram(diagram_id: int):
     db = get_db()
-    if db.execute("SELECT id FROM lecture_diagrams WHERE id = ?", (diagram_id,)).fetchone() is None:
+    if _get_owned_diagram(db, diagram_id) is None:
         return jsonify({"error": "Diagram not found."}), 404
     db.execute("DELETE FROM lecture_diagrams WHERE id = ?", (diagram_id,))
     db.commit()
@@ -2387,11 +2960,13 @@ def api_translate_lecture(lecture_id: int):
         return jsonify({"error": f"target_language must be one of {list(ALL_TRANSLATION_LANGUAGES)}."}), 400
 
     db = get_db()
-    lec = db.execute("SELECT * FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
+    lec = _get_owned_lecture(db, lecture_id)
     if lec is None:
         return jsonify({"error": "Lecture not found."}), 404
 
-    bundle = _build_active_pipeline_bundle(lec["backend_mode"])
+    owner_uid = lec.get("user_id") if isinstance(lec, dict) else (lec["user_id"] if "user_id" in lec.keys() else None)
+    llm_cfg = _build_runtime_llm_generation_config(owner_user_id=owner_uid)
+    bundle = _build_active_pipeline_bundle(lec["backend_mode"], owner_user_id=owner_uid)
     rows = db.execute(
         "SELECT * FROM lecture_notes WHERE lecture_id = ? AND note_status = 'active' ORDER BY sort_order, chunk_index, id",
         (lecture_id,),
@@ -2458,6 +3033,9 @@ def api_translate_lecture(lecture_id: int):
         return jsonify({"error": str(exc)}), 401
     except ColabWorkerDisconnectedError as exc:
         return jsonify({"error": f"Remote worker unreachable for translation: {exc}"}), 503
+    except LLMProviderError as exc:
+        body, code = _classify_llm_error(exc, provider=llm_cfg.provider, model=llm_cfg.model)
+        return jsonify(body), code
     except (ColabWorkerError, RuntimeError) as exc:
         return jsonify({"error": str(exc)}), 502
 

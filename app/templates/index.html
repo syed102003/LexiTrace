@@ -16,6 +16,9 @@
     <div class="topbar-actions">
       <span class="status-chip" id="systemBanner">Ready</span>
       <span class="status-chip" id="pdfStatusBadge">PDF ready</span>
+      <span class="status-chip" id="authUserPill" hidden></span>
+      <button type="button" class="btn btn-ghost-light btn-small" id="openAuthModalBtn">Sign In</button>
+      <button type="button" class="btn btn-ghost-light btn-small" id="logoutBtn" hidden>Sign Out</button>
       <button type="button" class="btn btn-primary btn-small" id="openNewLectureBtn">+ New Lecture</button>
       <button type="button" class="btn btn-ghost-light btn-small" id="openSettingsModalBtn">Settings</button>
     </div>
@@ -537,6 +540,34 @@
         <button type="button" class="btn-icon" id="closeSettingsModalBtn">&times;</button>
       </div>
       <div class="modal-body stack">
+        <section id="aiProviderByokCard" class="byok-card stack-tight">
+          <div class="byok-head">
+            <strong class="small">AI Provider (Gemini BYOK)</strong>
+            <span class="badge badge-warn" id="byokStatusBadge">Not Configured</span>
+          </div>
+          <p class="muted small" id="byokStatusSummary">Sign in and add your personal Google Gemini API key (encrypted at rest per account; never shared across users).</p>
+          <div class="two-col">
+            <label class="field">
+              <span>Provider</span>
+              <input type="text" value="Google Gemini API" readonly />
+            </label>
+            <label class="field">
+              <span>Gemini Model</span>
+              <input type="text" id="byokModelInput" value="gemini-2.5-flash" placeholder="gemini-2.5-flash" />
+            </label>
+          </div>
+          <label class="field">
+            <span>Your Personal Gemini API Key (Encrypted at rest, server-side only)</span>
+            <input type="password" id="byokApiKeyInput" autocomplete="off" placeholder="AIza... (leave blank to test saved key or update model)" />
+          </label>
+          <div class="row-actions wrap">
+            <button type="button" class="btn btn-small btn-primary" id="saveByokBtn">Save / Update Key</button>
+            <button type="button" class="btn btn-small btn-secondary" id="testByokBtn">Test Key</button>
+            <button type="button" class="btn btn-small btn-danger-outline" id="removeByokBtn">Remove Key</button>
+          </div>
+          <pre id="byokTestResult" class="health-box" hidden></pre>
+        </section>
+        <div class="divider" id="workerConfigDivider"></div>
         <form id="workerConfigForm" class="stack">
           <label class="field">
             <span>Processing Mode</span>
@@ -594,6 +625,37 @@
           <strong class="small">Host Capabilities</strong>
           <div id="hardwareDiagnosticsBody" class="small muted">Checking system...</div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="authModal" hidden>
+    <div class="modal-card modal-card-sm">
+      <div class="modal-head">
+        <h3 id="authModalTitle">Sign In to LexiTrace</h3>
+        <button type="button" class="btn-icon" id="closeAuthModalBtn">&times;</button>
+      </div>
+      <div class="modal-body stack">
+        <div class="intake-mode-switch">
+          <button type="button" class="intake-tab active" id="authTabLogin">Sign In</button>
+          <button type="button" class="intake-tab" id="authTabRegister">Create Account</button>
+        </div>
+        <form id="authForm" class="stack">
+          <label class="field" id="authDisplayNameWrap" hidden>
+            <span>Display Name (Optional)</span>
+            <input type="text" id="authDisplayNameInput" autocomplete="name" placeholder="e.g. Syed Manan" />
+          </label>
+          <label class="field">
+            <span>Email Address</span>
+            <input type="email" id="authEmailInput" required autocomplete="email" placeholder="you@university.edu" />
+          </label>
+          <label class="field">
+            <span>Password (minimum 8 characters)</span>
+            <input type="password" id="authPasswordInput" required minlength="8" autocomplete="current-password" placeholder="Enter password" />
+          </label>
+          <p class="error-banner" id="authErrorBox" hidden></p>
+          <button type="submit" class="btn btn-primary btn-small" id="authSubmitBtn">Sign In</button>
+        </form>
       </div>
     </div>
   </div>

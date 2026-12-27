@@ -28,6 +28,7 @@ def is_integrity_error(exc: Exception) -> bool:
 
 MIGRATION_COLUMNS: dict[str, tuple[tuple[str, str], ...]] = {
     "lectures": (
+        ("user_id", "INTEGER"),
         ("intake_mode", "TEXT NOT NULL DEFAULT 'file_upload'"),
         ("source_url", "TEXT NOT NULL DEFAULT ''"),
         ("normalized_url", "TEXT NOT NULL DEFAULT ''"),
@@ -191,6 +192,7 @@ def _apply_safe_migrations(conn: sqlite3.Connection) -> None:
         for col_name, col_def in specs:
             if col_name not in existing:
                 conn.execute(f"ALTER TABLE {table} ADD COLUMN {col_name} {col_def}")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_lectures_user ON lectures(user_id, id DESC)")
 
 
 def init_db(db_path: Path) -> None:

@@ -1,7 +1,29 @@
 PRAGMA foreign_keys = ON;
 
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT NOT NULL UNIQUE,
+    display_name TEXT NOT NULL DEFAULT '',
+    password_hash TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS user_llm_credentials (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    provider TEXT NOT NULL,
+    model TEXT NOT NULL DEFAULT '',
+    encrypted_api_key TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    UNIQUE(user_id, provider),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
 CREATE TABLE IF NOT EXISTS lectures (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
     title TEXT NOT NULL,
     course_tag TEXT NOT NULL DEFAULT 'General',
     intake_mode TEXT NOT NULL DEFAULT 'file_upload',
@@ -33,7 +55,8 @@ CREATE TABLE IF NOT EXISTS lectures (
     document_order_json TEXT NOT NULL DEFAULT '[]',
     export_history_json TEXT NOT NULL DEFAULT '[]',
     created_at TEXT NOT NULL,
-    updated_at TEXT NOT NULL
+    updated_at TEXT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS processing_jobs (
@@ -152,3 +175,4 @@ CREATE INDEX IF NOT EXISTS idx_jobs_lecture ON processing_jobs(lecture_id);
 CREATE INDEX IF NOT EXISTS idx_segments_lecture ON transcript_segments(lecture_id, chunk_index, segment_index);
 CREATE INDEX IF NOT EXISTS idx_notes_lecture ON lecture_notes(lecture_id, note_status, sort_order, chunk_index);
 CREATE INDEX IF NOT EXISTS idx_diagrams_lecture ON lecture_diagrams(lecture_id, sort_order, id);
+CREATE INDEX IF NOT EXISTS idx_user_creds_user ON user_llm_credentials(user_id, provider);

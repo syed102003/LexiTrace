@@ -81,6 +81,14 @@ class LLMRateLimitError(LLMProviderError):
     """Raised when external provider rejects calls due to quota or rate limit."""
 
 
+class LLMQuotaError(LLMRateLimitError):
+    """Raised specifically when provider quota/credits are exhausted."""
+
+
+class LLMOutageError(LLMProviderError):
+    """Raised when external provider is unreachable or returning 5xx server errors."""
+
+
 @dataclass
 class LLMGenerationConfig:
     provider: str = "none"
@@ -91,6 +99,7 @@ class LLMGenerationConfig:
     timeout_sec: float = 60.0
     max_retries: int = 2
     include_optional_supplements: bool = False
+    allow_env_fallback: bool = True
 
     def normalized(self) -> "LLMGenerationConfig":
         prov = str(self.provider or "none").strip().lower()
@@ -98,7 +107,7 @@ class LLMGenerationConfig:
             raise ValueError(f"Unsupported LLM provider: {prov!r}")
         model = str(self.model or DEFAULT_LLM_MODELS.get(prov, "")).strip()
         key = str(self.api_key or "").strip()
-        if not key and prov != "none":
+        if not key and prov != "none" and self.allow_env_fallback:
             key = resolve_provider_api_key(prov)
         return LLMGenerationConfig(
             provider=prov,
@@ -109,6 +118,7 @@ class LLMGenerationConfig:
             timeout_sec=max(5.0, min(300.0, float(self.timeout_sec))),
             max_retries=max(0, min(5, int(self.max_retries))),
             include_optional_supplements=bool(self.include_optional_supplements),
+            allow_env_fallback=bool(self.allow_env_fallback),
         )
 
 
@@ -277,11 +287,16 @@ def _http_post_json(
                     raise LLMAuthError(f"Provider rejected API key (400): {err_detail}") from exc
                 raise LLMProviderError(f"Provider rejected request (400): {err_detail}") from exc
             if exc.code in (429, 500, 502, 503, 504):
-                last_err = (
-                    LLMRateLimitError(f"Provider rate limit exceeded (429): {err_detail}")
-                    if exc.code == 429
-                    else LLMProviderError(f"Provider transient HTTP {exc.code}: {err_detail}")
-                )
+                low_raw = err_raw.lower()
+                if exc.code == 429:
+                    is_quota = any(tok in low_raw for tok in ("resource_exhausted", "quota", "billing", "limit: 0"))
+                    last_err = (
+                        LLMQuotaError(f"Provider quota exhausted (429): {err_detail}")
+                        if is_quota
+                        else LLMRateLimitError(f"Provider rate limit exceeded (429): {err_detail}")
+                    )
+                else:
+                    last_err = LLMOutageError(f"Provider outage / transient HTTP {exc.code}: {err_detail}")
                 if attempt < max_retries:
                     retries_used += 1
                     time.sleep(min(4.0, 0.4 * (2**attempt)))
@@ -289,7 +304,7 @@ def _http_post_json(
                 raise last_err from exc
             raise LLMProviderError(f"Provider HTTP error {exc.code}: {err_detail}") from exc
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            last_err = LLMProviderError(f"Provider network/timeout error: {exc}")
+            last_err = LLMOutageError(f"Provider outage / network error: {exc}")
             if attempt < max_retries:
                 retries_used += 1
                 time.sleep(min(4.0, 0.4 * (2**attempt)))

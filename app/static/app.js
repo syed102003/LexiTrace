@@ -32,6 +32,10 @@
     targetNoteCountMode: "auto",
     pendingIntake: null,
     selectedImageFigure: null,
+    authRequired: false,
+    currentUser: null,
+    authMode: "login",
+    aiProviderStatus: null,
   };
 
   const el = (id) => document.getElementById(id);
@@ -53,7 +57,11 @@
 
   async function api(url, opts = {}) {
     const headers = opts.body instanceof FormData ? {} : { "Content-Type": "application/json" };
-    const res = await fetch(url, { ...opts, headers: { ...headers, ...(opts.headers || {}) } });
+    const res = await fetch(url, {
+      credentials: "same-origin",
+      ...opts,
+      headers: { ...headers, ...(opts.headers || {}) },
+    });
     const text = await res.text();
     let data = {};
     try {
@@ -61,7 +69,14 @@
     } catch {
       data = { error: text || res.statusText };
     }
-    if (!res.ok) throw new Error(data.error || data.message || `Request failed (${res.status})`);
+    if (!res.ok) {
+      if (res.status === 401 && data.auth_required) {
+        state.currentUser = null;
+        updateAuthUi();
+        openAuthModal("login");
+      }
+      throw new Error(data.error || data.message || `Request failed (${res.status})`);
+    }
     return data;
   }
 
@@ -1822,11 +1837,132 @@
       await refreshLectures();
     });
 
-    el("openSettingsModalBtn")?.addEventListener("click", () => {
+    el("openSettingsModalBtn")?.addEventListener("click", async () => {
       if (el("settingsModal")) el("settingsModal").hidden = false;
+      await loadAiProviderStatus();
+      await loadWorkerConfig();
     });
     el("closeSettingsModalBtn")?.addEventListener("click", () => {
       if (el("settingsModal")) el("settingsModal").hidden = true;
+    });
+    el("openAuthModalBtn")?.addEventListener("click", () => openAuthModal("login"));
+    el("closeAuthModalBtn")?.addEventListener("click", () => {
+      if (el("authModal")) el("authModal").hidden = true;
+    });
+    el("authTabLogin")?.addEventListener("click", () => openAuthModal("login"));
+    el("authTabRegister")?.addEventListener("click", () => openAuthModal("register"));
+    el("logoutBtn")?.addEventListener("click", async () => {
+      try {
+        await api("/api/auth/logout", { method: "POST" });
+        state.currentUser = null;
+        state.lectures = [];
+        state.bundle = null;
+        updateAuthUi();
+        showNewLectureScreen();
+        renderLectureList();
+        await loadSystemInfo();
+        await loadAiProviderStatus();
+        showToast("Signed out.");
+        if (state.authRequired) openAuthModal("login");
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+    el("authForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = el("authErrorBox");
+      if (errBox) errBox.hidden = true;
+      const email = el("authEmailInput")?.value.trim() || "";
+      const password = el("authPasswordInput")?.value || "";
+      const displayName = el("authDisplayNameInput")?.value.trim() || "";
+      const endpoint = state.authMode === "register" ? "/api/auth/register" : "/api/auth/login";
+      try {
+        const res = await api(endpoint, {
+          method: "POST",
+          body: JSON.stringify(
+            state.authMode === "register"
+              ? { email, password, display_name: displayName }
+              : { email, password }
+          ),
+        });
+        state.currentUser = res.user || null;
+        if (el("authPasswordInput")) el("authPasswordInput").value = "";
+        if (el("authModal")) el("authModal").hidden = true;
+        updateAuthUi();
+        await loadSystemInfo();
+        await loadWorkerConfig();
+        await loadAiProviderStatus();
+        await refreshLectures();
+        showToast(state.authMode === "register" ? "Account created and signed in." : "Signed in.");
+      } catch (err) {
+        if (errBox) {
+          errBox.hidden = false;
+          errBox.textContent = err.message;
+        }
+      }
+    });
+    el("saveByokBtn")?.addEventListener("click", async () => {
+      const box = el("byokTestResult");
+      if (box) box.hidden = true;
+      const model = el("byokModelInput")?.value.trim() || "gemini-2.5-flash";
+      const apiKey = el("byokApiKeyInput")?.value.trim() || "";
+      try {
+        const payload = { provider: "gemini", model };
+        if (apiKey) payload.api_key = apiKey;
+        const res = await api("/api/settings/ai-provider", {
+          method: "PUT",
+          body: JSON.stringify(payload),
+        });
+        if (el("byokApiKeyInput")) el("byokApiKeyInput").value = "";
+        renderAiProviderStatus(res);
+        await loadSystemInfo();
+        showToast("Your Gemini API key has been encrypted and saved.");
+      } catch (err) {
+        if (box) {
+          box.hidden = false;
+          box.textContent = err.message;
+        }
+        showToast(err.message, true);
+      }
+    });
+    el("testByokBtn")?.addEventListener("click", async () => {
+      const box = el("byokTestResult");
+      const model = el("byokModelInput")?.value.trim() || "gemini-2.5-flash";
+      const apiKey = el("byokApiKeyInput")?.value.trim() || "";
+      try {
+        const res = await api("/api/settings/ai-provider/test", {
+          method: "POST",
+          body: JSON.stringify({
+            provider: "gemini",
+            model,
+            api_key: apiKey || undefined,
+          }),
+        });
+        if (box) {
+          box.hidden = false;
+          box.textContent = `Connected to ${res.provider} (${res.model}) in ${res.latency_ms} ms.`;
+        }
+        showToast(`Gemini key verified (${res.model}).`);
+      } catch (err) {
+        if (box) {
+          box.hidden = false;
+          box.textContent = err.message;
+        }
+        showToast(err.message, true);
+      }
+    });
+    el("removeByokBtn")?.addEventListener("click", async () => {
+      const box = el("byokTestResult");
+      if (box) box.hidden = true;
+      try {
+        const res = await api("/api/settings/ai-provider?provider=gemini", { method: "DELETE" });
+        if (el("byokApiKeyInput")) el("byokApiKeyInput").value = "";
+        renderAiProviderStatus(res);
+        await loadSystemInfo();
+        showToast("Your saved Gemini API key was removed.");
+      } catch (err) {
+        showToast(err.message, true);
+      }
     });
     el("workerConfigForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1913,6 +2049,81 @@
     });
   }
 
+  function openAuthModal(mode = "login") {
+    state.authMode = mode === "register" ? "register" : "login";
+    if (el("authModalTitle")) el("authModalTitle").textContent = state.authMode === "register" ? "Create LexiTrace Account" : "Sign In to LexiTrace";
+    if (el("authSubmitBtn")) el("authSubmitBtn").textContent = state.authMode === "register" ? "Create Account" : "Sign In";
+    if (el("authDisplayNameWrap")) el("authDisplayNameWrap").hidden = state.authMode !== "register";
+    if (el("authTabLogin")) el("authTabLogin").classList.toggle("active", state.authMode === "login");
+    if (el("authTabRegister")) el("authTabRegister").classList.toggle("active", state.authMode === "register");
+    if (el("authErrorBox")) el("authErrorBox").hidden = true;
+    if (el("authModal")) el("authModal").hidden = false;
+  }
+
+  function updateAuthUi() {
+    const user = state.currentUser;
+    if (el("authUserPill")) {
+      el("authUserPill").hidden = !user;
+      if (user) el("authUserPill").textContent = user.display_name || user.email;
+    }
+    if (el("openAuthModalBtn")) el("openAuthModalBtn").hidden = Boolean(user);
+    if (el("logoutBtn")) el("logoutBtn").hidden = !user;
+    if (el("workerConfigDivider")) el("workerConfigDivider").hidden = Boolean(state.authRequired);
+    if (el("workerConfigForm")) el("workerConfigForm").hidden = Boolean(state.authRequired);
+  }
+
+  async function loadAuthStatus() {
+    try {
+      const res = await api("/api/auth/me");
+      state.authRequired = Boolean(res.auth_required);
+      state.currentUser = res.user || null;
+      updateAuthUi();
+    } catch {
+      updateAuthUi();
+    }
+  }
+
+  function renderAiProviderStatus(status) {
+    state.aiProviderStatus = status || null;
+    const badge = el("byokStatusBadge");
+    const summary = el("byokStatusSummary");
+    const modelInput = el("byokModelInput");
+    const removeBtn = el("removeByokBtn");
+    const keyInput = el("byokApiKeyInput");
+    const configured = Boolean(status?.configured);
+    if (modelInput && status?.model) modelInput.value = status.model;
+    if (badge) {
+      badge.textContent = configured ? "Configured" : "Not Configured";
+      badge.className = "badge " + (configured ? "badge-success" : "badge-warn");
+    }
+    if (removeBtn) removeBtn.disabled = !configured;
+    if (keyInput) {
+      keyInput.placeholder = configured
+        ? "Personal key encrypted at rest (enter a new key to replace)"
+        : "Enter your personal Gemini API key (AIza...)";
+    }
+    if (summary) {
+      if (!state.currentUser && state.authRequired) {
+        summary.textContent = "Sign in to save, test, update, or remove your personal encrypted Gemini API key.";
+      } else if (configured) {
+        summary.textContent = `Personal Gemini credential is encrypted at rest on the server (${status.model || "gemini-2.5-flash"}).`;
+      } else if (status && status.encryption_ready === false) {
+        summary.textContent = "Server credential encryption key (LEXITRACE_CREDENTIALS_ENCRYPTION_KEY) is not configured yet.";
+      } else {
+        summary.textContent = "No Gemini API key configured for your account yet. Add your own key below.";
+      }
+    }
+  }
+
+  async function loadAiProviderStatus() {
+    try {
+      const st = await api("/api/settings/ai-provider?provider=gemini");
+      renderAiProviderStatus(st);
+    } catch {
+      renderAiProviderStatus({ provider: "gemini", model: "gemini-2.5-flash", configured: false });
+    }
+  }
+
   async function init() {
     state.diagramEditor = new window.LexiTraceDiagramEditor({
       api,
@@ -1932,10 +2143,16 @@
       },
     });
     bindGlobalEvents();
+    await loadAuthStatus();
     await loadSystemInfo();
     await loadWorkerConfig();
-    const urlLecId = Number(new URLSearchParams(window.location.search).get("lecture") || 0);
-    await refreshLectures(urlLecId > 0 ? urlLecId : null);
+    await loadAiProviderStatus();
+    if (!state.authRequired || state.currentUser) {
+      const urlLecId = Number(new URLSearchParams(window.location.search).get("lecture") || 0);
+      await refreshLectures(urlLecId > 0 ? urlLecId : null);
+    } else {
+      openAuthModal("login");
+    }
   }
 
   document.addEventListener("DOMContentLoaded", init);

@@ -61,11 +61,19 @@ def create_app(config: AppConfig | None = None) -> Flask:
     app.config["LEXITRACE_CONFIG"] = cfg
     app.config["MAX_CONTENT_LENGTH"] = cfg.max_upload_bytes
     app.config["JSON_AS_ASCII"] = False
+    app.config["SESSION_COOKIE_HTTPONLY"] = True
+    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+    if cfg.is_render or cfg.is_cloud_run:
+        app.config["SESSION_COOKIE_SECURE"] = True
     secret_env = os.environ.get("LEXITRACE_SECRET_KEY", "").strip()
     app.config["SECRET_KEY"] = secret_env or os.urandom(24).hex()
     _configure_logging(app, cfg)
     if (cfg.is_cloud_run or cfg.is_render) and not secret_env:
         app.logger.warning("Running on hosted PaaS without LEXITRACE_SECRET_KEY; generated ephemeral session key.")
+    if (cfg.is_cloud_run or cfg.is_render) and not getattr(cfg, "credentials_encryption_key", ""):
+        app.logger.warning(
+            "Running on hosted PaaS without LEXITRACE_CREDENTIALS_ENCRYPTION_KEY; BYOK credential persistence will fail closed."
+        )
 
     configure_db_backend(cfg)
     init_db(cfg.db_path)

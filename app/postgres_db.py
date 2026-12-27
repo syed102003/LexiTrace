@@ -11,6 +11,8 @@ from urllib.parse import urlparse
 from .firestore_db import DictRow
 
 AUTOINC_TABLES = frozenset({
+    "users",
+    "user_llm_credentials",
     "lectures",
     "transcript_segments",
     "lecture_notes",
@@ -77,6 +79,7 @@ def translate_schema_ddl_to_postgres(schema_sql: str) -> list[str]:
     """Translate SQLite DDL from schema.sql into idempotent PostgreSQL statements."""
     cleaned = re.sub(r"^\s*PRAGMA\s+[^;]+;\s*$", "", str(schema_sql or ""), flags=re.I | re.M)
     cleaned = re.sub(r"\bINTEGER\s+PRIMARY\s+KEY\s+AUTOINCREMENT\b", "BIGSERIAL PRIMARY KEY", cleaned, flags=re.I)
+    cleaned = re.sub(r"\buser_id\s+INTEGER\b", "user_id BIGINT", cleaned, flags=re.I)
     cleaned = re.sub(r"\bREAL\b", "DOUBLE PRECISION", cleaned, flags=re.I)
     stmts = [s.strip() for s in cleaned.split(";") if s.strip()]
     return stmts
@@ -84,8 +87,10 @@ def translate_schema_ddl_to_postgres(schema_sql: str) -> list[str]:
 
 def ensure_postgres_schema(conn: "PostgresConnection", schema_path: Path, migration_columns: dict[str, tuple[tuple[str, str], ...]]) -> None:
     """Create tables/indexes and apply additive column migrations safely on PostgreSQL."""
-    for stmt in translate_schema_ddl_to_postgres(schema_path.read_text(encoding="utf-8")):
-        conn.execute(stmt)
+    stmts = translate_schema_ddl_to_postgres(schema_path.read_text(encoding="utf-8"))
+    for stmt in stmts:
+        if not stmt.upper().startswith("CREATE INDEX"):
+            conn.execute(stmt)
     for table, specs in migration_columns.items():
         rows = conn.execute(
             "SELECT column_name FROM information_schema.columns WHERE table_schema = 'public' AND table_name = ?",
@@ -95,7 +100,13 @@ def ensure_postgres_schema(conn: "PostgresConnection", schema_path: Path, migrat
         for col_name, col_def in specs:
             if col_name not in existing:
                 pg_def = re.sub(r"\bREAL\b", "DOUBLE PRECISION", col_def, flags=re.I)
+                if col_name == "user_id":
+                    pg_def = "BIGINT"
                 conn.execute(f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS {col_name} {pg_def}")
+    for stmt in stmts:
+        if stmt.upper().startswith("CREATE INDEX"):
+            conn.execute(stmt)
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_lectures_user ON lectures(user_id, id DESC)")
     conn.commit()
 
 

@@ -19,6 +19,12 @@ services:
         value: "4"
       - key: LEXITRACE_SECRET_KEY
         generateValue: true
+      - key: LEXITRACE_CREDENTIALS_ENCRYPTION_KEY
+        generateValue: true
+      - key: LEXITRACE_REQUIRE_AUTH
+        value: "1"
+      - key: LEXITRACE_ALLOW_SHARED_LLM_FALLBACK
+        value: "0"
       - key: LEXITRACE_LLM_PROVIDER
         value: gemini
       - key: LEXITRACE_LLM_MODEL

@@ -654,6 +654,22 @@ body {
 .toast.show { opacity: 1; }
 .toast.error { background: var(--danger); color: #ffffff; }
 
+.byok-card {
+  background: var(--amber-tint);
+  border: 1px solid var(--amber-border);
+  border-radius: 10px;
+  padding: 12px;
+}
+.byok-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.modal-card-sm {
+  max-width: 440px;
+}
+
 @media (max-width: 1150px) {
   .app-shell, .workspace-split, .workspace-split.preview-expanded, .diagram-studio-layout, .preview-layout { grid-template-columns: 1fr; }
   .live-preview-pane, .notes-rail { position: static; max-height: none; }

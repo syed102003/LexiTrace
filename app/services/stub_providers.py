@@ -346,6 +346,7 @@ def build_pipeline_bundle(
     llm_provider: str = "none",
     llm_model: str = "",
     llm_api_key: str = "",
+    allow_llm_env_fallback: bool = True,
 ) -> PipelineBundle:
     if backend_mode in {"colab_remote", "remote_worker"}:
         return PipelineBundle(
@@ -380,7 +381,12 @@ def build_pipeline_bundle(
             if plan["resolved_backend"] == "remote_worker":
                 return build_pipeline_bundle("remote_worker", worker_url=worker_url, worker_token=worker_token)
             if plan["resolved_backend"] == "cloud_api":
-                llm_cfg = LLMGenerationConfig(provider=llm_provider, model=llm_model, api_key=llm_api_key)
+                llm_cfg = LLMGenerationConfig(
+                    provider=llm_provider,
+                    model=llm_model,
+                    api_key=llm_api_key,
+                    allow_env_fallback=allow_llm_env_fallback,
+                )
                 tr_provider: TranslationProvider = CloudLLMTranslationProvider(llm_cfg)
                 return PipelineBundle(
                     backend_mode=backend_mode,

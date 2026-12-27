@@ -222,6 +222,9 @@ class AppConfig:
     s3_region: str = "us-west-004"
     s3_prefix: str = ""
     pdf_backend: str = "auto"
+    credentials_encryption_key: str = ""
+    require_auth: bool = False
+    allow_shared_llm_fallback: bool = True
     is_cloud_run: bool = False
     is_render: bool = False
 
@@ -290,6 +293,20 @@ class AppConfig:
         s3_region = os.environ.get("LEXITRACE_S3_REGION", "").strip() or "us-west-004"
         s3_prefix = os.environ.get("LEXITRACE_S3_PREFIX", "").strip()
         pdf_backend = os.environ.get("LEXITRACE_PDF_BACKEND", "auto").strip().lower() or "auto"
+        creds_enc_key = os.environ.get("LEXITRACE_CREDENTIALS_ENCRYPTION_KEY", "").strip()
+        raw_req_auth = os.environ.get("LEXITRACE_REQUIRE_AUTH", "").strip().lower()
+        require_auth = (
+            raw_req_auth in {"1", "true", "yes"}
+            if raw_req_auth
+            else bool(is_render or is_cloud_run)
+        )
+        raw_shared_fb = os.environ.get("LEXITRACE_ALLOW_SHARED_LLM_FALLBACK", "").strip().lower()
+        if is_render or is_cloud_run:
+            allow_shared_fallback = False
+        elif raw_shared_fb:
+            allow_shared_fallback = raw_shared_fb in {"1", "true", "yes"}
+        else:
+            allow_shared_fallback = not require_auth
 
         return cls(
             appdata_root=root,
@@ -302,7 +319,7 @@ class AppConfig:
             worker_token=os.environ.get("LEXITRACE_WORKER_TOKEN", "").strip(),
             llm_provider=llm_prov,
             llm_model=llm_model,
-            llm_api_key=llm_key,
+            llm_api_key=llm_key if allow_shared_fallback else "",
             llm_temperature=llm_temp,
             llm_max_output_tokens=llm_max_tok,
             llm_include_supplements=llm_sup,
@@ -322,6 +339,9 @@ class AppConfig:
             s3_region=s3_region,
             s3_prefix=s3_prefix,
             pdf_backend=pdf_backend,
+            credentials_encryption_key=creds_enc_key,
+            require_auth=require_auth,
+            allow_shared_llm_fallback=allow_shared_fallback,
             is_cloud_run=is_cloud_run,
             is_render=is_render,
         )

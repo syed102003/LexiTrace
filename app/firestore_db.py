@@ -8,7 +8,14 @@ from typing import Any
 
 
 TABLE_DEFAULTS: dict[str, dict[str, Any]] = {
+    "users": {
+        "display_name": "",
+    },
+    "user_llm_credentials": {
+        "model": "",
+    },
     "lectures": {
+        "user_id": None,
         "course_tag": "General",
         "intake_mode": "file_upload",
         "source_url": "",
@@ -106,7 +113,7 @@ TABLE_DEFAULTS: dict[str, dict[str, Any]] = {
     "app_settings": {},
 }
 
-AUTOINC_TABLES = {"lectures", "transcript_segments", "lecture_notes", "note_revisions", "lecture_diagrams"}
+AUTOINC_TABLES = {"users", "user_llm_credentials", "lectures", "transcript_segments", "lecture_notes", "note_revisions", "lecture_diagrams"}
 
 
 class DictRow(dict):
@@ -356,7 +363,7 @@ class FirestoreConnection:
                 return [r for r in rows if _row_matches(r, conds)]
 
         # Server-side equality filter when supported by client (e.g., lecture_id / note_id)
-        for filter_col in ("lecture_id", "note_id", "attached_note_id", "status"):
+        for filter_col in ("lecture_id", "note_id", "attached_note_id", "status", "user_id", "email", "provider"):
             for col, op, rhs in conds:
                 if col == filter_col and op == "=" and hasattr(col_ref, "where"):
                     try:
@@ -394,7 +401,13 @@ class FirestoreConnection:
 
         # Special query in api_list_lectures with scalar counts
         if "ACTIVE_NOTE_COUNT" in upper and "FROM LECTURES" in upper:
-            lecs = _sort_rows(self._load_all("lectures"), "id DESC")
+            where_uid = None
+            m_uid = re.search(r"WHERE\s+l\.user_id\s*=\s*\?", norm_sql, flags=re.I)
+            if m_uid:
+                where_uid = next(p_iter)
+                lecs = _sort_rows(self._query_rows("lectures", [("user_id", "=", where_uid)]), "id DESC")
+            else:
+                lecs = _sort_rows(self._load_all("lectures"), "id DESC")
             notes = self._load_all("lecture_notes")
             diags = self._load_all("lecture_diagrams")
             out: list[DictRow] = []
