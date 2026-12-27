@@ -27,10 +27,11 @@ from .guards import (
 )
 from .hardware import resolve_execution_plan
 from .interfaces import ASRSegmentResult, SummaryChunkResult, TranslationResult
-from .llm_providers import LLMGenerationConfig
+from .llm_providers import LLMGenerationConfig, transcribe_audio_with_gemini
 from .local_pipeline import LocalModelInferenceEngine
 from .remote_worker import ColabRemoteClient, ColabWorkerDisconnectedError
 from .sources import SourceAdapterRegistry
+from .storage import build_media_storage
 from .stub_providers import build_pipeline_bundle, fmt_timestamp, probe_media_duration
 from .study_notes import regenerate_single_study_note, suggest_diagrams_for_lecture, synthesize_study_sections
 
@@ -260,7 +261,8 @@ def execute_10_stage_pipeline(
         lec_d = dict(lec)
         intake_mode = lec_d["intake_mode"]
         source_url = lec_d["source_url"]
-        stored_path = Path(lec_d["stored_media_path"]) if lec_d["stored_media_path"] else None
+        raw_stored_ref = str(lec_d["stored_media_path"] or "")
+        stored_path = Path(raw_stored_ref) if (raw_stored_ref and not raw_stored_ref.startswith("gs://")) else None
         title = lec_d["title"]
         has_video = bool(lec_d["has_video_track"])
         backend_mode = lec_d["backend_mode"]
@@ -284,503 +286,580 @@ def execute_10_stage_pipeline(
             selected_langs = ["en", *selected_langs]
         target_langs = tuple(l for l in selected_langs if l != "en")
 
-    record_stage(1, "media_retrieval", 10, "Validating lecture intake & permitted source access...")
-    if intake_mode == "url_submission":
-        registry = SourceAdapterRegistry(allow_loopback=allow_loopback_urls)
-        retrieval = registry.retrieve(source_url, config.uploads_dir, lecture_id)
-        now = utc_now_iso()
-        with closing(connect_sqlite(config.db_path)) as conn:
-            if not retrieval.succeeded:
-                conn.execute(
-                    "UPDATE lectures SET retrieval_status = ?, retrieval_error = ?, updated_at = ? WHERE id = ?",
-                    (retrieval.retrieval_status, retrieval.error_message, now, lecture_id),
-                )
-                conn.commit()
-                stage_log[-1]["status"] = "failed"
-                update_fn(
-                    job_id,
-                    "failed",
-                    10,
-                    f"Stage 1/10 failed ({retrieval.retrieval_status}): {retrieval.error_message}",
-                    stage_num=1,
-                    stage_log=stage_log,
-                    finished=True,
-                    error=retrieval.error_message,
-                )
-                return
-            stored_path = retrieval.local_media_path
-            if conn.execute("SELECT 1 FROM lectures WHERE id = ?", (lecture_id,)).fetchone() is None:
-                return
-            generic_title = (
-                not title.strip()
-                or title == source_url
-                or title == lec_d.get("source_filename")
-                or title == "watch"
-                or title.startswith(("http://", "https://", f"{retrieval.descriptor.platform}_"))
-            )
-            if retrieval.media_title and generic_title:
-                title = retrieval.media_title
-                conn.execute(
-                    """
-                    UPDATE lectures
-                    SET title = ?, document_title = ?, stored_media_path = ?, file_size_bytes = ?, retrieval_status = ?, retrieval_error = '', updated_at = ?
-                    WHERE id = ?
-                    """,
-                    (title, title, str(stored_path), retrieval.file_size_bytes, retrieval.retrieval_status, now, lecture_id),
-                )
-            else:
-                conn.execute(
-                    """
-                    UPDATE lectures
-                    SET stored_media_path = ?, file_size_bytes = ?, retrieval_status = ?, retrieval_error = '', updated_at = ?
-                    WHERE id = ?
-                    """,
-                    (str(stored_path), retrieval.file_size_bytes, retrieval.retrieval_status, now, lecture_id),
-                )
-            conn.commit()
-    pause_fn()
-
-    plan = resolve_execution_plan(backend_mode, worker_url=worker_url, worker_token=worker_token)
-    resolved_backend = plan["resolved_backend"]
-    needs_strict_wav = resolved_backend != "sample_stub"
-
-    record_stage(2, "audio_extraction", 20, "Extracting and normalizing 16 kHz mono audio stream...")
-    norm_target = config.uploads_dir / f"norm_{lecture_id}_16k.wav"
-    audio_path, norm_msg = normalize_audio_to_16k_mono(
-        stored_path,
-        norm_target,
-        strict_wav=needs_strict_wav,
-    )
-    if needs_strict_wav and (audio_path is None or not audio_path.is_file()):
-        raise RuntimeError(f"No valid 16 kHz mono audio file available for {resolved_backend} inference.")
-    dur_sec = probe_media_duration(audio_path) or probe_media_duration(stored_path)
-    pause_fn()
-
-    bundle = build_pipeline_bundle(
-        backend_mode,
-        worker_url=worker_url,
-        worker_token=worker_token,
-    )
-
-    active_llm_cfg = _default_llm_config(config, llm_config)
-    has_active_external_llm = active_llm_cfg.provider != "none" and bool(active_llm_cfg.api_key)
-
-    remote_job_id = ""
-    worker_result: dict | None = None
-    summaries: list[SummaryChunkResult] = []
-    lang_maps: dict[int, dict[str, TranslationResult]] = {}
-    chunk_token_metrics: dict[int, dict] = {}
-
-    if resolved_backend == "remote_worker":
-        client = ColabRemoteClient(worker_url, worker_token)
-        last_stage_num = 3
-        last_stage_key = "asr_transcription"
-        last_pct = 35
-        try:
-            record_stage(3, "asr_transcription", 30, f"Submitting 16 kHz audio to remote GPU worker ({ASR_MODEL_ID}@{ASR_REVISION[:8]})...")
-            submit_resp = client.submit_job(audio_path, lecture_title=title, target_languages=target_langs)
-            remote_job_id = str(submit_resp["worker_job_id"])
-            update_fn(
-                job_id,
-                "asr_transcription",
-                32,
-                f"Stage 3/10: Remote job {remote_job_id[:8]} queued on worker.",
-                stage_num=3,
-                stage_log=stage_log,
-                remote_job_id=remote_job_id,
-            )
-
-            seen_remote_stages: set[str] = set()
-
-            def _on_remote_progress(st_payload: dict) -> None:
-                nonlocal last_stage_num, last_stage_key, last_pct
-                r_key = str(st_payload.get("stage_key") or "")
-                r_msg = str(st_payload.get("stage_message") or r_key)
-                if r_key == "asr_transcription" and r_key not in seen_remote_stages:
-                    seen_remote_stages.add(r_key)
-                    last_stage_num, last_stage_key, last_pct = 3, "asr_transcription", 38
-                    record_stage(3, "asr_transcription", 38, r_msg)
-                elif r_key == "english_summarisation" and r_key not in seen_remote_stages:
-                    seen_remote_stages.add(r_key)
-                    last_stage_num, last_stage_key, last_pct = 5, "english_summarisation", 60
-                    record_stage(5, "english_summarisation", 60, r_msg)
-                elif r_key == "translating_hi_ur" and r_key not in seen_remote_stages:
-                    seen_remote_stages.add(r_key)
-                    last_stage_num, last_stage_key, last_pct = 7, "translation_hi_ur", 84
-                    record_stage(7, "translation_hi_ur", 84, r_msg)
-
-            worker_result = client.poll_until_complete(remote_job_id, on_progress=_on_remote_progress)
-        except ColabWorkerDisconnectedError as exc:
-            stage_log.append({
-                "stage_num": last_stage_num,
-                "stage_key": last_stage_key,
-                "status": "interrupted",
-                "message": f"Remote inference worker disconnected cleanly without stub fallback: {exc}",
-                "timestamp": utc_now_iso(),
-            })
-            update_fn(
-                job_id,
-                "interrupted",
-                last_pct,
-                f"Interrupted at Stage {last_stage_num}/10: Remote worker disconnected ({exc}).",
-                stage_num=last_stage_num,
-                stage_log=stage_log,
-                finished=True,
-                error=str(exc),
-                remote_job_id=remote_job_id,
-            )
-            return
-
-        segments, summaries, lang_maps, chunk_token_metrics = _align_worker_asr_and_chunks(
-            worker_result, model_prefix="COLAB_T4_REAL"
-        )
-        dur_sec = dur_sec or worker_result.get("asr", {}).get("duration")
-    elif resolved_backend in {"local_cpu", "local_gpu"}:
-        record_stage(3, "asr_transcription", 35, f"Running local {resolved_backend} ASR ({plan['asr_device']}/{plan['asr_compute_type']})...")
-        eng = LocalModelInferenceEngine(plan)
-        if has_active_external_llm and "run_summarisation_chunks" in inspect.signature(eng.run_full_lecture).parameters:
-            worker_result = eng.run_full_lecture(
-                audio_path,
-                target_languages=target_langs,
-                run_summarisation_chunks=False,
-            )
-        else:
-            worker_result = eng.run_full_lecture(audio_path, target_languages=target_langs)
-        if has_active_external_llm:
-            record_stage(
-                5,
-                "english_summarisation",
-                60,
-                f"Skipped local Qwen2.5 chunk inference ({SUMMARISER_MODEL_ID}); delegating study-note synthesis to {active_llm_cfg.provider}:{active_llm_cfg.model}.",
-            )
-        else:
-            record_stage(5, "english_summarisation", 60, f"Completed local {resolved_backend} English summarisation ({SUMMARISER_MODEL_ID}).")
-            record_stage(7, "translation_hi_ur", 84, f"Completed local {resolved_backend} translation ({', '.join(target_langs) if target_langs else 'English only'}).")
-        segments, summaries, lang_maps, chunk_token_metrics = _align_worker_asr_and_chunks(
-            worker_result, model_prefix=f"LOCAL_{resolved_backend.upper()}"
-        )
-        dur_sec = dur_sec or worker_result.get("asr", {}).get("duration")
-    else:
-        record_stage(3, "asr_transcription", 35, f"Transcribing speech ({bundle.asr.provider_id})...")
-        segments = bundle.asr.transcribe(audio_path, duration_sec=dur_sec, lecture_title=title)
-        pause_fn()
-
-    record_stage(4, "transcript_reliability", 48, "Running transcript reliability, polarity & speech-gap checks...")
-    seg_dicts = [
-        {
-            "chunk_index": s.chunk_index,
-            "segment_index": s.segment_index,
-            "start_sec": s.start_sec,
-            "end_sec": s.end_sec,
-            "text": s.text,
-        }
-        for s in segments
-    ]
-    speech_gap_report = scan_wav_speech_gaps(audio_path, seg_dicts)
-    now = utc_now_iso()
-    with closing(connect_sqlite(config.db_path)) as conn:
-        if conn.execute("SELECT 1 FROM lectures WHERE id = ?", (lecture_id,)).fetchone() is None:
-            return
-        if dur_sec is not None:
-            conn.execute(
-                "UPDATE lectures SET duration_sec = ?, normalized_audio_path = ?, updated_at = ? WHERE id = ?",
-                (dur_sec, str(audio_path) if audio_path else "", now, lecture_id),
-            )
-        conn.execute("DELETE FROM transcript_segments WHERE lecture_id = ?", (lecture_id,))
-        for seg in segments:
-            conn.execute(
-                """
-                INSERT INTO transcript_segments (
-                    lecture_id, chunk_index, segment_index, start_sec, end_sec,
-                    orig_start_sec, orig_end_sec, timestamp_label,
-                    asr_text, edited_text, user_edited, asr_uncertainty_flag, uncertainty_detail, needs_audio_check, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?)
-                """,
-                (
-                    lecture_id,
-                    seg.chunk_index,
-                    seg.segment_index,
-                    seg.start_sec,
-                    seg.end_sec,
-                    seg.start_sec,
-                    seg.end_sec,
-                    f"{fmt_timestamp(seg.start_sec)}-{fmt_timestamp(seg.end_sec)}",
-                    seg.text,
-                    seg.text,
-                    seg.asr_uncertainty_flag,
-                    seg.uncertainty_detail,
-                    1 if seg.needs_audio_check else 0,
-                    now,
-                ),
-            )
-        conn.commit()
-    pause_fn()
-
-    if resolved_backend == "sample_stub":
-        record_stage(5, "english_summarisation", 60, "Understanding lecture content & organising study sections...")
-        summaries = bundle.summariser.summarise_chunks(segments)
-        pause_fn()
-
-    stage6_msg = (
-        f"Synthesising structured study notes via {active_llm_cfg.provider}:{active_llm_cfg.model}..."
-        if has_active_external_llm
-        else "Synthesising topic-structured study notes, equations & safeguards..."
-    )
-    record_stage(6, "concept_integrity", 72, stage6_msg)
-    sections, structure_analysis = synthesize_study_sections(
-        segments,
-        summaries,
-        template_key=note_template,
-        target_note_count=target_note_count,
-        is_real_inference=(resolved_backend != "sample_stub" and worker_result is not None),
-        lecture_title=title,
-        llm_config=active_llm_cfg,
-    )
-    if has_active_external_llm and structure_analysis.get("llm_fallback_error"):
-        record_stage(
-            6,
-            "concept_integrity",
-            76,
-            f"External LLM failed ({str(structure_analysis['llm_fallback_error'])[:140]}); fell back to local academic synthesizer.",
-        )
-    pause_fn()
-
-    if resolved_backend == "sample_stub" or has_active_external_llm:
-        lang_msg = (
-            f"Translating study notes into {', '.join(target_langs)}..."
-            if target_langs
-            else "Preparing study document in primary language (English only; translation skipped)."
-        )
-        record_stage(7, "translation_hi_ur", 84, lang_msg)
-        pause_fn()
-
-    record_stage(8, "translation_quality", 93, "Verifying technical terms, equations & document formatting...")
-    seg_flag_by_chunk = {seg.chunk_index: seg.asr_uncertainty_flag for seg in segments}
-    now = utc_now_iso()
-    is_real = resolved_backend != "sample_stub" and worker_result is not None
-    telemetry_summary = {
-        "pipeline_stages_completed": 10,
-        "normalization_note": norm_msg,
-        "speech_gap_audit": speech_gap_report,
-        "is_real_inference": is_real,
-        "resolved_backend": resolved_backend,
-        "selected_languages": selected_langs,
-        "primary_language": primary_lang,
-        "detected_profile": structure_analysis.get("detected_profile", "general"),
-        "boilerplate_removed_words": structure_analysis.get("boilerplate_removed_words", 0),
-        "study_quality_audit": structure_analysis.get("study_quality_audit") or {},
-        "llm_usage": structure_analysis.get("llm_usage"),
-        "llm_fallback_error": structure_analysis.get("llm_fallback_error", ""),
-        "flagged_notes_heuristic_count": 0,
-    }
-    if is_real and worker_result is not None:
-        telemetry_summary.update({
-            "remote_job_id": remote_job_id,
-            "inputs_sha256": (worker_result.get("chunks_input") or {}).get("inputs_sha256", ""),
-            "prompt_hash": QWEN_PROMPT_HASH,
-            "pinned_revisions": worker_result.get("pinned_revisions") or {},
-            "hardware": worker_result.get("hardware") or plan.get("hardware") or {},
-            "execution_plan": plan,
-            "stage_timings": {
-                "asr": (worker_result.get("asr") or {}).get("timings"),
-                "summary_en": (worker_result.get("summary_en") or {}).get("timings"),
-                **{
-                    f"translation_{lk}": ((worker_result.get("translations") or {}).get(lk) or {}).get("timings")
-                    for lk in target_langs
-                },
-            },
-        })
-    grouped_same_len = len(sections) == len(summaries)
-    inserted_note_ids: list[int] = []
-    with closing(connect_sqlite(config.db_path)) as conn:
-        if conn.execute("SELECT 1 FROM lectures WHERE id = ?", (lecture_id,)).fetchone() is None:
-            return
-        conn.execute("DELETE FROM lecture_notes WHERE lecture_id = ?", (lecture_id,))
-        for sec in sections:
-            sec_idx = sec["chunk_index"]
-            per_lang_tr = dict(lang_maps.get(sec_idx) or {}) if grouped_same_len else {}
-            if not per_lang_tr and target_langs:
-                for lk in target_langs:
-                    nllb_code = SUPPORTED_LANGUAGES[lk]["nllb_code"]
-                    per_lang_tr[lk] = bundle.translator.translate(sec["english_note"], target_lang=nllb_code)
-
-            hi_res = per_lang_tr.get("hi")
-            ur_res = per_lang_tr.get("ur")
-            extra_tr_dict = {
-                lk: {
-                    "text": tr.translated_text,
-                    "hit_max_new_tokens": tr.hit_max_new_tokens,
-                    "natural_eos": tr.natural_eos,
-                }
-                for lk, tr in per_lang_tr.items()
-                if lk not in {"hi", "ur"}
-            }
-            first_sid = sec["source_segment_ids"][0] if sec["source_segment_ids"] else sec_idx
-            upstream_flag = seg_flag_by_chunk.get(first_sid, seg_flag_by_chunk.get(sec_idx, "Clean"))
-            risks, provenance, tr_metrics = assess_note_risks(
-                sec["source_asr_excerpt"],
-                sec["english_note"],
-                hi_res.translated_text if hi_res else None,
-                ur_res.translated_text if ur_res else None,
-                asr_uncertainty_flag=upstream_flag,
-                has_video_track=has_video,
-                hi_hit_cap=hi_res.hit_max_new_tokens if hi_res else False,
-                hi_natural_eos=hi_res.natural_eos if hi_res else True,
-                ur_hit_cap=ur_res.hit_max_new_tokens if ur_res else False,
-                ur_natural_eos=ur_res.natural_eos if ur_res else True,
-                extra_translations=extra_tr_dict,
-            )
-            if is_real and grouped_same_len and sec_idx in chunk_token_metrics:
-                tr_metrics.update(chunk_token_metrics[sec_idx])
-            if risks:
-                telemetry_summary["flagged_notes_heuristic_count"] += 1
-            math_terms = extract_math_terms(sec["source_asr_excerpt"])
-            preserved_terms = sec["preserved_terms"]
-            translations_json_obj = {
-                lk: {
-                    "text": tr.translated_text,
-                    "nllb_code": SUPPORTED_LANGUAGES[lk]["nllb_code"],
-                    "stale": False,
-                    "user_edited": False,
-                    "hit_max_new_tokens": tr.hit_max_new_tokens,
-                    "natural_eos": tr.natural_eos,
-                    "model_info": tr.model_info,
-                    "updated_at": now,
-                }
-                for lk, tr in per_lang_tr.items()
-            }
-            cur_note = conn.execute(
-                """
-                INSERT INTO lecture_notes (
-                    lecture_id, chunk_index, sort_order, note_title, section_type, content_html,
-                    is_ai_suggested, needs_review, source_segment_ids,
-                    start_sec, end_sec, timestamp_range,
-                    source_asr_excerpt, english_note, hindi_translation, urdu_translation,
-                    translations_json, terminology_terms_json, preserved_terms_json,
-                    translation_metrics_json, verification_state,
-                    is_selected, note_status, risk_flags_json, error_provenance, pipeline_model_info, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, 1, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'unreviewed_heuristic', 1, 'active', ?, ?, ?, ?)
-                """,
-                (
-                    lecture_id,
-                    sec["chunk_index"],
-                    sec["sort_order"],
-                    sec["note_title"],
-                    sec["section_type"],
-                    sec["content_html"],
-                    ",".join(str(x) for x in sec["source_segment_ids"]),
-                    sec["start_sec"],
-                    sec["end_sec"],
-                    f"{fmt_timestamp(sec['start_sec'])}-{fmt_timestamp(sec['end_sec'])}",
-                    sec["source_asr_excerpt"],
-                    sec["english_note"],
-                    hi_res.translated_text if hi_res else "",
-                    ur_res.translated_text if ur_res else "",
-                    json.dumps(translations_json_obj, ensure_ascii=False),
-                    json.dumps(math_terms, ensure_ascii=False),
-                    json.dumps(preserved_terms, ensure_ascii=False),
-                    json.dumps(tr_metrics, ensure_ascii=False),
-                    json.dumps(risks, ensure_ascii=False),
-                    provenance,
-                    sec["model_info"],
-                    now,
-                ),
-            )
-            inserted_note_ids.append(int(cur_note.lastrowid))
-
-        if proc_opts.get("suggest_diagrams", True):
-            existing_diag_count = conn.execute("SELECT COUNT(*) FROM lecture_diagrams WHERE lecture_id = ?", (lecture_id,)).fetchone()[0]
-            if existing_diag_count == 0:
-                suggested_diags = suggest_diagrams_for_lecture(sections, structure_analysis, lecture_title=title)
-                for d_idx, sd in enumerate(suggested_diags):
-                    att_sec_idx = sd.get("attached_section_index")
-                    att_note_id = (
-                        inserted_note_ids[int(att_sec_idx)]
-                        if isinstance(att_sec_idx, int) and 0 <= int(att_sec_idx) < len(inserted_note_ids)
-                        else None
+    storage = build_media_storage(config)
+    temp_cleanup_paths: list[Path] = []
+    try:
+        record_stage(1, "media_retrieval", 10, "Validating lecture intake & permitted source access...")
+        if intake_mode == "url_submission":
+            registry = SourceAdapterRegistry(allow_loopback=allow_loopback_urls)
+            retrieval = registry.retrieve(source_url, config.uploads_dir, lecture_id)
+            now = utc_now_iso()
+            with closing(connect_sqlite(config.db_path)) as conn:
+                if not retrieval.succeeded:
+                    conn.execute(
+                        "UPDATE lectures SET retrieval_status = ?, retrieval_error = ?, updated_at = ? WHERE id = ?",
+                        (retrieval.retrieval_status, retrieval.error_message, now, lecture_id),
                     )
+                    conn.commit()
+                    stage_log[-1]["status"] = "failed"
+                    update_fn(
+                        job_id,
+                        "failed",
+                        10,
+                        f"Stage 1/10 failed ({retrieval.retrieval_status}): {retrieval.error_message}",
+                        stage_num=1,
+                        stage_log=stage_log,
+                        finished=True,
+                        error=retrieval.error_message,
+                    )
+                    return
+                stored_path = retrieval.local_media_path
+                persisted_media_ref = str(stored_path)
+                if storage.is_cloud and stored_path and stored_path.is_file():
+                    persisted_media_ref = storage.save_file(f"uploads/lec_{lecture_id}_{stored_path.name}", stored_path)
+                    temp_cleanup_paths.append(stored_path)
+                if conn.execute("SELECT 1 FROM lectures WHERE id = ?", (lecture_id,)).fetchone() is None:
+                    return
+                generic_title = (
+                    not title.strip()
+                    or title == source_url
+                    or title == lec_d.get("source_filename")
+                    or title == "watch"
+                    or title.startswith(("http://", "https://", f"{retrieval.descriptor.platform}_"))
+                )
+                if retrieval.media_title and generic_title:
+                    title = retrieval.media_title
                     conn.execute(
                         """
-                        INSERT INTO lecture_diagrams (
-                            lecture_id, attached_note_id, title, diagram_type, placement_mode, suggestion_status,
-                            sort_order, is_selected, width, height, objects_json, svg_snapshot, created_at, updated_at
-                        ) VALUES (?, ?, ?, ?, ?, ?, ?, 1, 920, 420, ?, ?, ?, ?)
+                        UPDATE lectures
+                        SET title = ?, document_title = ?, stored_media_path = ?, file_size_bytes = ?, retrieval_status = ?, retrieval_error = '', updated_at = ?
+                        WHERE id = ?
                         """,
-                        (
-                            lecture_id,
-                            att_note_id,
-                            sd["title"],
-                            sd["diagram_type"],
-                            "attached" if att_note_id else sd.get("placement_mode", "standalone"),
-                            sd.get("suggestion_status", "suggested"),
-                            d_idx,
-                            json.dumps(sd["objects"], ensure_ascii=False),
-                            sd["svg_snapshot"],
-                            now,
-                            now,
-                        ),
+                        (title, title, persisted_media_ref, retrieval.file_size_bytes, retrieval.retrieval_status, now, lecture_id),
                     )
-        conn.execute(
-            "UPDATE lectures SET transcript_dirty = 0, notes_disclaimer = ?, stage_telemetry_json = ?, hardware_profile_json = ?, updated_at = ? WHERE id = ?",
-            (
-                bundle.hardware_notice,
-                json.dumps(telemetry_summary, ensure_ascii=False),
-                json.dumps(plan, ensure_ascii=False),
-                now,
-                lecture_id,
-            ),
-        )
-        try:
-            conn.commit()
-        except sqlite3.IntegrityError:
-            conn.rollback()
-            return
-    pause_fn()
+                else:
+                    conn.execute(
+                        """
+                        UPDATE lectures
+                        SET stored_media_path = ?, file_size_bytes = ?, retrieval_status = ?, retrieval_error = '', updated_at = ?
+                        WHERE id = ?
+                        """,
+                        (persisted_media_ref, retrieval.file_size_bytes, retrieval.retrieval_status, now, lecture_id),
+                    )
+                conn.commit()
+        elif storage.is_cloud and raw_stored_ref:
+            dl_path = storage.download_to_temp(raw_stored_ref)
+            if dl_path is not None:
+                stored_path = dl_path
+                temp_cleanup_paths.append(dl_path)
+        pause_fn()
 
-    stage_log.append({
-        "stage_num": 9,
-        "stage_key": "user_review",
-        "status": "ready",
-        "message": "Workspace ready for transcript/note editing, visual diagrams, and error verification.",
-        "timestamp": utc_now_iso(),
-    })
-    stage_log.append({
-        "stage_num": 10,
-        "stage_key": "export",
-        "status": "ready",
-        "message": "PDF, Markdown, JSON, and TXT export endpoints active.",
-        "timestamp": utc_now_iso(),
-    })
-    used_external_llm = bool(structure_analysis.get("llm_usage")) and not bool(structure_analysis.get("llm_fallback_error"))
-    if used_external_llm:
-        notes_engine_label = f"{active_llm_cfg.provider}:{active_llm_cfg.model}"
-    elif is_real:
-        notes_engine_label = SUMMARISER_MODEL_ID if summaries else "Local Academic Note Synthesizer"
-    else:
-        notes_engine_label = "Sample/Stub Synthesizer"
-    tr_label = (
-        f"{TRANSLATION_MODEL_ID} ({', '.join(target_langs)})"
-        if (is_real and target_langs)
-        else (", ".join(target_langs) if target_langs else "English-only")
-    )
-    done_msg = (
-        f"Completed 10-stage {resolved_backend} pipeline (ASR: {ASR_MODEL_ID}; Study Notes: {notes_engine_label}; Languages: {tr_label}); ready for review."
-        if is_real
-        else (
-            f"Completed 10-stage Sample/Stub pipeline (Study Notes: {notes_engine_label}); ready for review, diagrams, and PDF export."
-            if used_external_llm
-            else "Completed 10-stage Sample/Stub pipeline; ready for review, diagrams, and PDF export."
+        active_llm_cfg = _default_llm_config(config, llm_config)
+        has_active_external_llm = active_llm_cfg.provider != "none" and bool(active_llm_cfg.api_key)
+        plan = resolve_execution_plan(
+            backend_mode,
+            worker_url=worker_url,
+            worker_token=worker_token,
+            llm_provider=active_llm_cfg.provider,
+            llm_has_key=has_active_external_llm,
         )
-    )
-    update_fn(
-        job_id,
-        "completed",
-        100,
-        done_msg,
-        stage_num=10,
-        stage_log=stage_log,
-        finished=True,
-    )
+        resolved_backend = plan["resolved_backend"]
+        needs_strict_wav = resolved_backend not in {"sample_stub", "cloud_api"}
+
+        record_stage(2, "audio_extraction", 20, "Extracting and normalizing 16 kHz mono audio stream...")
+        norm_target = config.uploads_dir / f"norm_{lecture_id}_16k.wav"
+        audio_path, norm_msg = normalize_audio_to_16k_mono(
+            stored_path,
+            norm_target,
+            strict_wav=needs_strict_wav,
+        )
+        if storage.is_cloud and norm_target.is_file() and audio_path == norm_target:
+            temp_cleanup_paths.append(norm_target)
+        if needs_strict_wav and (audio_path is None or not audio_path.is_file()):
+            raise RuntimeError(f"No valid 16 kHz mono audio file available for {resolved_backend} inference.")
+        dur_sec = probe_media_duration(audio_path) or probe_media_duration(stored_path)
+        pause_fn()
+
+        bundle = build_pipeline_bundle(
+            backend_mode,
+            worker_url=worker_url,
+            worker_token=worker_token,
+            llm_provider=active_llm_cfg.provider,
+            llm_model=active_llm_cfg.model,
+            llm_api_key=active_llm_cfg.api_key,
+        )
+
+        remote_job_id = ""
+        worker_result: dict | None = None
+        summaries: list[SummaryChunkResult] = []
+        lang_maps: dict[int, dict[str, TranslationResult]] = {}
+        chunk_token_metrics: dict[int, dict] = {}
+        asr_cloud_usage: dict | None = None
+
+        if resolved_backend == "remote_worker":
+            client = ColabRemoteClient(worker_url, worker_token)
+            last_stage_num = 3
+            last_stage_key = "asr_transcription"
+            last_pct = 35
+            try:
+                record_stage(3, "asr_transcription", 30, f"Submitting 16 kHz audio to remote GPU worker ({ASR_MODEL_ID}@{ASR_REVISION[:8]})...")
+                submit_resp = client.submit_job(audio_path, lecture_title=title, target_languages=target_langs)
+                remote_job_id = str(submit_resp["worker_job_id"])
+                update_fn(
+                    job_id,
+                    "asr_transcription",
+                    32,
+                    f"Stage 3/10: Remote job {remote_job_id[:8]} queued on worker.",
+                    stage_num=3,
+                    stage_log=stage_log,
+                    remote_job_id=remote_job_id,
+                )
+
+                seen_remote_stages: set[str] = set()
+
+                def _on_remote_progress(st_payload: dict) -> None:
+                    nonlocal last_stage_num, last_stage_key, last_pct
+                    r_key = str(st_payload.get("stage_key") or "")
+                    r_msg = str(st_payload.get("stage_message") or r_key)
+                    if r_key == "asr_transcription" and r_key not in seen_remote_stages:
+                        seen_remote_stages.add(r_key)
+                        last_stage_num, last_stage_key, last_pct = 3, "asr_transcription", 38
+                        record_stage(3, "asr_transcription", 38, r_msg)
+                    elif r_key == "english_summarisation" and r_key not in seen_remote_stages:
+                        seen_remote_stages.add(r_key)
+                        last_stage_num, last_stage_key, last_pct = 5, "english_summarisation", 60
+                        record_stage(5, "english_summarisation", 60, r_msg)
+                    elif r_key == "translating_hi_ur" and r_key not in seen_remote_stages:
+                        seen_remote_stages.add(r_key)
+                        last_stage_num, last_stage_key, last_pct = 7, "translation_hi_ur", 84
+                        record_stage(7, "translation_hi_ur", 84, r_msg)
+
+                worker_result = client.poll_until_complete(remote_job_id, on_progress=_on_remote_progress)
+            except ColabWorkerDisconnectedError as exc:
+                stage_log.append({
+                    "stage_num": last_stage_num,
+                    "stage_key": last_stage_key,
+                    "status": "interrupted",
+                    "message": f"Remote inference worker disconnected cleanly without stub fallback: {exc}",
+                    "timestamp": utc_now_iso(),
+                })
+                update_fn(
+                    job_id,
+                    "interrupted",
+                    last_pct,
+                    f"Interrupted at Stage {last_stage_num}/10: Remote worker disconnected ({exc}).",
+                    stage_num=last_stage_num,
+                    stage_log=stage_log,
+                    finished=True,
+                    error=str(exc),
+                    remote_job_id=remote_job_id,
+                )
+                return
+
+            segments, summaries, lang_maps, chunk_token_metrics = _align_worker_asr_and_chunks(
+                worker_result, model_prefix="COLAB_T4_REAL"
+            )
+            dur_sec = dur_sec or worker_result.get("asr", {}).get("duration")
+        elif resolved_backend in {"local_cpu", "local_gpu"}:
+            record_stage(3, "asr_transcription", 35, f"Running local {resolved_backend} ASR ({plan['asr_device']}/{plan['asr_compute_type']})...")
+            eng = LocalModelInferenceEngine(plan)
+            if has_active_external_llm and "run_summarisation_chunks" in inspect.signature(eng.run_full_lecture).parameters:
+                worker_result = eng.run_full_lecture(
+                    audio_path,
+                    target_languages=target_langs,
+                    run_summarisation_chunks=False,
+                )
+            else:
+                worker_result = eng.run_full_lecture(audio_path, target_languages=target_langs)
+            if has_active_external_llm:
+                record_stage(
+                    5,
+                    "english_summarisation",
+                    60,
+                    f"Skipped local Qwen2.5 chunk inference ({SUMMARISER_MODEL_ID}); delegating study-note synthesis to {active_llm_cfg.provider}:{active_llm_cfg.model}.",
+                )
+            else:
+                record_stage(5, "english_summarisation", 60, f"Completed local {resolved_backend} English summarisation ({SUMMARISER_MODEL_ID}).")
+                record_stage(7, "translation_hi_ur", 84, f"Completed local {resolved_backend} translation ({', '.join(target_langs) if target_langs else 'English only'}).")
+            segments, summaries, lang_maps, chunk_token_metrics = _align_worker_asr_and_chunks(
+                worker_result, model_prefix=f"LOCAL_{resolved_backend.upper()}"
+            )
+            dur_sec = dur_sec or worker_result.get("asr", {}).get("duration")
+        elif resolved_backend == "cloud_api":
+            if active_llm_cfg.provider != "gemini":
+                raise RuntimeError(
+                    f"Cloud API audio transcription requires Gemini API when no GPU/Whisper worker is connected "
+                    f"(active provider: {active_llm_cfg.provider})."
+                )
+            src_audio = audio_path if (audio_path and audio_path.is_file()) else stored_path
+            if src_audio is None or not src_audio.is_file():
+                raise RuntimeError("No audio or video media file available for Cloud API transcription.")
+            record_stage(3, "asr_transcription", 35, f"Transcribing lecture audio via {active_llm_cfg.provider}:{active_llm_cfg.model}...")
+            raw_segs, asr_call_res = transcribe_audio_with_gemini(
+                src_audio,
+                active_llm_cfg,
+                duration_sec=dur_sec,
+                lecture_title=title,
+            )
+            asr_cloud_usage = {
+                "provider": asr_call_res.provider,
+                "model": asr_call_res.model,
+                "total_tokens": asr_call_res.total_tokens,
+                "estimated_cost_usd": asr_call_res.estimated_cost_usd,
+            }
+            segments = []
+            for idx, rseg in enumerate(raw_segs):
+                txt = str(rseg.get("text") or "").strip()
+                flag, detail, needs_check = screen_asr_segment_risks(txt)
+                segments.append(
+                    ASRSegmentResult(
+                        chunk_index=idx // 4,
+                        segment_index=idx,
+                        start_sec=float(rseg.get("start", 0.0)),
+                        end_sec=float(rseg.get("end", 0.0)),
+                        text=txt,
+                        asr_uncertainty_flag=flag,
+                        uncertainty_detail=detail,
+                        needs_audio_check=needs_check,
+                    )
+                )
+            pause_fn()
+        else:
+            record_stage(3, "asr_transcription", 35, f"Transcribing speech ({bundle.asr.provider_id})...")
+            segments = bundle.asr.transcribe(audio_path, duration_sec=dur_sec, lecture_title=title)
+            pause_fn()
+
+        record_stage(4, "transcript_reliability", 48, "Running transcript reliability, polarity & speech-gap checks...")
+        seg_dicts = [
+            {
+                "chunk_index": s.chunk_index,
+                "segment_index": s.segment_index,
+                "start_sec": s.start_sec,
+                "end_sec": s.end_sec,
+                "text": s.text,
+            }
+            for s in segments
+        ]
+        speech_gap_report = scan_wav_speech_gaps(audio_path, seg_dicts)
+        now = utc_now_iso()
+        with closing(connect_sqlite(config.db_path)) as conn:
+            if conn.execute("SELECT 1 FROM lectures WHERE id = ?", (lecture_id,)).fetchone() is None:
+                return
+            if dur_sec is not None:
+                norm_db_ref = "" if storage.is_cloud else (str(audio_path) if audio_path else "")
+                conn.execute(
+                    "UPDATE lectures SET duration_sec = ?, normalized_audio_path = ?, updated_at = ? WHERE id = ?",
+                    (dur_sec, norm_db_ref, now, lecture_id),
+                )
+            conn.execute("DELETE FROM transcript_segments WHERE lecture_id = ?", (lecture_id,))
+            for seg in segments:
+                conn.execute(
+                    """
+                    INSERT INTO transcript_segments (
+                        lecture_id, chunk_index, segment_index, start_sec, end_sec,
+                        orig_start_sec, orig_end_sec, timestamp_label,
+                        asr_text, edited_text, user_edited, asr_uncertainty_flag, uncertainty_detail, needs_audio_check, updated_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?)
+                    """,
+                    (
+                        lecture_id,
+                        seg.chunk_index,
+                        seg.segment_index,
+                        seg.start_sec,
+                        seg.end_sec,
+                        seg.start_sec,
+                        seg.end_sec,
+                        f"{fmt_timestamp(seg.start_sec)}-{fmt_timestamp(seg.end_sec)}",
+                        seg.text,
+                        seg.text,
+                        seg.asr_uncertainty_flag,
+                        seg.uncertainty_detail,
+                        1 if seg.needs_audio_check else 0,
+                        now,
+                    ),
+                )
+            conn.commit()
+        pause_fn()
+
+        if resolved_backend == "sample_stub":
+            record_stage(5, "english_summarisation", 60, "Understanding lecture content & organising study sections...")
+            summaries = bundle.summariser.summarise_chunks(segments)
+            pause_fn()
+
+        stage6_msg = (
+            f"Synthesising structured study notes via {active_llm_cfg.provider}:{active_llm_cfg.model}..."
+            if has_active_external_llm
+            else "Synthesising topic-structured study notes, equations & safeguards..."
+        )
+        record_stage(6, "concept_integrity", 72, stage6_msg)
+        sections, structure_analysis = synthesize_study_sections(
+            segments,
+            summaries,
+            template_key=note_template,
+            target_note_count=target_note_count,
+            is_real_inference=(resolved_backend != "sample_stub" and (worker_result is not None or resolved_backend == "cloud_api")),
+            lecture_title=title,
+            llm_config=active_llm_cfg,
+        )
+        if has_active_external_llm and structure_analysis.get("llm_fallback_error"):
+            record_stage(
+                6,
+                "concept_integrity",
+                76,
+                f"External LLM failed ({str(structure_analysis['llm_fallback_error'])[:140]}); fell back to local academic synthesizer.",
+            )
+        pause_fn()
+
+        if resolved_backend == "sample_stub" or has_active_external_llm:
+            lang_msg = (
+                f"Translating study notes into {', '.join(target_langs)}..."
+                if target_langs
+                else "Preparing study document in primary language (English only; translation skipped)."
+            )
+            record_stage(7, "translation_hi_ur", 84, lang_msg)
+            pause_fn()
+
+        record_stage(8, "translation_quality", 93, "Verifying technical terms, equations & document formatting...")
+        seg_flag_by_chunk = {seg.chunk_index: seg.asr_uncertainty_flag for seg in segments}
+        now = utc_now_iso()
+        is_real = resolved_backend != "sample_stub" and (worker_result is not None or resolved_backend == "cloud_api")
+        telemetry_summary = {
+            "pipeline_stages_completed": 10,
+            "normalization_note": norm_msg,
+            "speech_gap_audit": speech_gap_report,
+            "is_real_inference": is_real,
+            "resolved_backend": resolved_backend,
+            "selected_languages": selected_langs,
+            "primary_language": primary_lang,
+            "detected_profile": structure_analysis.get("detected_profile", "general"),
+            "boilerplate_removed_words": structure_analysis.get("boilerplate_removed_words", 0),
+            "study_quality_audit": structure_analysis.get("study_quality_audit") or {},
+            "asr_cloud_usage": asr_cloud_usage,
+            "llm_usage": structure_analysis.get("llm_usage"),
+            "llm_fallback_error": structure_analysis.get("llm_fallback_error", ""),
+            "flagged_notes_heuristic_count": 0,
+        }
+        if is_real and worker_result is not None:
+            telemetry_summary.update({
+                "remote_job_id": remote_job_id,
+                "inputs_sha256": (worker_result.get("chunks_input") or {}).get("inputs_sha256", ""),
+                "prompt_hash": QWEN_PROMPT_HASH,
+                "pinned_revisions": worker_result.get("pinned_revisions") or {},
+                "hardware": worker_result.get("hardware") or plan.get("hardware") or {},
+                "execution_plan": plan,
+                "stage_timings": {
+                    "asr": (worker_result.get("asr") or {}).get("timings"),
+                    "summary_en": (worker_result.get("summary_en") or {}).get("timings"),
+                    **{
+                        f"translation_{lk}": ((worker_result.get("translations") or {}).get(lk) or {}).get("timings")
+                        for lk in target_langs
+                    },
+                },
+            })
+        grouped_same_len = len(sections) == len(summaries)
+        inserted_note_ids: list[int] = []
+        with closing(connect_sqlite(config.db_path)) as conn:
+            if conn.execute("SELECT 1 FROM lectures WHERE id = ?", (lecture_id,)).fetchone() is None:
+                return
+            conn.execute("DELETE FROM lecture_notes WHERE lecture_id = ?", (lecture_id,))
+            for sec in sections:
+                sec_idx = sec["chunk_index"]
+                per_lang_tr = dict(lang_maps.get(sec_idx) or {}) if grouped_same_len else {}
+                if not per_lang_tr and target_langs:
+                    for lk in target_langs:
+                        nllb_code = SUPPORTED_LANGUAGES[lk]["nllb_code"]
+                        per_lang_tr[lk] = bundle.translator.translate(sec["english_note"], target_lang=nllb_code)
+
+                hi_res = per_lang_tr.get("hi")
+                ur_res = per_lang_tr.get("ur")
+                extra_tr_dict = {
+                    lk: {
+                        "text": tr.translated_text,
+                        "hit_max_new_tokens": tr.hit_max_new_tokens,
+                        "natural_eos": tr.natural_eos,
+                    }
+                    for lk, tr in per_lang_tr.items()
+                    if lk not in {"hi", "ur"}
+                }
+                first_sid = sec["source_segment_ids"][0] if sec["source_segment_ids"] else sec_idx
+                upstream_flag = seg_flag_by_chunk.get(first_sid, seg_flag_by_chunk.get(sec_idx, "Clean"))
+                risks, provenance, tr_metrics = assess_note_risks(
+                    sec["source_asr_excerpt"],
+                    sec["english_note"],
+                    hi_res.translated_text if hi_res else None,
+                    ur_res.translated_text if ur_res else None,
+                    asr_uncertainty_flag=upstream_flag,
+                    has_video_track=has_video,
+                    hi_hit_cap=hi_res.hit_max_new_tokens if hi_res else False,
+                    hi_natural_eos=hi_res.natural_eos if hi_res else True,
+                    ur_hit_cap=ur_res.hit_max_new_tokens if ur_res else False,
+                    ur_natural_eos=ur_res.natural_eos if ur_res else True,
+                    extra_translations=extra_tr_dict,
+                )
+                if is_real and grouped_same_len and sec_idx in chunk_token_metrics:
+                    tr_metrics.update(chunk_token_metrics[sec_idx])
+                if risks:
+                    telemetry_summary["flagged_notes_heuristic_count"] += 1
+                math_terms = extract_math_terms(sec["source_asr_excerpt"])
+                preserved_terms = sec["preserved_terms"]
+                translations_json_obj = {
+                    lk: {
+                        "text": tr.translated_text,
+                        "nllb_code": SUPPORTED_LANGUAGES[lk]["nllb_code"],
+                        "stale": False,
+                        "user_edited": False,
+                        "hit_max_new_tokens": tr.hit_max_new_tokens,
+                        "natural_eos": tr.natural_eos,
+                        "model_info": tr.model_info,
+                        "updated_at": now,
+                    }
+                    for lk, tr in per_lang_tr.items()
+                }
+                cur_note = conn.execute(
+                    """
+                    INSERT INTO lecture_notes (
+                        lecture_id, chunk_index, sort_order, note_title, section_type, content_html,
+                        is_ai_suggested, needs_review, source_segment_ids,
+                        start_sec, end_sec, timestamp_range,
+                        source_asr_excerpt, english_note, hindi_translation, urdu_translation,
+                        translations_json, terminology_terms_json, preserved_terms_json,
+                        translation_metrics_json, verification_state,
+                        is_selected, note_status, risk_flags_json, error_provenance, pipeline_model_info, updated_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, 1, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'unreviewed_heuristic', 1, 'active', ?, ?, ?, ?)
+                    """,
+                    (
+                        lecture_id,
+                        sec["chunk_index"],
+                        sec["sort_order"],
+                        sec["note_title"],
+                        sec["section_type"],
+                        sec["content_html"],
+                        ",".join(str(x) for x in sec["source_segment_ids"]),
+                        sec["start_sec"],
+                        sec["end_sec"],
+                        f"{fmt_timestamp(sec['start_sec'])}-{fmt_timestamp(sec['end_sec'])}",
+                        sec["source_asr_excerpt"],
+                        sec["english_note"],
+                        hi_res.translated_text if hi_res else "",
+                        ur_res.translated_text if ur_res else "",
+                        json.dumps(translations_json_obj, ensure_ascii=False),
+                        json.dumps(math_terms, ensure_ascii=False),
+                        json.dumps(preserved_terms, ensure_ascii=False),
+                        json.dumps(tr_metrics, ensure_ascii=False),
+                        json.dumps(risks, ensure_ascii=False),
+                        provenance,
+                        sec["model_info"],
+                        now,
+                    ),
+                )
+                inserted_note_ids.append(int(cur_note.lastrowid))
+
+            if proc_opts.get("suggest_diagrams", True):
+                existing_diag_count = conn.execute("SELECT COUNT(*) FROM lecture_diagrams WHERE lecture_id = ?", (lecture_id,)).fetchone()[0]
+                if existing_diag_count == 0:
+                    suggested_diags = suggest_diagrams_for_lecture(sections, structure_analysis, lecture_title=title)
+                    for d_idx, sd in enumerate(suggested_diags):
+                        att_sec_idx = sd.get("attached_section_index")
+                        att_note_id = (
+                            inserted_note_ids[int(att_sec_idx)]
+                            if isinstance(att_sec_idx, int) and 0 <= int(att_sec_idx) < len(inserted_note_ids)
+                            else None
+                        )
+                        conn.execute(
+                            """
+                            INSERT INTO lecture_diagrams (
+                                lecture_id, attached_note_id, title, diagram_type, placement_mode, suggestion_status,
+                                sort_order, is_selected, width, height, objects_json, svg_snapshot, created_at, updated_at
+                            ) VALUES (?, ?, ?, ?, ?, ?, ?, 1, 920, 420, ?, ?, ?, ?)
+                            """,
+                            (
+                                lecture_id,
+                                att_note_id,
+                                sd["title"],
+                                sd["diagram_type"],
+                                "attached" if att_note_id else sd.get("placement_mode", "standalone"),
+                                sd.get("suggestion_status", "suggested"),
+                                d_idx,
+                                json.dumps(sd["objects"], ensure_ascii=False),
+                                sd["svg_snapshot"],
+                                now,
+                                now,
+                            ),
+                        )
+            conn.execute(
+                "UPDATE lectures SET transcript_dirty = 0, notes_disclaimer = ?, stage_telemetry_json = ?, hardware_profile_json = ?, updated_at = ? WHERE id = ?",
+                (
+                    bundle.hardware_notice,
+                    json.dumps(telemetry_summary, ensure_ascii=False),
+                    json.dumps(plan, ensure_ascii=False),
+                    now,
+                    lecture_id,
+                ),
+            )
+            try:
+                conn.commit()
+            except sqlite3.IntegrityError:
+                conn.rollback()
+                return
+        pause_fn()
+
+        stage_log.append({
+            "stage_num": 9,
+            "stage_key": "user_review",
+            "status": "ready",
+            "message": "Workspace ready for transcript/note editing, visual diagrams, and error verification.",
+            "timestamp": utc_now_iso(),
+        })
+        stage_log.append({
+            "stage_num": 10,
+            "stage_key": "export",
+            "status": "ready",
+            "message": "PDF, Markdown, JSON, and TXT export endpoints active.",
+            "timestamp": utc_now_iso(),
+        })
+        used_external_llm = bool(structure_analysis.get("llm_usage")) and not bool(structure_analysis.get("llm_fallback_error"))
+        if used_external_llm:
+            notes_engine_label = f"{active_llm_cfg.provider}:{active_llm_cfg.model}"
+        elif is_real:
+            notes_engine_label = SUMMARISER_MODEL_ID if summaries else "Local Academic Note Synthesizer"
+        else:
+            notes_engine_label = "Sample/Stub Synthesizer"
+        asr_engine_label = (
+            f"{active_llm_cfg.provider}:{active_llm_cfg.model}"
+            if resolved_backend == "cloud_api"
+            else ASR_MODEL_ID
+        )
+        tr_label = (
+            (f"{active_llm_cfg.provider}:{active_llm_cfg.model}" if resolved_backend == "cloud_api" else TRANSLATION_MODEL_ID)
+            + f" ({', '.join(target_langs)})"
+            if (is_real and target_langs)
+            else (", ".join(target_langs) if target_langs else "English-only")
+        )
+        done_msg = (
+            f"Completed 10-stage {resolved_backend} pipeline (ASR: {asr_engine_label}; Study Notes: {notes_engine_label}; Languages: {tr_label}); ready for review."
+            if is_real
+            else (
+                f"Completed 10-stage Sample/Stub pipeline (Study Notes: {notes_engine_label}); ready for review, diagrams, and PDF export."
+                if used_external_llm
+                else "Completed 10-stage Sample/Stub pipeline; ready for review, diagrams, and PDF export."
+            )
+        )
+        update_fn(
+            job_id,
+            "completed",
+            100,
+            done_msg,
+            stage_num=10,
+            stage_log=stage_log,
+            finished=True,
+        )
+    finally:
+        for tp in temp_cleanup_paths:
+            try:
+                if tp and tp.is_file():
+                    tp.unlink()
+            except OSError:
+                pass
 
 def regenerate_notes_from_transcript(
     config: AppConfig,

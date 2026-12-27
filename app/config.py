@@ -3,8 +3,13 @@
 from dataclasses import dataclass
 import os
 from pathlib import Path
+import tempfile
 
-DEFAULT_APPDATA_ROOT = Path(r"D:\LexiTrace\AppData")
+DEFAULT_APPDATA_ROOT = (
+    Path(r"D:\LexiTrace\AppData")
+    if os.name == "nt"
+    else Path(tempfile.gettempdir()) / "lexitrace_appdata"
+)
 
 ALLOWED_AUDIO_EXTENSIONS = {".wav", ".mp3", ".m4a", ".ogg", ".flac", ".aac"}
 ALLOWED_VIDEO_EXTENSIONS = {".mp4", ".mkv", ".webm", ".mov"}
@@ -13,6 +18,7 @@ ALLOWED_URL_SCHEMES = {"http", "https"}
 VALID_BACKEND_MODES = (
     "sample_stub",
     "auto",
+    "cloud_api",
     "local_cpu",
     "local_gpu",
     "remote_worker",
@@ -202,6 +208,13 @@ class AppConfig:
     max_upload_bytes: int = 1024 * 1024 * 1024
     job_step_delay_sec: float = 0.15
     images_dir: Path = DEFAULT_APPDATA_ROOT / "images"
+    db_backend: str = "sqlite"
+    firestore_project: str = ""
+    firestore_database: str = ""
+    firestore_prefix: str = ""
+    gcs_bucket: str = ""
+    gcs_prefix: str = ""
+    is_cloud_run: bool = False
 
     @classmethod
     def from_env(cls, appdata_root: Path | str | None = None, job_step_delay_sec: float | None = None) -> "AppConfig":
@@ -212,6 +225,7 @@ class AppConfig:
             resolve_provider_api_key,
         )
 
+        is_cloud_run = bool(os.environ.get("K_SERVICE", "").strip())
         raw_root = appdata_root or os.environ.get("LEXITRACE_APPDATA_DIR") or str(DEFAULT_APPDATA_ROOT)
         root = Path(raw_root)
         delay = (
@@ -232,6 +246,23 @@ class AppConfig:
         llm_max_tok = int(os.environ.get("LEXITRACE_LLM_MAX_TOKENS", "4096"))
         llm_sup = os.environ.get("LEXITRACE_LLM_INCLUDE_SUPPLEMENTS", "0").strip().lower() in {"1", "true", "yes"}
 
+        fs_proj = (
+            os.environ.get("LEXITRACE_FIRESTORE_PROJECT", "").strip()
+            or os.environ.get("GOOGLE_CLOUD_PROJECT", "").strip()
+        )
+        fs_db = os.environ.get("LEXITRACE_FIRESTORE_DATABASE", "").strip()
+        fs_prefix = os.environ.get("LEXITRACE_FIRESTORE_PREFIX", "").strip()
+        raw_db_backend = os.environ.get("LEXITRACE_DB_BACKEND", "sqlite").strip().lower() or "sqlite"
+        if raw_db_backend == "auto":
+            db_backend = "firestore" if (is_cloud_run and fs_proj) else "sqlite"
+        elif raw_db_backend in {"sqlite", "firestore"}:
+            db_backend = raw_db_backend
+        else:
+            raise ValueError(f"Invalid LEXITRACE_DB_BACKEND={raw_db_backend!r}; expected 'sqlite', 'firestore', or 'auto'.")
+
+        gcs_bucket = os.environ.get("LEXITRACE_GCS_BUCKET", "").strip()
+        gcs_prefix = os.environ.get("LEXITRACE_GCS_PREFIX", "").strip()
+
         return cls(
             appdata_root=root,
             db_path=root / "db" / "lexitrace.db",
@@ -249,6 +280,13 @@ class AppConfig:
             llm_include_supplements=llm_sup,
             job_step_delay_sec=delay,
             images_dir=root / "images",
+            db_backend=db_backend,
+            firestore_project=fs_proj,
+            firestore_database=fs_db,
+            firestore_prefix=fs_prefix,
+            gcs_bucket=gcs_bucket,
+            gcs_prefix=gcs_prefix,
+            is_cloud_run=is_cloud_run,
         )
 
     def ensure_directories(self) -> None:

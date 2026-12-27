@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import base64
 from dataclasses import dataclass, field
 import json
 import os
+from pathlib import Path
 import re
+import subprocess
+import tempfile
 import time
 from typing import Any, Callable
 import urllib.error
@@ -509,3 +513,235 @@ def test_llm_connection(
             "total_tokens": res.total_tokens,
         },
     }
+
+
+_LANG_SCRIPT_GUIDANCE: dict[str, tuple[str, str]] = {
+    "hi": ("Hindi", "Devanagari script"),
+    "ur": ("Urdu", "Urdu Perso-Arabic script"),
+    "kn": ("Kannada", "Kannada script"),
+    "ta": ("Tamil", "Tamil script"),
+    "ml": ("Malayalam", "Malayalam script"),
+}
+
+
+def translate_text_with_llm(
+    english_text: str,
+    target_lang_key: str,
+    config: LLMGenerationConfig,
+    *,
+    urlopen_fn: Callable[..., Any] | None = None,
+) -> LLMCallResult:
+    """Translate structured English study-note prose into a target script via configured external LLM."""
+    norm = config.normalized()
+    if norm.provider == "none" or not norm.api_key:
+        raise LLMAuthError("External LLM provider/API key is required for cloud translation.")
+    lang_name, script_name = _LANG_SCRIPT_GUIDANCE.get(target_lang_key, (target_lang_key, target_lang_key))
+    provider = build_llm_provider(
+        LLMGenerationConfig(
+            provider=norm.provider,
+            model=norm.model,
+            api_key=norm.api_key,
+            temperature=0.1,
+            max_output_tokens=min(8192, max(1024, norm.max_output_tokens)),
+            timeout_sec=norm.timeout_sec,
+            max_retries=norm.max_retries,
+        ),
+        urlopen_fn=urlopen_fn,
+    )
+    assert provider is not None
+    system_prompt = (
+        f"You are an expert technical STEM translator from English into {lang_name} ({script_name}). "
+        "Translate accurately without omitting equations, numbers, units, or caveats. "
+        "Keep mathematical symbols, Markdown tables/headings, code identifiers, and inline technical terms intact where appropriate. "
+        "Return ONLY the translated text."
+    )
+    user_prompt = f"Translate these English university lecture study notes into {lang_name} ({script_name}):\n\n{english_text}"
+    return provider.generate(system_prompt, user_prompt, json_mode=False)
+
+
+def _prepare_compact_mp3_for_gemini(audio_path: Path) -> tuple[Path, bool]:
+    """Convert large WAV/video to compact mono 16 kHz MP3 for Gemini multimodal transcription."""
+    if audio_path.suffix.lower() == ".mp3" and audio_path.stat().st_size <= 17 * 1024 * 1024:
+        return audio_path, False
+    fd, tmp_mp3 = tempfile.mkstemp(prefix="lexitrace_gem_", suffix=".mp3")
+    os.close(fd)
+    mp3_path = Path(tmp_mp3)
+    proc = subprocess.run(
+        ["ffmpeg", "-y", "-i", str(audio_path), "-vn", "-ac", "1", "-ar", "16000", "-b:a", "48k", str(mp3_path)],
+        capture_output=True,
+        text=True,
+        timeout=180,
+        check=False,
+    )
+    if proc.returncode == 0 and mp3_path.is_file() and mp3_path.stat().st_size > 1000:
+        return mp3_path, True
+    try:
+        mp3_path.unlink(missing_ok=True)
+    except OSError:
+        pass
+    return audio_path, False
+
+
+def _upload_audio_to_gemini_files(
+    media_path: Path,
+    mime_type: str,
+    api_key: str,
+    *,
+    timeout_sec: float,
+    urlopen_fn: Callable[..., Any] | None = None,
+) -> tuple[str, str]:
+    """Upload audio larger than inline limit using Gemini Files API resumable upload."""
+    opener = urlopen_fn or urllib.request.urlopen
+    file_size = media_path.stat().st_size
+    start_url = "https://generativelanguage.googleapis.com/upload/v1beta/files"
+    init_body = json.dumps({"file": {"display_name": media_path.name}}).encode("utf-8")
+    init_req = urllib.request.Request(
+        start_url,
+        data=init_body,
+        headers={
+            "x-goog-api-key": api_key,
+            "X-Goog-Upload-Protocol": "resumable",
+            "X-Goog-Upload-Command": "start",
+            "X-Goog-Upload-Header-Content-Length": str(file_size),
+            "X-Goog-Upload-Header-Content-Type": mime_type,
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    with opener(init_req, timeout=min(60.0, timeout_sec)) as resp:
+        upload_url = resp.headers.get("X-Goog-Upload-URL") or resp.headers.get("x-goog-upload-url")
+    if not upload_url:
+        raise LLMProviderError("Gemini Files API did not return an upload URL.")
+
+    up_req = urllib.request.Request(
+        upload_url,
+        data=media_path.read_bytes(),
+        headers={
+            "Content-Length": str(file_size),
+            "X-Goog-Upload-Offset": "0",
+            "X-Goog-Upload-Command": "upload, finalize",
+            "Content-Type": mime_type,
+        },
+        method="POST",
+    )
+    with opener(up_req, timeout=max(120.0, timeout_sec)) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+    f_obj = payload.get("file") or payload
+    return str(f_obj.get("uri") or ""), str(f_obj.get("name") or "")
+
+
+def transcribe_audio_with_gemini(
+    audio_path: Path,
+    config: LLMGenerationConfig,
+    *,
+    duration_sec: float | None = None,
+    lecture_title: str = "",
+    urlopen_fn: Callable[..., Any] | None = None,
+) -> tuple[list[dict[str, Any]], LLMCallResult]:
+    """Transcribe a lecture recording into timestamped segments using Gemini multimodal audio input."""
+    norm = config.normalized()
+    if norm.provider != "gemini" or not norm.api_key:
+        raise LLMAuthError("Gemini API key is required for cloud audio transcription.")
+    if not audio_path or not audio_path.is_file():
+        raise FileNotFoundError(f"Audio file missing for Gemini transcription: {audio_path}")
+
+    compact_path, should_unlink = _prepare_compact_mp3_for_gemini(audio_path)
+    mime = "audio/mp3" if compact_path.suffix.lower() == ".mp3" else "audio/wav"
+    gemini_file_name = ""
+    try:
+        file_bytes = compact_path.stat().st_size
+        if file_bytes <= 17 * 1024 * 1024:
+            audio_part: dict[str, Any] = {
+                "inlineData": {
+                    "mimeType": mime,
+                    "data": base64.b64encode(compact_path.read_bytes()).decode("ascii"),
+                }
+            }
+        else:
+            file_uri, gemini_file_name = _upload_audio_to_gemini_files(
+                compact_path,
+                mime,
+                norm.api_key,
+                timeout_sec=norm.timeout_sec,
+                urlopen_fn=urlopen_fn,
+            )
+            audio_part = {"fileData": {"mimeType": mime, "fileUri": file_uri}}
+
+        model = norm.model or DEFAULT_LLM_MODELS["gemini"]
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        dur_hint = f" (total duration ~{duration_sec:.1f}s)" if duration_sec else ""
+        prompt = (
+            f"Transcribe this educational lecture verbatim in English{dur_hint}. "
+            f"Title context: {lecture_title or compact_path.stem}. "
+            "Preserve all technical terms, numbers, equations, and logical qualifiers faithfully. "
+            'Return ONLY valid JSON: {"segments": [{"start_sec": 0.0, "end_sec": 20.0, "text": "..."}]} '
+            "with ordered timestamps in seconds covering the spoken speech."
+        )
+        payload = {
+            "contents": [{"role": "user", "parts": [{"text": prompt}, audio_part]}],
+            "generationConfig": {
+                "temperature": 0.0,
+                "maxOutputTokens": max(4096, norm.max_output_tokens),
+                "responseMimeType": "application/json",
+            },
+        }
+        data, retries = _http_post_json(
+            url,
+            payload,
+            {"x-goog-api-key": norm.api_key},
+            timeout_sec=max(180.0, norm.timeout_sec),
+            max_retries=norm.max_retries,
+            urlopen_fn=urlopen_fn,
+        )
+        candidates = data.get("candidates") or []
+        if not candidates:
+            raise LLMProviderError("Gemini audio transcription returned no candidates.")
+        raw_txt = "".join(
+            str(p.get("text") or "") for p in ((candidates[0].get("content") or {}).get("parts") or [])
+        ).strip()
+        parsed = parse_llm_json(raw_txt)
+        raw_segs = parsed.get("segments") or []
+        cleaned: list[dict[str, Any]] = []
+        for idx, item in enumerate(raw_segs):
+            if not isinstance(item, dict):
+                continue
+            txt = str(item.get("text") or "").strip()
+            if not txt:
+                continue
+            s0 = float(item.get("start_sec") or (idx * 20.0))
+            s1 = float(item.get("end_sec") or (s0 + 18.0))
+            if s1 < s0:
+                s1 = s0 + 5.0
+            cleaned.append({"id": idx, "start": round(s0, 2), "end": round(s1, 2), "text": txt})
+        if not cleaned:
+            raise LLMProviderError("Gemini audio transcription produced zero speech segments.")
+        usage = data.get("usageMetadata") or {}
+        ptok = int(usage.get("promptTokenCount") or 0)
+        ctok = int(usage.get("candidatesTokenCount") or 0)
+        res = LLMCallResult(
+            text=raw_txt,
+            provider="gemini",
+            model=model,
+            prompt_tokens=ptok,
+            completion_tokens=ctok,
+            total_tokens=int(usage.get("totalTokenCount") or (ptok + ctok)),
+            estimated_cost_usd=estimate_call_cost_usd(model, ptok, ctok),
+            retries_used=retries,
+        )
+        return cleaned, res
+    finally:
+        if should_unlink:
+            try:
+                compact_path.unlink(missing_ok=True)
+            except OSError:
+                pass
+        if gemini_file_name:
+            try:
+                del_req = urllib.request.Request(
+                    f"https://generativelanguage.googleapis.com/v1beta/{gemini_file_name}",
+                    headers={"x-goog-api-key": norm.api_key},
+                    method="DELETE",
+                )
+                (urlopen_fn or urllib.request.urlopen)(del_req, timeout=15)
+            except Exception:
+                pass

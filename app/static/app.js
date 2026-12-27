@@ -1401,16 +1401,56 @@
       try {
         let res;
         if (pending.mode === "upload") {
-          const fd = new FormData();
-          fd.append("file", pending.file);
-          fd.append("title", pending.title);
-          fd.append("course_tag", pending.course);
-          fd.append("primary_language", primaryLang);
-          fd.append("selected_languages", primaryLang === "en" ? "en" : `en,${primaryLang}`);
-          fd.append("note_template", templateKey);
-          fd.append("target_note_count", String(targetNoteCount));
-          fd.append("processing_options", JSON.stringify({ suggest_diagrams: suggestDiagrams, target_note_count: targetNoteCount }));
-          res = await api("/api/lectures/upload", { method: "POST", body: fd });
+          const isCloudGcs = state.system?.cloud_run?.storage_backend === "gcs";
+          const needsSignedPut = isCloudGcs || (pending.file?.size || 0) > 25 * 1024 * 1024;
+          let usedSignedUpload = false;
+          if (needsSignedPut) {
+            const signInfo = await api("/api/lectures/upload-url", {
+              method: "POST",
+              body: JSON.stringify({
+                filename: pending.file.name,
+                content_type: pending.file.type || "application/octet-stream",
+              }),
+            });
+            if (signInfo.upload_mode === "gcs_signed_put" && signInfo.signed_url) {
+              const putResp = await fetch(signInfo.signed_url, {
+                method: "PUT",
+                headers: { "Content-Type": signInfo.content_type || "application/octet-stream" },
+                body: pending.file,
+              });
+              if (!putResp.ok) {
+                throw new Error(`Direct Cloud Storage upload failed (${putResp.status}).`);
+              }
+              res = await api("/api/lectures/upload-complete", {
+                method: "POST",
+                body: JSON.stringify({
+                  object_key: signInfo.object_key,
+                  filename: pending.file.name,
+                  title: pending.title,
+                  course_tag: pending.course,
+                  file_size_bytes: pending.file.size || 0,
+                  primary_language: primaryLang,
+                  selected_languages: primaryLang === "en" ? ["en"] : ["en", primaryLang],
+                  note_template: templateKey,
+                  target_note_count: targetNoteCount,
+                  processing_options: { suggest_diagrams: suggestDiagrams, target_note_count: targetNoteCount },
+                }),
+              });
+              usedSignedUpload = true;
+            }
+          }
+          if (!usedSignedUpload) {
+            const fd = new FormData();
+            fd.append("file", pending.file);
+            fd.append("title", pending.title);
+            fd.append("course_tag", pending.course);
+            fd.append("primary_language", primaryLang);
+            fd.append("selected_languages", primaryLang === "en" ? "en" : `en,${primaryLang}`);
+            fd.append("note_template", templateKey);
+            fd.append("target_note_count", String(targetNoteCount));
+            fd.append("processing_options", JSON.stringify({ suggest_diagrams: suggestDiagrams, target_note_count: targetNoteCount }));
+            res = await api("/api/lectures/upload", { method: "POST", body: fd });
+          }
         } else {
           res = await api("/api/lectures/url", {
             method: "POST",

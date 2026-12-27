@@ -1,12 +1,20 @@
-"""SQLite connection management, schema initialization, and non-destructive migrations."""
+"""Database connection management (SQLite or Cloud Firestore), schema init, and non-destructive migrations."""
 
 from contextlib import closing
 from datetime import datetime, timezone
+import os
 from pathlib import Path
 import sqlite3
+import threading
+from typing import Any
 from flask import current_app, g
 
+from .firestore_db import FirestoreConnection, build_firestore_client
+
 SCHEMA_PATH = Path(__file__).resolve().parent / "schema.sql"
+_DB_REGISTRY_LOCK = threading.Lock()
+_FIRESTORE_REGISTRY: dict[str, tuple[Any, str]] = {}
+_FIRESTORE_BACKEND_PATHS: set[str] = set()
 
 MIGRATION_COLUMNS: dict[str, tuple[tuple[str, str], ...]] = {
     "lectures": (
@@ -65,7 +73,51 @@ def utc_now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
-def connect_sqlite(db_path: Path) -> sqlite3.Connection:
+def configure_db_backend(cfg: Any, *, firestore_client: Any = None) -> None:
+    """Register the active DB backend (sqlite or firestore) for a given AppConfig.db_path."""
+    key = str(Path(cfg.db_path))
+    with _DB_REGISTRY_LOCK:
+        if getattr(cfg, "db_backend", "sqlite") == "firestore":
+            _FIRESTORE_BACKEND_PATHS.add(key)
+            if firestore_client is not None:
+                _FIRESTORE_REGISTRY[key] = (firestore_client, getattr(cfg, "firestore_prefix", ""))
+            elif key not in _FIRESTORE_REGISTRY:
+                _FIRESTORE_REGISTRY[key] = (
+                    build_firestore_client(
+                        getattr(cfg, "firestore_project", ""),
+                        getattr(cfg, "firestore_database", ""),
+                    ),
+                    getattr(cfg, "firestore_prefix", ""),
+                )
+        else:
+            _FIRESTORE_BACKEND_PATHS.discard(key)
+            _FIRESTORE_REGISTRY.pop(key, None)
+
+
+def _is_firestore_path(db_path: Path) -> bool:
+    key = str(Path(db_path))
+    with _DB_REGISTRY_LOCK:
+        if key in _FIRESTORE_BACKEND_PATHS:
+            return True
+    return os.environ.get("LEXITRACE_DB_BACKEND", "").strip().lower() == "firestore"
+
+
+def connect_sqlite(db_path: Path) -> Any:
+    if _is_firestore_path(db_path):
+        key = str(Path(db_path))
+        with _DB_REGISTRY_LOCK:
+            pair = _FIRESTORE_REGISTRY.get(key)
+        if pair is None:
+            client = build_firestore_client(
+                os.environ.get("LEXITRACE_FIRESTORE_PROJECT", "") or os.environ.get("GOOGLE_CLOUD_PROJECT", ""),
+                os.environ.get("LEXITRACE_FIRESTORE_DATABASE", ""),
+            )
+            prefix = os.environ.get("LEXITRACE_FIRESTORE_PREFIX", "")
+            with _DB_REGISTRY_LOCK:
+                _FIRESTORE_REGISTRY[key] = (client, prefix)
+                pair = (client, prefix)
+        return FirestoreConnection(pair[0], prefix=pair[1])
+
     conn = sqlite3.connect(str(db_path), detect_types=sqlite3.PARSE_DECLTYPES, timeout=30.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
@@ -84,6 +136,8 @@ def _apply_safe_migrations(conn: sqlite3.Connection) -> None:
 
 
 def init_db(db_path: Path) -> None:
+    if _is_firestore_path(db_path):
+        return
     db_path.parent.mkdir(parents=True, exist_ok=True)
     with closing(connect_sqlite(db_path)) as conn:
         conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
@@ -128,7 +182,7 @@ def close_db(_exc=None) -> None:
         conn.close()
 
 
-_FORBIDDEN_PERSISTED_SETTING_KEYS = ("token", "secret", "password", "auth")
+_FORBIDDEN_PERSISTED_SETTING_KEYS = ("token", "secret", "password", "auth", "api_key", "apikey")
 
 
 def get_app_setting(db_path: Path, key: str, default: str = "") -> str:

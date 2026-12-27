@@ -18,6 +18,7 @@ def export_lecture_bundle(
     languages: list[str] | None = None,
     language: str | None = None,
     images_dir: Path | None = None,
+    storage: Any = None,
 ) -> tuple[str | bytes, str, str]:
     """Return (content, mimetype, file_extension) for 'pdf', 'md', 'json', or 'txt' exports."""
     diagrams = diagrams or []
@@ -35,6 +36,7 @@ def export_lecture_bundle(
             languages=languages,
             language=language,
             images_dir=images_dir,
+            storage=storage,
         )
         return pdf_bytes, "application/pdf", "pdf"
 

@@ -17,5 +17,5 @@ app = application
 
 if __name__ == "__main__":
     host = os.environ.get("LEXITRACE_HOST", "0.0.0.0")
-    port = int(os.environ.get("LEXITRACE_PORT", "5000"))
+    port = int(os.environ.get("PORT") or os.environ.get("LEXITRACE_PORT", "8080"))
     application.run(host=host, port=port, debug=False, use_reloader=False)

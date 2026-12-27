@@ -3,12 +3,13 @@
 import base64
 import binascii
 import json
+import mimetypes
 import os
 from pathlib import Path
 import re
 from urllib.parse import urlparse
 import uuid
-from flask import Blueprint, Response, current_app, jsonify, render_template, request, send_file
+from flask import Blueprint, Response, current_app, jsonify, redirect, render_template, request, send_file
 from werkzeug.utils import secure_filename
 
 from .config import (
@@ -68,6 +69,7 @@ from .services.remote_worker import (
     validate_worker_url,
 )
 from .services.sources import SourceAdapterRegistry
+from .services.storage import build_media_storage
 from .services.stub_providers import (
     build_pipeline_bundle,
     fmt_timestamp,
@@ -131,6 +133,24 @@ def _build_runtime_llm_generation_config() -> LLMGenerationConfig:
         temperature=float(rt.get("temperature", 0.15)),
         max_output_tokens=int(rt.get("max_output_tokens", 4096)),
         include_optional_supplements=bool(rt.get("include_optional_supplements", False)),
+    )
+
+
+def _get_media_storage():
+    cfg = current_app.config["LEXITRACE_CONFIG"]
+    return current_app.extensions.setdefault("media_storage", build_media_storage(cfg))
+
+
+def _build_active_pipeline_bundle(mode: str):
+    rt = _get_runtime_worker_config()
+    llm_cfg = _build_runtime_llm_generation_config()
+    return build_pipeline_bundle(
+        mode,
+        worker_url=rt["worker_url"],
+        worker_token=rt["worker_token"],
+        llm_provider=llm_cfg.provider,
+        llm_model=llm_cfg.model,
+        llm_api_key=llm_cfg.api_key,
     )
 
 
@@ -220,24 +240,44 @@ def index():
     return render_template("index.html")
 
 
+@bp.get("/healthz")
+def healthz():
+    cfg = current_app.config["LEXITRACE_CONFIG"]
+    storage = _get_media_storage()
+    return jsonify({
+        "status": "ok",
+        "db_backend": cfg.db_backend,
+        "storage_backend": "gcs" if storage.is_cloud else "local",
+    })
+
+
 @bp.get("/api/system")
 def api_system():
     cfg = current_app.config["LEXITRACE_CONFIG"]
+    storage = _get_media_storage()
     rt = _get_runtime_worker_config()
     mode = rt["backend_mode"]
-    bundle = build_pipeline_bundle(mode, worker_url=rt["worker_url"], worker_token=rt["worker_token"])
+    bundle = _build_active_pipeline_bundle(mode)
     hw = detect_hardware_profile(worker_url=rt["worker_url"], worker_token=rt["worker_token"])
-    is_real_active = (
-        mode in {"colab_remote", "remote_worker"}
-        or (mode in {"local_cpu", "local_gpu"} and hw["local_ml_ready"])
-        or (mode == "auto" and (hw["local_gpu_ready"] or hw["remote_worker_configured"] or hw["local_cpu_feasible"]))
-    )
     rt_llm = _get_runtime_llm_config()
     llm_prov = str(rt_llm.get("provider") or "none")
     llm_has_key = bool(str(rt_llm.get("api_key") or "").strip() or (resolve_provider_api_key(llm_prov) if llm_prov != "none" else ""))
+    is_real_active = (
+        mode in {"colab_remote", "remote_worker"}
+        or (mode == "cloud_api" and llm_prov != "none" and llm_has_key)
+        or (mode in {"local_cpu", "local_gpu"} and hw["local_ml_ready"])
+        or (mode == "auto" and (hw["local_gpu_ready"] or hw["remote_worker_configured"] or hw["local_cpu_feasible"] or (llm_prov != "none" and llm_has_key)))
+    )
     return jsonify({
         "backend_mode": mode,
         "appdata_root": str(cfg.appdata_root),
+        "cloud_run": {
+            "is_cloud_run": cfg.is_cloud_run,
+            "db_backend": cfg.db_backend,
+            "storage_backend": "gcs" if storage.is_cloud else "local",
+            "gcs_bucket": cfg.gcs_bucket,
+            "direct_upload_limit_bytes": 30 * 1024 * 1024 if cfg.is_cloud_run else cfg.max_upload_bytes,
+        },
         "hardware_notice": bundle.hardware_notice,
         "is_real_model_inference": is_real_active,
         "worker_configured": bool(rt["worker_url"] and rt["worker_token"]),
@@ -892,10 +932,18 @@ def api_upload_lecture():
             "error": "Remote worker mode is active, but Worker URL or Bearer token is missing. Configure the remote worker first."
         }), 400
 
+    storage = _get_media_storage()
     stored_name = f"{uuid.uuid4().hex[:12]}_{safe_name}"
-    stored_path = cfg.uploads_dir / stored_name
-    uploaded.save(str(stored_path))
-    file_size = stored_path.stat().st_size
+    if storage.is_cloud:
+        raw_upload = uploaded.read()
+        file_size = len(raw_upload)
+        mime_type = uploaded.mimetype or mimetypes.guess_type(safe_name)[0] or "application/octet-stream"
+        stored_ref = storage.save_bytes(f"uploads/{stored_name}", raw_upload, content_type=mime_type)
+    else:
+        stored_path = cfg.uploads_dir / stored_name
+        uploaded.save(str(stored_path))
+        file_size = stored_path.stat().st_size
+        stored_ref = str(stored_path)
 
     db = get_db()
     now = utc_now_iso()
@@ -913,7 +961,7 @@ def api_upload_lecture():
             title,
             course_tag,
             safe_name,
-            str(stored_path),
+            stored_ref,
             media_type,
             has_video_track,
             file_size,
@@ -950,6 +998,137 @@ def api_upload_lecture():
         llm_config=_build_runtime_llm_generation_config(),
     )
 
+    return jsonify({
+        "lecture_id": lecture_id,
+        "job_id": job_id,
+        "title": title,
+        "media_type": media_type,
+        "file_size_bytes": file_size,
+        "backend_mode": requested_mode,
+        "selected_languages": selected_langs,
+        "status": "queued",
+    }), 202
+
+
+@bp.post("/api/lectures/upload-url")
+def api_request_signed_upload_url():
+    """Issue a V4 signed GCS PUT URL so >32 MB uploads bypass Cloud Run's HTTP request cap."""
+    data = request.get_json(silent=True) or {}
+    raw_name = str(data.get("filename") or "").strip()
+    if not raw_name:
+        return jsonify({"error": "filename is required."}), 400
+    safe_name = secure_filename(raw_name)
+    ext = Path(safe_name).suffix.lower()
+    if ext not in ALLOWED_MEDIA_EXTENSIONS:
+        return jsonify({"error": f"Unsupported file extension {ext!r}. Allowed: {sorted(ALLOWED_MEDIA_EXTENSIONS)}"}), 400
+    storage = _get_media_storage()
+    if not storage.is_cloud:
+        return jsonify({"upload_mode": "direct_multipart"})
+    content_type = str(data.get("content_type") or "").strip() or mimetypes.guess_type(safe_name)[0] or "application/octet-stream"
+    object_key = f"uploads/{uuid.uuid4().hex[:12]}_{safe_name}"
+    signed_url = storage.create_signed_upload_url(object_key, content_type=content_type)
+    if not signed_url:
+        return jsonify({"upload_mode": "direct_multipart"})
+    return jsonify({
+        "upload_mode": "gcs_signed_put",
+        "signed_url": signed_url,
+        "object_key": object_key,
+        "safe_filename": safe_name,
+        "content_type": content_type,
+        "gs_uri": storage.to_uri(object_key),
+    })
+
+
+@bp.post("/api/lectures/upload-complete")
+def api_complete_signed_upload():
+    """Create the lecture & queued job after a browser finished uploading directly to GCS."""
+    data = request.get_json(silent=True) or {}
+    object_key = str(data.get("object_key") or "").strip()
+    raw_name = str(data.get("filename") or Path(object_key).name).strip()
+    safe_name = secure_filename(raw_name)
+    ext = Path(safe_name).suffix.lower()
+    if not object_key or ext not in ALLOWED_MEDIA_EXTENSIONS:
+        return jsonify({"error": "Invalid uploaded object_key or file extension."}), 400
+    storage = _get_media_storage()
+    if not storage.is_cloud or not storage.exists(object_key):
+        return jsonify({"error": "Uploaded object not found in Cloud Storage."}), 404
+    try:
+        selected_langs, primary_lang, note_template = _parse_intake_language_and_template(
+            data.get("selected_languages"),
+            data.get("primary_language"),
+            data.get("note_template"),
+            legacy_default_tri=True,
+        )
+        explicit_count = _parse_target_note_count(data.get("target_note_count"))
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+    proc_opts = data.get("processing_options") if isinstance(data.get("processing_options"), dict) else {"suggest_diagrams": True}
+    if explicit_count is not None:
+        proc_opts["explicit_target_note_count"] = explicit_count
+    stored_count = explicit_count if explicit_count is not None else 0
+    title = (str(data.get("title") or "").strip() or Path(safe_name).stem) or "Untitled Lecture"
+    course_tag = (str(data.get("course_tag") or "").strip()) or "General"
+    media_type = "video" if ext in ALLOWED_VIDEO_EXTENSIONS else "audio"
+    has_video_track = 1 if ext in ALLOWED_VIDEO_EXTENSIONS else 0
+    gcs_size = storage.get_size(object_key) if hasattr(storage, "get_size") else None
+    file_size = gcs_size if gcs_size is not None else int(data.get("file_size_bytes") or 0)
+
+    rt = _get_runtime_worker_config()
+    requested_mode = str(data.get("backend_mode") or rt["backend_mode"]).strip()
+    if requested_mode not in VALID_BACKEND_MODES:
+        return jsonify({"error": f"Unsupported backend_mode {requested_mode!r}."}), 400
+
+    stored_ref = storage.to_uri(object_key) if hasattr(storage, "to_uri") else object_key
+    db = get_db()
+    now = utc_now_iso()
+    cur = db.execute(
+        """
+        INSERT INTO lectures (
+            title, document_title, course_tag, intake_mode, source_filename, source_platform, source_adapter_id,
+            retrieval_status, stored_media_path, media_type, has_video_track,
+            file_size_bytes, is_sample_demo, backend_mode, selected_languages_json,
+            primary_language, note_template, target_note_count, processing_options_json, notes_disclaimer, created_at, updated_at
+        ) VALUES (?, ?, ?, 'file_upload', ?, 'local_upload', 'gcs_signed_upload', 'stored_gcs', ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            title,
+            title,
+            course_tag,
+            safe_name,
+            stored_ref,
+            media_type,
+            has_video_track,
+            file_size,
+            requested_mode,
+            json.dumps(selected_langs),
+            primary_lang,
+            note_template,
+            stored_count,
+            json.dumps(proc_opts),
+            "Queued for transcription and structured study-note generation.",
+            now,
+            now,
+        ),
+    )
+    lecture_id = cur.lastrowid
+    job_id = str(uuid.uuid4())
+    db.execute(
+        """
+        INSERT INTO processing_jobs (
+            id, lecture_id, status, current_stage_num, progress_pct, stage_message, backend_mode, created_at
+        ) VALUES (?, ?, 'queued', 1, 5, 'Uploaded directly to Cloud Storage; queued for 10-stage pipeline.', ?, ?)
+        """,
+        (job_id, lecture_id, requested_mode, now),
+    )
+    db.commit()
+    runner = current_app.extensions["lexitrace_runner"]
+    runner.start_job(
+        job_id,
+        lecture_id,
+        worker_url=rt["worker_url"],
+        worker_token=rt["worker_token"],
+        llm_config=_build_runtime_llm_generation_config(),
+    )
     return jsonify({
         "lecture_id": lecture_id,
         "job_id": job_id,
@@ -1114,12 +1293,22 @@ def api_stream_lecture_media(lecture_id: int):
     lec = db.execute("SELECT stored_media_path, normalized_audio_path FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
     if lec is None:
         return jsonify({"error": "Lecture not found."}), 404
+    storage = _get_media_storage()
     for raw_p in (lec["normalized_audio_path"], lec["stored_media_path"]):
-        if raw_p:
-            p = Path(raw_p)
-            if p.is_file():
-                return send_file(str(p), conditional=True)
-    return jsonify({"error": "No local audio/video file is stored for this lecture."}), 404
+        if not raw_p:
+            continue
+        if str(raw_p).startswith("gs://"):
+            signed = storage.create_signed_read_url(str(raw_p))
+            if signed:
+                return redirect(signed, code=302)
+            blob_bytes = storage.read_bytes(str(raw_p))
+            if blob_bytes is not None:
+                mime = mimetypes.guess_type(str(raw_p))[0] or "application/octet-stream"
+                return Response(blob_bytes, mimetype=mime)
+        p = Path(raw_p)
+        if p.is_file():
+            return send_file(str(p), conditional=True)
+    return jsonify({"error": "No stored audio/video file is available for this lecture."}), 404
 
 
 @bp.delete("/api/lectures/<int:lecture_id>")
@@ -1128,10 +1317,18 @@ def api_delete_lecture(lecture_id: int):
     lec = db.execute("SELECT * FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
     if lec is None:
         return jsonify({"error": "Lecture not found."}), 404
-    stored = Path(lec["stored_media_path"]) if lec["stored_media_path"] else None
-    norm = Path(lec["normalized_audio_path"]) if lec["normalized_audio_path"] else None
+    raw_stored = str(lec["stored_media_path"] or "")
+    raw_norm = str(lec["normalized_audio_path"] or "")
+    stored = Path(raw_stored) if (raw_stored and not raw_stored.startswith("gs://")) else None
+    norm = Path(raw_norm) if (raw_norm and not raw_norm.startswith("gs://")) else None
     db.execute("DELETE FROM lectures WHERE id = ?", (lecture_id,))
     db.commit()
+    storage = _get_media_storage()
+    for raw_ref in (raw_stored, raw_norm):
+        if raw_ref.startswith("gs://"):
+            storage.delete(raw_ref)
+    if storage.is_cloud:
+        storage.delete_prefix(f"images/lec_{lecture_id}_")
     for p in (stored, norm):
         if p and p.is_file():
             try:
@@ -1206,10 +1403,14 @@ def api_upload_note_image(lecture_id: int):
     ext, mime = detected
 
     cfg = current_app.config["LEXITRACE_CONFIG"]
-    cfg.images_dir.mkdir(parents=True, exist_ok=True)
+    storage = _get_media_storage()
     fname = f"lec_{lecture_id}_{uuid.uuid4().hex[:12]}{ext}"
-    dest_path = cfg.images_dir / fname
-    dest_path.write_bytes(raw_bytes)
+    if storage.is_cloud:
+        storage.save_bytes(f"images/{fname}", raw_bytes, content_type=mime)
+    else:
+        cfg.images_dir.mkdir(parents=True, exist_ok=True)
+        dest_path = cfg.images_dir / fname
+        dest_path.write_bytes(raw_bytes)
     return jsonify({
         "url": f"/api/lectures/{lecture_id}/images/{fname}",
         "filename": fname,
@@ -1226,10 +1427,15 @@ def api_serve_note_image(lecture_id: int, filename: str):
     if not safe_name or not safe_name.startswith(f"lec_{lecture_id}_"):
         return jsonify({"error": "Image does not belong to this lecture."}), 404
     cfg = current_app.config["LEXITRACE_CONFIG"]
+    mime = _NOTE_IMAGE_MIME_BY_EXT.get(Path(safe_name).suffix.lower(), "application/octet-stream")
+    storage = _get_media_storage()
+    if storage.is_cloud:
+        raw_bytes = storage.read_bytes(f"images/{safe_name}")
+        if raw_bytes is not None:
+            return Response(raw_bytes, mimetype=mime)
     img_path = cfg.images_dir / safe_name
     if not img_path.is_file():
         return jsonify({"error": "Image not found."}), 404
-    mime = _NOTE_IMAGE_MIME_BY_EXT.get(img_path.suffix.lower(), "application/octet-stream")
     return send_file(str(img_path), mimetype=mime, conditional=True)
 
 
@@ -1586,7 +1792,7 @@ def api_retranslate_note(note_id: int):
     rt = _get_runtime_worker_config()
     lec = db.execute("SELECT backend_mode, has_video_track FROM lectures WHERE id = ?", (row["lecture_id"],)).fetchone()
     note_mode = lec["backend_mode"] if lec else rt["backend_mode"]
-    bundle = build_pipeline_bundle(note_mode, worker_url=rt["worker_url"], worker_token=rt["worker_token"])
+    bundle = _build_active_pipeline_bundle(note_mode)
 
     row_dict = dict(row)
     tr_map = normalize_note_translations(row_dict)
@@ -2158,8 +2364,7 @@ def api_translate_lecture(lecture_id: int):
     if lec is None:
         return jsonify({"error": "Lecture not found."}), 404
 
-    rt = _get_runtime_worker_config()
-    bundle = build_pipeline_bundle(lec["backend_mode"], worker_url=rt["worker_url"], worker_token=rt["worker_token"])
+    bundle = _build_active_pipeline_bundle(lec["backend_mode"])
     rows = db.execute(
         "SELECT * FROM lecture_notes WHERE lecture_id = ? AND note_status = 'active' ORDER BY sort_order, chunk_index, id",
         (lecture_id,),
@@ -2282,6 +2487,7 @@ def api_preview_lecture(lecture_id: int):
         language=single_lang,
         only_note_id=only_note_id,
         images_dir=cfg.images_dir,
+        storage=_get_media_storage(),
     )
     return Response(html_str, mimetype="text/html; charset=utf-8")
 
@@ -2320,6 +2526,7 @@ def api_export_lecture(lecture_id: int):
             languages=langs,
             language=single_lang,
             images_dir=cfg.images_dir,
+            storage=_get_media_storage(),
         )
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400

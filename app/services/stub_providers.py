@@ -17,6 +17,7 @@ from .frozen_spec import (
 )
 from .guards import screen_asr_segment_risks
 from .hardware import detect_hardware_profile, resolve_execution_plan
+from .llm_providers import LLMGenerationConfig, translate_text_with_llm
 from .local_pipeline import LocalModelInferenceEngine, resolve_app_target_lang
 from .remote_worker import ColabRemoteClient, ColabWorkerDisconnectedError
 from .interfaces import (
@@ -307,11 +308,44 @@ class LocalTranslationProvider(TranslationProvider):
         )
 
 
+class CloudLLMTranslationProvider(TranslationProvider):
+    """Single-note and batch translation provider via configured external Cloud LLM API."""
+
+    is_real_inference = True
+
+    def __init__(self, llm_config: LLMGenerationConfig) -> None:
+        self.llm_config = llm_config.normalized()
+        self.provider_id = f"{self.llm_config.provider}:{self.llm_config.model}"
+
+    def translate(
+        self,
+        english_text: str,
+        source_lang: str = "eng_Latn",
+        target_lang: str = "hin_Deva",
+    ) -> TranslationResult:
+        short_code, nllb_code = resolve_app_target_lang(target_lang)
+        res = translate_text_with_llm(english_text, short_code, self.llm_config)
+        txt = str(res.text or "").strip()
+        if not txt:
+            raise RuntimeError(f"Cloud LLM returned an empty translation for {nllb_code}.")
+        return TranslationResult(
+            target_language=nllb_code,
+            translated_text=txt,
+            hit_max_new_tokens=False,
+            natural_eos=True,
+            model_info=f"{self.llm_config.provider}:{self.llm_config.model} (cloud_api)",
+            is_real_inference=True,
+        )
+
+
 def build_pipeline_bundle(
     backend_mode: str = "sample_stub",
     *,
     worker_url: str = "",
     worker_token: str = "",
+    llm_provider: str = "none",
+    llm_model: str = "",
+    llm_api_key: str = "",
 ) -> PipelineBundle:
     if backend_mode in {"colab_remote", "remote_worker"}:
         return PipelineBundle(
@@ -333,11 +367,38 @@ def build_pipeline_bundle(
                 "slide_hook": "Interactive visual diagram & callout studio integrated with notes and PDF export",
             },
         )
-    if backend_mode in {"auto", "local_cpu", "local_gpu"}:
+    if backend_mode in {"auto", "cloud_api", "local_cpu", "local_gpu"}:
+        has_key = bool(str(llm_api_key or "").strip())
         try:
-            plan = resolve_execution_plan(backend_mode, worker_url=worker_url, worker_token=worker_token)
+            plan = resolve_execution_plan(
+                backend_mode,
+                worker_url=worker_url,
+                worker_token=worker_token,
+                llm_provider=llm_provider,
+                llm_has_key=has_key,
+            )
             if plan["resolved_backend"] == "remote_worker":
                 return build_pipeline_bundle("remote_worker", worker_url=worker_url, worker_token=worker_token)
+            if plan["resolved_backend"] == "cloud_api":
+                llm_cfg = LLMGenerationConfig(provider=llm_provider, model=llm_model, api_key=llm_api_key)
+                tr_provider: TranslationProvider = CloudLLMTranslationProvider(llm_cfg)
+                return PipelineBundle(
+                    backend_mode=backend_mode,
+                    asr=RemoteColabASRDescriptor(),
+                    summariser=RemoteColabSummariserDescriptor(),
+                    translator=tr_provider,
+                    slide_extractor=StubSlideFrameExtractor(),
+                    hardware_notice=(
+                        f"Cloud API Mode ({llm_provider}:{llm_cfg.normalized().model}): "
+                        "Using external multimodal LLM API for transcription, study-note synthesis, and translation (no local GPU needed)."
+                    ),
+                    target_frozen_stack={
+                        "asr": f"{llm_provider}:{llm_cfg.normalized().model} (multimodal audio API)",
+                        "summarisation": f"{llm_provider}:{llm_cfg.normalized().model} (structured academic study notes)",
+                        "translation": f"{llm_provider}:{llm_cfg.normalized().model} (EN -> HI/UR/KN/TA/ML)",
+                        "slide_hook": "Interactive visual diagram & callout studio integrated with notes and PDF export",
+                    },
+                )
             return PipelineBundle(
                 backend_mode=backend_mode,
                 asr=RemoteColabASRDescriptor(),

@@ -183,20 +183,31 @@ _IMG_MIME_MAP = {
 }
 
 
-def _embed_local_note_images(html_fragment: str, images_dir: Path | None) -> str:
-    """Inline persistent lecture note images as base64 data URIs so standalone PDF renders work offline."""
-    if not images_dir or not html_fragment:
+def _embed_local_note_images(
+    html_fragment: str,
+    images_dir: Path | None,
+    *,
+    storage: Any = None,
+) -> str:
+    """Inline persistent lecture note images (from local disk or GCS) so PDF renders work across restarts."""
+    if (not images_dir and not storage) or not html_fragment:
         return html_fragment
 
     def _repl(match: re.Match[str]) -> str:
         fname = match.group(2)
         if "/" in fname or "\\" in fname or ".." in fname:
             return match.group(0)
-        p = images_dir / fname
-        if not p.is_file():
+        raw_bytes: bytes | None = None
+        if images_dir:
+            p = images_dir / fname
+            if p.is_file():
+                raw_bytes = p.read_bytes()
+        if raw_bytes is None and storage is not None:
+            raw_bytes = storage.read_bytes(f"images/{fname}")
+        if raw_bytes is None:
             return match.group(0)
-        mime = _IMG_MIME_MAP.get(p.suffix.lower(), "image/png")
-        b64 = base64.b64encode(p.read_bytes()).decode("ascii")
+        mime = _IMG_MIME_MAP.get(Path(fname).suffix.lower(), "image/png")
+        b64 = base64.b64encode(raw_bytes).decode("ascii")
         return f'src="data:{mime};base64,{b64}"'
 
     return _LOCAL_NOTE_IMG_SRC_RE.sub(_repl, html_fragment)
@@ -214,6 +225,7 @@ def render_document_html(
     only_note_id: int | None = None,
     images_dir: Path | None = None,
     embed_local_images: bool = False,
+    storage: Any = None,
 ) -> str:
     """Build polished handwritten notebook HTML for live preview and self-contained PDF export."""
     diagrams = diagrams or []
@@ -712,7 +724,7 @@ def render_document_html(
   {"".join(blocks_html) if blocks_html else '<div class="empty-doc">No selected study sections or diagrams are included yet.</div>'}
 </body>
 </html>"""
-    return _embed_local_note_images(doc_html, images_dir) if embed_local_images else doc_html
+    return _embed_local_note_images(doc_html, images_dir, storage=storage) if embed_local_images else doc_html
 
 
 def export_lecture_pdf(
@@ -725,6 +737,7 @@ def export_lecture_pdf(
     languages: list[str] | None = None,
     language: str | None = None,
     images_dir: Path | None = None,
+    storage: Any = None,
 ) -> bytes:
     """Render clean single-language handwritten notebook HTML, embedded images & vector SVG diagrams into a real PDF."""
     html_str = render_document_html(
@@ -737,6 +750,7 @@ def export_lecture_pdf(
         language=language,
         images_dir=images_dir,
         embed_local_images=True,
+        storage=storage,
     )
     browser = _find_headless_browser()
     if browser:
@@ -750,6 +764,7 @@ def export_lecture_pdf(
                 browser,
                 "--headless=new",
                 "--disable-gpu",
+                "--disable-dev-shm-usage",
                 "--no-first-run",
                 "--no-default-browser-check",
                 "--no-sandbox",

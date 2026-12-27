@@ -3,11 +3,13 @@
 import logging
 import os
 from pathlib import Path
+import signal
 from flask import Flask
 
 from .config import AppConfig, VALID_BACKEND_MODES
-from .db import close_db, get_app_setting, init_db, recover_interrupted_jobs
+from .db import close_db, configure_db_backend, get_app_setting, init_db, recover_interrupted_jobs
 from .services.job_runner import JobRunner
+from .services.storage import build_media_storage
 
 
 class _NonLockingRotatingFileHandler(logging.Handler):
@@ -59,11 +61,32 @@ def create_app(config: AppConfig | None = None) -> Flask:
     app.config["LEXITRACE_CONFIG"] = cfg
     app.config["MAX_CONTENT_LENGTH"] = cfg.max_upload_bytes
     app.config["JSON_AS_ASCII"] = False
-    app.config["SECRET_KEY"] = os.environ.get("LEXITRACE_SECRET_KEY") or os.urandom(24).hex()
+    secret_env = os.environ.get("LEXITRACE_SECRET_KEY", "").strip()
+    app.config["SECRET_KEY"] = secret_env or os.urandom(24).hex()
     _configure_logging(app, cfg)
+    if cfg.is_cloud_run and not secret_env:
+        app.logger.warning("Running on Cloud Run without LEXITRACE_SECRET_KEY; generated ephemeral session key.")
 
+    configure_db_backend(cfg)
     init_db(cfg.db_path)
     recover_interrupted_jobs(cfg.db_path)
+    app.extensions["media_storage"] = build_media_storage(cfg)
+
+    if os.environ.get("K_SERVICE"):
+        try:
+            prev_sigterm = signal.getsignal(signal.SIGTERM)
+
+            def _on_sigterm(signum, frame):
+                try:
+                    recover_interrupted_jobs(cfg.db_path)
+                except Exception:
+                    pass
+                if callable(prev_sigterm) and prev_sigterm is not _on_sigterm:
+                    prev_sigterm(signum, frame)
+
+            signal.signal(signal.SIGTERM, _on_sigterm)
+        except (ValueError, OSError):
+            pass
     env_mode = os.environ.get("LEXITRACE_BACKEND_MODE", "").strip()
     saved_mode = get_app_setting(cfg.db_path, "backend_mode", "").strip()
     initial_mode = (

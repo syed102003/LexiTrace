@@ -149,12 +149,33 @@ def resolve_execution_plan(
     *,
     worker_url: str = "",
     worker_token: str = "",
+    llm_provider: str = "none",
+    llm_has_key: bool = False,
 ) -> dict[str, Any]:
     """Select the concrete per-stage device/precision plan from hardware + requested mode."""
     hw = detect_hardware_profile(worker_url=worker_url, worker_token=worker_token)
     mode = (requested_mode or "sample_stub").strip().lower()
     if mode == "colab_remote":
         mode = "remote_worker"
+    cloud_llm_ready = bool(llm_provider and llm_provider != "none" and llm_has_key)
+
+    if mode == "cloud_api":
+        if not cloud_llm_ready:
+            raise RuntimeError(
+                "Cloud API mode selected, but no external LLM provider API key is configured. "
+                "Set GEMINI_API_KEY / LEXITRACE_LLM_API_KEY or configure Settings first."
+            )
+        return {
+            "requested_mode": requested_mode,
+            "resolved_backend": "cloud_api",
+            "is_real_inference": True,
+            "reason": f"Cloud API mode active ({llm_provider}); no local GPU required.",
+            "asr_device": "cloud_api",
+            "asr_compute_type": llm_provider,
+            "llm_device": "cloud_api",
+            "nllb_device": "cloud_api",
+            "hardware": hw,
+        }
 
     if mode == "sample_stub":
         return {
@@ -277,9 +298,21 @@ def resolve_execution_plan(
                 "nllb_device": "cpu",
                 "hardware": hw,
             }
+        if cloud_llm_ready:
+            return {
+                "requested_mode": requested_mode,
+                "resolved_backend": "cloud_api",
+                "is_real_inference": True,
+                "reason": f"Auto selected Cloud API inference ({llm_provider}; serverless CPU-only container).",
+                "asr_device": "cloud_api",
+                "asr_compute_type": llm_provider,
+                "llm_device": "cloud_api",
+                "nllb_device": "cloud_api",
+                "hardware": hw,
+            }
         raise RuntimeError(
-            "Auto mode found no local ML runtime (torch/faster-whisper/transformers) and no remote inference worker. "
-            "Install local ML dependencies, configure a remote inference server URL, or explicitly select 'sample_stub' for offline testing."
+            "Auto mode found no local ML runtime (torch/faster-whisper/transformers), no remote inference worker, and no configured Cloud LLM API key. "
+            "Configure Gemini API in Settings/env, attach a Colab T4 worker, or explicitly select 'sample_stub' for offline testing."
         )
 
     raise ValueError(f"Unsupported processing mode: {requested_mode!r}")
