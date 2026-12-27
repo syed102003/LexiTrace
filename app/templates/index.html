@@ -11,6 +11,7 @@
     <div class="topbar-brand">
       <div class="brand-mark">LT</div>
       <h1>LexiTrace</h1>
+      <span class="brand-subtitle">Cross-Lingual Lecture Study Workspace</span>
     </div>
     <div class="topbar-actions">
       <span class="status-chip" id="systemBanner">Ready</span>
@@ -56,8 +57,8 @@
         <div class="welcome-card">
           <div class="welcome-head">
             <div>
-              <h2>Create Structured Study Notes from Any Lecture</h2>
-              <p class="muted">Select a lecture recording or public link, choose how many study notes to organise it into, attach visual diagrams to individual notes, preview live, and export a polished PDF.</p>
+              <h2>Transform Recorded Lectures into Structured Academic Study Notes</h2>
+              <p class="muted">Process lecture audio, video, or public links with source-tracked transcription, topic-organised study notes, verified worked numerical examples, interactive timestamped diagrams, multilingual translation, and notebook PDF export.</p>
             </div>
             <button type="button" class="btn btn-secondary" id="loadSampleBtn">Load Sample Lecture</button>
           </div>
@@ -120,7 +121,8 @@
                 <span><strong>How many study notes should the AI initially create?</strong></span>
                 <p class="muted small" style="margin:0;">This sets the initial note structure. You can add, split, duplicate, or merge notes anytime.</p>
                 <div class="count-chip-row" id="noteCountChips">
-                  <button type="button" class="count-chip active" data-count="5">5 Notes</button>
+                  <button type="button" class="count-chip active" data-count="auto">Auto (Optimal Topics)</button>
+                  <button type="button" class="count-chip" data-count="5">5 Notes</button>
                   <button type="button" class="count-chip" data-count="10">10 Notes</button>
                   <button type="button" class="count-chip" data-count="15">15 Notes</button>
                   <button type="button" class="count-chip" data-count="20">20 Notes</button>
@@ -247,6 +249,9 @@
                 <button type="button" class="tb-btn" id="toolAddRowBtn">+Row</button>
                 <button type="button" class="tb-btn" id="toolAddColBtn">+Col</button>
                 <button type="button" class="tb-btn" id="toolInsertFormulaBtn">Formula</button>
+                <button type="button" class="tb-btn" id="toolInsertImageBtn" title="Upload or Ctrl+V paste image">+ Image</button>
+                <input type="file" id="noteImageUploadInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+                <input type="file" id="noteImageReplaceInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
               </div>
               <div class="tb-group">
                 <select id="toolbarCalloutType" class="tb-select">
@@ -263,6 +268,28 @@
                 <button type="button" class="tb-btn" id="toolInsertCalloutBtn">+ Callout</button>
               </div>
               <span class="autosave-pill" id="autosaveStatus">Saved</span>
+            </div>
+
+            <div id="imageControlBar" class="image-control-bar" hidden>
+              <strong>Image:</strong>
+              <label class="row-actions" style="gap:4px;">
+                <span class="small muted">Width</span>
+                <input type="range" id="imgWidthSlider" min="140" max="760" step="10" value="420" style="width:105px;" />
+                <span class="small" id="imgWidthReadout">420px</span>
+              </label>
+              <button type="button" class="btn btn-xs btn-secondary" data-img-size-pct="25%">25%</button>
+              <button type="button" class="btn btn-xs btn-secondary" data-img-size-pct="50%">50%</button>
+              <button type="button" class="btn btn-xs btn-secondary" data-img-size-pct="75%">75%</button>
+              <button type="button" class="btn btn-xs btn-secondary" data-img-size-pct="100%">100%</button>
+              <span class="muted">|</span>
+              <button type="button" class="btn btn-xs btn-secondary" data-img-align="left">Left</button>
+              <button type="button" class="btn btn-xs btn-secondary" data-img-align="center">Center</button>
+              <button type="button" class="btn btn-xs btn-secondary" data-img-align="right">Right</button>
+              <button type="button" class="btn btn-xs btn-secondary" id="imgMoveUpBtn" title="Move image above previous paragraph">&uarr; Up</button>
+              <button type="button" class="btn btn-xs btn-secondary" id="imgMoveDownBtn" title="Move image below next paragraph">&darr; Down</button>
+              <button type="button" class="btn btn-xs btn-secondary" id="imgReplaceBtn">Replace</button>
+              <button type="button" class="btn btn-xs btn-danger-outline" id="imgDeleteBtn">Delete</button>
+              <button type="button" class="btn btn-xs btn-secondary" id="imgDeselectBtn">Done</button>
             </div>
 
             <div id="activeNoteContainer" class="active-note-card"></div>
@@ -316,23 +343,27 @@
       </div>
       <div class="diagram-studio-layout">
         <aside class="panel diagram-tools">
-          <h4>Shapes &amp; Tools</h4>
-          <div class="tool-grid" id="diagramToolButtons">
-            <button type="button" class="tool-btn active" data-tool="select">Select / Move</button>
-            <button type="button" class="tool-btn" data-tool="rect">Rectangle</button>
-            <button type="button" class="tool-btn" data-tool="rounded_rect">Rounded</button>
-            <button type="button" class="tool-btn" data-tool="square">Square</button>
-            <button type="button" class="tool-btn" data-tool="circle">Circle</button>
-            <button type="button" class="tool-btn" data-tool="ellipse">Ellipse</button>
-            <button type="button" class="tool-btn" data-tool="diamond">Diamond</button>
-            <button type="button" class="tool-btn" data-tool="arrow">Arrow</button>
-            <button type="button" class="tool-btn" data-tool="line">Line</button>
-            <button type="button" class="tool-btn" data-tool="connect">Connect A &rarr; B</button>
-            <button type="button" class="tool-btn" data-tool="textbox">Text Box</button>
-            <button type="button" class="tool-btn" data-tool="label">Label</button>
-            <button type="button" class="tool-btn" data-tool="highlight">Highlight</button>
-            <button type="button" class="tool-btn" data-tool="freehand">Freehand</button>
+          <div class="row-actions" style="justify-content:space-between;margin-bottom:6px;">
+            <h4 style="margin:0;">Shapes &amp; Tools</h4>
+            <span class="badge badge-amber" id="diagramActiveToolBadge">Select</span>
           </div>
+          <div class="tool-grid" id="diagramToolButtons">
+            <button type="button" class="tool-btn active" data-tool="select" title="Select & move (Esc / V)">Select / Move (Esc)</button>
+            <button type="button" class="tool-btn" data-tool="rect" title="Rectangle (R) — stays active">Rectangle</button>
+            <button type="button" class="tool-btn" data-tool="rounded_rect" title="Rounded box (U)">Rounded</button>
+            <button type="button" class="tool-btn" data-tool="square" title="Square">Square</button>
+            <button type="button" class="tool-btn" data-tool="circle" title="Circle (C)">Circle</button>
+            <button type="button" class="tool-btn" data-tool="ellipse" title="Ellipse (E)">Ellipse</button>
+            <button type="button" class="tool-btn" data-tool="diamond" title="Diamond (D)">Diamond</button>
+            <button type="button" class="tool-btn" data-tool="arrow" title="Arrow (A)">Arrow</button>
+            <button type="button" class="tool-btn" data-tool="line" title="Line (L)">Line</button>
+            <button type="button" class="tool-btn" data-tool="connect" title="Connect A -> B (K)">Connect A &rarr; B</button>
+            <button type="button" class="tool-btn" data-tool="textbox" title="Text Box (T)">Text Box</button>
+            <button type="button" class="tool-btn" data-tool="label" title="Label">Label</button>
+            <button type="button" class="tool-btn" data-tool="highlight" title="Highlight">Highlight</button>
+            <button type="button" class="tool-btn" data-tool="freehand" title="Freehand (F)">Freehand</button>
+          </div>
+          <button type="button" class="btn btn-xs btn-secondary btn-full" id="deselectToolBtn" style="margin-top:6px;">Deselect Tool (Return to Select)</button>
           <div class="divider"></div>
           <label class="field">
             <span>Callout / Quick Tip</span>
@@ -374,10 +405,17 @@
         <section class="panel diagram-canvas-panel">
           <div class="canvas-topbar">
             <input type="text" id="diagramTitleInput" class="inline-title-input" value="Study Diagram" />
-            <div class="row-actions">
+            <div class="row-actions wrap">
+              <label class="row-actions small" style="gap:4px;" title="Lecture timestamp (MM:SS or seconds)">
+                <span class="muted">Time:</span>
+                <input type="text" id="diagramTimestampInput" value="00:00" placeholder="MM:SS" style="width:74px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;font-size:12.5px;" />
+                <button type="button" class="btn btn-xs btn-secondary" id="diagramSyncTimeBtn" title="Set from lecture playback position">Sync</button>
+              </label>
               <select id="diagramTypeSelect">
                 <option value="flowchart">Flowchart</option>
                 <option value="concept_map">Concept Map</option>
+                <option value="mind_map">Mind Map</option>
+                <option value="architecture">Architecture</option>
                 <option value="process">Process</option>
                 <option value="hierarchy">Hierarchy</option>
                 <option value="comparison">Comparison</option>
@@ -387,7 +425,7 @@
               <select id="diagramAttachNoteSelect">
                 <option value="">Standalone in Document</option>
               </select>
-              <button type="button" class="btn btn-small btn-primary" id="saveDiagramBtn">Save to Note</button>
+              <button type="button" class="btn btn-small btn-primary" id="saveDiagramBtn">Save Diagram</button>
             </div>
           </div>
           <p class="muted small" id="diagramCanvasHint">Select, drag, resize, rotate, or double-click any element to edit text.</p>
@@ -518,6 +556,31 @@
           <label class="field">
             <span>Access Token (Session memory only)</span>
             <input type="password" id="workerTokenInput" autocomplete="off" placeholder="Optional Bearer token" />
+          </label>
+          <div class="divider"></div>
+          <strong class="small">Study-Note LLM Engine (Optional External API)</strong>
+          <div class="two-col">
+            <label class="field">
+              <span>LLM Provider</span>
+              <select id="llmProviderSelect">
+                <option value="none">Offline Local Synthesizer (No External API)</option>
+                <option value="gemini">Google Gemini API</option>
+                <option value="claude">Anthropic Claude API</option>
+                <option value="openai">OpenAI API</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Model Name</span>
+              <input type="text" id="llmModelInput" placeholder="e.g. gemini-2.5-flash" />
+            </label>
+          </div>
+          <label class="field">
+            <span>Provider API Key (Server memory only)</span>
+            <input type="password" id="llmApiKeyInput" autocomplete="off" placeholder="Optional API key (kept in server memory)" />
+          </label>
+          <label class="checkbox-inline small">
+            <input type="checkbox" id="llmIncludeSupplements" />
+            <span>Allow clearly tagged optional clarifications beyond lecture transcript</span>
           </label>
           <div class="row-actions">
             <button type="button" class="btn btn-small btn-secondary" id="testWorkerBtn">Test Connection</button>

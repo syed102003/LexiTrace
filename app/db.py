@@ -55,6 +55,8 @@ MIGRATION_COLUMNS: dict[str, tuple[tuple[str, str], ...]] = {
     ),
     "lecture_diagrams": (
         ("suggestion_status", "TEXT NOT NULL DEFAULT 'accepted'"),
+        ("timestamp_sec", "REAL"),
+        ("timestamp_label", "TEXT NOT NULL DEFAULT ''"),
     ),
 }
 
@@ -64,9 +66,12 @@ def utc_now_iso() -> str:
 
 
 def connect_sqlite(db_path: Path) -> sqlite3.Connection:
-    conn = sqlite3.connect(str(db_path), detect_types=sqlite3.PARSE_DECLTYPES)
+    conn = sqlite3.connect(str(db_path), detect_types=sqlite3.PARSE_DECLTYPES, timeout=30.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
+    conn.execute("PRAGMA busy_timeout = 5000;")
+    conn.execute("PRAGMA journal_mode = WAL;")
+    conn.execute("PRAGMA synchronous = NORMAL;")
     return conn
 
 
@@ -84,6 +89,30 @@ def init_db(db_path: Path) -> None:
         conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
         _apply_safe_migrations(conn)
         conn.commit()
+
+
+def recover_interrupted_jobs(db_path: Path) -> int:
+    """Mark stale active jobs from an unclean shutdown as interrupted so the UI offers Retry."""
+    now = utc_now_iso()
+    with closing(connect_sqlite(db_path)) as conn:
+        cur = conn.execute(
+            """
+            UPDATE processing_jobs
+            SET status = 'interrupted',
+                stage_message = 'Server restarted while processing; click Retry to run again.',
+                error_message = CASE
+                    WHEN COALESCE(error_message, '') = '' THEN 'Processing interrupted by application restart.'
+                    ELSE error_message
+                END,
+                finished_at = COALESCE(finished_at, ?)
+            WHERE status IN ('queued', 'running')
+            """,
+            (now,),
+        )
+        changed = int(cur.rowcount or 0)
+        if changed:
+            conn.commit()
+        return changed
 
 
 def get_db() -> sqlite3.Connection:

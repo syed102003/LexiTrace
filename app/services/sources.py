@@ -4,6 +4,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 import importlib.util
 import ipaddress
+import json
 from pathlib import Path
 import re
 import shutil
@@ -53,6 +54,7 @@ class SourceRetrievalResult:
     file_size_bytes: int = 0
     content_type: str = ""
     error_message: str = ""
+    media_title: str = ""
 
 def _is_unsafe_host(hostname: str, allow_loopback: bool = False) -> tuple[bool, str]:
     host = (hostname or "").strip().lower()
@@ -182,6 +184,7 @@ class YouTubeSourceAdapter(SourceAdapter):
             "--no-progress",
             "--newline",
             "--restrict-filenames",
+            "--write-info-json",
             "--format",
             "bestaudio[ext=m4a]/bestaudio[ext=webm]/bestaudio/best[ext=mp4]/best",
             "--output",
@@ -252,10 +255,24 @@ class YouTubeSourceAdapter(SourceAdapter):
                 error_message=msg,
             )
 
+        media_title = ""
+        for info_file in sorted(dest_dir.glob(f"yt_{lecture_id}_*.info.json")):
+            try:
+                info_obj = json.loads(info_file.read_text(encoding="utf-8"))
+                raw_t = str(info_obj.get("fulltitle") or info_obj.get("title") or "").strip()
+                if raw_t:
+                    media_title = re.sub(r"\s+", " ", raw_t)[:160]
+            except Exception:
+                pass
+            try:
+                info_file.unlink()
+            except OSError:
+                pass
+
         candidates = [
             p
             for p in sorted(dest_dir.glob(f"yt_{lecture_id}_*"))
-            if p.is_file() and not p.name.endswith((".part", ".ytdl"))
+            if p.is_file() and not p.name.endswith((".part", ".ytdl", ".info.json")) and p.suffix.lower() != ".json"
         ]
         if not candidates:
             return SourceRetrievalResult(
@@ -291,6 +308,7 @@ class YouTubeSourceAdapter(SourceAdapter):
             local_media_path=downloaded,
             file_size_bytes=size,
             content_type=ctype,
+            media_title=media_title,
         )
 
 class GoogleDriveSourceAdapter(SourceAdapter):

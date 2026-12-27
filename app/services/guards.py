@@ -403,3 +403,70 @@ def assess_note_risks(
         provenance = "None_Flagged"
 
     return flags, provenance, all_metrics
+
+
+def audit_study_notes_quality(
+    raw_transcript: str,
+    cleaned_transcript: str,
+    sections: list[dict],
+    *,
+    preserved_source_terms: list[str] | None = None,
+    generation_engine: str = "local_academic_synthesizer",
+) -> dict:
+    """Evaluate generated study notes for concept coverage, numerical fidelity, copy ratio, and repetition."""
+    from difflib import SequenceMatcher
+
+    raw_words = len((raw_transcript or "").split())
+    clean_words = len((cleaned_transcript or "").split())
+    boilerplate_removed_pct = (
+        round(max(0.0, (raw_words - clean_words) / raw_words) * 100.0, 2) if raw_words else 0.0
+    )
+
+    notes_texts = [str(s.get("english_note") or "") for s in sections]
+    combined_notes = "\n".join(notes_texts)
+    note_words = len(combined_notes.split())
+    avg_words_per_note = round(note_words / len(sections), 1) if sections else 0.0
+
+    src_terms = list(preserved_source_terms or extract_preserved_terms(cleaned_transcript or raw_transcript))
+    notes_low = combined_notes.lower()
+    covered_terms = [t for t in src_terms if t.lower() in notes_low]
+    concept_coverage_ratio = round(len(covered_terms) / len(src_terms), 4) if src_terms else 1.0
+
+    src_nums = set(extract_numeric_tokens(cleaned_transcript or raw_transcript))
+    note_nums = set(extract_numeric_tokens(combined_notes))
+    preserved_nums = src_nums & note_nums
+    numerical_preservation_ratio = round(len(preserved_nums) / len(src_nums), 4) if src_nums else 1.0
+
+    allowed_step_ordinals = {str(i) for i in range(1, 21)}
+    unsupported_nums = sorted(
+        tok for tok in (note_nums - src_nums) if tok not in allowed_step_ordinals and not tok.endswith(".")
+    )
+
+    raw_sample = " ".join((raw_transcript or "").lower().split()[:600])
+    note_sample = " ".join(combined_notes.lower().split()[:600])
+    verbatim_copy_ratio = round(SequenceMatcher(None, raw_sample, note_sample).ratio(), 4) if raw_sample and note_sample else 0.0
+
+    repetition_notes = [s.get("note_title", f"Note {idx + 1}") for idx, s in enumerate(sections) if detect_repetition_loop(str(s.get("english_note") or ""))]
+    supplement_count = sum(
+        1 for s in sections if "callout-supplement" in str(s.get("content_html") or "") or "Optional Clarification:" in str(s.get("english_note") or "")
+    )
+
+    return {
+        "generation_engine": generation_engine,
+        "raw_word_count": raw_words,
+        "cleaned_word_count": clean_words,
+        "boilerplate_removed_pct": boilerplate_removed_pct,
+        "section_count": len(sections),
+        "total_note_words": note_words,
+        "avg_words_per_note": avg_words_per_note,
+        "source_terms_count": len(src_terms),
+        "covered_terms_count": len(covered_terms),
+        "concept_coverage_ratio": concept_coverage_ratio,
+        "source_numbers_count": len(src_nums),
+        "preserved_numbers_count": len(preserved_nums),
+        "numerical_preservation_ratio": numerical_preservation_ratio,
+        "unsupported_numeric_tokens": unsupported_nums,
+        "verbatim_copy_ratio": verbatim_copy_ratio,
+        "repetition_loop_notes": repetition_notes,
+        "supplementary_callouts_count": supplement_count,
+    }

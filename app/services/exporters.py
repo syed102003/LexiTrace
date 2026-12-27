@@ -1,6 +1,7 @@
 """Export lecture transcripts, multilingual notes, and visual diagrams to PDF, MD, JSON, and TXT (Stage 10)."""
 
 import json
+from pathlib import Path
 from typing import Any
 
 from ..config import SUPPORTED_LANGUAGES
@@ -16,6 +17,7 @@ def export_lecture_bundle(
     diagrams: list[dict[str, Any]] | None = None,
     languages: list[str] | None = None,
     language: str | None = None,
+    images_dir: Path | None = None,
 ) -> tuple[str | bytes, str, str]:
     """Return (content, mimetype, file_extension) for 'pdf', 'md', 'json', or 'txt' exports."""
     diagrams = diagrams or []
@@ -32,6 +34,7 @@ def export_lecture_bundle(
             selected_only=selected_only,
             languages=languages,
             language=language,
+            images_dir=images_dir,
         )
         return pdf_bytes, "application/pdf", "pdf"
 

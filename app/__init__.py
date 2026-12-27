@@ -6,7 +6,7 @@ from pathlib import Path
 from flask import Flask
 
 from .config import AppConfig, VALID_BACKEND_MODES
-from .db import close_db, get_app_setting, init_db
+from .db import close_db, get_app_setting, init_db, recover_interrupted_jobs
 from .services.job_runner import JobRunner
 
 
@@ -63,6 +63,7 @@ def create_app(config: AppConfig | None = None) -> Flask:
     _configure_logging(app, cfg)
 
     init_db(cfg.db_path)
+    recover_interrupted_jobs(cfg.db_path)
     env_mode = os.environ.get("LEXITRACE_BACKEND_MODE", "").strip()
     saved_mode = get_app_setting(cfg.db_path, "backend_mode", "").strip()
     initial_mode = (
@@ -71,12 +72,38 @@ def create_app(config: AppConfig | None = None) -> Flask:
         else (saved_mode if saved_mode in VALID_BACKEND_MODES else cfg.backend_mode)
     )
     initial_url = cfg.worker_url or get_app_setting(cfg.db_path, "worker_url", "").strip()
+    from .services.llm_providers import DEFAULT_LLM_MODELS, VALID_LLM_PROVIDERS
+
+    saved_llm_prov = get_app_setting(cfg.db_path, "llm_provider", "").strip().lower()
+    env_llm_prov = os.environ.get("LEXITRACE_LLM_PROVIDER", "").strip().lower()
+    initial_llm_prov = (
+        env_llm_prov
+        if env_llm_prov in VALID_LLM_PROVIDERS
+        else (saved_llm_prov if saved_llm_prov in VALID_LLM_PROVIDERS else cfg.llm_provider)
+    )
+    saved_llm_model = get_app_setting(cfg.db_path, "llm_model", "").strip()
+    initial_llm_model = (
+        os.environ.get("LEXITRACE_LLM_MODEL", "").strip()
+        or saved_llm_model
+        or DEFAULT_LLM_MODELS.get(initial_llm_prov, "")
+    )
+    initial_llm_temp = float(get_app_setting(cfg.db_path, "llm_temperature", str(cfg.llm_temperature)) or cfg.llm_temperature)
+    initial_llm_tokens = int(get_app_setting(cfg.db_path, "llm_output_limit", str(cfg.llm_max_output_tokens)) or cfg.llm_max_output_tokens)
+    initial_llm_sup = get_app_setting(cfg.db_path, "llm_include_supplements", "1" if cfg.llm_include_supplements else "0") in {"1", "true", "yes"}
 
     app.extensions["lexitrace_runner"] = JobRunner(cfg)
     app.extensions["colab_runtime"] = {
         "backend_mode": initial_mode,
         "worker_url": initial_url,
         "worker_token": cfg.worker_token,
+    }
+    app.extensions["llm_runtime"] = {
+        "provider": initial_llm_prov,
+        "model": initial_llm_model,
+        "api_key": cfg.llm_api_key,
+        "temperature": initial_llm_temp,
+        "max_output_tokens": initial_llm_tokens,
+        "include_optional_supplements": initial_llm_sup,
     }
     app.teardown_appcontext(close_db)
 

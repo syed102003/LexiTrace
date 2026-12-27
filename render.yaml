@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: lexitrace-v2
+    runtime: docker
+    dockerfilePath: ./app/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/system
+    disk:
+      name: lexitrace-appdata
+      mountPath: /data/AppData
+      sizeGB: 10
+    envVars:
+      - key: LEXITRACE_APPDATA_DIR
+        value: /data/AppData
+      - key: LEXITRACE_BACKEND_MODE
+        value: auto
+      - key: LEXITRACE_SECRET_KEY
+        generateValue: true
+      - key: LEXITRACE_LLM_PROVIDER
+        value: none
+      - key: LEXITRACE_LLM_MODEL
+        value: ""
+      - key: LEXITRACE_LLM_API_KEY
+        sync: false
+      - key: LEXITRACE_WORKER_URL
+        sync: false
+      - key: LEXITRACE_WORKER_TOKEN
+        sync: false

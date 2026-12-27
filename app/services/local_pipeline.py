@@ -314,23 +314,42 @@ class LocalModelInferenceEngine:
             "chunks": out_chunks,
         }
 
-    def run_full_lecture(self, wav_path: Path, target_languages: tuple[str, ...]) -> dict[str, Any]:
-        """Execute ASR -> 180w chunking -> Qwen summarisation -> NLLB translation sequentially."""
+    def run_full_lecture(
+        self,
+        wav_path: Path,
+        target_languages: tuple[str, ...],
+        *,
+        run_summarisation_chunks: bool = True,
+    ) -> dict[str, Any]:
+        """Execute ASR -> 180w chunking -> optional Qwen summarisation -> NLLB translation sequentially."""
         asr_res = self.run_asr(wav_path)
         chunks = chunk_asr_words(asr_res.get("text", ""), chunk_words=CHUNK_WORDS)
         if not chunks:
             raise ValueError("ASR returned empty transcript text; cannot generate notes.")
         inputs_sha = compute_chunks_sha256(chunks)
-        sum_res = self.run_summarisation(chunks, inputs_sha)
-        en_notes = [c["notes"] for c in sum_res["chunks"]]
-        translations: dict[str, Any] = {}
-        for tgt in target_languages:
-            if tgt == "en":
-                continue
-            short_k, _ = resolve_app_target_lang(tgt)
-            translations[short_k] = self.run_translation(en_notes, short_k, inputs_sha256=inputs_sha)
+        if run_summarisation_chunks:
+            sum_res = self.run_summarisation(chunks, inputs_sha)
+            en_notes = [c["notes"] for c in sum_res["chunks"]]
+            translations: dict[str, Any] = {}
+            for tgt in target_languages:
+                if tgt == "en":
+                    continue
+                short_k, _ = resolve_app_target_lang(tgt)
+                translations[short_k] = self.run_translation(en_notes, short_k, inputs_sha256=inputs_sha)
+        else:
+            sum_res = {
+                "model": "skipped_external_llm",
+                "revision": "",
+                "prompt_hash": QWEN_PROMPT_HASH,
+                "inputs_sha256": inputs_sha,
+                "timings": {"model_load_sec": 0.0, "inference_sec": 0.0},
+                "skipped": True,
+                "chunks": [],
+            }
+            translations = {}
         return {
             "is_real_inference": True,
+            "summarisation_skipped": not run_summarisation_chunks,
             "hardware": self.plan.get("hardware") or {},
             "execution_plan": {
                 "resolved_backend": self.plan.get("resolved_backend"),

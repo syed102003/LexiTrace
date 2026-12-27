@@ -1,6 +1,8 @@
 """10-stage LexiTrace processing orchestrator decoupling source adapters from model backends."""
 
+import inspect
 import json
+import sqlite3
 import subprocess
 from pathlib import Path
 import wave
@@ -25,11 +27,25 @@ from .guards import (
 )
 from .hardware import resolve_execution_plan
 from .interfaces import ASRSegmentResult, SummaryChunkResult, TranslationResult
+from .llm_providers import LLMGenerationConfig
 from .local_pipeline import LocalModelInferenceEngine
 from .remote_worker import ColabRemoteClient, ColabWorkerDisconnectedError
 from .sources import SourceAdapterRegistry
 from .stub_providers import build_pipeline_bundle, fmt_timestamp, probe_media_duration
-from .study_notes import suggest_diagrams_for_lecture, synthesize_study_sections
+from .study_notes import regenerate_single_study_note, suggest_diagrams_for_lecture, synthesize_study_sections
+
+
+def _default_llm_config(config: AppConfig, override: LLMGenerationConfig | None = None) -> LLMGenerationConfig:
+    if override is not None:
+        return override
+    return LLMGenerationConfig(
+        provider=config.llm_provider,
+        model=config.llm_model,
+        api_key=config.llm_api_key,
+        temperature=config.llm_temperature,
+        max_output_tokens=config.llm_max_output_tokens,
+        include_optional_supplements=config.llm_include_supplements,
+    )
 
 def _is_16k_mono_wav(wav_path: Path) -> bool:
     try:
@@ -84,19 +100,24 @@ def _align_worker_asr_and_chunks(
     """Convert real remote/local engine JSON outputs into aligned LexiTrace segment/note dataclasses."""
     asr_payload = worker_result.get("asr") or {}
     chunks_input = (worker_result.get("chunks_input") or {}).get("chunks") or []
-    sum_chunks = (worker_result.get("summary_en") or {}).get("chunks") or []
+    sum_payload = worker_result.get("summary_en") or {}
+    sum_chunks = sum_payload.get("chunks") or []
+    summarisation_skipped = bool(worker_result.get("summarisation_skipped") or sum_payload.get("skipped"))
     translations_dict = worker_result.get("translations") or {}
 
-    if not chunks_input or len(chunks_input) != len(sum_chunks):
-        raise ValueError(
-            f"Worker output chunk parity mismatch: inputs={len(chunks_input)}, summary_en={len(sum_chunks)}."
-        )
-    for lk, tpayload in translations_dict.items():
-        tchunks = (tpayload or {}).get("chunks") or []
-        if len(tchunks) != len(sum_chunks):
+    if not chunks_input:
+        raise ValueError("Worker output missing chunks_input.")
+    if not summarisation_skipped:
+        if len(chunks_input) != len(sum_chunks):
             raise ValueError(
-                f"Worker translation parity mismatch for {lk}: summary={len(sum_chunks)}, {lk}={len(tchunks)}."
+                f"Worker output chunk parity mismatch: inputs={len(chunks_input)}, summary_en={len(sum_chunks)}."
             )
+        for lk, tpayload in translations_dict.items():
+            tchunks = (tpayload or {}).get("chunks") or []
+            if len(tchunks) != len(sum_chunks):
+                raise ValueError(
+                    f"Worker translation parity mismatch for {lk}: summary={len(sum_chunks)}, {lk}={len(tchunks)}."
+                )
 
     chunk_words = int((worker_result.get("chunks_input") or {}).get("chunk_words") or 180)
     raw_segments = asr_payload.get("segments") or []
@@ -139,6 +160,9 @@ def _align_worker_asr_and_chunks(
         )
         segments.append(seg_obj)
         chunk_seg_map[0] = [seg_obj]
+
+    if summarisation_skipped:
+        return segments, [], {}, {}
 
     en_model_tag = f"{model_prefix} ({SUMMARISER_MODEL_ID}@{SUMMARISER_REVISION[:8]})"
     tr_model_tag = f"{model_prefix} ({TRANSLATION_MODEL_ID}@{TRANSLATION_REVISION[:8]})"
@@ -203,6 +227,7 @@ def execute_10_stage_pipeline(
     allow_loopback_urls: bool = False,
     worker_url: str = "",
     worker_token: str = "",
+    llm_config: LLMGenerationConfig | None = None,
 ) -> None:
     """Execute Stages 1-9 clearly while preparing Stage 10 export state."""
     from contextlib import closing
@@ -284,14 +309,34 @@ def execute_10_stage_pipeline(
                 )
                 return
             stored_path = retrieval.local_media_path
-            conn.execute(
-                """
-                UPDATE lectures
-                SET stored_media_path = ?, file_size_bytes = ?, retrieval_status = ?, retrieval_error = '', updated_at = ?
-                WHERE id = ?
-                """,
-                (str(stored_path), retrieval.file_size_bytes, retrieval.retrieval_status, now, lecture_id),
+            if conn.execute("SELECT 1 FROM lectures WHERE id = ?", (lecture_id,)).fetchone() is None:
+                return
+            generic_title = (
+                not title.strip()
+                or title == source_url
+                or title == lec_d.get("source_filename")
+                or title == "watch"
+                or title.startswith(("http://", "https://", f"{retrieval.descriptor.platform}_"))
             )
+            if retrieval.media_title and generic_title:
+                title = retrieval.media_title
+                conn.execute(
+                    """
+                    UPDATE lectures
+                    SET title = ?, document_title = ?, stored_media_path = ?, file_size_bytes = ?, retrieval_status = ?, retrieval_error = '', updated_at = ?
+                    WHERE id = ?
+                    """,
+                    (title, title, str(stored_path), retrieval.file_size_bytes, retrieval.retrieval_status, now, lecture_id),
+                )
+            else:
+                conn.execute(
+                    """
+                    UPDATE lectures
+                    SET stored_media_path = ?, file_size_bytes = ?, retrieval_status = ?, retrieval_error = '', updated_at = ?
+                    WHERE id = ?
+                    """,
+                    (str(stored_path), retrieval.file_size_bytes, retrieval.retrieval_status, now, lecture_id),
+                )
             conn.commit()
     pause_fn()
 
@@ -317,8 +362,12 @@ def execute_10_stage_pipeline(
         worker_token=worker_token,
     )
 
+    active_llm_cfg = _default_llm_config(config, llm_config)
+    has_active_external_llm = active_llm_cfg.provider != "none" and bool(active_llm_cfg.api_key)
+
     remote_job_id = ""
     worker_result: dict | None = None
+    summaries: list[SummaryChunkResult] = []
     lang_maps: dict[int, dict[str, TranslationResult]] = {}
     chunk_token_metrics: dict[int, dict] = {}
 
@@ -389,9 +438,24 @@ def execute_10_stage_pipeline(
     elif resolved_backend in {"local_cpu", "local_gpu"}:
         record_stage(3, "asr_transcription", 35, f"Running local {resolved_backend} ASR ({plan['asr_device']}/{plan['asr_compute_type']})...")
         eng = LocalModelInferenceEngine(plan)
-        worker_result = eng.run_full_lecture(audio_path, target_languages=target_langs)
-        record_stage(5, "english_summarisation", 60, f"Completed local {resolved_backend} English summarisation.")
-        record_stage(7, "translation_hi_ur", 84, f"Completed local {resolved_backend} translation ({', '.join(target_langs)}).")
+        if has_active_external_llm and "run_summarisation_chunks" in inspect.signature(eng.run_full_lecture).parameters:
+            worker_result = eng.run_full_lecture(
+                audio_path,
+                target_languages=target_langs,
+                run_summarisation_chunks=False,
+            )
+        else:
+            worker_result = eng.run_full_lecture(audio_path, target_languages=target_langs)
+        if has_active_external_llm:
+            record_stage(
+                5,
+                "english_summarisation",
+                60,
+                f"Skipped local Qwen2.5 chunk inference ({SUMMARISER_MODEL_ID}); delegating study-note synthesis to {active_llm_cfg.provider}:{active_llm_cfg.model}.",
+            )
+        else:
+            record_stage(5, "english_summarisation", 60, f"Completed local {resolved_backend} English summarisation ({SUMMARISER_MODEL_ID}).")
+            record_stage(7, "translation_hi_ur", 84, f"Completed local {resolved_backend} translation ({', '.join(target_langs) if target_langs else 'English only'}).")
         segments, summaries, lang_maps, chunk_token_metrics = _align_worker_asr_and_chunks(
             worker_result, model_prefix=f"LOCAL_{resolved_backend.upper()}"
         )
@@ -415,6 +479,8 @@ def execute_10_stage_pipeline(
     speech_gap_report = scan_wav_speech_gaps(audio_path, seg_dicts)
     now = utc_now_iso()
     with closing(connect_sqlite(config.db_path)) as conn:
+        if conn.execute("SELECT 1 FROM lectures WHERE id = ?", (lecture_id,)).fetchone() is None:
+            return
         if dur_sec is not None:
             conn.execute(
                 "UPDATE lectures SET duration_sec = ?, normalized_audio_path = ?, updated_at = ? WHERE id = ?",
@@ -455,21 +521,35 @@ def execute_10_stage_pipeline(
         summaries = bundle.summariser.summarise_chunks(segments)
         pause_fn()
 
-    record_stage(6, "concept_integrity", 72, "Structuring definitions, equations, worked steps & safeguards...")
+    stage6_msg = (
+        f"Synthesising structured study notes via {active_llm_cfg.provider}:{active_llm_cfg.model}..."
+        if has_active_external_llm
+        else "Synthesising topic-structured study notes, equations & safeguards..."
+    )
+    record_stage(6, "concept_integrity", 72, stage6_msg)
     sections, structure_analysis = synthesize_study_sections(
         segments,
         summaries,
         template_key=note_template,
         target_note_count=target_note_count,
         is_real_inference=(resolved_backend != "sample_stub" and worker_result is not None),
+        lecture_title=title,
+        llm_config=active_llm_cfg,
     )
+    if has_active_external_llm and structure_analysis.get("llm_fallback_error"):
+        record_stage(
+            6,
+            "concept_integrity",
+            76,
+            f"External LLM failed ({str(structure_analysis['llm_fallback_error'])[:140]}); fell back to local academic synthesizer.",
+        )
     pause_fn()
 
-    if resolved_backend == "sample_stub":
+    if resolved_backend == "sample_stub" or has_active_external_llm:
         lang_msg = (
             f"Translating study notes into {', '.join(target_langs)}..."
             if target_langs
-            else "Preparing study document in primary language..."
+            else "Preparing study document in primary language (English only; translation skipped)."
         )
         record_stage(7, "translation_hi_ur", 84, lang_msg)
         pause_fn()
@@ -487,6 +567,10 @@ def execute_10_stage_pipeline(
         "selected_languages": selected_langs,
         "primary_language": primary_lang,
         "detected_profile": structure_analysis.get("detected_profile", "general"),
+        "boilerplate_removed_words": structure_analysis.get("boilerplate_removed_words", 0),
+        "study_quality_audit": structure_analysis.get("study_quality_audit") or {},
+        "llm_usage": structure_analysis.get("llm_usage"),
+        "llm_fallback_error": structure_analysis.get("llm_fallback_error", ""),
         "flagged_notes_heuristic_count": 0,
     }
     if is_real and worker_result is not None:
@@ -509,6 +593,8 @@ def execute_10_stage_pipeline(
     grouped_same_len = len(sections) == len(summaries)
     inserted_note_ids: list[int] = []
     with closing(connect_sqlite(config.db_path)) as conn:
+        if conn.execute("SELECT 1 FROM lectures WHERE id = ?", (lecture_id,)).fetchone() is None:
+            return
         conn.execute("DELETE FROM lecture_notes WHERE lecture_id = ?", (lecture_id,))
         for sec in sections:
             sec_idx = sec["chunk_index"]
@@ -644,7 +730,11 @@ def execute_10_stage_pipeline(
                 lecture_id,
             ),
         )
-        conn.commit()
+        try:
+            conn.commit()
+        except sqlite3.IntegrityError:
+            conn.rollback()
+            return
     pause_fn()
 
     stage_log.append({
@@ -661,10 +751,26 @@ def execute_10_stage_pipeline(
         "message": "PDF, Markdown, JSON, and TXT export endpoints active.",
         "timestamp": utc_now_iso(),
     })
+    used_external_llm = bool(structure_analysis.get("llm_usage")) and not bool(structure_analysis.get("llm_fallback_error"))
+    if used_external_llm:
+        notes_engine_label = f"{active_llm_cfg.provider}:{active_llm_cfg.model}"
+    elif is_real:
+        notes_engine_label = SUMMARISER_MODEL_ID if summaries else "Local Academic Note Synthesizer"
+    else:
+        notes_engine_label = "Sample/Stub Synthesizer"
+    tr_label = (
+        f"{TRANSLATION_MODEL_ID} ({', '.join(target_langs)})"
+        if (is_real and target_langs)
+        else (", ".join(target_langs) if target_langs else "English-only")
+    )
     done_msg = (
-        f"Completed 10-stage {resolved_backend} pipeline ({ASR_MODEL_ID}, {SUMMARISER_MODEL_ID}, {TRANSLATION_MODEL_ID}); ready for review."
+        f"Completed 10-stage {resolved_backend} pipeline (ASR: {ASR_MODEL_ID}; Study Notes: {notes_engine_label}; Languages: {tr_label}); ready for review."
         if is_real
-        else "Completed 10-stage Sample/Stub pipeline; ready for review, diagrams, and PDF export."
+        else (
+            f"Completed 10-stage Sample/Stub pipeline (Study Notes: {notes_engine_label}); ready for review, diagrams, and PDF export."
+            if used_external_llm
+            else "Completed 10-stage Sample/Stub pipeline; ready for review, diagrams, and PDF export."
+        )
     )
     update_fn(
         job_id,
@@ -682,6 +788,7 @@ def regenerate_notes_from_transcript(
     *,
     worker_url: str = "",
     worker_token: str = "",
+    llm_config: LLMGenerationConfig | None = None,
 ) -> int:
     """Regenerate lecture notes and active translations from user-corrected transcript_segments."""
     from contextlib import closing
@@ -698,9 +805,17 @@ def regenerate_notes_from_transcript(
         if not seg_rows:
             raise ValueError("No transcript segments available to regenerate notes.")
 
+        title = str(lec["title"] or "")
         has_video = bool(lec["has_video_track"])
         backend_mode = lec["backend_mode"]
         note_template = str(lec["note_template"] or "auto")
+        target_note_count = None
+        try:
+            proc_opts = json.loads(lec["processing_options_json"] or "{}")
+        except json.JSONDecodeError:
+            proc_opts = {}
+        if proc_opts.get("explicit_target_note_count"):
+            target_note_count = int(proc_opts["explicit_target_note_count"])
         try:
             selected_langs = json.loads(lec["selected_languages_json"] or '["en"]')
         except json.JSONDecodeError:
@@ -726,41 +841,50 @@ def regenerate_notes_from_transcript(
     resolved_backend = plan["resolved_backend"]
     bundle = build_pipeline_bundle(backend_mode, worker_url=worker_url, worker_token=worker_token)
 
+    active_llm_cfg = _default_llm_config(config, llm_config)
+    has_active_external_llm = active_llm_cfg.provider != "none" and bool(active_llm_cfg.api_key)
+
     summaries: list[SummaryChunkResult] = []
     lang_maps: dict[int, dict[str, TranslationResult]] = {}
 
-    if resolved_backend in {"local_cpu", "local_gpu"}:
-        full_text = " ".join(s.text for s in segments).strip()
-        chunks = chunk_asr_words(full_text, chunk_words=CHUNK_WORDS)
-        inputs_sha = compute_chunks_sha256(chunks)
-        eng = LocalModelInferenceEngine(plan)
-        sum_res = eng.run_summarisation(chunks, inputs_sha)
-        en_notes = [c["notes"] for c in sum_res["chunks"]]
-        tr_payloads = {lk: eng.run_translation(en_notes, lk, inputs_sha256=inputs_sha) for lk in target_langs}
-        synthetic_worker_res = {
-            "asr": {"text": full_text, "duration": segments[-1].end_sec, "segments": [{"id": s.segment_index, "start": s.start_sec, "end": s.end_sec, "text": s.text} for s in segments]},
-            "chunks_input": {"chunk_words": CHUNK_WORDS, "inputs_sha256": inputs_sha, "chunks": [{"index": i, "source_text": c} for i, c in enumerate(chunks)]},
-            "summary_en": sum_res,
-            "translations": tr_payloads,
-        }
-        _, summaries, lang_maps, _ = _align_worker_asr_and_chunks(synthetic_worker_res, model_prefix=f"LOCAL_{resolved_backend.upper()}")
-    else:
-        summaries = bundle.summariser.summarise_chunks(segments)
-        for sc in summaries:
-            lang_maps[sc.chunk_index] = {
-                lk: bundle.translator.translate(sc.english_note, target_lang=SUPPORTED_LANGUAGES[lk]["nllb_code"])
-                for lk in target_langs
+    if not has_active_external_llm:
+        if resolved_backend in {"local_cpu", "local_gpu"}:
+            full_text = " ".join(s.text for s in segments).strip()
+            chunks = chunk_asr_words(full_text, chunk_words=CHUNK_WORDS)
+            inputs_sha = compute_chunks_sha256(chunks)
+            eng = LocalModelInferenceEngine(plan)
+            sum_res = eng.run_summarisation(chunks, inputs_sha)
+            en_notes = [c["notes"] for c in sum_res["chunks"]]
+            tr_payloads = {lk: eng.run_translation(en_notes, lk, inputs_sha256=inputs_sha) for lk in target_langs}
+            synthetic_worker_res = {
+                "asr": {"text": full_text, "duration": segments[-1].end_sec, "segments": [{"id": s.segment_index, "start": s.start_sec, "end": s.end_sec, "text": s.text} for s in segments]},
+                "chunks_input": {"chunk_words": CHUNK_WORDS, "inputs_sha256": inputs_sha, "chunks": [{"index": i, "source_text": c} for i, c in enumerate(chunks)]},
+                "summary_en": sum_res,
+                "translations": tr_payloads,
             }
+            _, summaries, lang_maps, _ = _align_worker_asr_and_chunks(synthetic_worker_res, model_prefix=f"LOCAL_{resolved_backend.upper()}")
+        else:
+            summaries = bundle.summariser.summarise_chunks(segments)
+            for sc in summaries:
+                lang_maps[sc.chunk_index] = {
+                    lk: bundle.translator.translate(sc.english_note, target_lang=SUPPORTED_LANGUAGES[lk]["nllb_code"])
+                    for lk in target_langs
+                }
 
     sections, _ = synthesize_study_sections(
         segments,
         summaries,
         template_key=note_template,
+        target_note_count=target_note_count,
         is_real_inference=(resolved_backend != "sample_stub"),
+        lecture_title=title,
+        llm_config=active_llm_cfg,
     )
     seg_flag_by_chunk = {s.chunk_index: s.asr_uncertainty_flag for s in segments}
     now = utc_now_iso()
     with closing(connect_sqlite(config.db_path)) as conn:
+        if conn.execute("SELECT 1 FROM lectures WHERE id = ?", (lecture_id,)).fetchone() is None:
+            return 0
         existing_rows = conn.execute(
             "SELECT * FROM lecture_notes WHERE lecture_id = ?", (lecture_id,)
         ).fetchall()
@@ -872,5 +996,130 @@ def regenerate_notes_from_transcript(
                 ),
             )
         conn.execute("UPDATE lectures SET transcript_dirty = 0, updated_at = ? WHERE id = ?", (now, lecture_id))
-        conn.commit()
+        try:
+            conn.commit()
+        except sqlite3.IntegrityError:
+            conn.rollback()
+            return 0
     return len(sections)
+
+
+def regenerate_single_note_from_transcript(
+    config: AppConfig,
+    note_id: int,
+    *,
+    force: bool = False,
+    worker_url: str = "",
+    worker_token: str = "",
+    llm_config: LLMGenerationConfig | None = None,
+) -> dict:
+    """Regenerate one selected note from its linked transcript segments while protecting manual edits unless forced."""
+    from contextlib import closing
+
+    with closing(connect_sqlite(config.db_path)) as conn:
+        note_row = conn.execute("SELECT * FROM lecture_notes WHERE id = ?", (note_id,)).fetchone()
+        if note_row is None:
+            raise ValueError("Note not found.")
+        if bool(note_row["user_edited_en"]) and not force:
+            raise ValueError("Note has manual edits protected from overwrite. Pass force=true to regenerate.")
+        lec = conn.execute("SELECT * FROM lectures WHERE id = ?", (note_row["lecture_id"],)).fetchone()
+        if lec is None:
+            raise ValueError("Parent lecture not found.")
+        seg_rows = conn.execute(
+            "SELECT * FROM transcript_segments WHERE lecture_id = ? ORDER BY chunk_index, segment_index, id",
+            (note_row["lecture_id"],),
+        ).fetchall()
+        if not seg_rows:
+            raise ValueError("No transcript segments available for this lecture.")
+
+        linked_ids = {int(x) for x in str(note_row["source_segment_ids"] or "").split(",") if x.strip().isdigit()}
+        matched = [r for r in seg_rows if int(r["segment_index"]) in linked_ids]
+        if not matched:
+            n0, n1 = float(note_row["start_sec"] or 0.0), float(note_row["end_sec"] or 0.0)
+            matched = [r for r in seg_rows if float(r["end_sec"]) >= n0 and float(r["start_sec"]) <= n1] or list(seg_rows)
+
+        note_segs = [
+            ASRSegmentResult(
+                chunk_index=int(r["chunk_index"]),
+                segment_index=int(r["segment_index"]),
+                start_sec=float(r["start_sec"]),
+                end_sec=float(r["end_sec"]),
+                text=str(r["edited_text"] or r["asr_text"]),
+                asr_uncertainty_flag=str(r["asr_uncertainty_flag"] or "Clean"),
+                uncertainty_detail=str(r["uncertainty_detail"] or ""),
+                needs_audio_check=bool(r["needs_audio_check"]),
+            )
+            for r in matched
+        ]
+        backend_mode = str(lec["backend_mode"] or "auto")
+        title = str(lec["title"] or "")
+        note_template = str(lec["note_template"] or "auto")
+        has_video = bool(lec["has_video_track"])
+        old_en = str(note_row["english_note"] or "")
+        try:
+            tr_map = json.loads(note_row["translations_json"] or "{}")
+        except json.JSONDecodeError:
+            tr_map = {}
+        if not isinstance(tr_map, dict):
+            tr_map = {}
+
+    active_llm_cfg = _default_llm_config(config, llm_config)
+    sec, _ = regenerate_single_study_note(
+        note_segs,
+        lecture_title=title,
+        template_key=note_template,
+        is_real_inference=(backend_mode != "sample_stub"),
+        llm_config=active_llm_cfg,
+    )
+
+    for entry in tr_map.values():
+        if isinstance(entry, dict) and entry.get("text"):
+            entry["stale"] = True
+
+    first_flag = note_segs[0].asr_uncertainty_flag if note_segs else "Clean"
+    risks, provenance, tr_metrics = assess_note_risks(
+        sec["source_asr_excerpt"],
+        sec["english_note"],
+        tr_map.get("hi", {}).get("text") if isinstance(tr_map.get("hi"), dict) else None,
+        tr_map.get("ur", {}).get("text") if isinstance(tr_map.get("ur"), dict) else None,
+        asr_uncertainty_flag=first_flag,
+        has_video_track=has_video,
+    )
+    now = utc_now_iso()
+    with closing(connect_sqlite(config.db_path)) as conn:
+        if old_en != sec["english_note"]:
+            conn.execute(
+                "INSERT INTO note_revisions (note_id, stage, previous_value, new_value, created_at) VALUES (?, 'regenerate_en', ?, ?, ?)",
+                (note_id, old_en, sec["english_note"], now),
+            )
+        conn.execute(
+            """
+            UPDATE lecture_notes
+            SET note_title = ?, section_type = ?, content_html = ?, english_note = ?,
+                source_asr_excerpt = ?, preserved_terms_json = ?, terminology_terms_json = ?,
+                translations_json = ?, translation_stale_hi = ?, translation_stale_ur = ?,
+                risk_flags_json = ?, error_provenance = ?, translation_metrics_json = ?,
+                pipeline_model_info = ?, user_edited_en = 0, needs_review = 0, updated_at = ?
+            WHERE id = ?
+            """,
+            (
+                sec["note_title"],
+                sec["section_type"],
+                sec["content_html"],
+                sec["english_note"],
+                sec["source_asr_excerpt"],
+                json.dumps(sec["preserved_terms"], ensure_ascii=False),
+                json.dumps(extract_math_terms(sec["source_asr_excerpt"]), ensure_ascii=False),
+                json.dumps(tr_map, ensure_ascii=False),
+                1 if isinstance(tr_map.get("hi"), dict) and tr_map["hi"].get("text") else 0,
+                1 if isinstance(tr_map.get("ur"), dict) and tr_map["ur"].get("text") else 0,
+                json.dumps(risks, ensure_ascii=False),
+                provenance,
+                json.dumps(tr_metrics, ensure_ascii=False),
+                sec["model_info"],
+                now,
+                note_id,
+            ),
+        )
+        conn.commit()
+    return sec

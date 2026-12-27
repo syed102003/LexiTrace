@@ -52,6 +52,8 @@
       this.toast = options.toast || (() => {});
       this.onSaved = options.onSaved || (() => {});
       this.onDeleted = options.onDeleted || (() => {});
+      this.getAudioTimeSec = options.getAudioTimeSec || (() => 0);
+      this.onSeekTimestamp = options.onSeekTimestamp || (() => {});
 
       this.lectureId = null;
       this.diagramId = null;
@@ -63,12 +65,16 @@
       this.activeTool = "select";
       this.connectFromId = null;
       this.dragState = null;
+      this.isSaving = false;
 
       this.svg = document.getElementById("diagramCanvasSvg");
       this.hint = document.getElementById("diagramCanvasHint");
       this.titleInput = document.getElementById("diagramTitleInput");
       this.typeSelect = document.getElementById("diagramTypeSelect");
       this.attachNoteSelect = document.getElementById("diagramAttachNoteSelect");
+      this.timestampInput = document.getElementById("diagramTimestampInput");
+      this.toolBadge = document.getElementById("diagramActiveToolBadge");
+      this.saveBtn = document.getElementById("saveDiagramBtn");
       this.calloutSelect = document.getElementById("calloutPresetSelect");
       this.templateSelect = document.getElementById("diagramTemplateSelect");
       this.savedList = document.getElementById("savedDiagramsList");
@@ -96,9 +102,20 @@
         toolBar.addEventListener("click", (e) => {
           const btn = e.target.closest(".tool-btn");
           if (!btn) return;
-          this.setTool(btn.dataset.tool || "select");
+          const clickedTool = btn.dataset.tool || "select";
+          if (clickedTool !== "select" && this.activeTool === clickedTool) {
+            this.setTool("select");
+            return;
+          }
+          this.setTool(clickedTool);
         });
       }
+      document.getElementById("deselectToolBtn")?.addEventListener("click", () => this.setTool("select"));
+      document.getElementById("diagramSyncTimeBtn")?.addEventListener("click", () => {
+        if (this.timestampInput) {
+          this.timestampInput.value = this.formatTimestamp(this.getAudioTimeSec());
+        }
+      });
 
       document.getElementById("insertCalloutBtn")?.addEventListener("click", () => {
         const kind = this.calloutSelect?.value || "Quick Tip";
@@ -137,6 +154,71 @@
       document.getElementById("diagUndoBtn")?.addEventListener("click", () => this.undo());
       document.getElementById("diagNewBtn")?.addEventListener("click", () => this.resetBlank());
       document.getElementById("saveDiagramBtn")?.addEventListener("click", () => this.saveCurrentDiagram());
+      document.getElementById("savedDiagramsList")?.addEventListener("click", (e) => {
+        const seekBtn = e.target.closest("[data-seek-diagram-ts]");
+        if (!seekBtn) return;
+        e.stopPropagation();
+        const sec = Number(seekBtn.dataset.seekDiagramTs);
+        if (Number.isFinite(sec) && sec >= 0) {
+          this.onSeekTimestamp(sec);
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        const modal = document.getElementById("diagramStudioModal");
+        if (!modal || modal.hidden) return;
+        const activeTag = (document.activeElement?.tagName || "").toLowerCase();
+        const typing =
+          activeTag === "input" ||
+          activeTag === "textarea" ||
+          activeTag === "select" ||
+          Boolean(document.activeElement?.isContentEditable);
+        if (e.key === "Escape") {
+          if (this.activeTool !== "select") {
+            this.setTool("select");
+          } else if (this.selectedId) {
+            this.selectedId = null;
+            this.render();
+          }
+          return;
+        }
+        if (typing) return;
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+          e.preventDefault();
+          this.undo();
+          return;
+        }
+        if (e.key === "Delete" || e.key === "Backspace") {
+          if (this.selectedId) {
+            e.preventDefault();
+            this.pushHistory();
+            const removedId = this.selectedId;
+            this.objects = this.objects.filter(
+              (o) => o.id !== removedId && o.from_id !== removedId && o.to_id !== removedId
+            );
+            this.selectedId = null;
+            this.render();
+          }
+          return;
+        }
+        const keyMap = {
+          v: "select",
+          r: "rect",
+          u: "square",
+          c: "circle",
+          e: "ellipse",
+          d: "diamond",
+          a: "arrow",
+          l: "line",
+          k: "connect",
+          t: "text",
+          f: "freehand",
+        };
+        const mapped = keyMap[e.key.toLowerCase()];
+        if (mapped) {
+          e.preventDefault();
+          this.setTool(mapped);
+        }
+      });
 
       const updateSelected = (mutator, recordHistory = false) => {
         const obj = this.getSelected();
@@ -278,21 +360,60 @@
       if (prev) this.attachNoteSelect.value = prev;
     }
 
+    formatTimestamp(sec) {
+      const clean = Math.max(0, Math.round(Number(sec) || 0));
+      const hrs = Math.floor(clean / 3600);
+      const mins = Math.floor((clean % 3600) / 60);
+      const secs = clean % 60;
+      if (hrs > 0) {
+        return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      }
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    parseTimestamp(raw) {
+      const text = String(raw || "").trim();
+      if (!text) return { sec: null, label: "" };
+      if (/^\d+(\.\d+)?$/.test(text)) {
+        const sec = Math.max(0, Number(text));
+        return { sec, label: this.formatTimestamp(sec) };
+      }
+      const parts = text.split(":").map((p) => Number(p));
+      if (parts.some((n) => !Number.isFinite(n) || n < 0)) return { sec: null, label: "" };
+      let sec = 0;
+      if (parts.length === 2) {
+        sec = parts[0] * 60 + parts[1];
+      } else if (parts.length === 3) {
+        sec = parts[0] * 3600 + parts[1] * 60 + parts[2];
+      } else {
+        return { sec: null, label: "" };
+      }
+      return { sec, label: this.formatTimestamp(sec) };
+    }
+
     renderSavedList() {
       if (!this.savedList) return;
       if (!this.diagrams.length) {
         this.savedList.innerHTML = `<p class="muted small">No saved diagrams yet for this lecture.</p>`;
         return;
       }
+      const esc = (s) => String(s || "").replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
       this.savedList.innerHTML = this.diagrams
         .map((d) => {
           const active = Number(d.id) === Number(this.diagramId) ? "border-color:#0f4c81;background:#f8fafc;" : "";
           const placement = d.attached_note_id ? `Attached to Note #${d.attached_note_id}` : "Standalone section";
-          const esc = (s) => String(s || "").replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+          const tsLabel =
+            d.timestamp_label ||
+            (d.timestamp_sec !== null && d.timestamp_sec !== undefined && Number.isFinite(Number(d.timestamp_sec))
+              ? this.formatTimestamp(Number(d.timestamp_sec))
+              : "");
+          const tsHtml = tsLabel
+            ? `<button type="button" class="timestamp-pill diag-ts-pill" data-seek-diagram-ts="${Number(d.timestamp_sec || 0)}" title="Jump lecture audio to ${esc(tsLabel)}">@ ${esc(tsLabel)}</button>`
+            : "";
           return `
             <div class="saved-diagram-item" style="${active}">
               <div>
-                <strong>${esc(d.title)}</strong>
+                <strong>${esc(d.title)}</strong> ${tsHtml}
                 <div class="muted small">${esc(d.diagram_type)} · ${esc(placement)} · ${(d.objects || []).length} shapes</div>
               </div>
               <div class="row-actions">
@@ -341,9 +462,18 @@
       if (this.titleInput) this.titleInput.value = d.title || "Concept Diagram";
       if (this.typeSelect && d.diagram_type) this.typeSelect.value = d.diagram_type;
       if (this.attachNoteSelect) this.attachNoteSelect.value = d.attached_note_id ? String(d.attached_note_id) : "";
+      if (this.timestampInput) {
+        if (d.timestamp_label) {
+          this.timestampInput.value = d.timestamp_label;
+        } else if (d.timestamp_sec !== null && d.timestamp_sec !== undefined && Number.isFinite(Number(d.timestamp_sec))) {
+          this.timestampInput.value = this.formatTimestamp(Number(d.timestamp_sec));
+        } else {
+          this.timestampInput.value = "";
+        }
+      }
     }
 
-    resetBlank() {
+    resetBlank(defaultSec = null) {
       this.diagramId = null;
       this.history = [];
       this.objects = [];
@@ -352,6 +482,13 @@
       if (this.titleInput) this.titleInput.value = "Lecture Concept Diagram";
       if (this.typeSelect) this.typeSelect.value = "concept_map";
       if (this.attachNoteSelect) this.attachNoteSelect.value = "";
+      if (this.timestampInput) {
+        const resolved =
+          defaultSec !== null && defaultSec !== undefined && Number.isFinite(Number(defaultSec))
+            ? Number(defaultSec)
+            : Number(this.getAudioTimeSec() || 0);
+        this.timestampInput.value = resolved > 0 ? this.formatTimestamp(resolved) : "00:00";
+      }
       this.setTool("select");
       this.render();
       this.renderSavedList();
@@ -361,17 +498,44 @@
       this.activeTool = tool;
       this.connectFromId = null;
       document.querySelectorAll("#diagramToolButtons .tool-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.tool === tool);
+        const isActive = b.dataset.tool === tool;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-pressed", isActive ? "true" : "false");
       });
+      const labelMap = {
+        select: "Select / Move",
+        rect: "Rectangle",
+        square: "Square",
+        circle: "Circle",
+        ellipse: "Ellipse",
+        diamond: "Decision Diamond",
+        arrow: "Arrow",
+        line: "Line",
+        connect: "Connect Shapes",
+        text: "Text Label",
+        freehand: "Freehand Pen",
+      };
+      if (this.toolBadge) {
+        this.toolBadge.textContent = `Active Tool: ${labelMap[tool] || tool}`;
+        this.toolBadge.classList.toggle("badge-success", tool !== "select");
+        this.toolBadge.classList.toggle("badge-neutral", tool === "select");
+      }
+      const deselectBtn = document.getElementById("deselectToolBtn");
+      if (deselectBtn) {
+        deselectBtn.disabled = tool === "select";
+      }
+      if (this.svg) {
+        this.svg.style.cursor = tool === "select" ? "default" : "crosshair";
+      }
       if (this.hint) {
         if (tool === "select") {
           this.hint.textContent = "Select, drag shapes, use bottom-right corner handle to resize, or double-click to edit text.";
         } else if (tool === "connect") {
-          this.hint.textContent = "Connect mode: click the source shape first, then click the target shape.";
+          this.hint.textContent = "Connect mode stays active: click source then target shape. Hold Esc or click Return to Select when done.";
         } else if (tool === "freehand") {
-          this.hint.textContent = "Freehand Draw: press and drag anywhere on the canvas to sketch.";
+          this.hint.textContent = "Freehand Draw stays active: drag repeatedly to sketch multiple strokes. Press Esc to return to Select.";
         } else {
-          this.hint.textContent = `Draw mode (${tool}): click or drag on the canvas to place a shape.`;
+          this.hint.textContent = `Draw mode (${labelMap[tool] || tool}) stays active for multiple shapes: draw on empty canvas (or Shift+drag over objects); click existing shapes to move. Press Esc to deselect.`;
         }
       }
     }
@@ -563,7 +727,6 @@
           this.objects.push(conn);
           this.connectFromId = null;
           this.selectedId = conn.id;
-          this.setTool("select");
           this.render();
         }
         return;
@@ -578,6 +741,23 @@
         this.dragState = { mode: "freehand", obj };
         this.render();
         return;
+      }
+
+      if (this.activeTool !== "select") {
+        const hit = this.findTopShapeAtTarget(e.target);
+        if (hit && !e.shiftKey) {
+          this.selectedId = hit.id;
+          this.pushHistory();
+          this.dragState = {
+            mode: "move",
+            obj: hit,
+            startPt: pt,
+            orig: JSON.parse(JSON.stringify(hit)),
+            moved: false,
+          };
+          this.render();
+          return;
+        }
       }
 
       if (this.activeTool === "select") {
@@ -711,7 +891,6 @@
           obj.w = obj.type === "square" ? 96 : obj.type === "circle" ? 110 : 165;
           obj.h = obj.type === "square" ? 96 : obj.type === "circle" ? 110 : 76;
         }
-        this.setTool("select");
       } else if (st.mode === "freehand") {
         if ((st.obj.points || []).length < 2) {
           this.objects = this.objects.filter((o) => o.id !== st.obj.id);
@@ -921,12 +1100,20 @@
         this.toast("Select or process a lecture first.", true);
         return;
       }
+      if (this.isSaving) {
+        return;
+      }
+      this.isSaving = true;
+      if (this.saveBtn) this.saveBtn.disabled = true;
       const attachedId = this.attachNoteSelect?.value ? Number(this.attachNoteSelect.value) : null;
+      const parsedTs = this.parseTimestamp(this.timestampInput?.value);
       const payload = {
         title: (this.titleInput?.value || "Concept Diagram").trim() || "Concept Diagram",
         diagram_type: this.typeSelect?.value || "concept_map",
         attached_note_id: attachedId,
         placement_mode: attachedId ? "attached" : "standalone",
+        timestamp_sec: parsedTs.sec,
+        timestamp_label: parsedTs.label,
         width: 920,
         height: 460,
         objects: this.objects,
@@ -937,10 +1124,16 @@
           : await this.api(`/api/lectures/${this.lectureId}/diagrams`, { method: "POST", body: JSON.stringify(payload) });
         const saved = res.diagram || res;
         this.diagramId = saved.id;
+        if (this.timestampInput && saved.timestamp_label) {
+          this.timestampInput.value = saved.timestamp_label;
+        }
         this.toast("Diagram saved into lecture notes and export pipeline.");
         this.onSaved(saved);
       } catch (err) {
         this.toast(err.message || "Could not save diagram.", true);
+      } finally {
+        this.isSaving = false;
+        if (this.saveBtn) this.saveBtn.disabled = false;
       }
     }
   }

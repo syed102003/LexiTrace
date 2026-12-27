@@ -43,6 +43,12 @@ Phase2_StageC/acquisition_qa/frames/
 Phase2_StageC/evaluation/concept_inventory/validation/p1_review_assets/audio/
 Phase2_StageC/evaluation/concept_inventory/validation/p1_review_assets/visual/
 
+ETH_SSRF_2027_Motivation_Letter/
+Wildlife_Movement_Prediction_Early_Warning_Report.docx
+diagrams/
+!docs/assets/
+!docs/assets/*.png
+
 .vscode/
 .idea/
 .DS_Store

@@ -135,6 +135,8 @@ DIAGRAM_TYPES = (
     "flowchart",
     "process",
     "hierarchy",
+    "mind_map",
+    "architecture",
     "comparison",
     "cause_effect",
     "step_by_step",
@@ -191,11 +193,25 @@ class AppConfig:
     backend_mode: str = "sample_stub"
     worker_url: str = ""
     worker_token: str = ""
+    llm_provider: str = "none"
+    llm_model: str = ""
+    llm_api_key: str = ""
+    llm_temperature: float = 0.15
+    llm_max_output_tokens: int = 4096
+    llm_include_supplements: bool = False
     max_upload_bytes: int = 1024 * 1024 * 1024
     job_step_delay_sec: float = 0.15
+    images_dir: Path = DEFAULT_APPDATA_ROOT / "images"
 
     @classmethod
     def from_env(cls, appdata_root: Path | str | None = None, job_step_delay_sec: float | None = None) -> "AppConfig":
+        from .services.llm_providers import (
+            DEFAULT_LLM_MODELS,
+            VALID_LLM_PROVIDERS,
+            detect_default_llm_provider,
+            resolve_provider_api_key,
+        )
+
         raw_root = appdata_root or os.environ.get("LEXITRACE_APPDATA_DIR") or str(DEFAULT_APPDATA_ROOT)
         root = Path(raw_root)
         delay = (
@@ -206,6 +222,16 @@ class AppConfig:
         mode = os.environ.get("LEXITRACE_BACKEND_MODE", "sample_stub").strip() or "sample_stub"
         if mode not in VALID_BACKEND_MODES:
             raise ValueError(f"Invalid LEXITRACE_BACKEND_MODE={mode!r}; expected one of {VALID_BACKEND_MODES}.")
+
+        llm_prov = detect_default_llm_provider()
+        if llm_prov not in VALID_LLM_PROVIDERS:
+            llm_prov = "none"
+        llm_model = os.environ.get("LEXITRACE_LLM_MODEL", "").strip() or DEFAULT_LLM_MODELS.get(llm_prov, "")
+        llm_key = resolve_provider_api_key(llm_prov) if llm_prov != "none" else ""
+        llm_temp = float(os.environ.get("LEXITRACE_LLM_TEMPERATURE", "0.15"))
+        llm_max_tok = int(os.environ.get("LEXITRACE_LLM_MAX_TOKENS", "4096"))
+        llm_sup = os.environ.get("LEXITRACE_LLM_INCLUDE_SUPPLEMENTS", "0").strip().lower() in {"1", "true", "yes"}
+
         return cls(
             appdata_root=root,
             db_path=root / "db" / "lexitrace.db",
@@ -215,7 +241,14 @@ class AppConfig:
             backend_mode=mode,
             worker_url=os.environ.get("LEXITRACE_WORKER_URL", "").strip(),
             worker_token=os.environ.get("LEXITRACE_WORKER_TOKEN", "").strip(),
+            llm_provider=llm_prov,
+            llm_model=llm_model,
+            llm_api_key=llm_key,
+            llm_temperature=llm_temp,
+            llm_max_output_tokens=llm_max_tok,
+            llm_include_supplements=llm_sup,
             job_step_delay_sec=delay,
+            images_dir=root / "images",
         )
 
     def ensure_directories(self) -> None:
@@ -225,5 +258,6 @@ class AppConfig:
             self.uploads_dir,
             self.exports_dir,
             self.logs_dir,
+            self.images_dir,
         ):
             path.mkdir(parents=True, exist_ok=True)

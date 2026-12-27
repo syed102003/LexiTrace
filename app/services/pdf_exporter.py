@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import base64
+from functools import lru_cache
 from html import escape
 import importlib.util
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
@@ -14,6 +17,29 @@ from typing import Any
 from ..config import SUPPORTED_LANGUAGES
 from .diagrams import render_diagram_svg
 from .study_notes import markdown_to_study_html, sanitize_study_html
+
+
+_FONTS_DIR = Path(__file__).resolve().parent.parent / "static" / "fonts"
+
+
+@lru_cache(maxsize=1)
+def _embedded_handwriting_font_css() -> str:
+    """Build base64 @font-face CSS from bundled SIL-OFL handwriting fonts so PDFs render identically offline."""
+    specs = (
+        ("LexiCaveat", "Caveat-Variable.ttf", "400 700"),
+        ("LexiKalam", "Kalam-Regular.ttf", "400"),
+        ("LexiKalam", "Kalam-Bold.ttf", "700"),
+    )
+    rules: list[str] = []
+    for fam, fname, weight in specs:
+        fp = _FONTS_DIR / fname
+        if not fp.is_file():
+            continue
+        b64 = base64.b64encode(fp.read_bytes()).decode("ascii")
+        rules.append(
+            f"@font-face {{ font-family: '{fam}'; src: url('data:font/ttf;base64,{b64}') format('truetype'); font-weight: {weight}; font-style: normal; font-display: swap; }}"
+        )
+    return "\n".join(rules)
 
 
 def _find_headless_browser() -> str | None:
@@ -147,6 +173,35 @@ def _build_ordered_document_blocks(
     return blocks
 
 
+_LOCAL_NOTE_IMG_SRC_RE = re.compile(r'src="(/api/lectures/\d+/images/([A-Za-z0-9_.-]+))"', re.I)
+_IMG_MIME_MAP = {
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+    ".gif": "image/gif",
+}
+
+
+def _embed_local_note_images(html_fragment: str, images_dir: Path | None) -> str:
+    """Inline persistent lecture note images as base64 data URIs so standalone PDF renders work offline."""
+    if not images_dir or not html_fragment:
+        return html_fragment
+
+    def _repl(match: re.Match[str]) -> str:
+        fname = match.group(2)
+        if "/" in fname or "\\" in fname or ".." in fname:
+            return match.group(0)
+        p = images_dir / fname
+        if not p.is_file():
+            return match.group(0)
+        mime = _IMG_MIME_MAP.get(p.suffix.lower(), "image/png")
+        b64 = base64.b64encode(p.read_bytes()).decode("ascii")
+        return f'src="data:{mime};base64,{b64}"'
+
+    return _LOCAL_NOTE_IMG_SRC_RE.sub(_repl, html_fragment)
+
+
 def render_document_html(
     lecture: dict[str, Any],
     segments: list[dict[str, Any]],
@@ -157,8 +212,10 @@ def render_document_html(
     languages: list[str] | None = None,
     language: str | None = None,
     only_note_id: int | None = None,
+    images_dir: Path | None = None,
+    embed_local_images: bool = False,
 ) -> str:
-    """Build polished study-document HTML (single active language by default) for preview and PDF export."""
+    """Build polished handwritten notebook HTML for live preview and self-contained PDF export."""
     diagrams = diagrams or []
     doc_title = str(lecture.get("document_title") or lecture.get("title") or "LexiTrace Study Notes").strip()
 
@@ -192,14 +249,18 @@ def render_document_html(
         if block["type"] == "diagram":
             d = block["diagram"]
             d_title = str(d.get("title") or "Visual Diagram")
-            toc_items.append(f'<li><a href="#{anchor_id}">{escape(d_title)} <span>(Visual Diagram)</span></a></li>')
+            d_ts = str(d.get("timestamp_label") or "").strip()
+            toc_items.append(f'<li><a href="#{anchor_id}">{escape(d_title)} <span>(Visual Diagram{f" @ {escape(d_ts)}" if d_ts else ""})</span></a></li>')
             svg = render_diagram_svg(d)
             blocks_html.append(
                 f"""
                 <section class="study-section diagram-section" id="{anchor_id}">
                   <div class="section-head">
                     <h2>{escape(d_title)}</h2>
-                    <span class="section-tag">{escape(str(d.get("diagram_type") or "diagram").replace("_", " ").title())}</span>
+                    <div class="section-badges">
+                      {f'<span class="section-time">@ {escape(d_ts)}</span>' if d_ts else ''}
+                      <span class="section-tag">{escape(str(d.get("diagram_type") or "diagram").replace("_", " ").title())}</span>
+                    </div>
                   </div>
                   <div class="svg-wrap">{svg}</div>
                 </section>
@@ -254,9 +315,11 @@ def render_document_html(
 
         att_html = ""
         for ad in block.get("attached_diagrams") or []:
+            ad_ts = str(ad.get("timestamp_label") or "").strip()
+            ts_badge = f' <span class="section-time">@ {escape(ad_ts)}</span>' if ad_ts else ""
             att_html += f"""
             <figure class="attached-diagram">
-              <figcaption>{escape(ad.get("title") or "Visual Explanation")}</figcaption>
+              <figcaption>{escape(ad.get("title") or "Visual Explanation")}{ts_badge}</figcaption>
               <div class="svg-wrap">{render_diagram_svg(ad)}</div>
             </figure>
             """
@@ -290,58 +353,70 @@ def render_document_html(
 
     root_dir = SUPPORTED_LANGUAGES[primary_display]["dir"] if len(render_langs) == 1 else "ltr"
 
-    return f"""<!DOCTYPE html>
+    doc_html = f"""<!DOCTYPE html>
 <html lang="{escape(primary_display)}" dir="{escape(root_dir)}">
 <head>
   <meta charset="UTF-8" />
   <title>{escape(doc_title)} — Study Notes</title>
   <style>
+    {_embedded_handwriting_font_css()}
     @page {{
       size: A4;
-      margin: 16mm 15mm 18mm 15mm;
+      margin: 14mm 12mm 16mm 12mm;
       @bottom-right {{
         content: "Page " counter(page) " of " counter(pages);
-        font-family: "Segoe UI", Arial, sans-serif;
+        font-family: "LexiKalam", "Kalam", "Segoe Print", "Ink Free", Arial, sans-serif;
         font-size: 9.5pt;
-        color: #64748b;
+        color: #78716c;
       }}
       @bottom-left {{
-        content: "LexiTrace Study Notes";
-        font-family: "Segoe UI", Arial, sans-serif;
+        content: "LexiTrace Study Notebook";
+        font-family: "LexiKalam", "Kalam", "Segoe Print", "Ink Free", Arial, sans-serif;
         font-size: 9.5pt;
-        color: #94a3b8;
+        color: #a8a29e;
       }}
     }}
-    * {{ box-sizing: border-box; }}
+    * {{
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }}
     body {{
       margin: 0;
-      padding: 26px 30px;
-      color: #0f172a;
-      background: #ffffff;
-      font-family: "Segoe UI", "Nirmala UI", "Noto Sans", "Noto Sans Devanagari", "Noto Nastaliq Urdu", "Noto Sans Kannada", "Noto Sans Tamil", "Noto Sans Malayalam", "Tahoma", "Arial", sans-serif;
-      font-size: 13.5px;
-      line-height: 1.62;
+      padding: 24px 28px;
+      color: #1c1917;
+      background: #fffdf6;
+      font-family: "LexiKalam", "Kalam", "LexiCaveat", "Caveat", "Segoe Print", "Ink Free", "Nirmala UI", "Noto Sans", sans-serif;
+      font-size: 14.5px;
+      line-height: 28px;
     }}
     .doc-header {{
+      background: #fffdf7;
+      border: 1px solid #e7dcc6;
+      border-left: 5px solid #b45309;
       border-bottom: 2px solid #b45309;
-      padding-bottom: 14px;
-      margin-bottom: 20px;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
     }}
     .doc-course {{
-      font-size: 11px;
+      font-family: "Segoe UI", "Noto Sans", Arial, sans-serif;
+      font-size: 10.5px;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.9px;
       color: #b45309;
       font-weight: 700;
     }}
     .doc-header h1 {{
       margin: 4px 0 8px 0;
-      font-size: 25px;
+      font-size: 29px;
       line-height: 1.24;
-      color: #1c1917;
+      color: #1e3a5f;
+      font-family: "LexiCaveat", "Caveat", "Segoe Print", "Ink Free", cursive, sans-serif;
     }}
     .doc-meta {{
-      font-size: 12px;
+      font-family: "Segoe UI", "Noto Sans", Arial, sans-serif;
+      font-size: 11.5px;
       color: #57534e;
       display: flex;
       flex-wrap: wrap;
@@ -350,27 +425,37 @@ def render_document_html(
     .toc-box {{
       background: #fffbeb;
       border: 1px solid #fde68a;
+      border-left: 5px solid #d97706;
       border-radius: 8px;
-      padding: 12px 16px;
-      margin-bottom: 20px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }}
     .toc-title {{
-      font-size: 12px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
       color: #92400e;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }}
-    .toc-box ol {{ margin: 0; padding-left: 20px; }}
-    .toc-box li {{ margin: 3px 0; font-size: 12.5px; }}
-    .toc-box a {{ color: #b45309; text-decoration: none; }}
-    .toc-box a span {{ color: #78716c; font-size: 11px; }}
+    .toc-box ol {{ margin: 0; padding-left: 20px; line-height: 1.6; }}
+    .toc-box li {{ margin: 2px 0; font-size: 13px; }}
+    .toc-box a {{ color: #1e3a5f; text-decoration: none; font-weight: 600; }}
+    .toc-box a span {{ color: #78716c; font-size: 11px; font-weight: 400; font-family: "Segoe UI", sans-serif; }}
     .study-section {{
+      position: relative;
       margin-bottom: 22px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #e7e5e4;
-      break-inside: avoid-page;
+      padding: 14px 20px 16px 52px;
+      background-color: #fffdf6;
+      background-image:
+        linear-gradient(90deg, transparent 36px, rgba(225, 29, 72, 0.24) 36px, rgba(225, 29, 72, 0.24) 37.5px, transparent 37.5px, transparent 40px, rgba(225, 29, 72, 0.16) 40px, rgba(225, 29, 72, 0.16) 41px, transparent 41px),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, rgba(148, 163, 184, 0.22) 27px, rgba(148, 163, 184, 0.22) 28px);
+      border: 1px solid #e7dcc6;
+      border-radius: 10px;
+      break-inside: auto;
     }}
     .section-head {{
       display: flex;
@@ -378,74 +463,128 @@ def render_document_html(
       align-items: baseline;
       gap: 12px;
       margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px dashed #d97706;
+      break-after: avoid;
+      page-break-after: avoid;
     }}
     .section-head h2 {{
       margin: 0;
-      font-size: 17px;
-      color: #92400e;
-      line-height: 1.3;
+      font-size: 22px;
+      color: #1e3a5f;
+      line-height: 1.28;
+      font-family: "LexiCaveat", "Caveat", "Segoe Print", "Ink Free", cursive, sans-serif;
     }}
-    .section-badges {{ display: flex; gap: 6px; align-items: center; flex-shrink: 0; }}
+    .section-badges {{ display: flex; gap: 6px; align-items: center; flex-shrink: 0; font-family: "Segoe UI", sans-serif; }}
     .section-time, .section-tag {{
       background: #fef3c7;
       color: #92400e;
       border: 1px solid #fcd34d;
       border-radius: 999px;
       padding: 1px 8px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
     }}
-    .study-body h3 {{ font-size: 14.5px; color: #1e293b; margin: 12px 0 6px; }}
-    .study-body h4 {{ font-size: 13.5px; color: #334155; margin: 10px 0 4px; }}
-    .study-body p {{ margin: 6px 0; }}
-    .study-body ul, .study-body ol {{ margin: 6px 0 8px; padding-left: 22px; }}
-    .study-body li {{ margin: 3px 0; }}
-    .study-body mark {{ background: #fef08a; padding: 0 3px; border-radius: 3px; }}
+    .study-body h3 {{
+      font-size: 19px;
+      color: #92400e;
+      margin: 10px 0 4px;
+      line-height: 28px;
+      text-decoration: underline;
+      text-decoration-color: rgba(217, 119, 6, 0.45);
+      text-underline-offset: 4px;
+      font-family: "LexiCaveat", "Caveat", "Segoe Print", "Ink Free", cursive, sans-serif;
+      break-after: avoid;
+      page-break-after: avoid;
+    }}
+    .study-body h4 {{
+      font-size: 16.5px;
+      color: #334155;
+      margin: 8px 0 2px;
+      line-height: 28px;
+      font-family: "LexiCaveat", "Caveat", "Segoe Print", "Ink Free", cursive, sans-serif;
+      break-after: avoid;
+      page-break-after: avoid;
+    }}
+    .study-body p {{ margin: 0 0 8px; }}
+    .study-body ul, .study-body ol {{ margin: 4px 0 10px; padding-left: 22px; }}
+    .study-body li {{ margin: 2px 0; }}
+    .study-body mark {{
+      background: linear-gradient(104deg, rgba(254, 240, 138, 0.35) 1%, rgba(254, 240, 138, 0.92) 4%, rgba(253, 224, 71, 0.72) 96%);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }}
     .study-body code {{
-      background: #f1f5f9;
+      background: #f5f5f4;
       padding: 1px 5px;
       border-radius: 4px;
       font-family: Consolas, "Courier New", monospace;
       font-size: 12px;
+      color: #1e293b;
     }}
+    .code-block {{
+      background: #1c1917;
+      color: #fef3c7;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      margin: 10px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }}
+    .code-block code {{ background: transparent; color: inherit; padding: 0; }}
     .study-table {{
       width: 100%;
       border-collapse: collapse;
       margin: 10px 0;
-      font-size: 12.5px;
+      font-family: "Segoe UI", "Nirmala UI", sans-serif;
+      font-size: 12px;
+      line-height: 1.45;
+      background: rgba(255, 255, 255, 0.92);
+      break-inside: avoid;
+      page-break-inside: avoid;
     }}
     .study-table th, .study-table td {{
-      border: 1px solid #cbd5e1;
+      border: 1px solid #d6c7a9;
       padding: 6px 9px;
       text-align: left;
       vertical-align: top;
     }}
     .study-table th {{
-      background: #f1f5f9;
-      color: #0f172a;
+      background: #fef3c7;
+      color: #92400e;
       font-weight: 700;
     }}
     .formula-block {{
-      background: #fafaf9;
-      border: 1px solid #e7e5e4;
-      border-left: 4px solid #d97706;
-      border-radius: 6px;
-      padding: 8px 12px;
-      margin: 9px 0;
+      background: #f8fafc;
+      border: 1.5px solid #93c5fd;
+      border-left: 5px solid #1d4ed8;
+      border-radius: 8px;
+      padding: 8px 13px;
+      margin: 10px 0;
       font-family: Consolas, "Courier New", monospace;
       font-size: 13px;
+      line-height: 1.5;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }}
     .callout-inline {{
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 8px 12px;
-      margin: 9px 0;
-      font-size: 12.8px;
-      border: 1px solid #a7f3d0;
-      border-left: 4px solid #047857;
-      background: #ecfdf5;
+      margin: 10px 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      border: 1px solid #99f6e4;
+      border-left: 5px solid #0f766e;
+      background: #f0fdfa;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }}
     .callout-warn {{
-      border-color: #fde68a;
+      border-color: #fed7aa;
       border-left-color: #d97706;
       background: #fffbeb;
     }}
@@ -454,18 +593,68 @@ def render_document_html(
       border-left-color: #1d4ed8;
       background: #eff6ff;
     }}
+    .callout-supplement {{
+      border-color: #ddd6fe;
+      border-left-color: #6d28d9;
+      background: #f5f3ff;
+    }}
+    .callout-correction {{
+      border-color: #fecaca;
+      border-left-color: #b91c1c;
+      background: #fef2f2;
+    }}
+    .callout-example {{
+      border-color: #bbf7d0;
+      border-left-color: #15803d;
+      background: #f0fdf4;
+    }}
+    .note-image-figure {{
+      margin: 12px auto;
+      max-width: 100%;
+      display: block;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      background: #ffffff;
+      border: 1px solid #e5d5b5;
+      border-radius: 8px;
+      padding: 6px;
+      box-shadow: 0 2px 6px rgba(28, 25, 23, 0.06);
+    }}
+    .note-image-figure.align-left, .note-image-figure[data-img-align="left"] {{ margin-left: 0; margin-right: auto; }}
+    .note-image-figure.align-center, .note-image-figure[data-img-align="center"] {{ margin-left: auto; margin-right: auto; }}
+    .note-image-figure.align-right, .note-image-figure[data-img-align="right"] {{ margin-left: auto; margin-right: 0; }}
+    .note-image-figure img {{
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+    }}
+    .note-image-figure figcaption {{
+      font-family: "LexiKalam", "Kalam", "Segoe Print", "Ink Free", sans-serif;
+      font-size: 12.5px;
+      color: #57534e;
+      text-align: center;
+      margin-top: 4px;
+      line-height: 1.4;
+    }}
     .rtl-body {{
       direction: rtl;
       text-align: right;
       unicode-bidi: isolate;
       font-size: 15px;
       line-height: 1.9;
-      font-family: "Segoe UI", "Tahoma", "Noto Nastaliq Urdu", "Arial", sans-serif;
+      font-family: "Noto Nastaliq Urdu", "Segoe UI", "Tahoma", "Arial", sans-serif;
     }}
     .rtl-body ul, .rtl-body ol {{ padding-left: 0; padding-right: 22px; }}
     .rtl-body .study-table th, .rtl-body .study-table td {{ text-align: right; }}
-    .script-hi, .script-kn, .script-ta, .script-ml {{
-      font-family: "Nirmala UI", "Noto Sans Devanagari", "Noto Sans Kannada", "Noto Sans Tamil", "Noto Sans Malayalam", "Segoe UI", sans-serif;
+    .script-hi {{
+      font-family: "LexiKalam", "Kalam", "Nirmala UI", "Noto Sans Devanagari", "Segoe UI", sans-serif;
+      font-size: 14.5px;
+      line-height: 1.72;
+    }}
+    .script-kn, .script-ta, .script-ml {{
+      font-family: "Nirmala UI", "Noto Sans Kannada", "Noto Sans Tamil", "Noto Sans Malayalam", "Segoe UI", sans-serif;
       font-size: 14px;
       line-height: 1.68;
     }}
@@ -491,17 +680,21 @@ def render_document_html(
     .attached-diagram {{
       margin: 12px 0 4px;
       padding: 10px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e5d5b5;
       border-radius: 8px;
-      background: #fafcff;
+      background: #fffdf6;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }}
     .attached-diagram figcaption {{
-      font-size: 12px;
-      font-weight: 600;
-      color: #334155;
+      font-family: "LexiCaveat", "Caveat", "Segoe Print", "Ink Free", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #78350f;
       margin-bottom: 6px;
     }}
     .svg-wrap {{ overflow: hidden; text-align: center; }}
+    .svg-wrap svg {{ max-width: 100%; height: auto; display: block; margin: 0 auto; }}
     .empty-doc {{ color: #64748b; padding: 24px; border: 1px dashed #cbd5e1; border-radius: 8px; text-align: center; }}
   </style>
 </head>
@@ -519,6 +712,7 @@ def render_document_html(
   {"".join(blocks_html) if blocks_html else '<div class="empty-doc">No selected study sections or diagrams are included yet.</div>'}
 </body>
 </html>"""
+    return _embed_local_note_images(doc_html, images_dir) if embed_local_images else doc_html
 
 
 def export_lecture_pdf(
@@ -530,8 +724,9 @@ def export_lecture_pdf(
     selected_only: bool = True,
     languages: list[str] | None = None,
     language: str | None = None,
+    images_dir: Path | None = None,
 ) -> bytes:
-    """Render clean single-language study notes + vector SVG diagrams into a real PDF."""
+    """Render clean single-language handwritten notebook HTML, embedded images & vector SVG diagrams into a real PDF."""
     html_str = render_document_html(
         lecture,
         segments,
@@ -540,6 +735,8 @@ def export_lecture_pdf(
         selected_only=selected_only,
         languages=languages,
         language=language,
+        images_dir=images_dir,
+        embed_local_images=True,
     )
     browser = _find_headless_browser()
     if browser:

@@ -28,7 +28,8 @@ def serialize_lecture(row) -> dict[str, Any]:
     d["selected_languages"] = parse_json_field(d.pop("selected_languages_json", '["en"]'), ["en"])
     d["primary_language"] = str(d.get("primary_language") or "en")
     d["note_template"] = str(d.get("note_template") or "auto")
-    d["target_note_count"] = int(d.get("target_note_count") or 5)
+    raw_tc = d.get("target_note_count")
+    d["target_note_count"] = 5 if raw_tc is None else int(raw_tc)
     d["processing_options"] = parse_json_field(d.pop("processing_options_json", "{}"), {})
     d["transcript_dirty"] = bool(d.get("transcript_dirty", 0))
     d["hardware_profile"] = parse_json_field(d.pop("hardware_profile_json", "{}"), {})
@@ -114,6 +115,15 @@ def serialize_diagram(row) -> dict[str, Any]:
     d["objects"] = parse_json_field(d.pop("objects_json", "[]"), [])
     d["is_selected"] = bool(d.get("is_selected", 1))
     d["suggestion_status"] = str(d.get("suggestion_status") or "accepted")
+    raw_ts = d.get("timestamp_sec")
+    d["timestamp_sec"] = float(raw_ts) if raw_ts is not None else None
+    lbl = str(d.get("timestamp_label") or "").strip()
+    if not lbl and d["timestamp_sec"] is not None:
+        sec_i = max(0, int(round(d["timestamp_sec"])))
+        hrs, rem = divmod(sec_i, 3600)
+        mins, rem_s = divmod(rem, 60)
+        lbl = f"{hrs:02d}:{mins:02d}:{rem_s:02d}" if hrs > 0 else f"{mins:02d}:{rem_s:02d}"
+    d["timestamp_label"] = lbl
     return d
 
 

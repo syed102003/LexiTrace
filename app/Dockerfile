@@ -32,6 +32,6 @@ RUN mkdir -p /data/AppData && chmod -R 775 /data/AppData
 EXPOSE 5000
 
 HEALTHCHECK --interval=30s --timeout=8s --start-period=15s --retries=3 \
-    CMD curl -fsS http://127.0.0.1:5000/api/system || exit 1
+    CMD sh -c 'curl -fsS "http://127.0.0.1:${PORT:-5000}/api/system" || exit 1'
 
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--threads", "4", "--timeout", "180", "app.wsgi:application"]
+CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-5000} --workers 1 --threads 8 --timeout 300 app.wsgi:application"]

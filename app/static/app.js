@@ -29,8 +29,9 @@
     previewHidden: false,
     previewExpanded: false,
     previewScope: "note",
-    targetNoteCountMode: "5",
+    targetNoteCountMode: "auto",
     pendingIntake: null,
+    selectedImageFigure: null,
   };
 
   const el = (id) => document.getElementById(id);
@@ -95,6 +96,9 @@
   }
 
   function getSelectedTargetNoteCount() {
+    if (state.targetNoteCountMode === "auto") {
+      return "auto";
+    }
     if (state.targetNoteCountMode === "custom") {
       const raw = Number(el("customNoteCountInput")?.value || 8);
       if (Number.isFinite(raw)) return Math.max(1, Math.min(50, Math.round(raw)));
@@ -186,6 +190,15 @@
         el("workerTokenInput").placeholder = cfg.has_worker_token
           ? "Token configured in runtime memory (enter new token to replace)"
           : "Optional Bearer token";
+      }
+      if (el("llmProviderSelect")) el("llmProviderSelect").value = cfg.llm_provider || "none";
+      if (el("llmModelInput")) el("llmModelInput").value = cfg.llm_model || "";
+      if (el("llmIncludeSupplements")) el("llmIncludeSupplements").checked = Boolean(cfg.llm_include_optional_supplements);
+      if (el("llmApiKeyInput")) {
+        el("llmApiKeyInput").value = "";
+        el("llmApiKeyInput").placeholder = cfg.has_llm_api_key
+          ? "API key active in server memory (enter new key to replace)"
+          : "Optional API key (kept in server memory)";
       }
     } catch {
     }
@@ -379,7 +392,7 @@
 
     if (el("wsCourse")) el("wsCourse").textContent = lecture.course_tag || "General";
     if (el("wsNoteCountPill")) {
-      const targetStr = lecture.target_note_count ? ` / Target ${lecture.target_note_count}` : "";
+      const targetStr = lecture.target_note_count > 0 ? ` / Target ${lecture.target_note_count}` : " · Auto Topics";
       el("wsNoteCountPill").textContent = `${activeNotesCount} Note${activeNotesCount === 1 ? "" : "s"}${targetStr}`;
     }
     if (el("wsSampleBadge")) el("wsSampleBadge").hidden = !lecture.is_sample_demo;
@@ -512,6 +525,8 @@
       return;
     }
     state.activeNoteId = Number(note.id);
+    if (el("imageControlBar")) el("imageControlBar").hidden = true;
+    state.selectedImageFigure = null;
 
     const isDeleted = note.note_status === "deleted";
     const activeIndex = visibleNotes.filter((n) => n.note_status !== "deleted").findIndex((n) => Number(n.id) === Number(note.id));
@@ -585,6 +600,11 @@
                           <strong>${esc(d.title)}</strong>
                           <span class="badge badge-neutral">${esc(d.diagram_type || "diagram")}</span>
                           ${isSuggested ? `<span class="badge badge-warn">AI Suggested</span>` : `<span class="badge badge-success">Attached</span>`}
+                          ${
+                            d.timestamp_label
+                              ? `<button type="button" class="timestamp-pill" data-seek-sec="${Number(d.timestamp_sec || 0)}" title="Seek lecture audio to ${esc(d.timestamp_label)}">@ ${esc(d.timestamp_label)}</button>`
+                              : ""
+                          }
                         </div>
                         <div class="row-actions wrap">
                           ${
@@ -620,8 +640,13 @@
           </div>
           <div class="sec-controls">
             <span class="timestamp-pill" data-seek-sec="${note.start_sec}" title="Open transcript & jump audio">${esc(note.timestamp_range || fmtSec(note.start_sec))}</span>
-            ${note.user_edited_en ? `<span class="badge badge-info">Edited</span>` : ""}
+            ${
+              note.user_edited_en
+                ? `<span class="badge badge-info">User Edited</span>`
+                : `<span class="badge badge-neutral">Generated Draft</span>`
+            }
             ${note.needs_review ? `<span class="badge badge-warn">Needs Review</span>` : ""}
+            <button type="button" class="btn btn-xs btn-secondary" data-regen-note="${note.id}" ${isDeleted ? "disabled" : ""} title="Regenerate this note from supporting transcript">Regenerate</button>
             <button type="button" class="btn btn-xs btn-secondary" data-dup-note="${note.id}" ${isDeleted ? "disabled" : ""}>Duplicate</button>
             <button type="button" class="btn btn-xs btn-secondary" data-split-note="${note.id}" ${isDeleted ? "disabled" : ""}>Split</button>
             <button type="button" class="btn btn-xs btn-primary" data-save-note-html="${note.id}" ${isDeleted ? "disabled" : ""}>Save</button>
@@ -633,15 +658,162 @@
           </div>
         </div>
 
+        <div class="provenance-legend">
+          <strong>Provenance Key:</strong>
+          <span class="prov-key-item"><span class="prov-swatch prov-lecture"></span>Worked Example</span>
+          <span class="prov-key-item"><span class="prov-swatch prov-clarify"></span>AI Academic Clarification</span>
+          <span class="prov-key-item"><span class="prov-swatch prov-answer"></span>Formula / Final Answer</span>
+          <span class="prov-key-item"><span class="prov-swatch prov-warn"></span>ASR Uncertainty / Warning</span>
+          <span class="prov-key-item"><span class="prov-swatch prov-correct"></span>Scientific / Math Check</span>
+        </div>
+
         <div class="study-rich-body" contenteditable="${isDeleted ? "false" : "true"}" data-rich-note="${note.id}">${initialHtml}</div>
 
         ${translationBlock}
         ${diagramsSection}
+        ${
+          (() => {
+            const standaloneList = (data.diagrams || []).filter(
+              (d) => !d.attached_note_id && d.suggestion_status !== "rejected"
+            );
+            if (!standaloneList.length) return "";
+            return `
+              <div class="attached-diagrams-box standalone-diagrams-box">
+                <div class="row-between wrap" style="margin-bottom:8px;">
+                  <div>
+                    <strong>Standalone Saved Lecture Diagrams (${standaloneList.length})</strong>
+                    <span class="muted small">&middot; Click a timestamp to jump playback; included in PDF export.</span>
+                  </div>
+                </div>
+                ${standaloneList
+                  .map(
+                    (d) => `
+                  <div class="attached-diag-card">
+                    <div class="attached-diag-head">
+                      <div class="row-actions wrap">
+                        <strong>${esc(d.title)}</strong>
+                        <span class="badge badge-neutral">${esc(d.diagram_type || "diagram")}</span>
+                        <span class="badge badge-amber">Standalone</span>
+                        ${
+                          d.timestamp_label
+                            ? `<button type="button" class="timestamp-pill" data-seek-sec="${Number(d.timestamp_sec || 0)}" title="Seek lecture audio to ${esc(d.timestamp_label)}">@ ${esc(d.timestamp_label)}</button>`
+                            : ""
+                        }
+                      </div>
+                      <div class="row-actions wrap">
+                        <button type="button" class="btn btn-xs btn-secondary" data-edit-standalone-diag="${d.id}">Edit Diagram</button>
+                        <button type="button" class="btn btn-xs btn-danger" data-delete-diag="${d.id}">Delete</button>
+                      </div>
+                    </div>
+                    <div class="attached-diag-svg">${d.svg_snapshot || ""}</div>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            `;
+          })()
+        }
       </article>
     `;
 
     wireActiveNoteHandlers(container, note, data.lecture.id);
     state.focusedEditorEl = container.querySelector(`[data-rich-note="${note.id}"]`);
+  }
+
+  function getCleanEditorHtml(bodyEl) {
+    if (!bodyEl) return "";
+    const clone = bodyEl.cloneNode(true);
+    clone.querySelectorAll(".selected-img").forEach((n) => n.classList.remove("selected-img"));
+    return clone.innerHTML;
+  }
+
+  async function uploadLectureImage(lectureId, fileOrBlob, filenameHint = "pasted_image.png") {
+    const fd = new FormData();
+    const fname = fileOrBlob?.name || filenameHint;
+    fd.append("image", fileOrBlob, fname);
+    const res = await fetch(`/api/lectures/${lectureId}/images`, { method: "POST", body: fd });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `Image upload failed (${res.status})`);
+    return data;
+  }
+
+  function clearSelectedImageFigure() {
+    if (state.selectedImageFigure) {
+      state.selectedImageFigure.classList.remove("selected-img");
+      state.selectedImageFigure = null;
+    }
+    if (el("imageControlBar")) el("imageControlBar").hidden = true;
+  }
+
+  function selectNoteImageFigure(fig) {
+    if (!fig) return clearSelectedImageFigure();
+    document.querySelectorAll(".note-image-figure.selected-img").forEach((n) => {
+      if (n !== fig) n.classList.remove("selected-img");
+    });
+    fig.classList.add("selected-img");
+    state.selectedImageFigure = fig;
+    const widthAttr = parseInt(fig.dataset.imgWidth || fig.style.width || "420", 10);
+    const curPx = Number.isFinite(widthAttr) && widthAttr > 30 ? widthAttr : 420;
+    if (el("imgWidthSlider") && !String(fig.style.width || "").endsWith("%")) {
+      el("imgWidthSlider").value = String(Math.max(140, Math.min(760, curPx)));
+    }
+    if (el("imgWidthReadout")) {
+      el("imgWidthReadout").textContent = fig.style.width || `${curPx}px`;
+    }
+    if (el("imageControlBar")) el("imageControlBar").hidden = false;
+  }
+
+  function insertImageFigureAtCaret(editorEl, url, altText = "Study diagram or screenshot", captionText = "Inserted figure") {
+    if (!editorEl) return null;
+    editorEl.focus();
+    const fig = document.createElement("figure");
+    fig.className = "note-image-figure align-center";
+    fig.dataset.imgAlign = "center";
+    fig.dataset.imgWidth = "420";
+    fig.style.width = "420px";
+
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = altText;
+    img.style.width = "100%";
+    img.style.height = "auto";
+    fig.appendChild(img);
+
+    const cap = document.createElement("figcaption");
+    cap.textContent = captionText;
+    fig.appendChild(cap);
+
+    const spacer = document.createElement("p");
+    spacer.innerHTML = "<br />";
+
+    const sel = window.getSelection();
+    let inserted = false;
+    if (sel && sel.rangeCount > 0) {
+      const range = sel.getRangeAt(0);
+      if (editorEl.contains(range.commonAncestorContainer)) {
+        let block = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement;
+        while (block && block.parentElement && block.parentElement !== editorEl) {
+          block = block.parentElement;
+        }
+        if (block && block.parentElement === editorEl) {
+          block.after(fig, spacer);
+          inserted = true;
+        } else {
+          range.deleteContents();
+          range.insertNode(spacer);
+          range.insertNode(fig);
+          inserted = true;
+        }
+      }
+    }
+    if (!inserted) {
+      editorEl.appendChild(fig);
+      editorEl.appendChild(spacer);
+    }
+    selectNoteImageFigure(fig);
+    editorEl.dispatchEvent(new Event("input", { bubbles: true }));
+    return fig;
   }
 
   function wireActiveNoteHandlers(container, note, lectureId) {
@@ -652,7 +824,7 @@
 
     const scheduleAutosave = () => {
       const currentTitle = titleEl?.value?.trim() || note.note_title;
-      const currentHtml = bodyEl?.innerHTML ?? note.content_html;
+      const currentHtml = bodyEl ? getCleanEditorHtml(bodyEl) : note.content_html;
       state.unsavedDrafts[key] = { note_title: currentTitle, content_html: currentHtml };
       note.note_title = currentTitle;
       note.content_html = currentHtml;
@@ -687,12 +859,50 @@
       state.focusedEditorEl = bodyEl;
     });
     bodyEl?.addEventListener("input", scheduleAutosave);
+    bodyEl?.addEventListener("click", (e) => {
+      const fig = e.target.closest(".note-image-figure");
+      if (fig) {
+        selectNoteImageFigure(fig);
+        return;
+      }
+      if (e.target.tagName === "IMG") {
+        const wrap = document.createElement("figure");
+        wrap.className = "note-image-figure align-center";
+        wrap.dataset.imgAlign = "center";
+        wrap.dataset.imgWidth = "420";
+        wrap.style.width = "420px";
+        e.target.replaceWith(wrap);
+        wrap.appendChild(e.target);
+        e.target.style.width = "100%";
+        e.target.style.height = "auto";
+        selectNoteImageFigure(wrap);
+        scheduleAutosave();
+        return;
+      }
+      clearSelectedImageFigure();
+    });
+    bodyEl?.addEventListener("paste", async (e) => {
+      const items = Array.from(e.clipboardData?.items || []);
+      const imgItem = items.find((it) => it.type && it.type.startsWith("image/"));
+      if (!imgItem) return;
+      const blob = imgItem.getAsFile();
+      if (!blob) return;
+      e.preventDefault();
+      try {
+        showToast("Uploading pasted image...");
+        const up = await uploadLectureImage(lectureId, blob, `paste_${Date.now()}.png`);
+        insertImageFigureAtCaret(bodyEl, up.url, "Pasted study image", "Pasted note figure");
+        showToast("Image pasted into study note.");
+      } catch (err) {
+        showToast(err.message || "Could not paste image.", true);
+      }
+    });
 
     container.querySelector(`[data-save-note-html="${noteId}"]`)?.addEventListener("click", async () => {
       clearTimeout(state.autosaveTimers[key]);
       const payload = {
         note_title: titleEl?.value?.trim() || note.note_title,
-        content_html: bodyEl?.innerHTML ?? note.content_html,
+        content_html: bodyEl ? getCleanEditorHtml(bodyEl) : note.content_html,
       };
       try {
         await api(`/api/notes/${noteId}`, { method: "PATCH", body: JSON.stringify(payload) });
@@ -716,6 +926,26 @@
     container.querySelectorAll("[data-seek-sec]").forEach((s) =>
       s.addEventListener("click", () => seekAudio(s.dataset.seekSec))
     );
+
+    container.querySelector(`[data-regen-note="${noteId}"]`)?.addEventListener("click", async () => {
+      try {
+        await api(`/api/notes/${noteId}/regenerate`, { method: "POST", body: JSON.stringify({ force: false }) });
+        delete state.unsavedDrafts[key];
+        showToast("Note regenerated from supporting transcript.");
+        await openLecture(lectureId);
+      } catch (err) {
+        if (String(err.message || "").toLowerCase().includes("protected")) {
+          if (confirm("This note has manual edits. Regenerate and replace its English text? (Previous text is kept in revision history.)")) {
+            await api(`/api/notes/${noteId}/regenerate`, { method: "POST", body: JSON.stringify({ force: true }) });
+            delete state.unsavedDrafts[key];
+            showToast("Note regenerated (previous version recorded in revision history).");
+            await openLecture(lectureId);
+          }
+          return;
+        }
+        showToast(err.message, true);
+      }
+    });
 
     container.querySelector(`[data-dup-note="${noteId}"]`)?.addEventListener("click", async () => {
       await flushPendingNoteSave(noteId);
@@ -826,6 +1056,22 @@
       });
     });
 
+    container.querySelectorAll("[data-edit-standalone-diag]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const d = (state.bundle?.diagrams || []).find((x) => Number(x.id) === Number(btn.dataset.editStandaloneDiag));
+        if (d) openDiagramStudioForNote(null, d);
+      });
+    });
+
+    container.querySelectorAll("[data-seek-sec]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sec = Number(btn.dataset.seekSec || 0);
+        if (Number.isFinite(sec) && sec >= 0) {
+          seekAudio(sec);
+        }
+      });
+    });
+
     container.querySelectorAll("[data-delete-diag]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const diagId = Number(btn.dataset.deleteDiag);
@@ -851,7 +1097,9 @@
         el("diagramBoundNoteBadge").textContent = targetId ? `Attached to ${note?.note_title || `Note #${targetId}`}` : "Standalone Visual";
       }
     } else {
-      state.diagramEditor.resetBlank();
+      const playerSec = Number(el("lectureAudioPlayer")?.currentTime || 0);
+      const defaultSec = playerSec > 0 ? playerSec : Number(note?.start_sec || 0);
+      state.diagramEditor.resetBlank(defaultSec);
       if (el("diagramAttachNoteSelect") && note) el("diagramAttachNoteSelect").value = String(note.id);
       if (el("diagramModalHeading")) el("diagramModalHeading").textContent = "Diagram Studio";
       if (el("diagramBoundNoteBadge")) {
@@ -900,26 +1148,36 @@
     const attached = (data.diagrams || []).filter(
       (d) => Number(d.attached_note_id) === Number(note.id) && d.suggestion_status !== "rejected"
     );
-    const diagHtml = attached
-      .map(
-        (d) => `
+    const standalone = (data.diagrams || []).filter(
+      (d) => !d.attached_note_id && d.suggestion_status !== "rejected"
+    );
+    const renderPreviewDiagCard = (d, extraTag = "") => {
+      const tsTag = d.timestamp_label ? ` &middot; @ ${esc(d.timestamp_label)}` : "";
+      const sugTag = d.suggestion_status === "suggested" ? " (Suggested)" : extraTag;
+      return `
           <div style="border:1px solid #e7e5e4;border-radius:8px;padding:8px;margin-top:10px;background:#fffbeb;">
-            <div style="font-size:12px;font-weight:700;color:#92400e;margin-bottom:4px;">Figure: ${esc(d.title)}${d.suggestion_status === "suggested" ? " (Suggested)" : ""}</div>
+            <div style="font-size:12px;font-weight:700;color:#92400e;margin-bottom:4px;">Figure: ${esc(d.title)}${sugTag}${tsTag}</div>
             <div>${d.svg_snapshot || ""}</div>
           </div>
-        `
-      )
-      .join("");
+        `;
+    };
+    const diagHtml = attached.map((d) => renderPreviewDiagCard(d)).join("");
+    const standaloneDiagHtml = standalone.length
+      ? `<div style="margin-top:14px;border-top:1px dashed #d6d3d1;padding-top:10px;"><div class="muted small" style="font-weight:700;">Standalone Saved Diagrams</div>${standalone
+          .map((d) => renderPreviewDiagCard(d, " (Standalone)"))
+          .join("")}</div>`
+      : "";
 
     surface.innerHTML = `
       <div class="preview-doc-header">
-        <div class="preview-doc-kicker">LexiTrace Study Notes &middot; ${esc(lecture.course_tag || "Course")} &middot; ${esc(langMeta.name)}</div>
+        <div class="preview-doc-kicker">LexiTrace Study Notebook &middot; ${esc(lecture.course_tag || "Course")} &middot; ${esc(langMeta.name)}</div>
         <h3 class="preview-doc-title">${esc(lecture.document_title || lecture.title || "Lecture Notes")}</h3>
         <div class="muted small">${note.is_selected ? "Included in PDF export" : "Excluded from selected-only PDF export"}</div>
       </div>
       <h4 class="preview-note-title">${esc(numPrefix + (note.note_title || "Study Note"))}</h4>
-      <div>${bodyMarkup}</div>
+      <div class="study-body script-${esc(lang)}">${bodyMarkup}</div>
       ${diagHtml}
+      ${standaloneDiagHtml}
     `;
   }
 
@@ -1104,11 +1362,12 @@
     el("continueUrlBtn")?.addEventListener("click", () => {
       const url = el("urlInput")?.value.trim();
       if (!url) return showToast("Enter a lecture URL first.", true);
-      const title = el("urlTitle")?.value.trim() || url;
+      const rawTitle = el("urlTitle")?.value.trim() || "";
       const course = el("urlCourse")?.value.trim() || "General";
-      state.pendingIntake = { mode: "url", url, title, course };
+      state.pendingIntake = { mode: "url", url, title: rawTitle, course };
       if (el("selectedSourceSummary")) {
-        el("selectedSourceSummary").textContent = `URL: ${url} · Title: ${title} · Course: ${course}`;
+        const displayTitle = rawTitle || "Auto-detected from link";
+        el("selectedSourceSummary").textContent = `URL: ${url} · Title: ${displayTitle} · Course: ${course}`;
       }
       if (el("intakeSourceStep")) el("intakeSourceStep").hidden = true;
       if (el("intakeConfigStep")) el("intakeConfigStep").hidden = false;
@@ -1124,7 +1383,7 @@
       if (!chip) return;
       document.querySelectorAll("#noteCountChips .count-chip").forEach((c) => c.classList.remove("active"));
       chip.classList.add("active");
-      state.targetNoteCountMode = chip.dataset.count || "5";
+      state.targetNoteCountMode = chip.dataset.count || "auto";
       if (el("customNoteCountInput")) {
         el("customNoteCountInput").hidden = state.targetNoteCountMode !== "custom";
         if (state.targetNoteCountMode === "custom") el("customNoteCountInput").focus();
@@ -1168,7 +1427,11 @@
           });
         }
         resetIntakeWizard();
-        showToast(`Processing lecture into ${targetNoteCount} structured study notes...`);
+        showToast(
+          targetNoteCount === "auto"
+            ? "Processing lecture into optimal topic-structured study notes..."
+            : `Processing lecture into ${targetNoteCount} structured study notes...`
+        );
         await refreshLectures(res.lecture_id);
       } catch (err) {
         showToast(err.message, true);
@@ -1189,7 +1452,11 @@
             target_note_count: targetNoteCount,
           }),
         });
-        showToast(`Loaded sample lecture (${targetNoteCount} study notes).`);
+        showToast(
+          targetNoteCount === "auto"
+            ? "Loaded sample lecture (optimal topic notes)."
+            : `Loaded sample lecture (${targetNoteCount} study notes).`
+        );
         await refreshLectures(res.lecture_id);
       } catch (err) {
         showToast(err.message, true);
@@ -1336,9 +1603,114 @@
         document.execCommand("insertHTML", false, '<div class="formula-block"><strong>Formula:</strong> <code>f(x) = ...</code></div><p></p>')
       )
     );
+    el("toolInsertImageBtn")?.addEventListener("click", () => {
+      if (!state.currentLectureId) return showToast("Open a lecture note first.", true);
+      el("noteImageUploadInput")?.click();
+    });
+    el("noteImageUploadInput")?.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      e.target.value = "";
+      if (!file || !state.currentLectureId) return;
+      const editor = state.focusedEditorEl || document.querySelector("[data-rich-note]");
+      if (!editor) return showToast("Click inside a study note first.", true);
+      try {
+        showToast("Uploading image...");
+        const up = await uploadLectureImage(state.currentLectureId, file, file.name);
+        insertImageFigureAtCaret(editor, up.url, file.name, file.name.replace(/\.[^.]+$/, ""));
+        showToast("Image inserted into study note.");
+      } catch (err) {
+        showToast(err.message || "Image upload failed.", true);
+      }
+    });
+    const notifySelectedImgChanged = () => {
+      const editor = state.selectedImageFigure?.closest("[data-rich-note]") || state.focusedEditorEl || document.querySelector("[data-rich-note]");
+      if (editor) editor.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    el("imgWidthSlider")?.addEventListener("input", (e) => {
+      const fig = state.selectedImageFigure;
+      if (!fig) return;
+      const px = Math.max(140, Math.min(760, Number(e.target.value || 420)));
+      fig.style.width = `${px}px`;
+      fig.dataset.imgWidth = String(px);
+      if (el("imgWidthReadout")) el("imgWidthReadout").textContent = `${px}px`;
+      notifySelectedImgChanged();
+    });
+    document.querySelectorAll("[data-img-size-pct]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const fig = state.selectedImageFigure;
+        if (!fig) return;
+        const pct = btn.dataset.imgSizePct || "60%";
+        fig.style.width = pct;
+        if (el("imgWidthReadout")) el("imgWidthReadout").textContent = pct;
+        notifySelectedImgChanged();
+      })
+    );
+    document.querySelectorAll("[data-img-align]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const fig = state.selectedImageFigure;
+        if (!fig) return;
+        const align = btn.dataset.imgAlign || "center";
+        fig.classList.remove("align-left", "align-center", "align-right");
+        fig.classList.add(`align-${align}`);
+        fig.dataset.imgAlign = align;
+        notifySelectedImgChanged();
+      })
+    );
+    el("imgMoveUpBtn")?.addEventListener("click", () => {
+      const fig = state.selectedImageFigure;
+      const prev = fig?.previousElementSibling;
+      if (!fig || !prev) return showToast("Image is already at the top of this note.");
+      prev.before(fig);
+      fig.scrollIntoView({ block: "nearest" });
+      notifySelectedImgChanged();
+    });
+    el("imgMoveDownBtn")?.addEventListener("click", () => {
+      const fig = state.selectedImageFigure;
+      const next = fig?.nextElementSibling;
+      if (!fig || !next) return showToast("Image is already at the bottom of this note.");
+      next.after(fig);
+      fig.scrollIntoView({ block: "nearest" });
+      notifySelectedImgChanged();
+    });
+    el("imgReplaceBtn")?.addEventListener("click", () => {
+      if (!state.selectedImageFigure || !state.currentLectureId) return;
+      el("noteImageReplaceInput")?.click();
+    });
+    el("noteImageReplaceInput")?.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      e.target.value = "";
+      const fig = state.selectedImageFigure;
+      if (!file || !fig || !state.currentLectureId) return;
+      try {
+        const up = await uploadLectureImage(state.currentLectureId, file, file.name);
+        const img = fig.querySelector("img");
+        if (img) {
+          img.src = up.url;
+          img.alt = file.name;
+        }
+        notifySelectedImgChanged();
+        showToast("Image replaced.");
+      } catch (err) {
+        showToast(err.message || "Could not replace image.", true);
+      }
+    });
+    el("imgDeleteBtn")?.addEventListener("click", () => {
+      const fig = state.selectedImageFigure;
+      if (!fig) return;
+      const editor = fig.closest("[data-rich-note]");
+      fig.remove();
+      clearSelectedImageFigure();
+      if (editor) editor.dispatchEvent(new Event("input", { bubbles: true }));
+      showToast("Image removed.");
+    });
+    el("imgDeselectBtn")?.addEventListener("click", clearSelectedImageFigure);
     el("toolInsertCalloutBtn")?.addEventListener("click", () => {
       const kind = el("toolbarCalloutType")?.value || "Quick Tip";
-      const cls = ["Warning", "Important"].includes(kind) ? "callout-warn" : kind === "Solved Answer" ? "callout-answer" : "callout-tip";
+      const cls = ["Warning", "Important", "Common Mistake"].includes(kind)
+        ? "callout-warn"
+        : ["Exam Tip", "Solved Answer", "Final Answer", "Remember"].includes(kind)
+        ? "callout-answer"
+        : "callout-tip";
       applyRichToolbarAction(() =>
         document.execCommand("insertHTML", false, `<div class="callout-inline ${cls}"><strong>${esc(kind)}:</strong> Enter takeaway here.</div><p></p>`)
       );
@@ -1420,12 +1792,18 @@
       const payload = {
         backend_mode: el("workerBackendMode")?.value || "sample_stub",
         worker_url: el("workerUrlInput")?.value.trim() || "",
+        llm_provider: el("llmProviderSelect")?.value || "none",
+        llm_model: el("llmModelInput")?.value.trim() || "",
+        llm_include_optional_supplements: Boolean(el("llmIncludeSupplements")?.checked),
       };
       const tok = el("workerTokenInput")?.value.trim();
       if (tok) payload.worker_token = tok;
+      const llmKey = el("llmApiKeyInput")?.value.trim();
+      if (llmKey) payload.llm_api_key = llmKey;
       try {
         await api("/api/worker/config", { method: "POST", body: JSON.stringify(payload) });
         if (el("workerTokenInput")) el("workerTokenInput").value = "";
+        if (el("llmApiKeyInput")) el("llmApiKeyInput").value = "";
         showToast("Settings saved.");
         await loadSystemInfo();
         await loadWorkerConfig();
@@ -1435,19 +1813,55 @@
     });
     el("testWorkerBtn")?.addEventListener("click", async () => {
       const box = el("workerHealthBox");
-      try {
-        const res = await api("/api/worker/health", {
-          method: "POST",
-          body: JSON.stringify({
-            worker_url: el("workerUrlInput")?.value.trim() || undefined,
-            worker_token: el("workerTokenInput")?.value.trim() || undefined,
-          }),
-        });
+      const mode = el("workerBackendMode")?.value || "auto";
+      const isRemoteMode = mode === "remote_worker" || mode === "colab_remote";
+      const llmProv = el("llmProviderSelect")?.value || "none";
+      const llmModel = el("llmModelInput")?.value.trim() || "";
+      const llmKey = el("llmApiKeyInput")?.value.trim() || "";
+
+      if (!isRemoteMode && llmProv === "none") {
+        const msg = "Select an external LLM provider or a remote processing mode to test connection.";
         if (box) {
           box.hidden = false;
-          box.textContent = JSON.stringify(res, null, 2);
+          box.textContent = msg;
         }
-        showToast("Connection healthy.");
+        return showToast(msg, true);
+      }
+
+      const results = {};
+      try {
+        if (llmProv !== "none") {
+          const llmRes = await api("/api/llm/health", {
+            method: "POST",
+            body: JSON.stringify({
+              llm_provider: llmProv,
+              llm_model: llmModel || undefined,
+              llm_api_key: llmKey || undefined,
+            }),
+          });
+          results.llm = llmRes;
+        }
+        if (isRemoteMode) {
+          const workerRes = await api("/api/worker/health", {
+            method: "POST",
+            body: JSON.stringify({
+              worker_url: el("workerUrlInput")?.value.trim() || undefined,
+              worker_token: el("workerTokenInput")?.value.trim() || undefined,
+            }),
+          });
+          results.remote_worker = workerRes;
+        }
+        if (box) {
+          box.hidden = false;
+          box.textContent = JSON.stringify(llmProv !== "none" && !isRemoteMode ? results.llm : results, null, 2);
+        }
+        if (results.llm && results.remote_worker) {
+          showToast(`LLM (${results.llm.model}) and remote worker connected.`);
+        } else if (results.llm) {
+          showToast(`${results.llm.provider.toUpperCase()} (${results.llm.model}) connected.`);
+        } else {
+          showToast("Remote worker connection healthy.");
+        }
       } catch (err) {
         if (box) {
           box.hidden = false;
@@ -1462,6 +1876,11 @@
     state.diagramEditor = new window.LexiTraceDiagramEditor({
       api,
       toast: showToast,
+      getAudioTimeSec: () => Number(el("lectureAudioPlayer")?.currentTime || 0),
+      onSeekTimestamp: (sec) => {
+        if (el("diagramStudioModal")) el("diagramStudioModal").hidden = true;
+        seekAudio(sec);
+      },
       onSaved: async () => {
         if (el("diagramStudioModal")) el("diagramStudioModal").hidden = true;
         if (state.currentLectureId) await openLecture(state.currentLectureId);
@@ -1474,7 +1893,8 @@
     bindGlobalEvents();
     await loadSystemInfo();
     await loadWorkerConfig();
-    await refreshLectures();
+    const urlLecId = Number(new URLSearchParams(window.location.search).get("lecture") || 0);
+    await refreshLectures(urlLecId > 0 ? urlLecId : null);
   }
 
   document.addEventListener("DOMContentLoaded", init);

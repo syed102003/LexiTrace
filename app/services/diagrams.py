@@ -176,7 +176,7 @@ def _wrap_svg_lines(text: str, max_chars: int) -> list[str]:
 
 
 def _render_centered_text(
-    text: str, cx: float, cy: float, width: float, font_size: int, color: str
+    text: str, cx: float, cy: float, width: float, font_size: int, color: str, *, hand_drawn: bool = False
 ) -> str:
     if not text.strip():
         return ""
@@ -184,33 +184,89 @@ def _render_centered_text(
     lines = _wrap_svg_lines(text, chars_per_line)
     line_h = font_size * 1.28
     start_y = cy - ((len(lines) - 1) * line_h) / 2.0
+    font_family = (
+        "'LexiKalam', 'Kalam', 'LexiCaveat', 'Caveat', 'Segoe Print', 'Ink Free', 'Bradley Hand ITC', cursive, sans-serif"
+        if hand_drawn
+        else "Segoe UI, Nirmala UI, Noto Sans, Arial, sans-serif"
+    )
     spans = []
     for i, ln in enumerate(lines):
         y_pos = start_y + i * line_h
         spans.append(
             f'<text x="{cx:.1f}" y="{y_pos:.1f}" text-anchor="middle" dominant-baseline="central" '
-            f'fill="{escape(color)}" font-size="{font_size}" '
-            f'font-family="Segoe UI, Nirmala UI, Noto Sans, Arial, sans-serif">{escape(ln)}</text>'
+            f'fill="{escape(color)}" font-size="{font_size}" font-weight="{600 if hand_drawn else 500}" '
+            f'font-family="{font_family}">{escape(ln)}</text>'
         )
     return "\n".join(spans)
 
 
+def _sketch_diamond_path(x: float, y: float, w: float, h: float) -> str:
+    cx = x + w / 2.0
+    cy = y + h / 2.0
+    return (
+        f"M {cx:.1f} {y + 0.5:.1f} "
+        f"Q {(cx + x + w) / 2.0 + 1.2:.1f} {(y + cy) / 2.0 - 1.0:.1f} {x + w - 0.5:.1f} {cy:.1f} "
+        f"Q {(cx + x + w) / 2.0 + 1.0:.1f} {(cy + y + h) / 2.0 + 1.2:.1f} {cx:.1f} {y + h - 0.5:.1f} "
+        f"Q {(x + cx) / 2.0 - 1.2:.1f} {(cy + y + h) / 2.0 + 1.0:.1f} {x + 0.5:.1f} {cy:.1f} "
+        f"Q {(x + cx) / 2.0 - 1.0:.1f} {(y + cy) / 2.0 - 1.2:.1f} {cx:.1f} {y + 0.5:.1f} Z"
+    )
+
+
+def _sketch_rect_path(x: float, y: float, w: float, h: float, rx: float) -> str:
+    r = min(rx, w / 4.0, h / 4.0)
+    mx = x + w / 2.0
+    my = y + h / 2.0
+    return (
+        f"M {x + r:.1f} {y:.1f} "
+        f"Q {mx:.1f} {y - 1.4:.1f} {x + w - r:.1f} {y + 0.4:.1f} "
+        f"Q {x + w:.1f} {y:.1f} {x + w:.1f} {y + r:.1f} "
+        f"Q {x + w + 1.2:.1f} {my:.1f} {x + w - 0.3:.1f} {y + h - r:.1f} "
+        f"Q {x + w:.1f} {y + h:.1f} {x + w - r:.1f} {y + h:.1f} "
+        f"Q {mx:.1f} {y + h + 1.3:.1f} {x + r:.1f} {y + h - 0.3:.1f} "
+        f"Q {x:.1f} {y + h:.1f} {x:.1f} {y + h - r:.1f} "
+        f"Q {x - 1.1:.1f} {my:.1f} {x + 0.3:.1f} {y + r:.1f} "
+        f"Q {x:.1f} {y:.1f} {x + r:.1f} {y:.1f} Z"
+    )
+
+
 def render_diagram_svg(diagram: dict[str, Any]) -> str:
-    """Render persistent diagram objects into a crisp standalone vector SVG."""
+    """Render persistent diagram objects into a standalone vector SVG with optional hand-drawn notebook styling."""
     width = max(320, int(diagram.get("width", 920) or 920))
     height = max(200, int(diagram.get("height", 480) or 480))
     objects = sanitize_diagram_objects(diagram.get("objects") or diagram.get("objects_json") or [])
+    max_bottom = max(
+        (
+            o["y"] + o["h"] + 26.0
+            for o in objects
+            if o["type"] not in {"line", "arrow", "connector", "freehand"}
+        ),
+        default=0.0,
+    )
+    height = max(height, int(math.ceil(max_bottom)))
     by_id = {o["id"]: o for o in objects}
+    style_mode = str(diagram.get("style_mode") or "hand_drawn").strip().lower()
+    hand_drawn = style_mode != "clean"
+    bg_color = "#fffdf6" if hand_drawn else "#ffffff"
+    border_color = "#e5d5b5" if hand_drawn else "#dbe3ee"
+    hw_font = "'LexiKalam', 'Kalam', 'LexiCaveat', 'Caveat', 'Segoe Print', 'Ink Free', 'Bradley Hand ITC', cursive, sans-serif"
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-        f'width="100%" style="max-width:{width}px;height:auto;background:#ffffff;border:1px solid #dbe3ee;border-radius:8px;">',
+        f'width="100%" style="max-width:{width}px;height:auto;background:{bg_color};border:1px solid {border_color};border-radius:10px;">',
         "<defs>",
         '<marker id="lt-arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">',
-        '<polygon points="0 0, 10 3.5, 0 7" fill="#1e3a5f" />',
+        '<polygon points="0 0, 10 3.5, 0 7" fill="#78350f" />' if hand_drawn else '<polygon points="0 0, 10 3.5, 0 7" fill="#1e3a5f" />',
         "</marker>",
-        "</defs>",
     ]
+    if hand_drawn:
+        parts.extend([
+            '<pattern id="lt-notebook-grid" width="24" height="24" patternUnits="userSpaceOnUse">',
+            '<circle cx="12" cy="12" r="0.85" fill="#d6c7a9" opacity="0.52" />',
+            "</pattern>",
+        ])
+    parts.append("</defs>")
+    if hand_drawn:
+        parts.append(f'<rect x="0" y="0" width="{width}" height="{height}" fill="url(#lt-notebook-grid)" />')
 
     for o in objects:
         t = o["type"]
@@ -227,39 +283,51 @@ def render_diagram_svg(diagram: dict[str, Any]) -> str:
 
         if t in {"rect", "rounded_rect", "square"}:
             rx = o["rx"] if t == "rounded_rect" else min(6.0, o["rx"])
-            parts.append(
-                f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" '
-                f'fill="{fill}" stroke="{stroke}" stroke-width="{sw}" opacity="{op}" />'
-            )
-            parts.append(_render_centered_text(o["text"], x + w / 2, y + h / 2, w, o["font_size"], o["text_color"]))
+            if hand_drawn:
+                parts.append(
+                    f'<path d="{_sketch_rect_path(x, y, w, h, rx)}" '
+                    f'fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round" opacity="{op}" />'
+                )
+            else:
+                parts.append(
+                    f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" '
+                    f'fill="{fill}" stroke="{stroke}" stroke-width="{sw}" opacity="{op}" />'
+                )
+            parts.append(_render_centered_text(o["text"], x + w / 2, y + h / 2, w, o["font_size"], o["text_color"], hand_drawn=hand_drawn))
         elif t == "highlight":
             parts.append(
                 f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" '
                 f'fill="{fill}" stroke="none" opacity="{op}" />'
             )
-            parts.append(_render_centered_text(o["text"], x + w / 2, y + h / 2, w, o["font_size"], o["text_color"]))
+            parts.append(_render_centered_text(o["text"], x + w / 2, y + h / 2, w, o["font_size"], o["text_color"], hand_drawn=hand_drawn))
         elif t in {"circle", "ellipse"}:
             rx = min(w, h) / 2.0 if t == "circle" else w / 2.0
             ry = min(w, h) / 2.0 if t == "circle" else h / 2.0
             cx, cy = x + w / 2.0, y + h / 2.0
             parts.append(
                 f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" '
-                f'fill="{fill}" stroke="{stroke}" stroke-width="{sw}" opacity="{op}" />'
+                f'fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-dasharray="{"none"}" opacity="{op}" />'
             )
-            parts.append(_render_centered_text(o["text"], cx, cy, rx * 2, o["font_size"], o["text_color"]))
+            parts.append(_render_centered_text(o["text"], cx, cy, rx * 1.82, o["font_size"], o["text_color"], hand_drawn=hand_drawn))
         elif t == "diamond":
             cx, cy = x + w / 2.0, y + h / 2.0
-            pts = f"{cx},{y} {x + w},{cy} {cx},{y + h} {x},{cy}"
-            parts.append(
-                f'<polygon points="{pts}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" opacity="{op}" />'
-            )
-            parts.append(_render_centered_text(o["text"], cx, cy, w * 0.72, o["font_size"], o["text_color"]))
+            if hand_drawn:
+                parts.append(
+                    f'<path d="{_sketch_diamond_path(x, y, w, h)}" fill="{fill}" stroke="{stroke}" '
+                    f'stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round" opacity="{op}" />'
+                )
+            else:
+                pts = f"{cx},{y} {x + w},{cy} {cx},{y + h} {x},{cy}"
+                parts.append(
+                    f'<polygon points="{pts}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round" opacity="{op}" />'
+                )
+            parts.append(_render_centered_text(o["text"], cx, cy, w * 0.72, o["font_size"], o["text_color"], hand_drawn=hand_drawn))
         elif t in {"textbox", "label"}:
             border = f'stroke="{stroke}" stroke-dasharray="4 3" stroke-width="1"' if t == "textbox" else 'stroke="none"'
             parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="transparent" {border} />')
-            parts.append(_render_centered_text(o["text"], x + w / 2, y + h / 2, w, o["font_size"], o["text_color"]))
+            parts.append(_render_centered_text(o["text"], x + w / 2, y + h / 2, w, o["font_size"], o["text_color"], hand_drawn=hand_drawn))
         elif t == "callout":
-            bg, accent, badge = CALLOUT_STYLE_MAP.get(o["callout_kind"], ("#f1f5f9", "#1e3a5f", "NOTE"))
+            bg, accent, badge = CALLOUT_STYLE_MAP.get(o["callout_kind"], ("#fffbeb", "#b45309", "NOTE"))
             parts.append(
                 f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{bg}" '
                 f'stroke="{accent}" stroke-width="1.8" />'
@@ -269,24 +337,41 @@ def render_diagram_svg(diagram: dict[str, Any]) -> str:
                 f'<text x="{x + 14}" y="{y + 18}" fill="{accent}" font-size="11" font-weight="700" '
                 f'font-family="Segoe UI, Arial, sans-serif">{escape(badge)}</text>'
             )
-            lines = _wrap_svg_lines(o["text"], max(14, int((w - 24) / 7.2)))
+            lines = _wrap_svg_lines(o["text"], max(14, int((w - 24) / 7.0)))
+            body_font = hw_font if hand_drawn else "Segoe UI, Nirmala UI, Noto Sans, Arial, sans-serif"
             for i, ln in enumerate(lines[:5]):
                 parts.append(
                     f'<text x="{x + 14}" y="{y + 38 + i * 17}" fill="#0f172a" font-size="{o["font_size"]}" '
-                    f'font-family="Segoe UI, Nirmala UI, Noto Sans, Arial, sans-serif">{escape(ln)}</text>'
+                    f'font-weight="{600 if hand_drawn else 400}" font-family="{body_font}">{escape(ln)}</text>'
                 )
         elif t in {"line", "arrow", "connector"}:
             x1, y1, x2, y2 = _resolve_connector_endpoints(o, by_id)
             marker = ' marker-end="url(#lt-arrowhead)"' if t in {"arrow", "connector"} else ""
-            parts.append(
-                f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" '
-                f'stroke="{stroke}" stroke-width="{max(1.5, sw)}"{marker} />'
-            )
-            if o["text"].strip():
-                mx, my = (x1 + x2) / 2.0, (y1 + y2) / 2.0 - 10.0
+            if hand_drawn:
+                mx = (x1 + x2) / 2.0
+                my = (y1 + y2) / 2.0 - 4.0
                 parts.append(
-                    f'<text x="{mx:.1f}" y="{my:.1f}" text-anchor="middle" fill="{escape(o["text_color"])}" '
-                    f'font-size="{max(11, o["font_size"] - 1)}" font-family="Segoe UI, Arial, sans-serif">{escape(o["text"])}</text>'
+                    f'<path d="M {x1} {y1} Q {mx:.1f} {my:.1f} {x2} {y2}" fill="none" '
+                    f'stroke="{stroke}" stroke-width="{max(1.6, sw)}" stroke-linecap="round"{marker} />'
+                )
+            else:
+                parts.append(
+                    f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" '
+                    f'stroke="{stroke}" stroke-width="{max(1.5, sw)}"{marker} />'
+                )
+            if o["text"].strip():
+                mx, my = (x1 + x2) / 2.0, (y1 + y2) / 2.0 - 11.0
+                lbl_txt = o["text"].strip()
+                pill_w = max(46, min(180, len(lbl_txt) * 6.8 + 14))
+                parts.append(
+                    f'<rect x="{mx - pill_w / 2.0:.1f}" y="{my - 10.0:.1f}" width="{pill_w:.1f}" height="17" '
+                    f'rx="5" fill="{bg_color}" fill-opacity="0.9" stroke="{border_color}" stroke-width="0.7" />'
+                )
+                lbl_font = hw_font if hand_drawn else "Segoe UI, Arial, sans-serif"
+                parts.append(
+                    f'<text x="{mx:.1f}" y="{my + 1.5:.1f}" text-anchor="middle" fill="{escape(o["text_color"])}" '
+                    f'font-size="{max(11, o["font_size"] - 1)}" font-weight="{600 if hand_drawn else 500}" '
+                    f'font-family="{lbl_font}">{escape(lbl_txt)}</text>'
                 )
         elif t == "freehand" and o["points"]:
             pts_str = " ".join(f"{px},{py}" for px, py in o["points"])

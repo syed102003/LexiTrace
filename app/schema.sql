@@ -130,6 +130,8 @@ CREATE TABLE IF NOT EXISTS lecture_diagrams (
     suggestion_status TEXT NOT NULL DEFAULT 'accepted',
     sort_order INTEGER NOT NULL DEFAULT 0,
     is_selected INTEGER NOT NULL DEFAULT 1,
+    timestamp_sec REAL,
+    timestamp_label TEXT NOT NULL DEFAULT '',
     width INTEGER NOT NULL DEFAULT 920,
     height INTEGER NOT NULL DEFAULT 480,
     objects_json TEXT NOT NULL DEFAULT '[]',

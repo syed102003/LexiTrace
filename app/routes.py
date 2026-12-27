@@ -1,8 +1,11 @@
 """HTTP API and UI routes for the complete LexiTrace application."""
 
+import base64
+import binascii
 import json
 import os
 from pathlib import Path
+import re
 from urllib.parse import urlparse
 import uuid
 from flask import Blueprint, Response, current_app, jsonify, render_template, request, send_file
@@ -44,8 +47,19 @@ from .services.note_ops import (
     serialize_note,
     serialize_segment,
 )
+from .services.llm_providers import (
+    DEFAULT_LLM_MODELS,
+    PROVIDER_METADATA,
+    VALID_LLM_PROVIDERS,
+    LLMAuthError,
+    LLMGenerationConfig,
+    LLMProviderError,
+    LLMRateLimitError,
+    resolve_provider_api_key,
+    test_llm_connection,
+)
 from .services.pdf_exporter import get_pdf_renderer_status, render_document_html
-from .services.pipeline import regenerate_notes_from_transcript
+from .services.pipeline import regenerate_notes_from_transcript, regenerate_single_note_from_transcript
 from .services.remote_worker import (
     ColabRemoteClient,
     ColabWorkerAuthError,
@@ -91,8 +105,39 @@ def _get_runtime_worker_config() -> dict:
     )
 
 
+def _get_runtime_llm_config() -> dict:
+    cfg = current_app.config["LEXITRACE_CONFIG"]
+    return current_app.extensions.setdefault(
+        "llm_runtime",
+        {
+            "provider": cfg.llm_provider,
+            "model": cfg.llm_model,
+            "api_key": cfg.llm_api_key,
+            "temperature": cfg.llm_temperature,
+            "max_output_tokens": cfg.llm_max_output_tokens,
+            "include_optional_supplements": cfg.llm_include_supplements,
+        },
+    )
+
+
+def _build_runtime_llm_generation_config() -> LLMGenerationConfig:
+    rt = _get_runtime_llm_config()
+    prov = str(rt.get("provider") or "none").strip().lower()
+    key = str(rt.get("api_key") or "").strip() or (resolve_provider_api_key(prov) if prov != "none" else "")
+    return LLMGenerationConfig(
+        provider=prov,
+        model=str(rt.get("model") or DEFAULT_LLM_MODELS.get(prov, "")).strip(),
+        api_key=key,
+        temperature=float(rt.get("temperature", 0.15)),
+        max_output_tokens=int(rt.get("max_output_tokens", 4096)),
+        include_optional_supplements=bool(rt.get("include_optional_supplements", False)),
+    )
+
+
 def _parse_target_note_count(raw_val) -> int | None:
     if raw_val is None or raw_val == "":
+        return None
+    if isinstance(raw_val, str) and raw_val.strip().lower() in {"auto", "optimal", "none", "null"}:
         return None
     val = int(raw_val)
     if val < 1 or val > 50:
@@ -187,6 +232,9 @@ def api_system():
         or (mode in {"local_cpu", "local_gpu"} and hw["local_ml_ready"])
         or (mode == "auto" and (hw["local_gpu_ready"] or hw["remote_worker_configured"] or hw["local_cpu_feasible"]))
     )
+    rt_llm = _get_runtime_llm_config()
+    llm_prov = str(rt_llm.get("provider") or "none")
+    llm_has_key = bool(str(rt_llm.get("api_key") or "").strip() or (resolve_provider_api_key(llm_prov) if llm_prov != "none" else ""))
     return jsonify({
         "backend_mode": mode,
         "appdata_root": str(cfg.appdata_root),
@@ -196,6 +244,16 @@ def api_system():
         "worker_url": rt["worker_url"],
         "has_worker_token": bool(rt["worker_token"]),
         "valid_backend_modes": list(VALID_BACKEND_MODES),
+        "llm_status": {
+            "provider": llm_prov,
+            "model": rt_llm.get("model") or "",
+            "has_api_key": llm_has_key,
+            "active_external_llm": bool(llm_prov != "none" and llm_has_key),
+            "temperature": rt_llm.get("temperature", 0.15),
+            "max_output_tokens": rt_llm.get("max_output_tokens", 4096),
+            "include_optional_supplements": bool(rt_llm.get("include_optional_supplements", False)),
+            "providers_info": list(PROVIDER_METADATA.values()),
+        },
         "hardware_profile": hw,
         "pdf_renderer": get_pdf_renderer_status(),
         "supported_languages": list(SUPPORTED_LANGUAGES.values()),
@@ -241,12 +299,23 @@ def api_hardware():
 @bp.get("/api/worker/config")
 def api_get_worker_config():
     rt = _get_runtime_worker_config()
+    rt_llm = _get_runtime_llm_config()
+    llm_prov = str(rt_llm.get("provider") or "none")
+    llm_has_key = bool(str(rt_llm.get("api_key") or "").strip() or (resolve_provider_api_key(llm_prov) if llm_prov != "none" else ""))
     return jsonify({
         "backend_mode": rt["backend_mode"],
         "worker_url": rt["worker_url"],
         "has_worker_token": bool(rt["worker_token"]),
         "worker_configured": bool(rt["worker_url"] and rt["worker_token"]),
         "valid_backend_modes": list(VALID_BACKEND_MODES),
+        "llm_provider": llm_prov,
+        "llm_model": rt_llm.get("model") or "",
+        "has_llm_api_key": llm_has_key,
+        "llm_temperature": rt_llm.get("temperature", 0.15),
+        "llm_max_output_tokens": rt_llm.get("max_output_tokens", 4096),
+        "llm_include_optional_supplements": bool(rt_llm.get("include_optional_supplements", False)),
+        "valid_llm_providers": list(VALID_LLM_PROVIDERS),
+        "llm_providers_info": list(PROVIDER_METADATA.values()),
     })
 
 
@@ -254,6 +323,7 @@ def api_get_worker_config():
 def api_set_worker_config():
     cfg = current_app.config["LEXITRACE_CONFIG"]
     rt = _get_runtime_worker_config()
+    rt_llm = _get_runtime_llm_config()
     data = request.get_json(silent=True) or {}
 
     mode = str(data.get("backend_mode", rt["backend_mode"])).strip()
@@ -279,16 +349,52 @@ def api_set_worker_config():
             "error": f"{mode} mode requires both a valid Worker URL and a non-empty Bearer token."
         }), 400
 
+    llm_prov = str(data.get("llm_provider", rt_llm.get("provider", "none"))).strip().lower()
+    if llm_prov not in VALID_LLM_PROVIDERS:
+        return jsonify({"error": f"Unsupported llm_provider {llm_prov!r}."}), 400
+    llm_model = str(data.get("llm_model", rt_llm.get("model") or DEFAULT_LLM_MODELS.get(llm_prov, ""))).strip()
+    if llm_prov != "none" and not llm_model:
+        llm_model = DEFAULT_LLM_MODELS.get(llm_prov, "")
+    if data.get("clear_llm_api_key"):
+        llm_key = ""
+    elif "llm_api_key" in data and str(data["llm_api_key"]).strip():
+        llm_key = str(data["llm_api_key"]).strip()
+    else:
+        llm_key = str(rt_llm.get("api_key") or "")
+    llm_temp = max(0.0, min(1.0, float(data.get("llm_temperature", rt_llm.get("temperature", 0.15)))))
+    llm_max_tok = max(256, min(16384, int(data.get("llm_max_output_tokens", rt_llm.get("max_output_tokens", 4096)))))
+    llm_sup = bool(data.get("llm_include_optional_supplements", rt_llm.get("include_optional_supplements", False)))
+
     rt["backend_mode"] = mode
     rt["worker_url"] = raw_url
     rt["worker_token"] = token
     set_app_setting(cfg.db_path, "backend_mode", mode)
     set_app_setting(cfg.db_path, "worker_url", raw_url)
+
+    rt_llm["provider"] = llm_prov
+    rt_llm["model"] = llm_model
+    rt_llm["api_key"] = llm_key
+    rt_llm["temperature"] = llm_temp
+    rt_llm["max_output_tokens"] = llm_max_tok
+    rt_llm["include_optional_supplements"] = llm_sup
+    set_app_setting(cfg.db_path, "llm_provider", llm_prov)
+    set_app_setting(cfg.db_path, "llm_model", llm_model)
+    set_app_setting(cfg.db_path, "llm_temperature", str(llm_temp))
+    set_app_setting(cfg.db_path, "llm_output_limit", str(llm_max_tok))
+    set_app_setting(cfg.db_path, "llm_include_supplements", "1" if llm_sup else "0")
+
+    llm_has_key = bool(llm_key or (resolve_provider_api_key(llm_prov) if llm_prov != "none" else ""))
     return jsonify({
         "backend_mode": rt["backend_mode"],
         "worker_url": rt["worker_url"],
         "has_worker_token": bool(rt["worker_token"]),
         "worker_configured": bool(rt["worker_url"] and rt["worker_token"]),
+        "llm_provider": llm_prov,
+        "llm_model": llm_model,
+        "has_llm_api_key": llm_has_key,
+        "llm_temperature": llm_temp,
+        "llm_max_output_tokens": llm_max_tok,
+        "llm_include_optional_supplements": llm_sup,
     })
 
 
@@ -310,6 +416,42 @@ def api_check_worker_health():
         return jsonify({"connected": False, "error": str(exc)}), 401
     except (ColabWorkerDisconnectedError, ColabWorkerError) as exc:
         return jsonify({"connected": False, "error": str(exc)}), 503
+
+
+@bp.post("/api/llm/health")
+def api_check_llm_health():
+    rt_llm = _get_runtime_llm_config()
+    data = request.get_json(silent=True) or {}
+    prov = str(data.get("llm_provider", rt_llm.get("provider", "none"))).strip().lower()
+    if prov not in VALID_LLM_PROVIDERS:
+        return jsonify({"connected": False, "error": f"Unsupported llm_provider {prov!r}."}), 400
+    if prov == "none":
+        return jsonify({"connected": False, "error": "Select an external LLM provider (Gemini, Claude, or OpenAI) first."}), 400
+
+    model = str(data.get("llm_model") or rt_llm.get("model") or DEFAULT_LLM_MODELS.get(prov, "")).strip()
+    raw_key = str(data.get("llm_api_key") or "").strip()
+    if not raw_key:
+        if prov == str(rt_llm.get("provider") or "").strip().lower() and str(rt_llm.get("api_key") or "").strip():
+            raw_key = str(rt_llm["api_key"]).strip()
+        else:
+            raw_key = resolve_provider_api_key(prov)
+
+    cfg = LLMGenerationConfig(
+        provider=prov,
+        model=model,
+        api_key=raw_key,
+    )
+    try:
+        result = test_llm_connection(cfg)
+        return jsonify(result)
+    except ValueError as exc:
+        return jsonify({"connected": False, "provider": prov, "model": model, "error": str(exc)}), 400
+    except LLMAuthError as exc:
+        return jsonify({"connected": False, "provider": prov, "model": model, "error": str(exc)}), 401
+    except LLMRateLimitError as exc:
+        return jsonify({"connected": False, "provider": prov, "model": model, "error": str(exc)}), 429
+    except LLMProviderError as exc:
+        return jsonify({"connected": False, "provider": prov, "model": model, "error": str(exc)}), 502
 
 
 @bp.get("/api/lectures")
@@ -386,7 +528,7 @@ def api_submit_url_lecture():
     proc_opts = data.get("processing_options") if isinstance(data.get("processing_options"), dict) else {"suggest_diagrams": True}
     if explicit_count is not None:
         proc_opts["explicit_target_note_count"] = explicit_count
-    stored_count = explicit_count if explicit_count is not None else 5
+    stored_count = explicit_count if explicit_count is not None else 0
 
     parsed_norm = urlparse(desc.normalized_url)
     inferred_name = Path(parsed_norm.path).name or f"{desc.platform}_{desc.external_id or 'lecture'}"
@@ -450,7 +592,13 @@ def api_submit_url_lecture():
     db.commit()
 
     runner = current_app.extensions["lexitrace_runner"]
-    runner.start_job(job_id, lecture_id, worker_url=rt["worker_url"], worker_token=rt["worker_token"])
+    runner.start_job(
+        job_id,
+        lecture_id,
+        worker_url=rt["worker_url"],
+        worker_token=rt["worker_token"],
+        llm_config=_build_runtime_llm_generation_config(),
+    )
 
     return jsonify({
         "lecture_id": lecture_id,
@@ -728,7 +876,7 @@ def api_upload_lecture():
         proc_opts = {"suggest_diagrams": True}
     if explicit_count is not None:
         proc_opts["explicit_target_note_count"] = explicit_count
-    stored_count = explicit_count if explicit_count is not None else 5
+    stored_count = explicit_count if explicit_count is not None else 0
 
     title = (request.form.get("title") or Path(safe_name).stem).strip() or "Untitled Lecture"
     course_tag = (request.form.get("course_tag") or "General").strip() or "General"
@@ -794,7 +942,13 @@ def api_upload_lecture():
     db.commit()
 
     runner = current_app.extensions["lexitrace_runner"]
-    runner.start_job(job_id, lecture_id, worker_url=rt["worker_url"], worker_token=rt["worker_token"])
+    runner.start_job(
+        job_id,
+        lecture_id,
+        worker_url=rt["worker_url"],
+        worker_token=rt["worker_token"],
+        llm_config=_build_runtime_llm_generation_config(),
+    )
 
     return jsonify({
         "lecture_id": lecture_id,
@@ -891,7 +1045,13 @@ def api_retry_lecture(lecture_id: int):
     )
     db.commit()
     runner = current_app.extensions["lexitrace_runner"]
-    runner.start_job(job_id, lecture_id, worker_url=rt["worker_url"], worker_token=rt["worker_token"])
+    runner.start_job(
+        job_id,
+        lecture_id,
+        worker_url=rt["worker_url"],
+        worker_token=rt["worker_token"],
+        llm_config=_build_runtime_llm_generation_config(),
+    )
     return jsonify({"lecture_id": lecture_id, "job_id": job_id, "status": "queued"}), 202
 
 
@@ -905,6 +1065,7 @@ def api_regenerate_notes(lecture_id: int):
             lecture_id,
             worker_url=rt["worker_url"],
             worker_token=rt["worker_token"],
+            llm_config=_build_runtime_llm_generation_config(),
         )
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 404 if "not found" in str(exc).lower() else 400
@@ -916,6 +1077,35 @@ def api_regenerate_notes(lecture_id: int):
     db = get_db()
     _, _, notes, _ = _safe_load_lecture_assets(db, lecture_id)
     return jsonify({"lecture_id": lecture_id, "regenerated_count": count, "notes": notes})
+
+
+@bp.post("/api/notes/<int:note_id>/regenerate")
+def api_regenerate_single_note(note_id: int):
+    cfg = current_app.config["LEXITRACE_CONFIG"]
+    rt = _get_runtime_worker_config()
+    data = request.get_json(silent=True) or {}
+    force = bool(data.get("force", False))
+    try:
+        regenerate_single_note_from_transcript(
+            cfg,
+            note_id,
+            force=force,
+            worker_url=rt["worker_url"],
+            worker_token=rt["worker_token"],
+            llm_config=_build_runtime_llm_generation_config(),
+        )
+    except ValueError as exc:
+        msg = str(exc)
+        code = 404 if "not found" in msg.lower() else (409 if "protected" in msg.lower() else 400)
+        return jsonify({"error": msg}), code
+    except ColabWorkerDisconnectedError as exc:
+        return jsonify({"error": str(exc)}), 503
+    except RuntimeError as exc:
+        return jsonify({"error": str(exc)}), 400
+
+    db = get_db()
+    row = db.execute("SELECT * FROM lecture_notes WHERE id = ?", (note_id,)).fetchone()
+    return jsonify({"note": serialize_note(row)})
 
 
 @bp.get("/api/lectures/<int:lecture_id>/media")
@@ -948,7 +1138,99 @@ def api_delete_lecture(lecture_id: int):
                 p.unlink()
             except OSError:
                 pass
+    cfg = current_app.config["LEXITRACE_CONFIG"]
+    if cfg.images_dir.is_dir():
+        for img_p in cfg.images_dir.glob(f"lec_{lecture_id}_*"):
+            try:
+                img_p.unlink()
+            except OSError:
+                pass
     return jsonify({"deleted_lecture_id": lecture_id})
+
+
+_NOTE_IMAGE_MIME_BY_EXT = {
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+    ".gif": "image/gif",
+}
+_DATA_IMAGE_URL_RE = re.compile(r"^data:(image/(?:png|jpeg|jpg|webp|gif));base64,([A-Za-z0-9+/=\s]+)$", re.I)
+_MAX_NOTE_IMAGE_BYTES = 10 * 1024 * 1024
+
+
+def _detect_note_image_ext(raw_bytes: bytes) -> tuple[str, str] | None:
+    if raw_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
+        return ".png", "image/png"
+    if raw_bytes.startswith(b"\xff\xd8\xff"):
+        return ".jpg", "image/jpeg"
+    if len(raw_bytes) >= 12 and raw_bytes[:4] == b"RIFF" and raw_bytes[8:12] == b"WEBP":
+        return ".webp", "image/webp"
+    if raw_bytes.startswith((b"GIF87a", b"GIF89a")):
+        return ".gif", "image/gif"
+    return None
+
+
+@bp.post("/api/lectures/<int:lecture_id>/images")
+def api_upload_note_image(lecture_id: int):
+    db = get_db()
+    lec = db.execute("SELECT id FROM lectures WHERE id = ?", (lecture_id,)).fetchone()
+    if lec is None:
+        return jsonify({"error": "Lecture not found."}), 404
+
+    raw_bytes = b""
+    if "file" in request.files or "image" in request.files:
+        uploaded = request.files.get("file") or request.files.get("image")
+        if not uploaded or not uploaded.filename:
+            return jsonify({"error": "Uploaded image file is empty."}), 400
+        raw_bytes = uploaded.read(_MAX_NOTE_IMAGE_BYTES + 1)
+    else:
+        data = request.get_json(silent=True) or {}
+        data_url = str(data.get("data_url") or "").strip()
+        m = _DATA_IMAGE_URL_RE.match(data_url)
+        if not m:
+            return jsonify({"error": "Provide a multipart image file or valid base64 PNG/JPEG/WEBP/GIF data_url."}), 400
+        try:
+            raw_bytes = base64.b64decode(m.group(2), validate=True)
+        except (binascii.Error, ValueError):
+            return jsonify({"error": "Invalid base64 image payload."}), 400
+
+    if not raw_bytes:
+        return jsonify({"error": "Image payload is empty."}), 400
+    if len(raw_bytes) > _MAX_NOTE_IMAGE_BYTES:
+        return jsonify({"error": "Image exceeds maximum allowed size of 10 MB."}), 400
+
+    detected = _detect_note_image_ext(raw_bytes)
+    if detected is None:
+        return jsonify({"error": "Unsupported or invalid image bytes. Allowed formats: PNG, JPEG, WEBP, GIF."}), 400
+    ext, mime = detected
+
+    cfg = current_app.config["LEXITRACE_CONFIG"]
+    cfg.images_dir.mkdir(parents=True, exist_ok=True)
+    fname = f"lec_{lecture_id}_{uuid.uuid4().hex[:12]}{ext}"
+    dest_path = cfg.images_dir / fname
+    dest_path.write_bytes(raw_bytes)
+    return jsonify({
+        "url": f"/api/lectures/{lecture_id}/images/{fname}",
+        "filename": fname,
+        "mime_type": mime,
+        "size_bytes": len(raw_bytes),
+    }), 201
+
+
+@bp.get("/api/lectures/<int:lecture_id>/images/<path:filename>")
+def api_serve_note_image(lecture_id: int, filename: str):
+    if "/" in filename or "\\" in filename or ".." in filename:
+        return jsonify({"error": "Invalid image filename."}), 400
+    safe_name = secure_filename(filename)
+    if not safe_name or not safe_name.startswith(f"lec_{lecture_id}_"):
+        return jsonify({"error": "Image does not belong to this lecture."}), 404
+    cfg = current_app.config["LEXITRACE_CONFIG"]
+    img_path = cfg.images_dir / safe_name
+    if not img_path.is_file():
+        return jsonify({"error": "Image not found."}), 404
+    mime = _NOTE_IMAGE_MIME_BY_EXT.get(img_path.suffix.lower(), "application/octet-stream")
+    return send_file(str(img_path), mimetype=mime, conditional=True)
 
 
 @bp.get("/api/jobs/<job_id>")
@@ -1669,6 +1951,41 @@ def api_list_diagrams(lecture_id: int):
     return jsonify({"diagrams": [serialize_diagram(r) for r in rows]})
 
 
+def _parse_diagram_timestamp(data: dict) -> tuple[float | None, str]:
+    raw_sec = data.get("timestamp_sec")
+    raw_lbl = str(data.get("timestamp_label") or "").strip()
+    if raw_sec is not None and raw_sec != "":
+        sec = float(raw_sec)
+        if sec < 0:
+            raise ValueError("Diagram timestamp_sec must be non-negative.")
+        sec_i = max(0, int(round(sec)))
+        hrs, rem = divmod(sec_i, 3600)
+        mins, rem_s = divmod(rem, 60)
+        lbl = raw_lbl or (f"{hrs:02d}:{mins:02d}:{rem_s:02d}" if hrs > 0 else f"{mins:02d}:{rem_s:02d}")
+        return round(sec, 2), lbl
+    if raw_lbl:
+        parts = raw_lbl.split(":")
+        try:
+            if len(parts) == 1:
+                sec = float(parts[0])
+            elif len(parts) == 2:
+                sec = int(parts[0]) * 60 + float(parts[1])
+            elif len(parts) == 3:
+                sec = int(parts[0]) * 3600 + int(parts[1]) * 60 + float(parts[2])
+            else:
+                raise ValueError("Invalid timestamp format.")
+        except ValueError as exc:
+            raise ValueError("Diagram timestamp_label must be MM:SS, HH:MM:SS, or seconds.") from exc
+        if sec < 0:
+            raise ValueError("Diagram timestamp must be non-negative.")
+        sec_i = max(0, int(round(sec)))
+        hrs, rem = divmod(sec_i, 3600)
+        mins, rem_s = divmod(rem, 60)
+        clean_lbl = f"{hrs:02d}:{mins:02d}:{rem_s:02d}" if hrs > 0 else f"{mins:02d}:{rem_s:02d}"
+        return round(sec, 2), clean_lbl
+    return None, ""
+
+
 @bp.post("/api/lectures/<int:lecture_id>/diagrams")
 def api_create_diagram(lecture_id: int):
     data = request.get_json(silent=True) or {}
@@ -1688,6 +2005,11 @@ def api_create_diagram(lecture_id: int):
     else:
         attached_note_id = None
 
+    try:
+        ts_sec, ts_label = _parse_diagram_timestamp(data)
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+
     placement_mode = "attached" if attached_note_id is not None else str(data.get("placement_mode") or "standalone")
     width = max(320, int(data.get("width", 920)))
     height = max(200, int(data.get("height", 480)))
@@ -1699,14 +2021,17 @@ def api_create_diagram(lecture_id: int):
     svg_snap = render_diagram_svg({"width": width, "height": height, "objects": objects})
     sort_order = int(data.get("sort_order") or 0)
     is_selected = 1 if data.get("is_selected", True) else 0
+    sugg_status = str(data.get("suggestion_status") or "accepted").strip().lower()
+    if sugg_status not in {"suggested", "accepted", "rejected"}:
+        sugg_status = "accepted"
     now = utc_now_iso()
 
     cur = db.execute(
         """
         INSERT INTO lecture_diagrams (
-            lecture_id, attached_note_id, title, diagram_type, placement_mode,
-            sort_order, is_selected, width, height, objects_json, svg_snapshot, created_at, updated_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            lecture_id, attached_note_id, title, diagram_type, placement_mode, suggestion_status,
+            sort_order, is_selected, timestamp_sec, timestamp_label, width, height, objects_json, svg_snapshot, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
             lecture_id,
@@ -1714,8 +2039,11 @@ def api_create_diagram(lecture_id: int):
             title,
             dtype,
             placement_mode,
+            sugg_status,
             sort_order,
             is_selected,
+            ts_sec,
+            ts_label,
             width,
             height,
             json.dumps(objects, ensure_ascii=False),
@@ -1749,6 +2077,13 @@ def api_update_diagram(diagram_id: int):
             attached_note_id = int(raw_att)
             if db.execute("SELECT id FROM lecture_notes WHERE id = ? AND lecture_id = ?", (attached_note_id, row["lecture_id"])).fetchone() is None:
                 return jsonify({"error": "attached_note_id does not belong to this lecture."}), 400
+    ts_sec = row["timestamp_sec"]
+    ts_label = str(row["timestamp_label"] or "")
+    if "timestamp_sec" in data or "timestamp_label" in data:
+        try:
+            ts_sec, ts_label = _parse_diagram_timestamp(data)
+        except ValueError as exc:
+            return jsonify({"error": str(exc)}), 400
     placement_mode = "attached" if attached_note_id is not None else str(data.get("placement_mode", row["placement_mode"]))
     width = max(320, int(data.get("width", row["width"])))
     height = max(200, int(data.get("height", row["height"])))
@@ -1773,7 +2108,7 @@ def api_update_diagram(diagram_id: int):
         """
         UPDATE lecture_diagrams
         SET attached_note_id = ?, title = ?, diagram_type = ?, placement_mode = ?, suggestion_status = ?,
-            sort_order = ?, is_selected = ?, width = ?, height = ?,
+            sort_order = ?, is_selected = ?, timestamp_sec = ?, timestamp_label = ?, width = ?, height = ?,
             objects_json = ?, svg_snapshot = ?, updated_at = ?
         WHERE id = ?
         """,
@@ -1785,6 +2120,8 @@ def api_update_diagram(diagram_id: int):
             sugg_status,
             sort_order,
             is_selected,
+            ts_sec,
+            ts_label,
             width,
             height,
             json.dumps(objects, ensure_ascii=False),
@@ -1934,6 +2271,7 @@ def api_preview_lecture(lecture_id: int):
     lec, segments, notes, diagrams = _safe_load_lecture_assets(db, lecture_id)
     if lec is None:
         return jsonify({"error": "Lecture not found."}), 404
+    cfg = current_app.config["LEXITRACE_CONFIG"]
     html_str = render_document_html(
         serialize_lecture(lec),
         segments,
@@ -1943,6 +2281,7 @@ def api_preview_lecture(lecture_id: int):
         languages=langs,
         language=single_lang,
         only_note_id=only_note_id,
+        images_dir=cfg.images_dir,
     )
     return Response(html_str, mimetype="text/html; charset=utf-8")
 
@@ -1969,6 +2308,7 @@ def api_export_lecture(lecture_id: int):
     lec, segments, notes, diagrams = _safe_load_lecture_assets(db, lecture_id)
     if lec is None:
         return jsonify({"error": "Lecture not found."}), 404
+    cfg = current_app.config["LEXITRACE_CONFIG"]
     try:
         content, mimetype, ext = export_lecture_bundle(
             serialize_lecture(lec),
@@ -1979,6 +2319,7 @@ def api_export_lecture(lecture_id: int):
             diagrams=diagrams,
             languages=langs,
             language=single_lang,
+            images_dir=cfg.images_dir,
         )
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400

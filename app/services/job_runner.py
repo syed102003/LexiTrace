@@ -8,6 +8,7 @@ import time
 
 from ..config import AppConfig
 from ..db import connect_sqlite, utc_now_iso
+from .llm_providers import LLMGenerationConfig
 from .pipeline import execute_10_stage_pipeline
 
 
@@ -26,10 +27,11 @@ class JobRunner:
         *,
         worker_url: str = "",
         worker_token: str = "",
+        llm_config: LLMGenerationConfig | None = None,
     ) -> None:
         t = threading.Thread(
             target=self._run_job,
-            args=(job_id, lecture_id, worker_url, worker_token),
+            args=(job_id, lecture_id, worker_url, worker_token, llm_config),
             name=f"lexitrace-job-{job_id[:8]}",
             daemon=True,
         )
@@ -89,7 +91,14 @@ class JobRunner:
         if self.config.job_step_delay_sec > 0:
             time.sleep(self.config.job_step_delay_sec)
 
-    def _run_job(self, job_id: str, lecture_id: int, worker_url: str = "", worker_token: str = "") -> None:
+    def _run_job(
+        self,
+        job_id: str,
+        lecture_id: int,
+        worker_url: str = "",
+        worker_token: str = "",
+        llm_config: LLMGenerationConfig | None = None,
+    ) -> None:
         allow_loopback = os.environ.get("LEXITRACE_ALLOW_LOOPBACK_URLS", "0") == "1"
         try:
             execute_10_stage_pipeline(
@@ -101,6 +110,7 @@ class JobRunner:
                 allow_loopback_urls=allow_loopback,
                 worker_url=worker_url or self.config.worker_url,
                 worker_token=worker_token or self.config.worker_token,
+                llm_config=llm_config,
             )
         except Exception as exc:
             self._update_job(job_id, "failed", 100, f"Job failed: {exc}", finished=True, error=str(exc))

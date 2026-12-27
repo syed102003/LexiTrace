@@ -269,5 +269,33 @@ class TestLexiTraceApp(unittest.TestCase):
             httpd.shutdown()
             httpd.server_close()
 
+    def test_06_restart_recovery_and_wal_persistence(self):
+        sample = self.client.post("/api/lectures/sample").get_json()
+        lid = sample["lecture_id"]
+
+        with closing(connect_sqlite(self.cfg.db_path)) as conn:
+            journal_mode = conn.execute("PRAGMA journal_mode").fetchone()[0]
+            self.assertEqual(str(journal_mode).lower(), "wal")
+            conn.execute(
+                "INSERT INTO processing_jobs (id, lecture_id, status, current_stage_num, progress_pct, stage_message, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                ("stale-job-001", lid, "running", 4, 42, "Transcribing audio", "2026-12-27T00:00:00Z"),
+            )
+            conn.commit()
+
+        restarted_app = create_app(self.cfg)
+        restarted_app.config["TESTING"] = True
+        restarted_client = restarted_app.test_client()
+
+        job_res = restarted_client.get("/api/jobs/stale-job-001")
+        self.assertEqual(job_res.status_code, 200)
+        job = job_res.get_json()["job"]
+        self.assertEqual(job["status"], "interrupted")
+        self.assertIn("restarted", job["stage_message"].lower())
+
+        persisted = restarted_client.get(f"/api/lectures/{lid}")
+        self.assertEqual(persisted.status_code, 200)
+        self.assertEqual(len(persisted.get_json()["notes"]), 3)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

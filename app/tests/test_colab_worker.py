@@ -19,6 +19,7 @@ from app import create_app
 from app.colab_worker.worker_server import create_worker_app
 from app.config import AppConfig
 from app.db import connect_sqlite, set_app_setting
+from app.services import sources as sources_mod
 from app.services.sources import YouTubeSourceAdapter
 from app.services.frozen_spec import (
     ASR_MODEL_ID,
@@ -431,16 +432,18 @@ class ColabWorkerIntegrationTests(unittest.TestCase):
             ("ERROR: Video unavailable", "video_unavailable"),
             ("ERROR: Requested format is not available", "unsupported_format"),
         ):
-            with patch("app.services.sources._find_yt_dlp_command", return_value=["yt-dlp"]), patch(
-                "app.services.sources.subprocess.run",
+            with patch.object(sources_mod, "_find_yt_dlp_command", return_value=["yt-dlp"]), patch.object(
+                sources_mod.subprocess,
+                "run",
                 return_value=subprocess.CompletedProcess(["yt-dlp"], 1, stdout="", stderr=stderr_msg),
             ):
                 res = adapter.retrieve_media(perm_desc, self.root / "yt_err", 99)
                 self.assertFalse(res.succeeded)
                 self.assertEqual(res.retrieval_status, expected_status)
 
-        with patch("app.services.sources._find_yt_dlp_command", return_value=["yt-dlp"]), patch(
-            "app.services.sources.subprocess.run",
+        with patch.object(sources_mod, "_find_yt_dlp_command", return_value=["yt-dlp"]), patch.object(
+            sources_mod.subprocess,
+            "run",
             side_effect=subprocess.TimeoutExpired(["yt-dlp"], 300),
         ):
             res_to = adapter.retrieve_media(perm_desc, self.root / "yt_err", 100)
