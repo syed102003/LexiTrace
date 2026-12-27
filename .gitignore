@@ -48,6 +48,7 @@ Wildlife_Movement_Prediction_Early_Warning_Report.docx
 diagrams/
 !docs/assets/
 !docs/assets/*.png
+!research/manuscript/*.pdf
 
 .vscode/
 .idea/

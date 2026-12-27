@@ -2,7 +2,8 @@
 
 **Cross-Lingual Lecture Research & Academic Study-Note Platform (`Version 2`)**
 
-**User Documentation: [Read the Complete LexiTrace User Guide](docs/USER_GUIDE.md)**
+**User Documentation: [Read the Complete LexiTrace User Guide](docs/USER_GUIDE.md)**  
+**Research Manuscript (IEEE Draft): [PDF](research/manuscript/LexiTrace_Research_Manuscript_Draft.pdf) | [Editable DOCX](research/manuscript/LexiTrace_Research_Manuscript_Draft.docx) | [Research Verification Report](research/manuscript/RESEARCH_VERIFICATION_REPORT.md)**
 
 LexiTrace is a research-grounded software system and empirical study investigating **how technical concepts, mathematical expressions, numerical examples, and logical qualifications degrade or change** as educational lectures pass through Automatic Speech Recognition (ASR), transcript cleaning, study-note synthesis, visual diagramming, and multilingual translation (`English`, `Hindi`, `Urdu`, and regional Indic scripts).
 
@@ -51,6 +52,13 @@ LexiTrace's experimental pipeline is organised into isolated, reproducible phase
   - Passing all `30` primary lectures (`0` structural failures), correcting `re.compile(r"\w+")` to preserve Devanagari combining marks (`Mn`/`Mc`) reduced spurious Hindi repetition flags from `325 / 1,266` (`25.67%`, legacy unreliable) to `33 / 1,266` (`2.61%`).
 
 > **Scope & Validity Boundary:** Stage A and Stage B are model-selection and calibration studies, and Stage C concept-level semantic annotation / educational efficacy testing remains ongoing. **LexiTrace has not yet been validated in a controlled educational intervention study as improving student learning outcomes.**
+
+### Research Manuscript & Verification Artifacts
+
+- **IEEE Two-Column Manuscript PDF:** [`research/manuscript/LexiTrace_Research_Manuscript_Draft.pdf`](research/manuscript/LexiTrace_Research_Manuscript_Draft.pdf)
+- **Editable Word Manuscript (`.docx`):** [`research/manuscript/LexiTrace_Research_Manuscript_Draft.docx`](research/manuscript/LexiTrace_Research_Manuscript_Draft.docx)
+- **Verification & Provenance Audit:** [`research/manuscript/RESEARCH_VERIFICATION_REPORT.md`](research/manuscript/RESEARCH_VERIFICATION_REPORT.md)
+- **Manuscript Figures:** [`research/manuscript/figures/`](research/manuscript/figures/)
 
 ---
 
