@@ -2,7 +2,7 @@
 
 **Cross-Lingual Lecture Research & Academic Study-Note Platform (`Version 2`)**
 
-**User Documentation: [Read the Complete LexiTrace User Guide](docs/USER_GUIDE.md)**
+**Documentation: [User Guide](docs/USER_GUIDE.md) | [Architecture](docs/architecture.md) | [Deployment](docs/deployment.md) | [Free Render Guide](docs/deployment_render.md) | [Version History](docs/version_history.md)**
 
 LexiTrace is a research-grounded software system and empirical study investigating **how technical concepts, mathematical expressions, numerical examples, and logical qualifications degrade or change** as educational lectures pass through Automatic Speech Recognition (ASR), transcript cleaning, study-note synthesis, visual diagramming, and multilingual translation (`English`, `Hindi`, `Urdu`, and regional Indic scripts).
 
@@ -69,9 +69,9 @@ flowchart LR
     H -->|Offline Fallback| J[Local Academic Synthesizer]
     I & J --> K[Diagram Planner + AST Math Verifier<br/>Provenance & Clarification Tagging]
     K --> L[Optional NLLB-200 Translation<br/>EN, HI, UR, KN, TA, ML]
-    L --> M[(SQLite WAL DB + Disk Storage<br/>Notes, Diagrams + Timestamps, Images)]
+    L --> M[(SQLite / Postgres / Firestore<br/>+ Disk or S3 / Backblaze B2)]
     M --> N[Interactive Academic Workspace<br/>Note Editor + Diagram Studio + Live Preview]
-    N --> O[Embedded-Font Notebook PDF / MD / TXT / JSON<br/>Caveat & Kalam TTF + Noto Urdu RTL]
+    N --> O[Embedded-Font Notebook PDF / MD / TXT / JSON<br/>Chromium or WeasyPrint + Caveat/Kalam/Noto]
 ```
 
 See [`docs/architecture.md`](docs/architecture.md) for detailed module responsibilities and pinned specification hashes.
@@ -95,8 +95,9 @@ See [`docs/architecture.md`](docs/architecture.md) for detailed module responsib
 | **Two-Step Academic Intake** | Local upload (`MP4`, `MKV`, `WEBM`, `MOV`, `WAV`, `MP3`, `M4A`, `OGG`, `FLAC`) or permitted public URL (`yt-dlp` / HTTP with private/DRM rejection); configurable `Auto (Optimal Topics)` or fixed note counts (`1–50`), language, and structure template. |
 | **Rich Notebook Study Workspace** | Note rail (add, reorder, duplicate, split, soft-delete, restore), `contenteditable` notebook editor (headings, highlights, dynamic tables, formulas, typed callouts, `Ctrl+V` / upload images with resize/align/reposition), and real-time single-note / full-document preview. |
 | **Diagram Studio with Persistent Tools & Timestamps** | Persistent drawing tool selection across consecutive shapes (`Rectangle`, `Rounded`, `Square`, `Circle`, `Ellipse`, `Diamond`, `Arrow`, `Line`, `Connect A -> B`, `Text Box`, `Freehand`, `Esc` / **Deselect Tool**), `Time: MM:SS` + **Sync** from lecture playback, duplicate-save protection, clickable `@ MM:SS` audio seeking, and PDF export inclusion for both attached and standalone saved diagrams. |
-| **Embedded Handwriting PDF Export** | Self-contained `@font-face` base64 embedding of bundled SIL-OFL fonts ([`Caveat-Variable.ttf`](app/static/fonts/Caveat-Variable.ttf), [`Kalam-Regular.ttf`](app/static/fonts/Kalam-Regular.ttf), [`Kalam-Bold.ttf`](app/static/fonts/Kalam-Bold.ttf)) verified inside exported PDF `/FontFile2` streams, monospace `Consolas` math blocks, Devanagari rendering, and Urdu RTL (`dir="rtl"`) export via headless Chromium/Edge (`WeasyPrint` fallback). |
-| **Production Resilience** | SQLite `WAL` journal mode + `busy_timeout`, startup job recovery (`recover_interrupted_jobs` marking stale active jobs as `interrupted` with **Retry** support), and process-memory-only API/worker secret handling. |
+| **Embedded Handwriting PDF Export** | Self-contained `@font-face` base64 embedding of bundled SIL-OFL fonts ([`Caveat-Variable.ttf`](app/static/fonts/Caveat-Variable.ttf), [`Kalam-Regular.ttf`](app/static/fonts/Kalam-Regular.ttf), [`Kalam-Bold.ttf`](app/static/fonts/Kalam-Bold.ttf)) verified inside exported PDF `/FontFile2` streams, monospace `Consolas` math blocks, Devanagari rendering, and Urdu RTL (`dir="rtl"`) export via headless Chromium/Edge with low-RAM `WeasyPrint` fallback (`LEXITRACE_PDF_BACKEND=weasyprint`). |
+| **Multi-Backend Persistence & BYOK Security** | Supports SQLite (`WAL` + `busy_timeout`), PostgreSQL ([`app/postgres_db.py`](app/postgres_db.py)), and Firestore ([`app/firestore_db.py`](app/firestore_db.py)); local disk or S3/Backblaze B2 presigned uploads ([`app/services/storage.py`](app/services/storage.py)); per-user authentication (`LEXITRACE_REQUIRE_AUTH=1`) with AES-256-GCM BYOK credential encryption at rest ([`app/services/credentials.py`](app/services/credentials.py), [`app/services/crypto.py`](app/services/crypto.py)); and startup job recovery (`recover_interrupted_jobs` with **Retry** support). |
+| **Hardware Resilience** | GPU VRAM checks, CUDA OOM CPU fallback, and active device reporting in [`app/services/hardware.py`](app/services/hardware.py) and [`app/services/local_pipeline.py`](app/services/local_pipeline.py). |
 
 | Workspace | Diagram Studio |
 |---|---|
@@ -106,12 +107,12 @@ See [`docs/architecture.md`](docs/architecture.md) for detailed module responsib
 
 ## 6. Technology Stack & Supported Languages
 
-- **Backend & Server:** Python `3.11+`, Flask `3+`, SQLite (`WAL`), Gunicorn (Linux/Docker, single-worker multi-threaded for shared in-memory secrets/job tracking), Waitress (Windows).
+- **Backend & Server:** Python `3.11+`, Flask `3+`, SQLite (`WAL`) / PostgreSQL / Firestore, local disk or S3-compatible object storage (Backblaze B2), Gunicorn (Linux/Docker, single-worker multi-threaded for shared in-memory job tracking), Waitress (Windows).
 - **Frontend:** Vanilla JavaScript ([`app.js`](app/static/app.js), [`diagram_editor.js`](app/static/diagram_editor.js)), CSS3, HTML5 (`contenteditable` + SVG vector canvas).
 - **Inference & Providers:**
   - Frozen local/Colab research pipeline (`app/services/frozen_spec.py`): `Systran/faster-whisper-large-v3`, `Qwen/Qwen2.5-1.5B-Instruct`, `facebook/nllb-200-distilled-600M`.
   - Optional external synthesis APIs: Google Gemini (`gemini-2.5-flash` etc.), Anthropic Claude, OpenAI.
-- **Media & Export:** FFmpeg (`16 kHz` mono PCM WAV), `yt-dlp`, headless Chrome/Edge/Chromium (`--print-to-pdf`).
+- **Media & Export:** FFmpeg (`16 kHz` mono PCM WAV), `yt-dlp`, headless Chrome/Edge/Chromium (`--print-to-pdf`), and `WeasyPrint` (low-RAM PDF backend).
 - **Languages Supported:** English (`en` / `eng_Latn`), Hindi (`hi` / `hin_Deva`), Urdu (`ur` / `urd_Arab`, RTL), Kannada (`kn` / `kan_Knda`), Tamil (`ta` / `tam_Taml`), Malayalam (`ml` / `mal_Mlym`).
 
 ---
@@ -154,16 +155,16 @@ Open `http://127.0.0.1:5000`.
 
 ## 8. Automated Testing
 
-Run the complete test suite (all `38` tests pass without downloading ML model weights; set `LEXITRACE_VERIFY_REAL_PDF=1` where Edge/Chrome is installed to verify real `/FontFile2` PDF byte embedding):
+Run the automated test suite (`51` unit tests across `8` modules in `app/tests/`, passing without downloading ML model weights; set `LEXITRACE_VERIFY_REAL_PDF=1` where Edge/Chrome is installed to verify real `/FontFile2` PDF byte embedding):
 
 ```bash
-# Standard test suite (38 tests across app, worker, study notes, benchmark guards)
+# Standard test suite (51 tests across 8 modules: app, BYOK auth, Cloud Run, Colab worker, hardware/OOM fallback, Render, study notes, benchmark guards)
 python -m unittest discover -s app/tests -v
 
 # Real PDF export & embedded font stream verification
 LEXITRACE_VERIFY_REAL_PDF=1 python -m unittest discover -s app/tests -v
 
-# Research Stage C evaluation schema/telemetry tests
+# Research Stage C evaluation schema/telemetry tests (4 tests)
 python -m unittest -v Phase2_StageC/scripts/test_stage_c_evaluation.py
 ```
 
@@ -171,10 +172,11 @@ python -m unittest -v Phase2_StageC/scripts/test_stage_c_evaluation.py
 
 ## 9. Deployment Architecture
 
-See [`docs/deployment.md`](docs/deployment.md), [`app/Dockerfile`](app/Dockerfile), [`app/docker-compose.yml`](app/docker-compose.yml), and [`render.yaml`](render.yaml).
+See [`docs/deployment.md`](docs/deployment.md), [`docs/deployment_render.md`](docs/deployment_render.md), [`app/Dockerfile`](app/Dockerfile), [`app/docker-compose.yml`](app/docker-compose.yml), and [`render.yaml`](render.yaml).
 
-- **Web Service + Persistent Disk:** LexiTrace stores user uploads, saved diagrams, notes, and exports on disk (`LEXITRACE_APPDATA_DIR=/data/AppData`). Production deployments **must** attach a persistent volume (e.g., Docker named volume or Render Persistent Disk) rather than relying on ephemeral container storage.
-- **Heavy Audio / ML Worker Offload:** Full Whisper `large-v3` + NLLB/Qwen inference requires a CUDA GPU (`>= 6 GiB` VRAM) or remote Google Colab T4 session via [`app/colab_worker/LexiTrace_Colab_T4_Worker_v2.ipynb`](app/colab_worker/LexiTrace_Colab_T4_Worker_v2.ipynb), rather than serverless functions or free CPU-only containers.
+- **Free Render Deployment (No Persistent Disk):** [`render.yaml`](render.yaml) deploys `lexitrace-v2` on Render Free (`512 MB` RAM) using Neon Free PostgreSQL (`LEXITRACE_DB_BACKEND=postgres`), private Backblaze B2 S3-compatible presigned storage, `WeasyPrint` PDF export (`LEXITRACE_PDF_BACKEND=weasyprint`), and per-user BYOK Gemini keys (`LEXITRACE_REQUIRE_AUTH=1`, `LEXITRACE_ALLOW_SHARED_LLM_FALLBACK=0`). See [`docs/deployment_render.md`](docs/deployment_render.md).
+- **Docker / Persistent Disk Deployment:** Self-hosted SQLite + local media deployments store uploads, saved diagrams, notes, and exports under `LEXITRACE_APPDATA_DIR=/data/AppData` and **must** attach a persistent volume rather than relying on ephemeral container storage.
+- **Heavy Audio / ML Worker Offload:** Full Whisper `large-v3` + NLLB/Qwen inference requires a CUDA GPU (`>= 6 GiB` VRAM) or remote Google Colab T4 session via [`app/colab_worker/LexiTrace_Colab_T4_Worker_v2.ipynb`](app/colab_worker/LexiTrace_Colab_T4_Worker_v2.ipynb), with automatic VRAM checks and CUDA OOM CPU fallback for local execution.
 
 ---
 
